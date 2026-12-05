@@ -910,6 +910,7 @@ function detail(i){const m=G.team[i],S=SP[m.sp],mh=maxhp(m),r=m.hp/mh,nx=S.learn
   <h4>Attacken</h4><p class="hint">Mit den Pfeilen legst du die Reihenfolge fest. So stehen sie auch im Kampfmenü.</p>
   <ol class="mvl">${m.moves.map((x,j)=>{const M=MOVES[x];return `<li><div class="mi"><b>${M.n}</b> ${tyB(M.t)}<span class="mp"><span>Stärke <b>${M.p}</b></span><span class="pw"><i style="width:${M.p/80*100}%"></i></span><span>Treffer <b>${M.a} %</b></span></span><small>${esc(M.d)}</small></div><div class="mbs"><button class="mb" data-a="mup" data-i="${i}" data-j="${j}" aria-label="${M.n} nach oben"${j?'':' disabled'}>&#9650;</button><button class="mb" data-a="mdn" data-i="${i}" data-j="${j}" aria-label="${M.n} nach unten"${j<m.moves.length-1?'':' disabled'}>&#9660;</button></div></li>`}).join('')}</ol>
   ${nx?`<p class="hint">Nächste neue Attacke: <b>${MOVES[nx[1]].n}</b> ab Level ${nx[0]}.</p>`:''}${S.evo?`<p class="hint">Entwickelt sich ab Level ${S.evo[0]}.</p>`:''}`}
+let xmsg='',xtext='',xarm=false;
 function guideHtml(){const T=(t)=>`<span class="ty" style="--c:${TYPES[t].c}">${TYPES[t].n}</span>`;return `<div class="guide">
 <h4>Steuerung</h4><ul><li>Laufen: Pfeiltasten oder WASD. Am Handy das Steuerkreuz.</li><li>Sprechen, Schilder lesen, bestätigen, angeln: Leertaste oder Enter. Am Handy der A-Knopf.</li><li>Menü mit Team, Beutel, Glimmdex, Fähigkeiten und dieser Anleitung: Taste T oder der Knopf „Menü“.</li></ul>
 <h4>Kämpfe</h4><ul><li>Im hohen Gras begegnest du wilden Glimmlingen. Wo das Gras raschelt, wartet sicher einer.</li><li>Unter „Kampf“ wählst du eine Attacke. Grün heißt: wirkt sehr stark. Rot heißt: wirkt nur schwach.</li><li>Nach einem Sieg gibt es Erfahrungspunkte (EP) und Glimmtaler. Beim Levelaufstieg wird ein Glimmling voll geheilt. Manche entwickeln sich ab einem bestimmten Level.</li><li>Den EP-Teiler gibt es im Laden. Gib ihn im Team einem Glimmling: Der bekommt nach jedem Sieg die Hälfte der EP, auch ohne zu kämpfen. Wer gekämpft hat, bekommt dafür nur die andere Hälfte.</li><li>Verlierst du, bringt man dich zur Heilstation in Moosbach.</li></ul>
@@ -918,7 +919,11 @@ function guideHtml(){const T=(t)=>`<span class="ty" style="--c:${TYPES[t].c}">${
 <h4>Angeln</h4><ul><li>Angler Jost am Glimmsee schenkt dir eine Angel.</li><li>Stell dich ans Wasser, drück ${KN} und warte. Erscheint das rote „!“, drück sofort nochmal.</li><li>Jeder Fang erhöht deine Angel-Stufe. Was jede Stufe bringt, steht unter „Fähigkeiten“.</li></ul>
 <h4>Orte</h4><ul><li><b>Moosbach</b>: Zuhause (ausruhen und Tageszeit wechseln), Laden, Heilstation.</li><li><b>Glimmpfad</b> und <b>Glimmsee</b> im Norden, <b>Steinpfad</b> und <b>Felshang</b> hinter dem Fluss.</li><li><b>Felsbruck</b> ganz im Osten: Arena, Laden und Heilstation. Rangerin Lio auf dem Steinpfad heilt dein Team unterwegs.</li></ul>
 <h4>Arena und Orden</h4><ul><li>In der Arena von Felsbruck kämpfst du gegen einen Arenaschüler und danach gegen Arenaleiterin Brakka, ohne Pause dazwischen. Heil dein Team vorher!</li><li>Brakka setzt auf ${T('fels')}. ${T('flut')} und ${T('flor')} helfen sehr. Als Belohnung gibt es den Felsorden.</li></ul>
-<h4>Tagesaufgabe und Uhrzeit</h4><ul><li>Jeden Tag gibt es eine neue Aufgabe mit Kugeln als Belohnung.</li><li>Tagsüber und nachts leben im Gras unterschiedliche Glimmlinge.</li><li>Der Spielstand wird automatisch in deinem Claude-Konto gespeichert. Aktuell: <b>${esc($('#cloud').textContent||'wird geprüft')}</b>. So spielst du auf Computer und Handy mit demselben Spielstand weiter.</li></ul><h4>Neues Spiel</h4><p>Löscht deinen Spielstand und beginnt von vorn.</p><button class="pbtn" data-a="newgame">Neues Spiel beginnen</button></div>`}
+<h4>Tagesaufgabe und Uhrzeit</h4><ul><li>Jeden Tag gibt es eine neue Aufgabe mit Kugeln als Belohnung.</li><li>Tagsüber und nachts leben im Gras unterschiedliche Glimmlinge.</li><li>${cdoc?'Der Spielstand wird automatisch in deinem Claude-Konto gespeichert. So spielst du auf Computer und Handy mit demselben Spielstand weiter.':'Der Spielstand wird automatisch in diesem Browser auf diesem Gerät gespeichert. Mit „Spielstand übertragen“ weiter unten nimmst du ihn auf ein anderes Gerät mit.'} Aktuell: <b>${esc($('#cloud').textContent||'wird geprüft')}</b>.</li></ul><h4>Spielstand übertragen</h4><p>So nimmst du deinen Spielstand auf ein anderes Gerät oder in eine andere Version des Spiels mit: Hier auf „Spielstand kopieren“ tippen, den Text dorthin schicken (zum Beispiel per Nachricht an dich selbst), dort in das Feld einfügen und „Spielstand laden“ tippen.</p>
+${xmsg?`<p class="pmsg">${esc(xmsg)}</p>`:''}<div class="acts" style="margin:6px 0"><button class="pbtn" data-a="export">Spielstand kopieren</button></div>
+<textarea id="xfer" rows="3" style="width:100%;box-sizing:border-box;font:13px monospace;border:2px solid #e2cf9c;border-radius:8px;padding:6px" placeholder="Hier einen kopierten Spielstand einfügen …">${esc(xtext)}</textarea>
+<div class="acts" style="margin:6px 0"><button class="pbtn" data-a="import">${xarm?'Ja, jetzt laden. Der aktuelle Spielstand wird ersetzt.':'Spielstand laden'}</button></div>
+<h4>Neues Spiel</h4><p>Löscht deinen Spielstand und beginnt von vorn.</p><button class="pbtn" data-a="newgame">Neues Spiel beginnen</button></div>`}
 function renderPanel(){
   const tb=(id,l)=>`<button class="pbtn" data-tab="${id}" aria-pressed="${tab===id}">${l}</button>`;
   let h=`<div class="ptop">${tb('team','Team')}${tb('bag','Beutel')}${tb('box',`Box (${G.box.length})`)}${tb('dex','Glimmdex')}${tb('skill','Fähigkeiten')}${tb('help','Anleitung')}<button class="pbtn x" data-a="close">Schließen</button></div>`;
@@ -946,6 +951,15 @@ panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
   const a=b.dataset.a,i=+b.dataset.i;
   if(a==='close')return closePanel();
   if(a==='newgame'){closePanel();$('#bNew').click();return}
+  if(a==='export'){xarm=false;xtext='GW1:'+btoa(unescape(encodeURIComponent(snapStr())));xmsg='Der Spielstand steht unten im Feld.';
+    try{navigator.clipboard.writeText(xtext).then(()=>{xmsg='Kopiert! Füge den Text auf dem anderen Gerät hier im Feld ein.';const st0=panel.scrollTop;renderPanel();panel.scrollTop=st0}).catch(()=>{})}catch(x){}
+    const st0=panel.scrollTop;renderPanel();panel.scrollTop=st0;const ta=$('#xfer');ta&&ta.select();return}
+  if(a==='import'){const raw=($('#xfer').value||'').trim();xtext=raw;let str=null;
+    try{const b=raw.replace(/^GW1:/,'').replace(/\s+/g,'');str=decodeURIComponent(escape(atob(b)));const o=JSON.parse(str);if(!o.G||!o.G.team||!o.G.team.length)throw 0}catch(x){str=null}
+    if(!str){xarm=false;xmsg='Das sieht nicht nach einem gültigen Spielstand aus. Bitte den ganzen Text einfügen.'}
+    else if(!xarm){xarm=true;xmsg=`Gefunden: ${summ(str).l}, ${summ(str).s}. Tippe nochmal, um ihn zu laden.`}
+    else{xarm=false;xmsg='';xtext='';closePanel();try{localStorage.setItem(KEY,str)}catch(x){}begin();save();hideDlg();mode='world';(async()=>{mode='dialog';await say('Spielstand geladen! Viel Spaß beim Weiterspielen.');hideDlg();mode='world'})();return}
+    const st0=panel.scrollTop;renderPanel();panel.scrollTop=st0;return}
   if(a==='give'){for(const x of[...G.team,...G.box])delete x.share;G.team[i].share=true;pmsg=`${nm(G.team[i])} trägt jetzt den EP-Teiler.`}
   if(a==='untake'){delete G.team[i].share;pmsg='Der EP-Teiler liegt wieder im Beutel.'}
   if(a==='open'){sel=i;renderPanel();panel.scrollTop=0;return}
@@ -986,6 +1000,7 @@ function confirmKey(){
   if(mode==='world'&&!P.mv)interact();
 }
 addEventListener('keydown',e=>{
+  if(/^(TEXTAREA|INPUT)$/.test(e.target.tagName))return;
   const k=e.key;
   if(DK[k]){e.preventDefault();if(bm.contains(e.target)||!bm.hidden){navBm(DK[k]);return}if(!e.repeat)press(DK[k]);return}
   if(k===' '||k==='Enter'||k==='e'||k==='E'){if(e.target.tagName==='BUTTON')return;e.preventDefault();if(!e.repeat)confirmKey();return}
