@@ -271,7 +271,7 @@ const SYNC='glimmwelt-sync';let cdoc=null,cBusy=false,cDirty=false,cLast=0,cTime
 const meta=()=>{try{return JSON.parse(localStorage.getItem(SYNC))||{}}catch(e){return {}}};
 function cloudState(t){const el=$('#cloud');if(el)el.textContent=t}
 function cloudPush(){if(!cdoc)return;cDirty=true;if(cBusy||cTimer)return;const d=Math.max(0,5000-(Date.now()-cLast));cTimer=setTimeout(cloudFlush,d)}
-async function cloudFlush(){cTimer=0;if(!cdoc||cBusy||!cDirty)return;cBusy=true;cDirty=false;const str=snapStr(),rev=G.rev;
+async function cloudFlush(){cTimer=0;if(!cdoc||cBusy||!cDirty||!G||!G.team||!G.team.length)return;cBusy=true;cDirty=false;const str=snapStr(),rev=G.rev;
   try{await cdoc.set({s:str,rev,at:Date.now()});try{localStorage.setItem(SYNC,JSON.stringify({rev}))}catch(e){}cloudState('☁ Im Konto gespeichert')}
   catch(e){if(e&&['invalid_argument','revoked','not_granted','capability_disabled','capability_removed'].includes(e.code)){cdoc=null;cBusy=false;cloudState('Spielstand nur auf diesem Gerät');return}cDirty=true;cloudState(e&&e.code==='quota_exceeded'?'Konto-Speicher voll':'☁ Speichern im Konto fehlgeschlagen, neuer Versuch folgt')}
   cBusy=false;cLast=Date.now();if(cDirty)cloudPush()}
@@ -282,7 +282,8 @@ function summ(str){try{const g=JSON.parse(str).G,t=g.team.slice().sort((a,b)=>b.
 async function reconcile(ref,quiet){
   const snap=await within(ref.get(),8000);
   if(!snap){cloudState('Konto nicht erreichbar, Spielstand nur auf diesem Gerät');cdoc=ref;return}
-  cdoc=ref;const C=snap.exists?snap.data():null,Lstr=localStorage.getItem(KEY);let L=null;try{L=JSON.parse(Lstr)}catch(e){}
+  cdoc=ref;let C=snap.exists?snap.data():null;const Lstr=localStorage.getItem(KEY);
+  try{if(C&&!(JSON.parse(C.s).G.team||[]).length)C=null}catch(e){C=null}let L=null;try{L=JSON.parse(Lstr)}catch(e){}
   const hasL=L&&L.G&&L.G.team&&L.G.team.length,m=meta();
   if(!C||typeof C.s!=='string'){cloudState('☁ Im Konto gespeichert');if(hasL){cDirty=true;cloudFlush()}return}
   const take=()=>{try{localStorage.setItem(KEY,C.s);localStorage.setItem(SYNC,JSON.stringify({rev:C.rev}))}catch(e){}return 'took'};
