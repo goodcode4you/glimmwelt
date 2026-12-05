@@ -273,7 +273,7 @@ function cloudState(t){const el=$('#cloud');if(el)el.textContent=t}
 function cloudPush(){if(!cdoc)return;cDirty=true;if(cBusy||cTimer)return;const d=Math.max(0,5000-(Date.now()-cLast));cTimer=setTimeout(cloudFlush,d)}
 async function cloudFlush(){cTimer=0;if(!cdoc||cBusy||!cDirty||!G||!G.team||!G.team.length)return;cBusy=true;cDirty=false;const str=snapStr(),rev=G.rev;
   try{await cdoc.set({s:str,rev,at:Date.now()});try{localStorage.setItem(SYNC,JSON.stringify({rev}))}catch(e){}cloudState('☁ Im Konto gespeichert')}
-  catch(e){if(e&&['invalid_argument','revoked','not_granted','capability_disabled','capability_removed'].includes(e.code)){cdoc=null;cBusy=false;cloudState('Spielstand nur auf diesem Gerät');return}cDirty=true;cloudState(e&&e.code==='quota_exceeded'?'Konto-Speicher voll':'☁ Speichern im Konto fehlgeschlagen, neuer Versuch folgt')}
+  catch(e){if(e&&e.message)console.warn(e.message);if(e&&['invalid_argument','revoked','not_granted','capability_disabled','capability_removed'].includes(e.code)){cdoc=null;cBusy=false;cloudState('Spielstand nur auf diesem Gerät');return}cDirty=true;cloudState(e&&e.code==='quota_exceeded'?'Konto-Speicher voll':'☁ Speichern im Konto fehlgeschlagen, neuer Versuch folgt'+(e&&e.message?` (Fehler: ${e.message})`:''))}
   cBusy=false;cLast=Date.now();if(cDirty)cloudPush()}
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&cDirty){clearTimeout(cTimer);cTimer=0;cloudFlush()}});
 const within=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
@@ -281,7 +281,7 @@ function summ(str){try{const g=JSON.parse(str).G,t=g.team.slice().sort((a,b)=>b.
   return {l:`${g.caught.length} im Glimmdex · ${g.badges?g.badges.length:0} Orden`,s:`Stärkster: ${t?SP[t.sp].n+' Lv '+t.lv:'–'}${d?` · ${d.toLocaleDateString('de-CH')} ${d.toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'})}`:''}`}}catch(e){return {l:'Spielstand',s:''}}}
 async function reconcile(ref,quiet){
   const snap=await within(ref.get(),8000);
-  if(!snap){cloudState('Konto nicht erreichbar, Spielstand nur auf diesem Gerät');cdoc=ref;return}
+  if(!snap){cloudState('Konto nicht erreichbar, Spielstand nur auf diesem Gerät (Zeitüberschreitung)');cdoc=ref;return}
   cdoc=ref;let C=snap.exists?snap.data():null;const Lstr=localStorage.getItem(KEY);
   try{if(C&&!(JSON.parse(C.s).G.team||[]).length)C=null}catch(e){C=null}let L=null;try{L=JSON.parse(Lstr)}catch(e){}
   const hasL=L&&L.G&&L.G.team&&L.G.team.length,m=meta();
@@ -305,7 +305,7 @@ function sbDoc(uid){return {
 async function cloudBoot(){
   if(window.GW_SB){showDlg('Spielstand wird geladen …');
     try{const u=await within(sbInit(),8000);if(!u){cloudState('Nicht angemeldet: Spielstand nur auf diesem Gerät');return}await reconcile(sbDoc(u.id))}
-    catch(e){cloudState('Konto nicht erreichbar, Spielstand nur auf diesem Gerät')}finally{hideDlg()}return}
+    catch(e){cloudState('Konto nicht erreichbar, Spielstand nur auf diesem Gerät'+(e&&e.message?` (Fehler: ${e.message})`:''))}finally{hideDlg()}return}
   if(!window.claude||!claude.use){cloudState('Spielstand nur auf diesem Gerät');return}
   showDlg('Spielstand wird geladen …');
   try{const[db,user]=await within(Promise.all([claude.use('db'),claude.use('user')]),8000)||[];const uid=user&&await within(user.id(),5000);
