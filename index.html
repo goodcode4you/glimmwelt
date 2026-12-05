@@ -939,10 +939,10 @@ function detail(i){const m=G.team[i],S=SP[m.sp],mh=maxhp(m),r=m.hp/mh,nx=S.learn
 let xmsg='',xtext='',xarm=false,amsg='',aMail='',aSent=false;
 function acctHtml(){return `<h4 id="konto">Konto und Synchronisierung</h4>${amsg?`<p class="pmsg">${esc(amsg)}</p>`:''}`+(sbUser?`<p>Angemeldet als <b>${esc(sbUser.email||'')}</b>. Dein Spielstand wird automatisch gespeichert und auf allen Geräten geladen, auf denen du angemeldet bist.</p><div class="acts"><button class="pbtn" data-a="logout">Abmelden</button></div>`
   :!window.supabase?'<p>Die Anmeldung ist gerade nicht erreichbar. Prüfe deine Internetverbindung und lade die Seite neu.</p>'
-  :`<p>Melde dich mit deiner E-Mail an, dann wird dein Spielstand automatisch zwischen Computer und Handy synchronisiert. Du bekommst einen Code per E-Mail, kein Passwort nötig.</p>
+  :`<p>Melde dich mit deiner E-Mail an, dann wird dein Spielstand automatisch zwischen Computer und Handy synchronisiert. Du bekommst einen Anmelde-Link per E-Mail, kein Passwort nötig. Öffne den Link am besten auf dem Gerät, auf dem du spielen willst.</p>
   <input id="amail" type="email" autocomplete="email" placeholder="deine@email.ch" value="${esc(aMail)}" style="width:100%;box-sizing:border-box;font:16px Nunito,sans-serif;border:2px solid #e2cf9c;border-radius:8px;padding:8px;margin:4px 0">
-  <div class="acts" style="margin:4px 0"><button class="pbtn" data-a="sendcode">${aSent?'Code nochmal senden':'Code per E-Mail senden'}</button></div>
-  ${aSent?`<input id="acode" inputmode="numeric" autocomplete="one-time-code" placeholder="Code aus der E-Mail" style="width:100%;box-sizing:border-box;font:20px Nunito,sans-serif;letter-spacing:3px;border:2px solid #e2cf9c;border-radius:8px;padding:8px;margin:4px 0"><div class="acts" style="margin:4px 0"><button class="pbtn" data-a="verify">Anmelden</button></div><p class="hint">Du kannst auch einfach auf den Link in der E-Mail tippen.</p>`:''}`)}
+  <div class="acts" style="margin:4px 0"><button class="pbtn" data-a="sendcode">${aSent?'Link nochmal senden':'Anmelde-Link senden'}</button></div>
+  ${aSent?'<p class="hint">Öffne jetzt die E-Mail und tippe auf „Sign in“. Das Spiel öffnet sich dann angemeldet und lädt deinen Spielstand.</p>':''}`)}
 function guideHtml(){const T=(t)=>`<span class="ty" style="--c:${TYPES[t].c}">${TYPES[t].n}</span>`;return `<div class="guide">
 <h4>Steuerung</h4><ul><li>Laufen: Pfeiltasten oder WASD. Am Handy das Steuerkreuz.</li><li>Sprechen, Schilder lesen, bestätigen, angeln: Leertaste oder Enter. Am Handy der A-Knopf.</li><li>Menü mit Team, Beutel, Glimmdex, Fähigkeiten und dieser Anleitung: Taste T oder der Knopf „Menü“.</li></ul>
 <h4>Kämpfe</h4><ul><li>Im hohen Gras begegnest du wilden Glimmlingen. Wo das Gras raschelt, wartet sicher einer.</li><li>Unter „Kampf“ wählst du eine Attacke. Grün heißt: wirkt sehr stark. Rot heißt: wirkt nur schwach.</li><li>Nach einem Sieg gibt es Erfahrungspunkte (EP) und Glimmtaler. Beim Levelaufstieg wird ein Glimmling voll geheilt. Manche entwickeln sich ab einem bestimmten Level.</li><li>Den EP-Teiler gibt es im Laden. Gib ihn im Team einem Glimmling: Der bekommt nach jedem Sieg die Hälfte der EP, auch ohne zu kämpfen. Wer gekämpft hat, bekommt dafür nur die andere Hälfte.</li><li>Verlierst du, bringt man dich zur Heilstation in Moosbach.</li></ul>
@@ -987,7 +987,7 @@ panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
     try{if(!SB)await sbInit();
       if(a==='sendcode'){aMail=($('#amail').value||'').trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(aMail)){amsg='Bitte gib eine gültige E-Mail-Adresse ein.';return st0()}
         amsg='Sende …';st0();const {error}=await SB.auth.signInWithOtp({email:aMail,options:{emailRedirectTo:location.origin+location.pathname}});
-        if(error){amsg='Das hat nicht geklappt: '+error.message;}else{aSent=true;amsg='E-Mail ist unterwegs. Gib den Code ein oder tippe auf den Link in der E-Mail.'}return st0()}
+        if(error){amsg='Das hat nicht geklappt: '+error.message;}else{aSent=true;amsg='E-Mail ist unterwegs! Schau auch im Spam-Ordner nach.'}return st0()}
       if(a==='verify'){const code=($('#acode').value||'').replace(/\s/g,'');amsg='Prüfe …';st0();const {data,error}=await SB.auth.verifyOtp({email:aMail,token:code,type:'email'});
         if(error||!data.session){amsg='Der Code stimmt nicht oder ist abgelaufen.';return st0()}
         sbUser=data.session.user;aSent=false;amsg='';closePanel();mode='dialog';const r=await reconcile(sbDoc(sbUser.id));if(r==='took')begin();mode='world';
