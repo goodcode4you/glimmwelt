@@ -351,7 +351,15 @@ addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='vis
       begin();mode='dialog';await say('Dein Spielstand vom anderen Gerät wurde geladen.');hideDlg();mode='world'}}catch(e){}cChecking=false});
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.G&&s.G.team.length){fresh();Object.assign(G,s.G);Object.assign(P,s.P);if(G.money==null)G.money=300;if(!G.beaten)G.beaten=[];if(!G.badges)G.badges=[];if(!G.skills)G.skills={angeln:{lv:1,xp:0}};for(const k of['bergbau','farm','kochen'])if(!G.skills[k])G.skills[k]={lv:1,xp:0};G.plots=G.plots||{};G.mined=G.mined||{};G.home=G.home||'moosbach';G.visited=G.visited||['moosbach'];G.areas=G.areas||[];if(!G.bag)G.bag={trank:3,supertrank:0};G.bag.superkugel=G.bag.superkugel||0;G.bag.hyperkugel=G.bag.hyperkugel||0;delete G.share;return true}}catch(e){}return false}
 const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
-function ensureQuest(){const td=today();if(!G.quest||G.quest.d!==td){const ks=Object.keys(TYPES);G.quest={d:td,t:ks[td%5],need:2+td%2,have:0,done:false}}}
+const QK={catch:{need:2,rw:['kugel',5],s:q=>`${TYPES[q.t].n}-Glimmlinge fangen`,l:q=>`Fange ${q.need} Glimmlinge vom Typ ${TYPES[q.t].n}`},
+  win:{need:5,rw:['superkugel',3],s:()=>'wilde Glimmlinge besiegen',l:q=>`Besiege ${q.need} wilde Glimmlinge`},
+  mine:{need:5,rw:['superkugel',2],ok:()=>G.pick,s:()=>'Felsen abbauen ⛏',l:q=>`Baue ${q.need} Felsen ab`},
+  harvest:{need:3,rw:['money',300],s:()=>'Beete ernten 🌱',l:q=>`Ernte ${q.need} Beete`},
+  cook:{need:2,rw:['supertrank',2],s:()=>'Gerichte kochen 🍳',l:q=>`Koche ${q.need} Gerichte`},
+  fish:{need:3,rw:['money',300],ok:()=>G.rod,s:()=>'Fänge beim Angeln 🎣',l:q=>`Angle ${q.need} Mal erfolgreich`}};
+const rwTxt=r=>r[0]==='money'?`${r[1]} Taler`:`${r[1]} × ${r[0]==='kugel'?'Glimmkugel':ITEMS[r[0]].n}`;
+function ensureQuest(){const td=today();if(!G.quest||G.quest.d!==td){const ks=Object.keys(TYPES),order=['catch','win','harvest','catch','mine','cook','fish'];let k=order[td%7];if(QK[k].ok&&!QK[k].ok())k='catch';G.quest={d:td,k,t:ks[td%5],need:QK[k].need+(k==='catch'?td%2:0),have:0,done:false}}if(!G.quest.k)G.quest.k='catch'}
+async function questStep(k,t){const q=G.quest;if(!q||q.done||(q.k||'catch')!==k||(k==='catch'&&t!==q.t))return;q.have++;updHud();if(q.have<q.need)return;q.done=true;const r=QK[k].rw;if(r[0]==='money')G.money+=r[1];else if(r[0]==='kugel')G.balls+=r[1];else G.bag[r[0]]=(G.bag[r[0]]||0)+r[1];updHud();save();await say(`✓ Tagesaufgabe erledigt! Du erhältst ${rwTxt(r)}.`)}
 const hour=()=>G.min/60;
 const isNight=()=>hour()>=20||hour()<6;
 function dark(){const h=hour();if(h>=21||h<5)return .55;if(h>=19)return (h-19)/2*.55;if(h<7)return (7-h)/2*.55;return 0}
@@ -362,8 +370,9 @@ function updHud(){
   $('#balls').textContent=`Kugeln ${G.balls+G.bag.superkugel+G.bag.hyperkugel}`;$('#money').textContent=`${G.money} Taler`;$('#potions').textContent=`Tränke ${G.bag.trank+G.bag.supertrank}`;
   $('#dex').textContent=`Glimmdex ${G.caught.length}/${DEX.length}`;
   const q=G.quest;
-  $('#quest').innerHTML=q?(q.done?`<b>Tagesaufgabe erledigt.</b> Morgen wartet eine neue.`:`<b>Tagesaufgabe:</b> Fange ${q.need} Glimmlinge vom Typ ${TYPES[q.t].n} (${q.have}/${q.need}). Belohnung: 5 Kugeln`):'';
-  $('#qo').innerHTML=q?(q.done?'<b>✓ Tagesaufgabe erledigt</b>':`<b>Aufgabe</b> ${q.have}/${q.need} ${TYPES[q.t].n}-Glimmlinge fangen`):'';
+  const QQ=q&&QK[q.k||'catch'];
+  $('#quest').innerHTML=q?(q.done?`<b>Tagesaufgabe erledigt.</b> Morgen wartet eine neue.`:`<b>Tagesaufgabe:</b> ${QQ.l(q)} (${q.have}/${q.need}). Belohnung: ${rwTxt(QQ.rw)}`):'';
+  $('#qo').innerHTML=q?(q.done?'<b>✓ Tagesaufgabe erledigt</b>':`<b>Aufgabe</b> ${q.have}/${q.need} ${QQ.s(q)}`):'';
 }
 
 /* ---------- Karte ---------- */
@@ -866,7 +875,7 @@ async function mine(x,y){mode='dialog';held.length=0;const sk=G.skills.bergbau;
   G.mined[x+','+y]=Date.now();
   if(sk.lv>=5&&Math.random()<.12){await say('Der Fels wackelt! Ein wilder Glimmling steckt darin!');await skillUp('bergbau',8);hideDlg();const ar=areaAt(x,y),lv=ar&&ar.enc?rnd(...ENC[ar.enc].lv):15;mode='trans';transT=performance.now();setTimeout(()=>battle(mk(pick(['kristallo','kristallo','kieselkopf','borkel']),lv)),650);save();return}
   const r=Math.random(),k=sk.lv>=4&&r<.12?'kristall':r<(sk.lv>=2?.5:.22)?'erz':'kiesel',n=sk.lv>=3&&Math.random()<.35?2:1;
-  G.bag[k]=(G.bag[k]||0)+n;await say(`Du findest ${n} × ${ITEMS[k].n}!`);await skillUp('bergbau',8);hideDlg();mode='world';save()}
+  G.bag[k]=(G.bag[k]||0)+n;await say(`Du findest ${n} × ${ITEMS[k].n}!`);await skillUp('bergbau',8);await questStep('mine');hideDlg();mode='world';save()}
 async function oleTalk(){mode='dialog';const n=NPCS.find(n=>n.smith);
   if(!G.pick){await say('Steinmetz Ole: Du interessierst dich für Steine? Hier, nimm meine alte Spitzhacke!');G.pick=true;save();await say('⛏ Du hast eine Spitzhacke erhalten!');
     await say(`Steinmetz Ole: Stell dich vor einen Felsbrocken und drück ${KN}. Abgebaute Felsen wachsen nach ein paar Minuten nach.`);await say('Aus Erz und Kristallen schmiede ich dir Kugeln. Oder du verkaufst sie im Laden.')}
@@ -884,7 +893,7 @@ function plotStage(pl){const k=(Date.now()-pl.t)/growMs(pl.c);return k>=1?3:k>=.
 async function farmPlot(x,y){mode='dialog';held.length=0;const key=x+','+y,pl=G.plots[key],sk=G.skills.farm;
   if(pl){if(plotStage(pl)<3){const m=Math.max(1,Math.ceil((growMs(pl.c)-(Date.now()-pl.t))/60000));await say(`🌱 ${ITEMS[pl.c].n} wachsen noch. Noch etwa ${m} Min.`)}
     else{let n=pl.c==='beere'?rnd(2,3):pl.c==='goldbeere'?1:rnd(1,2);if(sk.lv>=2&&pl.c!=='goldbeere')n++;delete G.plots[key];G.bag[pl.c]=(G.bag[pl.c]||0)+n;
-      await say(pl.c==='goldbeere'?'✨ Eine Goldbeere! Sie heilt dein ganzes Team.':`🧺 Du erntest ${n} × ${ITEMS[pl.c].n}!`);await skillUp('farm',8)}}
+      await say(pl.c==='goldbeere'?'✨ Eine Goldbeere! Sie heilt dein ganzes Team.':`🧺 Du erntest ${n} × ${ITEMS[pl.c].n}!`);await skillUp('farm',8);await questStep('harvest')}}
   else{const seeds=['s_beere','s_kraut','s_glut'],o=seeds.map(k=>({l:ITEMS[k].n,sub:sk.lv<SEEDLV[k]?`ab Stufe ${SEEDLV[k]}`:`${G.bag[k]||0}× · ${GROW[ITEMS[k].seed]} Min.`,dis:!(G.bag[k]>0)||sk.lv<SEEDLV[k]}));
     if(!o.some(x=>!x.dis))await say('Ein leeres Beet. Samen gibt es in jedem Laden. Bäuerin Greta in Moosbach erklärt dir alles.');
     else{const j=await choose('🌱 Was möchtest du säen?',[...o,{l:'Nichts'}]);if(j<3){G.bag[seeds[j]]--;let c=ITEMS[seeds[j]].seed;if(c==='beere'&&sk.lv>=5&&Math.random()<.15)c='goldbeere';G.plots[key]={c,t:Date.now()};
@@ -907,7 +916,7 @@ async function kitchen(title){const sk=G.skills.kochen;
   for(;;){const rs=RECIPES.filter(r=>r.lv<=sk.lv),o=rs.map(r=>({l:ITEMS[r.k].n,sub:ingTxt(r.need),dis:!hasIng(r.need)}));
     const j=await choose(`🍳 ${title} · ${Object.keys(IC).map(k=>IC[k]+(G.bag[k]||0)).join(' ')}`,[...o,{l:'Fertig'}]);if(j>=rs.length)return;
     const r=rs[j];for(const[k,n]of Object.entries(r.need))G.bag[k]-=n;const n=sk.lv>=3&&Math.random()<.25?2:1;G.bag[r.k]=(G.bag[r.k]||0)+n;
-    await say(`Mmh, das duftet! Du kochst ${n>1?'2 × ':''}${ITEMS[r.k].n}.`);await skillUp('kochen',10);updHud();save()}}
+    await say(`Mmh, das duftet! Du kochst ${n>1?'2 × ':''}${ITEMS[r.k].n}.`);await skillUp('kochen',10);await questStep('cook');updHud();save()}}
 let fishing=null;
 async function jostHow(){await say(`Angler Jost: Stell dich direkt ans Wasser, schau aufs Wasser und drück ${KN}. Dann wirfst du die Angel aus.`);
   await say('Jetzt heißt es warten. Nicht zu früh ziehen, sonst schwimmt der Fisch weg!');
@@ -931,7 +940,7 @@ async function fish(){
   if(res==='early'){await say(`Zu früh gezogen! Warte, bis „!“ erscheint und die Pose wackelt.`);hideDlg();mode='world';return}
   if(res==='late'){await say(`Zu spät … der Köder ist weg. Drück ${KN}, sobald „!“ erscheint.`);hideDlg();mode='world';return}
   const sk=G.skills.angeln;sk.xp+=10;let up=false;while(sk.xp>=skillNeed(sk.lv)){sk.xp-=skillNeed(sk.lv);sk.lv++;up=true}
-  const isFish=Math.random()<.25;
+  const isFish=Math.random()<.25;await questStep('fish');
   await say(isFish?'🐟 Ein ganz normaler Fisch! Er kommt in den Beutel. Damit kannst du kochen.':'Angebissen! Ein Glimmling hängt am Haken!');if(isFish)G.bag.fisch=(G.bag.fisch||0)+1;if(up){await say(`Deine Fähigkeit Angeln steigt auf Stufe ${sk.lv}!`);const pk=PERKS.find(p=>p[0]===sk.lv);await say(pk&&sk.lv!==2?`Neu: ${pk[1]}`:'Du hast jetzt mehr Zeit zum Einholen, und seltene Glimmlinge beißen öfter an.')}
   hideDlg();if(sk.lv>=5&&Math.random()<.2){G.bag.superkugel++;updHud();await say('Am Haken hängt auch eine Superkugel! Du steckst sie ein.')}hideDlg();
   if(isFish){mode='world';save();return}
@@ -1042,6 +1051,7 @@ async function attack(a,d,mv,mine){
 }
 async function checkFaint(){
   if(B.foe.hp<=0){B.foe.faint=performance.now();await wait(500);await say(`${B.tr?'Gegnerisches':'Wildes'} ${nm(B.foe)} wurde besiegt!`);if(!B.tr){const coins=6*B.foe.lv+rnd(2,9);G.money+=coins;updHud();await say(`Du erhältst ${coins} Glimmtaler.`)}await gainXp();
+    if(!B.tr)await questStep('win');
     if(B.tr&&B.tr.i<B.tr.team.length-1){B.tr.i++;B.foe=B.tr.team[B.tr.i];B.foe.dh=B.foe.hp;B.foeT=performance.now();if(!G.seen.includes(B.foe.sp))G.seen.push(B.foe.sp);await say(`${B.tr.name} schickt ${nm(B.foe)} (Lv ${B.foe.lv}) in den Kampf!`);return null}
     return 'win'}
   if(B.me.hp<=0){B.me.faint=performance.now();await wait(500);await say(`${nm(B.me)} ist erschöpft!`);const alive=G.team.filter(m=>m.hp>0);if(!alive.length)return 'lose';
@@ -1086,7 +1096,7 @@ async function throwBall(kind='kugel'){
   await say(`Geschafft! ${S.n} wurde gefangen!`);const m=B.foe;delete m.dh;
   if(!G.caught.includes(m.sp))G.caught.push(m.sp);
   if(G.team.length<6)G.team.push(m);else{G.box.push(m);await say(`Dein Team ist voll. ${S.n} wurde in die Box geschickt.`)}
-  const q=G.quest;if(q&&!q.done&&S.t===q.t){q.have++;if(q.have>=q.need){q.done=true;G.balls+=5;await say('Tagesaufgabe erledigt! Du erhältst 5 Glimmkugeln.')}}
+  await questStep('catch',S.t);
   updHud();return true;
 }
 
@@ -1167,7 +1177,7 @@ function guideHtml(){const T=(t)=>`<span class="ty" style="--c:${TYPES[t].c}">${
 <li><b>Moosbach</b>: Zuhause (ausruhen, kochen), Laden, Heilstation, dein Feld. Nördlich liegen <b>Glimmpfad</b> und <b>Glimmsee</b>, östlich <b>Steinpfad</b>, <b>Felshang</b> und <b>Felsbruck</b>.</li>
 <li>Im Süden: <b>Flüsterwald</b> und <b>Blütenau</b>, dann <b>Glutsteppe</b> und <b>Glutheim</b>, zuletzt <b>Wellenstrand</b> und <b>Perlhafen</b> am Meer. Wächter lassen dich erst mit dem richtigen Orden durch.</li></ul>
 <h4>Arenen und Orden</h4><ul><li>Vier Arenen: Felsbruck ${T('fels')}, Blütenau ${T('flor')}, Glutheim ${T('glut')}, Perlhafen ${T('flut')}.</li><li>In jeder Arena kämpfst du gegen einen Arenaschüler und danach gegen die Leitung, ohne Pause dazwischen. Heil dein Team vorher!</li><li>Jeder Orden öffnet den Weg ins nächste Gebiet.</li></ul>
-<h4>Tagesaufgabe und Uhrzeit</h4><ul><li>Jeden Tag gibt es eine neue Aufgabe mit Kugeln als Belohnung.</li><li>Tagsüber und nachts leben im Gras unterschiedliche Glimmlinge.</li><li>Der Spielstand wird automatisch gespeichert. Anmelden, Spielstand übertragen und ein neues Spiel beginnen findest du im Menü unter „Konto“.</li></ul></div>`}
+<h4>Tagesaufgabe und Uhrzeit</h4><ul><li>Jeden Tag gibt es eine neue Aufgabe: fangen, kämpfen, angeln, Felsen abbauen, ernten oder kochen. Als Belohnung gibt es Kugeln, Tränke oder Taler.</li><li>Tagsüber und nachts leben im Gras unterschiedliche Glimmlinge.</li><li>Der Spielstand wird automatisch gespeichert. Anmelden, Spielstand übertragen und ein neues Spiel beginnen findest du im Menü unter „Konto“.</li></ul></div>`}
 function renderPanel(){
   const tb=(id,l)=>`<button class="pbtn" data-tab="${id}" aria-pressed="${tab===id}">${l}</button>`;
   let h=`<div class="ptop">${tb('team','Team')}${tb('bag','Beutel')}${tb('box',`Box (${G.box.length})`)}${tb('dex','Glimmdex')}${tb('map','Karte')}${tb('skill','Fähigkeiten')}${tb('help','Anleitung')}${tb('konto','Konto')}<button class="pbtn x" data-a="close">Schließen</button></div>`;
