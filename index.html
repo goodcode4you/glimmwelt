@@ -191,6 +191,8 @@ h4{font:600 20px Fredoka,sans-serif;margin:16px 0 2px}
     </div>
   </section>
 </main>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -277,27 +279,45 @@ addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&
 const within=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
 function summ(str){try{const g=JSON.parse(str).G,t=g.team.slice().sort((a,b)=>b.lv-a.lv)[0],d=g.savedAt?new Date(g.savedAt):null;
   return {l:`${g.caught.length} im Glimmdex · ${g.badges?g.badges.length:0} Orden`,s:`Stärkster: ${t?SP[t.sp].n+' Lv '+t.lv:'–'}${d?` · ${d.toLocaleDateString('de-CH')} ${d.toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'})}`:''}`}}catch(e){return {l:'Spielstand',s:''}}}
+async function reconcile(ref,quiet){
+  const snap=await within(ref.get(),8000);
+  if(!snap){cloudState('Konto nicht erreichbar, Spielstand nur auf diesem Gerät');cdoc=ref;return}
+  cdoc=ref;const C=snap.exists?snap.data():null,Lstr=localStorage.getItem(KEY);let L=null;try{L=JSON.parse(Lstr)}catch(e){}
+  const hasL=L&&L.G&&L.G.team&&L.G.team.length,m=meta();
+  if(!C||typeof C.s!=='string'){cloudState('☁ Im Konto gespeichert');if(hasL){cDirty=true;cloudFlush()}return}
+  const take=()=>{try{localStorage.setItem(KEY,C.s);localStorage.setItem(SYNC,JSON.stringify({rev:C.rev}))}catch(e){}return 'took'};
+  let r='';
+  if(!hasL)r=take();
+  else if(L.G.rev===C.rev){}
+  else if(m.rev&&m.rev===C.rev){cDirty=true;cloudFlush()}
+  else if(m.rev&&L.G.rev===m.rev)r=take();
+  else{const a=summ(C.s),b=summ(Lstr);const pm=mode;mode='dialog';
+    const i=await choose('Es gibt zwei verschiedene Spielstände. Welchen möchtest du weiterspielen? Der andere wird überschrieben.',[{l:'Aus deinem Konto',sub:a.l,sub2:a.s},{l:'Von diesem Gerät',sub:b.l,sub2:b.s}]);hideDlg();mode=pm;
+    if(i===0)r=take();else{cDirty=true;cloudFlush()}}
+  cloudState('☁ Im Konto gespeichert');return r}
+/* Eigener Login (Webseite): Supabase */
+let SB=null,sbUser=null;
+async function sbInit(){if(!window.GW_SB||!window.supabase||!GW_SB.url)return null;if(!SB)SB=supabase.createClient(GW_SB.url,GW_SB.key);const {data}=await SB.auth.getSession();sbUser=data&&data.session?data.session.user:null;return sbUser}
+function sbDoc(uid){return {
+  get:async()=>{const {data,error}=await SB.from('saves').select('data').eq('user_id',uid).maybeSingle();if(error)throw {code:'unavailable',message:error.message};return data?{exists:true,data:()=>data.data}:{exists:false,data:()=>undefined}},
+  set:async v=>{const {error}=await SB.from('saves').upsert({user_id:uid,data:v,updated_at:new Date().toISOString()});if(error)throw {code:'unavailable',message:error.message}}}}
 async function cloudBoot(){
+  if(window.GW_SB){showDlg('Spielstand wird geladen …');
+    try{const u=await within(sbInit(),8000);if(!u){cloudState('Nicht angemeldet: Spielstand nur auf diesem Gerät');return}await reconcile(sbDoc(u.id))}
+    catch(e){cloudState('Konto nicht erreichbar, Spielstand nur auf diesem Gerät')}finally{hideDlg()}return}
   if(!window.claude||!claude.use){cloudState('Spielstand nur auf diesem Gerät');return}
   showDlg('Spielstand wird geladen …');
   try{const[db,user]=await within(Promise.all([claude.use('db'),claude.use('user')]),8000)||[];const uid=user&&await within(user.id(),5000);
     if(!db||!uid){cloudState('Spielstand nur auf diesem Gerät (nicht angemeldet)');return}
-    const ref=db.doc('data/users/'+uid+'/spielstand');const snap=await within(ref.get(),8000);
-    if(!snap){cloudState('Konto nicht erreichbar, Spielstand nur auf diesem Gerät');cdoc=ref;return}
-    cdoc=ref;const C=snap.exists?snap.data():null,Lstr=localStorage.getItem(KEY);let L=null;try{L=JSON.parse(Lstr)}catch(e){}
-    const hasL=L&&L.G&&L.G.team&&L.G.team.length,m=meta();
-    if(!C||typeof C.s!=='string'){cloudState('☁ Im Konto gespeichert');if(hasL){cDirty=true;cloudFlush()}return}
-    const take=()=>{try{localStorage.setItem(KEY,C.s);localStorage.setItem(SYNC,JSON.stringify({rev:C.rev}))}catch(e){}};
-    if(!hasL){take()}
-    else if(L.G.rev===C.rev){}
-    else if(m.rev&&m.rev===C.rev){cDirty=true}
-    else if(m.rev&&L.G.rev===m.rev){take()}
-    else{const a=summ(C.s),b=summ(Lstr);mode='dialog';
-      const i=await choose('Es gibt zwei verschiedene Spielstände. Welchen möchtest du weiterspielen? Der andere wird überschrieben.',[{l:'Aus deinem Konto',sub:a.l,sub2:a.s},{l:'Von diesem Gerät',sub:b.l,sub2:b.s}]);
-      if(i===0)take();else cDirty=true}
-    cloudState('☁ Im Konto gespeichert')}
+    await reconcile(db.doc('data/users/'+uid+'/spielstand'))}
   catch(e){cloudState('Spielstand nur auf diesem Gerät')}
   finally{hideDlg()}}
+/* Beim Zurückkehren zum Spiel: neueren Spielstand vom anderen Gerät holen */
+let cChecking=false;
+addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='visible'||!cdoc||cChecking||cDirty||mode!=='world')return;cChecking=true;
+  try{const snap=await within(cdoc.get(),6000);const C=snap&&snap.exists?snap.data():null;
+    if(C&&C.rev&&C.rev!==G.rev&&meta().rev===G.rev&&mode==='world'){try{localStorage.setItem(KEY,C.s);localStorage.setItem(SYNC,JSON.stringify({rev:C.rev}))}catch(e){}
+      begin();mode='dialog';await say('Dein Spielstand vom anderen Gerät wurde geladen.');hideDlg();mode='world'}}catch(e){}cChecking=false});
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.G&&s.G.team.length){fresh();Object.assign(G,s.G);Object.assign(P,s.P);if(G.money==null)G.money=300;if(!G.beaten)G.beaten=[];if(!G.badges)G.badges=[];if(!G.skills)G.skills={angeln:{lv:1,xp:0}};if(!G.bag)G.bag={trank:3,supertrank:0};G.bag.superkugel=G.bag.superkugel||0;G.bag.hyperkugel=G.bag.hyperkugel||0;delete G.share;return true}}catch(e){}return false}
 const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
 function ensureQuest(){const td=today();if(!G.quest||G.quest.d!==td){const ks=Object.keys(TYPES);G.quest={d:td,t:ks[td%5],need:2+td%2,have:0,done:false}}}
@@ -916,7 +936,13 @@ function detail(i){const m=G.team[i],S=SP[m.sp],mh=maxhp(m),r=m.hp/mh,nx=S.learn
   <h4>Attacken</h4><p class="hint">Mit den Pfeilen legst du die Reihenfolge fest. So stehen sie auch im Kampfmenü.</p>
   <ol class="mvl">${m.moves.map((x,j)=>{const M=MOVES[x];return `<li><div class="mi"><b>${M.n}</b> ${tyB(M.t)}<span class="mp"><span>Stärke <b>${M.p}</b></span><span class="pw"><i style="width:${M.p/80*100}%"></i></span><span>Treffer <b>${M.a} %</b></span></span><small>${esc(M.d)}</small></div><div class="mbs"><button class="mb" data-a="mup" data-i="${i}" data-j="${j}" aria-label="${M.n} nach oben"${j?'':' disabled'}>&#9650;</button><button class="mb" data-a="mdn" data-i="${i}" data-j="${j}" aria-label="${M.n} nach unten"${j<m.moves.length-1?'':' disabled'}>&#9660;</button></div></li>`}).join('')}</ol>
   ${nx?`<p class="hint">Nächste neue Attacke: <b>${MOVES[nx[1]].n}</b> ab Level ${nx[0]}.</p>`:''}${S.evo?`<p class="hint">Entwickelt sich ab Level ${S.evo[0]}.</p>`:''}`}
-let xmsg='',xtext='',xarm=false;
+let xmsg='',xtext='',xarm=false,amsg='',aMail='',aSent=false;
+function acctHtml(){return `<h4 id="konto">Konto und Synchronisierung</h4>${amsg?`<p class="pmsg">${esc(amsg)}</p>`:''}`+(sbUser?`<p>Angemeldet als <b>${esc(sbUser.email||'')}</b>. Dein Spielstand wird automatisch gespeichert und auf allen Geräten geladen, auf denen du angemeldet bist.</p><div class="acts"><button class="pbtn" data-a="logout">Abmelden</button></div>`
+  :!window.supabase?'<p>Die Anmeldung ist gerade nicht erreichbar. Prüfe deine Internetverbindung und lade die Seite neu.</p>'
+  :`<p>Melde dich mit deiner E-Mail an, dann wird dein Spielstand automatisch zwischen Computer und Handy synchronisiert. Du bekommst einen Code per E-Mail, kein Passwort nötig.</p>
+  <input id="amail" type="email" autocomplete="email" placeholder="deine@email.ch" value="${esc(aMail)}" style="width:100%;box-sizing:border-box;font:16px Nunito,sans-serif;border:2px solid #e2cf9c;border-radius:8px;padding:8px;margin:4px 0">
+  <div class="acts" style="margin:4px 0"><button class="pbtn" data-a="sendcode">${aSent?'Code nochmal senden':'Code per E-Mail senden'}</button></div>
+  ${aSent?`<input id="acode" inputmode="numeric" autocomplete="one-time-code" placeholder="Code aus der E-Mail" style="width:100%;box-sizing:border-box;font:20px Nunito,sans-serif;letter-spacing:3px;border:2px solid #e2cf9c;border-radius:8px;padding:8px;margin:4px 0"><div class="acts" style="margin:4px 0"><button class="pbtn" data-a="verify">Anmelden</button></div><p class="hint">Du kannst auch einfach auf den Link in der E-Mail tippen.</p>`:''}`)}
 function guideHtml(){const T=(t)=>`<span class="ty" style="--c:${TYPES[t].c}">${TYPES[t].n}</span>`;return `<div class="guide">
 <h4>Steuerung</h4><ul><li>Laufen: Pfeiltasten oder WASD. Am Handy das Steuerkreuz.</li><li>Sprechen, Schilder lesen, bestätigen, angeln: Leertaste oder Enter. Am Handy der A-Knopf.</li><li>Menü mit Team, Beutel, Glimmdex, Fähigkeiten und dieser Anleitung: Taste T oder der Knopf „Menü“.</li></ul>
 <h4>Kämpfe</h4><ul><li>Im hohen Gras begegnest du wilden Glimmlingen. Wo das Gras raschelt, wartet sicher einer.</li><li>Unter „Kampf“ wählst du eine Attacke. Grün heißt: wirkt sehr stark. Rot heißt: wirkt nur schwach.</li><li>Nach einem Sieg gibt es Erfahrungspunkte (EP) und Glimmtaler. Beim Levelaufstieg wird ein Glimmling voll geheilt. Manche entwickeln sich ab einem bestimmten Level.</li><li>Den EP-Teiler gibt es im Laden. Gib ihn im Team einem Glimmling: Der bekommt nach jedem Sieg die Hälfte der EP, auch ohne zu kämpfen. Wer gekämpft hat, bekommt dafür nur die andere Hälfte.</li><li>Verlierst du, bringt man dich zur Heilstation in Moosbach.</li></ul>
@@ -925,7 +951,7 @@ function guideHtml(){const T=(t)=>`<span class="ty" style="--c:${TYPES[t].c}">${
 <h4>Angeln</h4><ul><li>Angler Jost am Glimmsee schenkt dir eine Angel.</li><li>Stell dich ans Wasser, drück ${KN} und warte. Erscheint das rote „!“, drück sofort nochmal.</li><li>Jeder Fang erhöht deine Angel-Stufe. Was jede Stufe bringt, steht unter „Fähigkeiten“.</li></ul>
 <h4>Orte</h4><ul><li><b>Moosbach</b>: Zuhause (ausruhen und Tageszeit wechseln), Laden, Heilstation.</li><li><b>Glimmpfad</b> und <b>Glimmsee</b> im Norden, <b>Steinpfad</b> und <b>Felshang</b> hinter dem Fluss.</li><li><b>Felsbruck</b> ganz im Osten: Arena, Laden und Heilstation. Rangerin Lio auf dem Steinpfad heilt dein Team unterwegs.</li></ul>
 <h4>Arena und Orden</h4><ul><li>In der Arena von Felsbruck kämpfst du gegen einen Arenaschüler und danach gegen Arenaleiterin Brakka, ohne Pause dazwischen. Heil dein Team vorher!</li><li>Brakka setzt auf ${T('fels')}. ${T('flut')} und ${T('flor')} helfen sehr. Als Belohnung gibt es den Felsorden.</li></ul>
-<h4>Tagesaufgabe und Uhrzeit</h4><ul><li>Jeden Tag gibt es eine neue Aufgabe mit Kugeln als Belohnung.</li><li>Tagsüber und nachts leben im Gras unterschiedliche Glimmlinge.</li><li>${cdoc?'Der Spielstand wird automatisch in deinem Claude-Konto gespeichert. So spielst du auf Computer und Handy mit demselben Spielstand weiter.':'Der Spielstand wird automatisch in diesem Browser auf diesem Gerät gespeichert. Mit „Spielstand übertragen“ weiter unten nimmst du ihn auf ein anderes Gerät mit.'} Aktuell: <b>${esc($('#cloud').textContent||'wird geprüft')}</b>.</li></ul><h4>Spielstand übertragen</h4><p>So nimmst du deinen Spielstand auf ein anderes Gerät oder in eine andere Version des Spiels mit: Hier auf „Spielstand kopieren“ tippen, den Text dorthin schicken (zum Beispiel per Nachricht an dich selbst), dort in das Feld einfügen und „Spielstand laden“ tippen.</p>
+<h4>Tagesaufgabe und Uhrzeit</h4><ul><li>Jeden Tag gibt es eine neue Aufgabe mit Kugeln als Belohnung.</li><li>Tagsüber und nachts leben im Gras unterschiedliche Glimmlinge.</li><li>${cdoc?'Der Spielstand wird automatisch in deinem Claude-Konto gespeichert. So spielst du auf Computer und Handy mit demselben Spielstand weiter.':'Der Spielstand wird automatisch in diesem Browser auf diesem Gerät gespeichert. Mit „Spielstand übertragen“ weiter unten nimmst du ihn auf ein anderes Gerät mit.'} Aktuell: <b>${esc($('#cloud').textContent||'wird geprüft')}</b>.</li></ul>${window.GW_SB?acctHtml():''}<h4>Spielstand übertragen</h4><p>So nimmst du deinen Spielstand auf ein anderes Gerät oder in eine andere Version des Spiels mit: Hier auf „Spielstand kopieren“ tippen, den Text dorthin schicken (zum Beispiel per Nachricht an dich selbst), dort in das Feld einfügen und „Spielstand laden“ tippen.</p>
 ${xmsg?`<p class="pmsg">${esc(xmsg)}</p>`:''}<div class="acts" style="margin:6px 0"><button class="pbtn" data-a="export">Spielstand kopieren</button></div>
 <textarea id="xfer" rows="3" style="width:100%;box-sizing:border-box;font:13px monospace;border:2px solid #e2cf9c;border-radius:8px;padding:6px" placeholder="Hier einen kopierten Spielstand einfügen …">${esc(xtext)}</textarea>
 <div class="acts" style="margin:6px 0"><button class="pbtn" data-a="import">${xarm?'Ja, jetzt laden. Der aktuelle Spielstand wird ersetzt.':'Spielstand laden'}</button></div>
@@ -957,6 +983,17 @@ panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
   const a=b.dataset.a,i=+b.dataset.i;
   if(a==='close')return closePanel();
   if(a==='newgame'){closePanel();$('#bNew').click();return}
+  if(a==='sendcode'||a==='verify'||a==='logout'){(async()=>{const st0=()=>{const v=panel.scrollTop;renderPanel();panel.scrollTop=v};
+    try{if(!SB)await sbInit();
+      if(a==='sendcode'){aMail=($('#amail').value||'').trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(aMail)){amsg='Bitte gib eine gültige E-Mail-Adresse ein.';return st0()}
+        amsg='Sende …';st0();const {error}=await SB.auth.signInWithOtp({email:aMail,options:{emailRedirectTo:location.origin+location.pathname}});
+        if(error){amsg='Das hat nicht geklappt: '+error.message;}else{aSent=true;amsg='E-Mail ist unterwegs. Gib den Code ein oder tippe auf den Link in der E-Mail.'}return st0()}
+      if(a==='verify'){const code=($('#acode').value||'').replace(/\s/g,'');amsg='Prüfe …';st0();const {data,error}=await SB.auth.verifyOtp({email:aMail,token:code,type:'email'});
+        if(error||!data.session){amsg='Der Code stimmt nicht oder ist abgelaufen.';return st0()}
+        sbUser=data.session.user;aSent=false;amsg='';closePanel();mode='dialog';const r=await reconcile(sbDoc(sbUser.id));if(r==='took')begin();mode='world';
+        mode='dialog';await say('Angemeldet! Dein Spielstand wird jetzt automatisch synchronisiert.');hideDlg();mode='world';return}
+      if(a==='logout'){await SB.auth.signOut();sbUser=null;cdoc=null;cloudState('Nicht angemeldet: Spielstand nur auf diesem Gerät');amsg='Du bist abgemeldet. Der Spielstand bleibt auf diesem Gerät.';return st0()}}
+    catch(e){amsg='Die Anmeldung ist gerade nicht erreichbar.';st0()}})();return}
   if(a==='export'){xarm=false;xtext='GW1:'+btoa(unescape(encodeURIComponent(snapStr())));xmsg='Der Spielstand steht unten im Feld.';
     try{navigator.clipboard.writeText(xtext).then(()=>{xmsg='Kopiert! Füge den Text auf dem anderen Gerät hier im Feld ein.';const st0=panel.scrollTop;renderPanel();panel.scrollTop=st0}).catch(()=>{})}catch(x){}
     const st0=panel.scrollTop;renderPanel();panel.scrollTop=st0;const ta=$('#xfer');ta&&ta.select();return}
