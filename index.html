@@ -172,7 +172,7 @@ h4{font:600 20px Fredoka,sans-serif;margin:16px 0 2px}
 .wc details{border-top:1px dashed #e2cf9c;padding-top:5px;font-size:13px}.wc summary{font-weight:800;cursor:pointer}.wloc{margin:6px 0;padding-left:18px}.wloc li{margin-bottom:4px}.wloc span{color:#5a4a36}
 .wmv{width:100%;border-collapse:collapse;margin-top:6px;font-size:12.5px}.wmv td,.wmv th{padding:3px 4px;border-bottom:1px solid #efe4c8;text-align:left}
 .wtc{background:#fff8e6;border:2px solid #e2cf9c;border-radius:14px;padding:8px 12px;margin-top:12px}.wtc summary{font-weight:800;cursor:pointer}.wtw{overflow-x:auto}.wtc table{border-collapse:collapse;margin-top:8px}.wtc td,.wtc th{padding:5px 8px;text-align:center;border:1px solid #efe4c8;font-weight:800}.wtc .e2{background:#c8eec0;color:#1f6a1a}.wtc .e05{background:#f7d0c4;color:#8a2a18}
-.wcmpbox{background:#fff;border:3px solid #e0482f;border-radius:16px;padding:10px 12px;margin:12px 0;scroll-margin-top:90px}.wcmpbox h2{margin:0 0 6px;font-size:20px}
+.wklv{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#eaf4ff;border:2px solid #9cc4ea;border-radius:14px;padding:8px 12px;margin:0 0 12px}.wklv label{font-weight:700}.wklv input{flex:1;min-width:160px;accent-color:#2f7fd6}.wklvb{display:flex;gap:5px;flex-wrap:wrap}.wklv .hint{flex-basis:100%;margin:0;font-size:12.5px}.wcmpbox h2 small{font-size:14px;color:#5a4a36}.wcmpbox{background:#fff;border:3px solid #e0482f;border-radius:16px;padding:10px 12px;margin:12px 0;scroll-margin-top:90px}.wcmpbox h2{margin:0 0 6px;font-size:20px}
 .wct{border-collapse:collapse;min-width:100%}.wct th,.wct td{padding:6px 8px;border-bottom:1px solid #efe4c8;text-align:left;vertical-align:middle;font-size:13.5px}.wct thead th,.wct tr:first-child th{text-align:center}.wct td b{display:inline-block;min-width:26px}.wct td i{display:inline-block;width:110px;vertical-align:middle;margin-left:6px}.wct td.best{background:#e6f6dd}.wct td.best b{color:#1f6a1a}.wct canvas{width:110px;height:82px}.wx{font:700 11px Nunito,sans-serif;border:1px solid #c9b88a;border-radius:99px;background:#fff8e6;cursor:pointer;margin-top:3px}
 @media(max-width:560px){.wgrid{grid-template-columns:1fr}.wkh h1{font-size:22px}.wct td i{width:60px}}
 .skt{position:absolute;left:8px;top:8px;z-index:3;min-width:210px;background:rgba(43,34,22,.9);color:#fff6dc;border:2px solid #f2c14e;border-radius:12px;padding:6px 10px;font:600 14px Fredoka,Nunito,sans-serif;opacity:0;transform:translateY(-8px);transition:opacity .3s,transform .3s;pointer-events:none}.skt.on{opacity:1;transform:none}.skt b{display:block;font-weight:600}.skt span{display:block;height:9px;background:#5a4a36;border-radius:9px;overflow:hidden;margin:4px 0 3px}.skt i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7fd36b,#f2c14e);border-radius:9px}.skt small{font:700 12px Nunito,sans-serif;color:#f3e6c4}
@@ -261,12 +261,12 @@ const ITEMS={kugel:{n:'Glimmkugel',price:40,mult:1,col:'#ffc94a',d:'Zum Fangen w
   epteiler:{n:'EP-Teiler',price:600,once:1,d:'Gib ihn einem Glimmling im Team. Er bekommt nach jedem Sieg die Hälfte der EP, auch ohne zu kämpfen. Wer gekämpft hat, bekommt dafür nur die andere Hälfte.'}};
 const L=(...a)=>a.map(x=>x.split(':')).map(([l,m])=>[+l,m]);
 const SP={
-  zundel:{n:'Zundel',t:'glut',hp:20,atk:12,def:9,spd:11,xp:45,rate:.3,c:'#ff8a3d',c2:'#ffe0a3',body:[1,.9],ears:'point',tail:1,evo:[8,'flammrok'],learn:L('1:rempler','1:funkenstoss','5:kratzer','9:glutwelle'),d:'Die Flamme auf seinem Kopf lodert heller, wenn es sich freut.'},
-  flammrok:{n:'Flammrok',t:'glut',hp:28,atk:17,def:13,spd:14,xp:90,rate:.15,c:'#d9452b',c2:'#ffc178',body:[1.05,1],ears:'point',tail:1,big:1,learn:L('1:rempler','1:funkenstoss','5:kratzer','9:glutwelle','18:flammenmeer'),d:'Sein Brüllen lässt Funken über die Wiesen tanzen.'},
-  plaetscha:{n:'Plätscha',t:'flut',hp:22,atk:10,def:11,spd:10,xp:45,rate:.3,c:'#5ab4f0',c2:'#dff4ff',body:[1.05,.85],tail:1,evo:[8,'wogrin'],learn:L('1:rempler','1:spritzer','5:kratzer','9:wogenschlag'),d:'Hüpft am liebsten durch Pfützen und spritzt alle nass.'},
-  wogrin:{n:'Wogrin',t:'flut',hp:31,atk:14,def:16,spd:12,xp:90,rate:.15,c:'#2f74c9',c2:'#cfeaff',body:[1.2,.95],tail:1,big:1,learn:L('1:rempler','1:spritzer','5:kratzer','9:wogenschlag','18:flutwelle'),d:'Kann mit seiner Rückenflosse kleine Wellen lenken.'},
-  knospel:{n:'Knospel',t:'flor',hp:21,atk:11,def:11,spd:9,xp:45,rate:.3,c:'#7cc95a',c2:'#effad3',body:[1,.9],ears:'round',evo:[8,'dornvalt'],learn:L('1:rempler','1:blattwirbel','5:kratzer','9:dornenhieb'),d:'Schläft gern in der Sonne und wächst dabei ein bisschen.'},
-  dornvalt:{n:'Dornvalt',t:'flor',hp:30,atk:15,def:15,spd:11,xp:90,rate:.15,c:'#3f9a4a',c2:'#e3f5c4',body:[1.1,1],ears:'round',big:1,learn:L('1:rempler','1:blattwirbel','5:kratzer','9:dornenhieb','18:blattsturm'),d:'Hütet alte Wälder. Auf seinem Kopf blüht eine Blume.'},
+  zundel:{n:'Zundel',t:'glut',hp:23,atk:14,def:11,spd:14,sat:16,sdf:12,xp:45,rate:.3,c:'#ff8a3d',c2:'#ffe0a3',body:[1,.9],ears:'point',tail:1,evo:[8,'flammrok'],learn:L('1:rempler','1:funkenstoss','5:kratzer','9:glutwelle'),d:'Die Flamme auf seinem Kopf lodert heller, wenn es sich freut.'},
+  flammrok:{n:'Flammrok',t:'glut',hp:34,atk:22,def:17,spd:20,sat:24,sdf:17,xp:90,rate:.15,c:'#d9452b',c2:'#ffc178',body:[1.05,1],ears:'point',tail:1,big:1,learn:L('1:rempler','1:funkenstoss','5:kratzer','9:glutwelle','18:flammenmeer'),d:'Sein Brüllen lässt Funken über die Wiesen tanzen.'},
+  plaetscha:{n:'Plätscha',t:'flut',hp:25,atk:12,def:14,spd:12,sat:14,sdf:15,xp:45,rate:.3,c:'#5ab4f0',c2:'#dff4ff',body:[1.05,.85],tail:1,evo:[8,'wogrin'],learn:L('1:rempler','1:spritzer','5:kratzer','9:wogenschlag'),d:'Hüpft am liebsten durch Pfützen und spritzt alle nass.'},
+  wogrin:{n:'Wogrin',t:'flut',hp:36,atk:18,def:21,spd:16,sat:20,sdf:22,xp:90,rate:.15,c:'#2f74c9',c2:'#cfeaff',body:[1.2,.95],tail:1,big:1,learn:L('1:rempler','1:spritzer','5:kratzer','9:wogenschlag','18:flutwelle'),d:'Kann mit seiner Rückenflosse kleine Wellen lenken.'},
+  knospel:{n:'Knospel',t:'flor',hp:24,atk:13,def:13,spd:12,sat:15,sdf:14,xp:45,rate:.3,c:'#7cc95a',c2:'#effad3',body:[1,.9],ears:'round',evo:[8,'dornvalt'],learn:L('1:rempler','1:blattwirbel','5:kratzer','9:dornenhieb'),d:'Schläft gern in der Sonne und wächst dabei ein bisschen.'},
+  dornvalt:{n:'Dornvalt',t:'flor',hp:35,atk:20,def:20,spd:15,sat:21,sdf:20,xp:90,rate:.15,c:'#3f9a4a',c2:'#e3f5c4',body:[1.1,1],ears:'round',big:1,learn:L('1:rempler','1:blattwirbel','5:kratzer','9:dornenhieb','18:blattsturm'),d:'Hütet alte Wälder. Auf seinem Kopf blüht eine Blume.'},
   moosel:{n:'Moosel',t:'flor',hp:18,atk:9,def:10,spd:8,xp:35,rate:.6,c:'#6aa86f',c2:'#dcefc6',body:[1.15,.75],ears:'round',learn:L('1:rempler','3:blattwirbel','7:kratzer'),d:'Ein weiches Mooskissen mit Augen. Sehr verschmust.'},
   quabbel:{n:'Quabbel',t:'flut',hp:19,atk:9,def:10,spd:9,xp:35,rate:.6,c:'#73cdc4',c2:'#e4fbf6',body:[1.2,.8],learn:L('1:rempler','3:spritzer','8:wogenschlag'),d:'Wabbelt am Ufer herum und gluckst dabei fröhlich.'},
   kieselkopf:{n:'Kieselkopf',t:'fels',hp:22,atk:11,def:15,spd:6,xp:40,rate:.5,c:'#a0968a',c2:'#dcd4c6',body:[1.1,.85],evo:[14,'felsgrom'],learn:L('1:rempler','1:kieselwurf','9:felssturz'),d:'Stur wie ein Stein. Sammelt glänzende Kiesel.'},
@@ -312,11 +312,11 @@ const ENC={F:{day:[['flossi',50],['quabbel',18],['tropfi',15],['funkaal',10],['p
   C:{day:[['sprossi',25],['tropfi',25],['surrling',20],['aschwolf',8],['zappix',12],['quabbel',10]],night:[['aschwolf',30],['nachtschwirr',30],['tropfi',20],['russling',20]],lv:[7,11]},
   D:{day:[['kieselkopf',30],['kristallo',15],['sprossi',20],['surrling',15],['russling',20]],night:[['kristallo',30],['kieselkopf',35],['nachtschwirr',35]],lv:[9,13]},
   E:{day:[['funzel',30],['glimmkaefer',22],['kieselkopf',18],['surrling',15],['sprossi',15]],night:[['glimmkaefer',35],['funzel',25],['nachtschwirr',25],['aschwolf',15]],lv:[11,15]},
-  G:{day:[['pilzel',26],['rankling',22],['borkel',16],['moosel',12],['surrling',14],['sprossi',10]],night:[['schuhu',35],['pilzel',20],['nachtschwirr',25],['borkel',20]],lv:[13,17]},
-  H:{day:[['brutzel',26],['staubi',22],['feuerfink',20],['glutschneck',16],['russling',10],['aschwolf',6]],night:[['glutschneck',25],['aschwolf',22],['glimmkaefer',25],['brutzel',18],['glutwyrm',10]],lv:[18,22]},
-  I:{day:[['krabbel',28],['moewix',26],['sandling',22],['tropfi',12],['quabbel',12]],night:[['krabbel',30],['sandling',25],['nachtschwirr',20],['moewix',25]],lv:[22,26]},
+  G:{day:[['pilzel',26],['knospel',1],['rankling',22],['borkel',16],['moosel',12],['surrling',14],['sprossi',10]],night:[['schuhu',35],['pilzel',20],['nachtschwirr',25],['borkel',20]],lv:[13,17]},
+  H:{day:[['brutzel',26],['zundel',1],['staubi',22],['feuerfink',20],['glutschneck',16],['russling',10],['aschwolf',6]],night:[['glutschneck',25],['aschwolf',22],['glimmkaefer',25],['brutzel',18],['glutwyrm',10]],lv:[18,22]},
+  I:{day:[['krabbel',28],['plaetscha',1],['moewix',26],['sandling',22],['tropfi',12],['quabbel',12]],night:[['krabbel',30],['sandling',25],['nachtschwirr',20],['moewix',25]],lv:[22,26]},
   S:{day:[['flossi',30],['quallo',25],['krabbel',20],['wogenhai',12],['funkaal',8],['tiefleucht',5]],night:[['quallo',35],['flossi',20],['krabbel',15],['wogenhai',15],['funkaal',8],['tiefleucht',7]],lv:[20,26]},
-  B:{day:[['kieselkopf',24],['zappix',22],['quabbel',18],['moosel',15],['russling',12],['zundel',3],['plaetscha',3],['knospel',3]],night:[['nachtschwirr',40],['russling',30],['kieselkopf',30]],lv:[4,7]}};
+  B:{day:[['kieselkopf',24],['zappix',22],['quabbel',18],['moosel',15],['russling',12],['zundel',1],['plaetscha',1],['knospel',1]],night:[['nachtschwirr',40],['russling',30],['kieselkopf',30]],lv:[4,7]}};
 
 /* ---------- Kreaturen-Logik ---------- */
 const maxhp=m=>Math.floor(SP[m.sp].hp*(1+m.lv/7))+5;
@@ -1626,9 +1626,10 @@ const scr=$('.screen');function frame(t){
 if(location.hash==='#dev')window.GW={paint,paintV,SP,battle,mk,PX,PL,map,p:()=>P,g:()=>G};
 fresh();mode='boot';requestAnimationFrame(frame);(async()=>{await new Promise(r=>setTimeout(r,0));await cloudBoot();begin()})();
 /* ---------- Glimmpedia ---------- */
-const WK={q:'',ty:'',sort:'nr',zone:'',cmp:[],prev:null};
-const STMAX={};for(const[k]of STATN)STMAX[k]=Math.max(...Object.values(SP).map(S=>S[k]));
-const stSum=S=>STATN.reduce((a,[k])=>a+S[k],0);
+const WK={q:'',ty:'',sort:'nr',zone:'',cmp:[],prev:null,lv:5};
+const sv=(S,k,lv=WK.lv)=>k==='hp'?Math.floor(S.hp*(1+lv/7))+5:Math.floor(S[k]*(1+lv/8));
+const stMax=k=>Math.max(...Object.values(SP).map(S=>sv(S,k)));
+const stSum=S=>STATN.reduce((a,[k])=>a+sv(S,k),0);
 function tyRel(t){const ks=Object.keys(TYPES);return{off2:ks.filter(x=>EFF[t][x]===2),offh:ks.filter(x=>EFF[t][x]===.5),def2:ks.filter(x=>EFF[x]&&EFF[x][t]===2),defh:ks.filter(x=>EFF[x]&&EFF[x][t]===.5)}}
 const tyL=a=>a.length?a.map(tyB).join(' '):'<i>keine</i>';
 function wkWhere(id){const S=SP[id],w=where(id),li=Object.entries(w).map(([z,o])=>`<li><b>${ZN[z]}</b> · Lv ${o.lv[0]}–${o.lv[1]}<br><span>${o.day!=null?'☀️ tagsüber '+freq(o.day):'☀️ tagsüber nie'} · ${o.night!=null?'🌙 nachts '+freq(o.night):'🌙 nachts nie'}</span></li>`);
@@ -1637,7 +1638,7 @@ function wkWhere(id){const S=SP[id],w=where(id),li=Object.entries(w).map(([z,o])
   const pre=preOf(id);if(pre)li.push(`<li>✨ Entwickelt sich aus <b>${esc(SP[pre].n)}</b> ab Level ${SP[pre].evo[0]}</li>`);
   return li.length?`<ul class="wloc">${li.join('')}</ul>`:'<p class="hint">Nicht in der Wildnis zu finden.</p>'}
 function wkZones(id){const z=Object.keys(where(id));if(['zundel','plaetscha','knospel'].includes(id))z.push('start');if(preOf(id))z.push('evo');return z}
-function wkStats(S,cmp){return `<div class="wst">${STATN.map(([k,l])=>`<span>${l}</span><b>${S[k]}</b><i><u style="width:${S[k]/STMAX[k]*100}%;background:${S[k]/STMAX[k]>.8?'#3fa34d':S[k]/STMAX[k]>.55?'#8cc152':S[k]/STMAX[k]>.35?'#f2b233':'#e0782f'}"></u></i>`).join('')}<span>Summe</span><b>${stSum(S)}</b><i></i></div>`}
+function wkStats(S,cmp){return `<div class="wst">${STATN.map(([k,l])=>{const v=sv(S,k),r=v/WK.mx[k];return `<span>${l}</span><b>${v}</b><i><u style="width:${r*100}%;background:${r>.8?'#3fa34d':r>.55?'#8cc152':r>.35?'#f2b233':'#e0782f'}"></u></i>`}).join('')}<span>Summe</span><b>${stSum(S)}</b><i></i></div>`}
 function wkCard(id){const S=SP[id],r=tyRel(S.t),ch=chain(id),nr=DEX.indexOf(id)+1,on=WK.cmp.includes(id);
   const lrn=S.learn.map(([l,m])=>{const M=MOVES[m];return `<tr><td>Lv ${l}</td><td>${esc(M.n)}</td><td>${tyB(M.t)}</td><td>${M.p}</td><td>${M.a}%</td></tr>`}).join('');
   return `<article class="wc${on?' on':''}" id="wk-${id}"><div class="wch"><canvas width="200" height="150" data-sp="${id}"></canvas><div class="wcn"><small>#${String(nr).padStart(3,'0')}</small><h3>${esc(S.n)}${S.rare?' <span class="rare">★</span>':''}</h3>${tyB(S.t)}<p>${esc(S.d||'')}</p></div></div>
@@ -1649,35 +1650,38 @@ function wkCard(id){const S=SP[id],r=tyRel(S.t),ch=chain(id),nr=DEX.indexOf(id)+
   <details><summary>✨ Attacken</summary><table class="wmv"><tr><th>Ab</th><th>Attacke</th><th>Typ</th><th>Stärke</th><th>Treffer</th></tr>${lrn}</table></details></article>`}
 function wkList(){let ids=DEX.slice();const q=WK.q.trim().toLowerCase();
   if(q)ids=ids.filter(id=>SP[id].n.toLowerCase().includes(q));if(WK.ty)ids=ids.filter(id=>SP[id].t===WK.ty);if(WK.zone)ids=ids.filter(id=>wkZones(id).includes(WK.zone));
-  if(WK.sort==='name')ids.sort((a,b)=>SP[a].n.localeCompare(SP[b].n));else if(WK.sort==='sum')ids.sort((a,b)=>stSum(SP[b])-stSum(SP[a]));else if(WK.sort!=='nr')ids.sort((a,b)=>SP[b][WK.sort]-SP[a][WK.sort]);return ids}
-function wkCompare(){if(WK.cmp.length<1)return'';const L=WK.cmp.map(id=>SP[id]);const best=k=>Math.max(...L.map(S=>S[k]));
+  if(WK.sort==='name')ids.sort((a,b)=>SP[a].n.localeCompare(SP[b].n));else if(WK.sort==='sum')ids.sort((a,b)=>stSum(SP[b])-stSum(SP[a]));else if(WK.sort!=='nr')ids.sort((a,b)=>sv(SP[b],WK.sort)-sv(SP[a],WK.sort));return ids}
+function wkCompare(){if(WK.cmp.length<1)return'';const L=WK.cmp.map(id=>SP[id]);const best=k=>Math.max(...L.map(S=>sv(S,k)));
   const row=(l,f)=>`<tr><th>${l}</th>${WK.cmp.map(f).join('')}</tr>`;
-  return `<section class="wcmpbox"><h2>⚖️ Vergleich</h2><div class="wtw"><table class="wct"><tr><th></th>${WK.cmp.map(id=>`<th><canvas width="140" height="105" data-sp="${id}"></canvas><br>${esc(SP[id].n)}<br><button class="wx" data-cmp="${id}">✕ entfernen</button></th>`).join('')}</tr>
+  return `<section class="wcmpbox"><h2>⚖️ Vergleich <small>(Level ${WK.lv})</small></h2><div class="wtw"><table class="wct"><tr><th></th>${WK.cmp.map(id=>`<th><canvas width="140" height="105" data-sp="${id}"></canvas><br>${esc(SP[id].n)}<br><button class="wx" data-cmp="${id}">✕ entfernen</button></th>`).join('')}</tr>
   ${row('Typ',id=>`<td>${tyB(SP[id].t)}</td>`)}
-  ${STATN.map(([k,l])=>row(l,id=>`<td class="${L.length>1&&SP[id][k]===best(k)?'best':''}"><b>${SP[id][k]}</b><i><u style="width:${SP[id][k]/STMAX[k]*100}%"></u></i></td>`)).join('')}
+  ${STATN.map(([k,l])=>row(l,id=>`<td class="${L.length>1&&sv(SP[id],k)===best(k)?'best':''}"><b>${sv(SP[id],k)}</b><i><u style="width:${sv(SP[id],k)/WK.mx[k]*100}%"></u></i></td>`)).join('')}
   ${row('Summe',id=>`<td class="${L.length>1&&stSum(SP[id])===Math.max(...L.map(stSum))?'best':''}"><b>${stSum(SP[id])}</b></td>`)}
   ${row('Stark gegen',id=>`<td>${tyL(tyRel(SP[id].t).off2)}</td>`)}${row('Schwach gegen',id=>`<td>${tyL(tyRel(SP[id].t).def2)}</td>`)}${row('Widersteht',id=>`<td>${tyL(tyRel(SP[id].t).defh)}</td>`)}
   ${L.length===2?row('Im Kampf',id=>{const o=WK.cmp.find(x=>x!==id),e=EFF[SP[id].t][SP[o].t]||1;return `<td>${TYPES[SP[id].t].n} gegen ${TYPES[SP[o].t].n}: <b>${e===2?'sehr effektiv (2×)':e===.5?'wenig effektiv (½×)':'normal (1×)'}</b></td>`}):''}
   </table></div></section>`}
 function wkTypeChart(){const ks=Object.keys(TYPES);return `<details class="wtc"><summary>🔥💧🌿🪨⚡ Typen-Tabelle: wer ist stark gegen wen?</summary><div class="wtw"><table><tr><th>Angriff ↓ / Ziel →</th>${ks.map(k=>`<th>${tyB(k)}</th>`).join('')}</tr>${ks.map(a=>`<tr><th>${tyB(a)}</th>${ks.map(d=>{const e=EFF[a][d]||1;return `<td class="e${String(e).replace('.','')}">${e===2?'2×':e===.5?'½×':'1×'}</td>`}).join('')}</tr>`).join('')}</table></div><p class="hint">Normale Attacken (ohne Typ) treffen alle gleich. Element-Attacken nutzen Sp. Angriff gegen Sp. Verteidigung, normale Attacken Angriff gegen Verteidigung.</p></details>`}
-function wkRender(keep){const el=$('#wiki'),y=el.scrollTop,ids=wkList();
+function wkRender(keep){const el=$('#wiki'),y=el.scrollTop;WK.mx={};for(const[k]of STATN)WK.mx[k]=stMax(k);const ids=wkList();
   el.innerHTML=`<div class="wk-in"><header class="wkh"><div><h1>📚 Glimmpedia</h1><p>Alle ${DEX.length} Glimmlinge mit Werten, Stärken, Schwächen und Fundorten.</p></div><button class="pbtn" data-wk="close">${WK.only?'Zum Spiel ›':'Schließen'}</button></header>
   ${wkTypeChart()}
   <div class="wkf"><input id="wkq" type="search" placeholder="🔎 Name suchen" value="${esc(WK.q)}"><div class="chips">${['',...Object.keys(TYPES)].map(t=>`<button class="wchip" data-ty="${t}" aria-pressed="${WK.ty===t}">${t?TYPES[t].n:'Alle Typen'}</button>`).join('')}</div>
   <label>Sortieren <select id="wks">${[['nr','Glimmdex-Nr.'],['name','Name'],['sum','Summe aller Werte'],...STATN].map(([k,l])=>`<option value="${k}"${WK.sort===k?' selected':''}>${l}</option>`).join('')}</select></label>
   <label>Fundort <select id="wkz"><option value="">Überall</option>${Object.keys(ZN).map(z=>`<option value="${z}"${WK.zone===z?' selected':''}>${ZN[z]}</option>`).join('')}<option value="start"${WK.zone==='start'?' selected':''}>Startpartner</option><option value="evo"${WK.zone==='evo'?' selected':''}>Nur durch Entwicklung</option></select></label></div>
+  <div class="wklv"><label for="wklv">📈 Werte auf <b>Level <span id="wklvn">${WK.lv}</span></b></label><input type="range" id="wklv" min="1" max="50" value="${WK.lv}"><div class="wklvb">${[1,5,10,20,30,50].map(l=>`<button class="wchip" data-lv="${l}" aria-pressed="${WK.lv===l}">${l}</button>`).join('')}</div><p class="hint">Die Werte wachsen mit jedem Level: KP um etwa 1/7, alle anderen um etwa 1/8 des Grundwerts pro Level. Dein Startpartner beginnt auf Level 5.</p></div>
   ${wkCompare()}
   <p class="hint">${ids.length} Glimmlinge gefunden. ${WK.cmp.length?'':'Tippe auf „＋ Vergleichen“, um bis zu 3 Glimmlinge nebeneinander zu sehen.'}</p>
   <div class="wgrid">${ids.map(wkCard).join('')}</div></div>`;
   for(const cn of el.querySelectorAll('canvas[data-sp]')){const c=cn.getContext('2d');paint(c,cn.dataset.sp,cn.width/2,cn.height*.93,cn.height*.62,1,0)}
   if(keep)el.scrollTop=y;
   const q=$('#wkq');q.oninput=()=>{WK.q=q.value;const p=q.selectionStart;wkRender(true);const n=$('#wkq');n.focus();n.setSelectionRange(p,p)};
+  const lv=$('#wklv');let lvq=0;lv.oninput=()=>{WK.lv=+lv.value;$('#wklvn').textContent=WK.lv;cancelAnimationFrame(lvq);lvq=requestAnimationFrame(()=>{wkRender(true);const n=$('#wklv');n.focus()})};
   $('#wks').onchange=e=>{WK.sort=e.target.value;wkRender(true)};$('#wkz').onchange=e=>{WK.zone=e.target.value;wkRender(true)}}
 function wikiOpen(only){const el=$('#wiki');WK.prev=mode;WK.only=!!only;if(mode==='world'||mode==='menu')mode='wiki';el.hidden=false;held.length=0;wkRender();el.scrollTop=0}
 function wikiClose(){const el=$('#wiki');el.hidden=true;if(mode==='wiki')mode=WK.prev==='menu'&&!panel.hidden?'menu':'world';if(location.hash==='#wiki')history.replaceState(null,'',location.pathname+location.search)}
 $('#wiki').addEventListener('click',e=>{const b=e.target.closest('button,a[data-go]');if(!b)return;
   if(b.dataset.wk==='close')return wikiClose();
   if(b.dataset.ty!=null){WK.ty=b.dataset.ty;return wkRender(true)}
+  if(b.dataset.lv){WK.lv=+b.dataset.lv;return wkRender(true)}
   if(b.dataset.cmp){const id=b.dataset.cmp,i=WK.cmp.indexOf(id);if(i>=0)WK.cmp.splice(i,1);else{if(WK.cmp.length>=3)WK.cmp.shift();WK.cmp.push(id)}wkRender(true);if(i<0)$('#wiki .wcmpbox').scrollIntoView({behavior:'smooth',block:'start'});return}
   if(b.dataset.go){e.preventDefault();WK.q='';WK.ty='';WK.zone='';wkRender();const t=$('#wk-'+b.dataset.go);t&&t.scrollIntoView({behavior:'smooth',block:'start'})}});
 if(location.hash==='#wiki')setTimeout(()=>wikiOpen(true),0);
