@@ -147,13 +147,31 @@ h4{font:600 20px Fredoka,sans-serif;margin:16px 0 2px}
 .mapw{position:relative}.mapw canvas{width:100%;height:auto;border-radius:10px;border:3px solid #2b2216;display:block;background:#14261b}.trv{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:#fff8e6;border:2px solid #e2cf9c;border-radius:99px;padding:2px 10px;font-weight:700;font-size:14px}.sellr{display:flex;align-items:center;gap:8px;background:#fff8e6;border:2px solid #e2cf9c;border-radius:12px;padding:6px 10px}.sellr b{flex:1}
 .bstat{display:grid;grid-template-columns:auto 1fr auto;gap:3px 8px;align-items:center;font-size:13px;margin-top:6px}.bstat b{font-weight:800}
 .dock{position:absolute;right:8px;bottom:8px;display:flex;gap:6px;z-index:2}.dock button,.mapb{width:46px;height:50px;border-radius:14px;border:2px solid rgba(43,34,22,.85);background:rgba(251,243,220,.88);box-shadow:0 2px 0 rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;cursor:pointer;color:#2b2216}
-.dock button span,.mapb span{font-size:21px;line-height:1}.dock button i{font:800 9.5px Nunito,sans-serif;font-style:normal;margin-top:2px;letter-spacing:-.2px}.dock button[hidden]{display:none}.kug{width:21px;height:21px;display:block}.lookw{display:grid;grid-template-columns:minmax(118px,36%) 1fr;gap:14px;align-items:start}.lookp{position:sticky;top:0;display:flex;flex-direction:column;align-items:center;gap:6px;background:#e9f3df;border:2px solid #cfe0bf;border-radius:12px;padding:10px 6px;margin:6px 0}.lookp canvas{width:64px;height:84px;image-rendering:pixelated}.lookp canvas.big{width:min(100%,176px);height:auto;aspect-ratio:64/84}.lookp div{display:flex;gap:6px}.lwalk{font:700 13px Nunito,sans-serif;display:flex;gap:4px;align-items:center}.lookopt h4:first-child{margin-top:6px}.sw{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.sw button{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #2b2216;cursor:pointer;padding:0}.sw button[aria-pressed=true]{box-shadow:0 0 0 3px #e0482f}.sw .tx{width:auto;border-radius:99px;padding:0 12px;background:#fff8e6;font:700 14px Nunito,sans-serif;height:34px;border:2px solid #e2cf9c;box-shadow:none}.sw .tx[aria-pressed=true]{background:#ffd34d;border-color:#2b2216}.dock button.on{background:#ffd34d}
+.dock button span,.mapb span{font-size:21px;line-height:1}.dock button i{font:800 9.5px Nunito,sans-serif;font-style:normal;margin-top:2px;letter-spacing:-.2px}.dock button[hidden]{display:none}.kug{width:21px;height:21px;display:block}.namebox{display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px}.namebox canvas{width:128px;height:168px;image-rendering:pixelated}.namebox input,.nin{font:700 18px Nunito,sans-serif;padding:8px 12px;border:2px solid #2b2216;border-radius:10px;width:min(260px,100%);text-align:center}.nin{font-size:15px;padding:5px 10px;width:150px;text-align:left}.pbtn.big{font-size:18px;padding:10px 22px}.wkbtn{display:block;width:100%;margin:4px 0 10px;background:#ffd34d;font-weight:800}.lookw{display:grid;grid-template-columns:minmax(118px,36%) 1fr;gap:14px;align-items:start}.lookp{position:sticky;top:0;display:flex;flex-direction:column;align-items:center;gap:6px;background:#e9f3df;border:2px solid #cfe0bf;border-radius:12px;padding:10px 6px;margin:6px 0}.lookp canvas{width:64px;height:84px;image-rendering:pixelated}.lookp canvas.big{width:min(100%,176px);height:auto;aspect-ratio:64/84}.lookp div{display:flex;gap:6px}.lwalk{font:700 13px Nunito,sans-serif;display:flex;gap:4px;align-items:center}.lookopt h4:first-child{margin-top:6px}.sw{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.sw button{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #2b2216;cursor:pointer;padding:0}.sw button[aria-pressed=true]{box-shadow:0 0 0 3px #e0482f}.sw .tx{width:auto;border-radius:99px;padding:0 12px;background:#fff8e6;font:700 14px Nunito,sans-serif;height:34px;border:2px solid #e2cf9c;box-shadow:none}.sw .tx[aria-pressed=true]{background:#ffd34d;border-color:#2b2216}.dock button.on{background:#ffd34d}
 .mapb{position:absolute;top:8px;right:8px;width:46px;height:46px;z-index:2}.dock button:active,.mapb:active{transform:translateY(1px)}
 .screen:not([data-m=world]) .dock,.screen:not([data-m=world]) .mapb{display:none}
 .qo{max-width:calc(100% - 130px)!important}
 .ptitle{font:600 21px Fredoka,sans-serif}.subt{display:flex;gap:6px;margin:0 0 10px}
 @media(max-width:700px){.dock{right:6px;bottom:6px;gap:3px}.dock button{width:41px;height:48px}}
 .tnav{display:flex;align-items:center;gap:8px;margin-bottom:6px}.tnav .sp{flex:1}.tnav b{font:600 16px Fredoka,sans-serif;min-width:44px;text-align:center}
+#wiki{position:fixed;inset:0;z-index:60;overflow:auto;background:#f6efdc;color:#2b2216;font-family:Nunito,system-ui,sans-serif;-webkit-overflow-scrolling:touch}
+.wk-in{max-width:1180px;margin:0 auto;padding:16px 14px 40px}.wkh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:sticky;top:0;background:#f6efdc;padding:6px 0 8px;z-index:3;border-bottom:2px solid #e2cf9c}
+.wkh h1{margin:0;font-size:28px}.wkh p{margin:2px 0 0;font-size:14px;color:#5a4a36}
+.wkf{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0;background:#fff8e6;border:2px solid #e2cf9c;border-radius:14px;padding:10px}
+.wkf input{font:700 15px Nunito,sans-serif;padding:7px 12px;border:2px solid #2b2216;border-radius:10px;min-width:180px;flex:1}.wkf select{font:700 14px Nunito,sans-serif;padding:6px 8px;border-radius:8px;border:2px solid #2b2216;margin-left:4px;max-width:230px}.wkf label{font-weight:800;font-size:14px}
+.wchip{font:800 13px Nunito,sans-serif;padding:5px 11px;border-radius:99px;border:2px solid #e2cf9c;background:#fff;cursor:pointer}.wchip[aria-pressed=true]{background:#ffd34d;border-color:#2b2216}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.wc{background:#fffaf0;border:2px solid #e2cf9c;border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;scroll-margin-top:90px}.wc.on{border-color:#e0482f;box-shadow:0 0 0 2px #e0482f33}
+.wch{display:flex;gap:8px;align-items:flex-start}.wch canvas{width:120px;height:90px;background:radial-gradient(ellipse at 50% 85%,#dff0cf 0 45%,transparent 46%);flex:none}.wcn small{color:#8a7a60;font-weight:800}.wcn h3{margin:0 0 3px;font-size:19px}.wcn p{margin:4px 0 0;font-size:13px;color:#5a4a36}
+.wcmp{align-self:flex-start;font:800 12px Nunito,sans-serif;border:2px solid #2b2216;border-radius:99px;background:#fff;padding:3px 10px;cursor:pointer}.wcmp[aria-pressed=true]{background:#e0482f;color:#fff}
+.wst{display:grid;grid-template-columns:auto 28px 1fr;gap:3px 8px;align-items:center;font-size:13px}.wst span{color:#5a4a36;font-weight:700}.wst b{text-align:right}.wst i,.wct i{display:block;height:9px;background:#efe4c8;border-radius:9px;overflow:hidden}.wst u,.wct u{display:block;height:100%;border-radius:9px;background:#3a8fd6}
+.wty{display:flex;flex-direction:column;gap:3px;font-size:13px}.wty b{display:inline-block;min-width:118px}
+.wc details{border-top:1px dashed #e2cf9c;padding-top:5px;font-size:13px}.wc summary{font-weight:800;cursor:pointer}.wloc{margin:6px 0;padding-left:18px}.wloc li{margin-bottom:4px}.wloc span{color:#5a4a36}
+.wmv{width:100%;border-collapse:collapse;margin-top:6px;font-size:12.5px}.wmv td,.wmv th{padding:3px 4px;border-bottom:1px solid #efe4c8;text-align:left}
+.wtc{background:#fff8e6;border:2px solid #e2cf9c;border-radius:14px;padding:8px 12px;margin-top:12px}.wtc summary{font-weight:800;cursor:pointer}.wtw{overflow-x:auto}.wtc table{border-collapse:collapse;margin-top:8px}.wtc td,.wtc th{padding:5px 8px;text-align:center;border:1px solid #efe4c8;font-weight:800}.wtc .e2{background:#c8eec0;color:#1f6a1a}.wtc .e05{background:#f7d0c4;color:#8a2a18}
+.wcmpbox{background:#fff;border:3px solid #e0482f;border-radius:16px;padding:10px 12px;margin:12px 0;scroll-margin-top:90px}.wcmpbox h2{margin:0 0 6px;font-size:20px}
+.wct{border-collapse:collapse;min-width:100%}.wct th,.wct td{padding:6px 8px;border-bottom:1px solid #efe4c8;text-align:left;vertical-align:middle;font-size:13.5px}.wct thead th,.wct tr:first-child th{text-align:center}.wct td b{display:inline-block;min-width:26px}.wct td i{display:inline-block;width:110px;vertical-align:middle;margin-left:6px}.wct td.best{background:#e6f6dd}.wct td.best b{color:#1f6a1a}.wct canvas{width:110px;height:82px}.wx{font:700 11px Nunito,sans-serif;border:1px solid #c9b88a;border-radius:99px;background:#fff8e6;cursor:pointer;margin-top:3px}
+@media(max-width:560px){.wgrid{grid-template-columns:1fr}.wkh h1{font-size:22px}.wct td i{width:60px}}
 </style>
 </head>
 <body>
@@ -200,6 +218,7 @@ h4{font:600 20px Fredoka,sans-serif;margin:16px 0 2px}
     </div>
   </section>
 </main>
+<div id="wiki" hidden></div>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -695,7 +714,7 @@ const PX=(()=>{
       if(hs==='pferd'){poly([[8,8],[3,12],[2,20],[4,24],[6,19],[8,13]],HR);rect(7,9,9,10,['#e0482f','#e0482f','#b8382a','#5a1a14'])}
       if(hs==='zoepfe'){ell(7.5,17,2.6,4.5,HR);ell(7,22,2,2.6,HR);rect(7,13,9,13.5,['#e0482f','#e0482f','#b8382a','#5a1a14'])}
       ell(14.5,11.2,8.6,8.4,HR);
-      if(hs==='spike'||(CP&&hs!=='lang'&&hs!=='bob')){poly([[8,7],[1.5,10.5],[7.5,13]],HR);poly([[7.5,12],[2.5,17],[9,16.5]],HR);poly([[9,16],[6,21],[12.5,18.5]],HR)}
+      if(hs==='spike'||(CP&&['kurz','iro','bun'].includes(hs))){poly([[8,7],[1.5,10.5],[7.5,13]],HR);poly([[7.5,12],[2.5,17],[9,16.5]],HR);poly([[9,16],[6,21],[12.5,18.5]],HR)}
       if(hs==='locken')curls(14.5,11.2,8.2,1.6,5.2,2.4);
       ell(18.2,14.3,6.2,6.3,HD,(x,y)=>x>=15&&y>=10);
       ell(15.6,15.6,1.2,1.5,[SK[2],SK[2],SK[2],SK[3]]);
@@ -728,7 +747,7 @@ const PX=(()=>{
       if(hs==='pferd'&&back){poly([[13.5,9],[18.5,9],[19,18],[17,25],[15,25],[13,18]],HR);rect(14,9.5,18,10.5,['#e0482f','#e0482f','#b8382a','#5a1a14'])}
       if(hs==='pferd'&&!back)ell(24.5,12,2.6,3.4,HR);
       ell(16,11.2,9.2,8.6,HR);
-      if(hs==='spike'||(CP&&!['lang','bob','zoepfe'].includes(hs))){const sp=[[[8,9],[3,14.5],[8.5,15]],[[8,13.5],[4.5,19.5],[10,17]]];sp.forEach(p=>{poly(p,HR);poly(mir(p),HR)})}
+      if(hs==='spike'||(CP&&['kurz','iro','bun'].includes(hs))){const sp=[[[8,9],[3,14.5],[8.5,15]],[[8,13.5],[4.5,19.5],[10,17]]];sp.forEach(p=>{poly(p,HR);poly(mir(p),HR)})}
       if(hs==='locken'){curls(16,11.2,8.8,-.2,3.4,2.4)}
       if(back){
         if(hs==='spike'||hs==='kurz'||hs==='iro'||hs==='locken'){const nape=[[[9,16],[10,22],[13,18]],[[12.5,17],[16,22.5],[19.5,17]],[[19,18],[22,22],[23,16]]];nape.forEach(p=>poly(p,HR))}
@@ -1407,13 +1426,13 @@ const LOOKO={cap:['','#2f7fd6','#d0453a','#3e9a4a','#2b2b33','#f2b234','#e889b8'
   skin:['#fde0c4','#f6cda6','#e3b088','#c68a5e','#9a6640','#6e4630'],hair:['#4a2f1c','#2a221e','#8a5a2b','#c76a2b','#e8d070','#e8e2d0','#4a6fd0','#d6578f'],
   shirt:['#e0582f','#3e78c8','#3e9a4a','#7b4fb0','#f2b234','#2b2b33','#e8e2d0','#d6578f'],pants:['#3d4a78','#2b2b33','#6b4a2e','#4a6a3a','#8a8070','#a8463e'],shoes:['#4a3a36','#2b2b33','#e8e2da','#d0453a','#2f7fd6']};
 const LOOKN={cap:'🧢 Mütze',hs:'💇 Frisur',skin:'✋ Hautfarbe',hair:'🎨 Haarfarbe',shirt:'👕 Oberteil',pants:'👖 Hose',shoes:'👟 Schuhe'};
-function lookHtml(){return `<div class="lookw"><div class="lookp"><canvas id="lk0" class="big" width="64" height="84"></canvas><div><canvas id="lk1" width="64" height="84"></canvas><canvas id="lk2" width="64" height="84"></canvas></div><label class="lwalk"><input type="checkbox" id="lkw" ${lookWalk?'checked':''} onchange="lookWalk=this.checked"> laufen</label></div><div class="lookopt">`+Object.keys(LOOKO).map(k=>`<h4>${LOOKN[k]}</h4><div class="sw">${LOOKO[k].map(v=>{const[val,lab]=Array.isArray(v)?v:[v,''];const on=(PL[k]||'')===val;return lab||val===''?`<button class="tx" data-a="look" data-k="${k}" data-v="${val}" aria-pressed="${on}">${lab||'Ohne'}</button>`:`<button data-a="look" data-k="${k}" data-v="${val}" aria-pressed="${on}" style="background:${val}" aria-label="${val}"></button>`}).join('')}</div>`).join('')+'</div></div>'}
-let lookRAF=0,lookWalk=true;function lookDraw(){cancelAnimationFrame(lookRAF);const step=now=>{const c0=$('#lk0');if(!c0||panel.hidden||tab!=='look')return;const w=$('#lkw'),walk=!w||w.checked,p=walk?now/180*Math.PI:0,q=walk?Math.round(Math.sin(p)*2)/2:0,bob=walk?Math.round(-Math.abs(Math.cos(p))*3):0;
+function lookHtml(){return `<div class="lookw"><div class="lookp"><canvas id="lk0" class="big" width="64" height="84"></canvas><div><canvas id="lk1" width="64" height="84"></canvas><canvas id="lk2" width="64" height="84"></canvas></div><label class="lwalk"><input type="checkbox" id="lkw" ${lookWalk?'checked':''} onchange="lookWalk=this.checked"> laufen</label></div><div class="lookopt">${setupRes?'':`<h4>✏️ Name</h4><div class="sw"><input id="pname2" maxlength="12" value="${esc(G.name||'')}" class="nin"><button class="tx" data-a="rename">Speichern</button></div>`}`+Object.keys(LOOKO).map(k=>`<h4>${LOOKN[k]}</h4><div class="sw">${LOOKO[k].map(v=>{const[val,lab]=Array.isArray(v)?v:[v,''];const on=(PL[k]||'')===val;return lab||val===''?`<button class="tx" data-a="look" data-k="${k}" data-v="${val}" aria-pressed="${on}">${lab||'Ohne'}</button>`:`<button data-a="look" data-k="${k}" data-v="${val}" aria-pressed="${on}" style="background:${val}" aria-label="${val}"></button>`}).join('')}</div>`).join('')+'</div></div>'}
+let lookRAF=0,lookWalk=true;function lookDraw(){cancelAnimationFrame(lookRAF);const step=now=>{const c0=$('#lk0');if(!c0||panel.hidden||(tab!=='look'&&tab!=='name'))return;const w=$('#lkw'),walk=!w||w.checked,p=walk?now/180*Math.PI:0,q=walk?Math.round(Math.sin(p)*2)/2:0,bob=walk?Math.round(-Math.abs(Math.cos(p))*3):0;
   ['d','r','u'].forEach((d,i)=>{const cv=$('#lk'+i);if(!cv)return;const g=cv.getContext('2d');g.clearRect(0,0,64,84);g.drawImage(PX(PL,d,q),0,3+bob)});lookRAF=requestAnimationFrame(step)};lookRAF=requestAnimationFrame(step)}
 function renderPanel(){
   const tb=(id,l)=>`<button class="pbtn" data-tab="${id}" aria-pressed="${tab===id}">${l}</button>`;
-  const TT={look:'👕 Figur',team:'🔆 Team',box:'🔆 Team',bag:'🎒 Beutel',dex:'📖 Glimmdex',map:'🗺️ Karte',skill:'⭐ Fähigkeiten',help:'❓ Anleitung',konto:'⚙️ Konto'};
-  let h=`<div class="ptop"><b class="ptitle">${TT[tab]}</b><button class="pbtn x" data-a="close">Schließen</button></div>`;
+  const TT={name:'✏️ Name',look:'👕 Figur',team:'🔆 Team',box:'🔆 Team',bag:'🎒 Beutel',dex:'📖 Glimmdex',map:'🗺️ Karte',skill:'⭐ Fähigkeiten',help:'❓ Anleitung',konto:'⚙️ Konto'};
+  let h=`<div class="ptop"><b class="ptitle">${TT[tab]}</b>${tab==='name'?'':`<button class="pbtn x" data-a="close">${setupRes?'Weiter ›':'Schließen'}</button>`}</div>${setupRes&&tab==='look'?'<p class="hint">Gestalte zuerst deine Figur. Du kannst sie später jederzeit unter „Figur“ ändern.</p>':''}`;
   if(tab==='team'||tab==='box')h+=`<div class="subt">${tb('team',`Team (${G.team.length}/6)`)}${tb('box',`Box (${G.box.length})`)}</div>`;
   if(tab==='team'&&!(sel>=0&&G.team[sel]))h+=`<p class="qline">${$('#quest').innerHTML}</p>`;
   if(tab==='team')h+=sel>=0&&G.team[sel]?detail(sel):`<p class="hint">Tippe auf einen Glimmling für Werte, Attacken und Tränke.</p><div class="rows">${G.team.map((m,i)=>monRow(m,i,false)).join('')}</div>`;
@@ -1433,13 +1452,14 @@ function renderPanel(){
     h+=`<div class="rows">${Object.keys(SK).map(k=>{const sk=G.skills[k],nd=skillNeed(sk.lv);return `<div class="item"><b>${SK[k].ic} ${SK[k].n}</b><span class="cnt">Stufe ${sk.lv}</span><div class="bars"><span>EP</span><span class="hp"><i style="width:${sk.xp/nd*100}%;background:#3a8fd6"></i></span><b>${sk.xp}/${nd}</b></div><small>${how[k]}</small><ul class="perks">${SK[k].perks.map(([l,t])=>`<li class="${sk.lv>=l?'ok':''}">${sk.lv>=l?'✓':'○'} <b>Stufe ${l}:</b> ${t}</li>`).join('')}</ul></div>`}).join('')}</div>`}
   if(tab==='map'){const here=areaAt(P.x,P.y),vt=G.visited||[];h+=`<div class="mapw"><canvas id="mapc" width="${MW*6}" height="${MH*6}" style="aspect-ratio:${MW}/${MH}"></canvas></div><p class="hint">📍 Du bist hier: <b>${here?esc(here.n):'unterwegs'}</b>. Unbekannte Gebiete sind dunkel.</p>
     <h4>🐎 Kutsche</h4><p class="hint">Fahr kostenlos in jedes Dorf, das du schon besucht hast.</p><div class="trv">${Object.keys(TOWNS).filter(t=>vt.includes(t)).map(t=>`<button class="pbtn" data-a="travel" data-t="${t}"${here&&here.town===t?' disabled':''}>${TOWNS[t].n}</button>`).join('')}</div>`}
-  if(tab==='help')h+=guideHtml();
+  if(tab==='help')h+='<button class="pbtn wkbtn" data-a="wiki">📚 Glimmpedia öffnen: alle Glimmlinge im Überblick</button>'+guideHtml();
   if(tab==='konto')h+=kontoHtml();
   if(tab==='look')h+=lookHtml();
+  if(tab==='name')h+=`<div class="namebox"><p>Wie heißt deine Figur?</p><canvas id="lk0" class="big" width="64" height="84"></canvas><input id="pname" maxlength="12" placeholder="Name" value="${esc(G.name||'')}" onkeydown="if(event.key==='Enter'){event.preventDefault();document.querySelector('[data-a=nameok]').click()}"><p class="hint" id="nmsg"></p><button class="pbtn big" data-a="nameok">Los geht's ›</button></div>`;
   if(tab==='box')h+=G.box.length?`<div class="rows">${G.box.map((m,i)=>monRow(m,i,true)).join('')}</div>`:'<p>Die Box ist leer. Wenn dein Team sechs Glimmlinge hat, landen neue Fänge hier.</p>';
-  if(tab==='dex')h+=dsel?dexDetail(dsel):`<p>Gefangen: ${G.caught.length} von ${DEX.length}. Gesehen: ${G.seen.length}. Tippe auf einen Glimmling für Details, Fundorte und Entwicklungen. Familien stehen nebeneinander.</p><div class="dex">${DEX.map(id=>{const s=G.seen.includes(id),c=G.caught.includes(id),S=SP[id],pre=preOf(id);
+  if(tab==='dex')h+=dsel?dexDetail(dsel):`<button class="pbtn wkbtn" data-a="wiki">📚 Glimmpedia öffnen: alle Werte, Fundorte, Vergleich</button><p>Gefangen: ${G.caught.length} von ${DEX.length}. Gesehen: ${G.seen.length}. Tippe auf einen Glimmling für Details, Fundorte und Entwicklungen. Familien stehen nebeneinander.</p><div class="dex">${DEX.map(id=>{const s=G.seen.includes(id),c=G.caught.includes(id),S=SP[id],pre=preOf(id);
     return `<button class="dexc${pre?' evo':''}" data-a="dex" data-id="${id}">${pre?`<span class="from">aus ${G.seen.includes(pre)?esc(SP[pre].n):'???'}</span>`:''}<canvas width="220" height="168" data-sp="${id}"${s?'':' data-sil="1"'}></canvas><b>${s?esc(S.n):'???'}</b>${S.rare?' <span class="rare">★</span>':''}<br>${s?`${tyB(S.t)} ${c?'gefangen':'gesehen'}`:'noch unbekannt'}${S.evo?`<small>entwickelt sich ab Lv ${S.evo[0]}</small>`:''}</button>`}).join('')}</div>`;
-  panel.innerHTML=h;portraits();pmsg='';if(tab==='map')drawMap($('#mapc'));if(tab==='look')lookDraw();
+  panel.innerHTML=h;portraits();pmsg='';if(tab==='map')drawMap($('#mapc'));if(tab==='look'||tab==='name')lookDraw();
 }
 
 const MC={'.':'#7cc55f',';':'#4f9a3e','T':'#2f6d36',',':'#e6cf9b','D':'#e6cf9b','~':'#4a9fe0','=':'#b88a5c','r':'#8f8a80','f':'#a6d86a','s':'#d6a967','b':'#b5835a','p':'#7a5232','n':'#f1dfae','a':'#d9b27c','g':'#c9923a','v':'#e8501f','k':'#b08a5a'};
@@ -1468,7 +1488,9 @@ function drawMap(cn){if(!cn)return;const dpr=Math.min(3,window.devicePixelRatio|
 let swX=null;panel.addEventListener('pointerdown',e=>{swX=tab==='team'&&sel>=0&&e.pointerType!=='mouse'?[e.clientX,e.clientY]:null});panel.addEventListener('pointerup',e=>{if(!swX)return;const dx=e.clientX-swX[0],dy=e.clientY-swX[1];swX=null;if(Math.abs(dx)>70&&Math.abs(dy)<50)teamStep(dx<0?1:-1)});
 function teamStep(d){const n=G.team.length;if(tab!=='team'||sel<0||n<2)return;sel=(sel+d+n)%n;renderPanel();panel.scrollTop=0}
 function openPanel(t){if(mode!=='world')return;mode='menu';held.length=0;tab=t||tab;sel=-1;panel.hidden=false;renderPanel()}
-function closePanel(){panel.hidden=true;mode='world';save()}
+function closePanel(){if(setupRes){const r=setupRes;setupRes=null;panel.hidden=true;r();return}panel.hidden=true;mode='world';save()}
+let setupRes=null;
+function setup(){return new Promise(res=>{mode='menu';held.length=0;tab='look';sel=-1;panel.hidden=false;setupRes=res;renderPanel()}).then(()=>new Promise(res=>{mode='menu';tab='name';panel.hidden=false;setupRes=res;renderPanel();setTimeout(()=>{const i=$('#pname');i&&i.focus()},50)})).then(()=>{G.look={...PL};save()})}
 panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(shopRes&&shopClick(b))return;
   if(b.dataset.a==='dex'){dsel=b.dataset.id;renderPanel();panel.scrollTop=0;return}
@@ -1498,6 +1520,9 @@ panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
     else if(!xarm){xarm=true;xmsg=`Gefunden: ${summ(str).l}, ${summ(str).s}. Tippe nochmal, um ihn zu laden.`}
     else{xarm=false;xmsg='';xtext='';closePanel();try{localStorage.setItem(KEY,str)}catch(x){}begin();save();hideDlg();mode='world';(async()=>{mode='dialog';await say('Spielstand geladen! Viel Spaß beim Weiterspielen.');hideDlg();mode='world'})();return}
     const st0=panel.scrollTop;renderPanel();panel.scrollTop=st0;return}
+  if(a==='wiki'){wikiOpen();return}
+  if(a==='rename'){const v=($('#pname2').value||'').trim().replace(/[<>]/g,'');if(v){G.name=v.slice(0,12);save();pmsg='';}const y=panel.scrollTop;renderPanel();panel.scrollTop=y;return}
+  if(a==='nameok'){const v=($('#pname').value||'').trim().replace(/[<>]/g,'');if(!v){$('#nmsg').textContent='Bitte gib einen Namen ein.';return}G.name=v.slice(0,12);return closePanel()}
   if(a==='look'){PL[b.dataset.k]=b.dataset.v;G.look={...PL};save();const v=panel.scrollTop;renderPanel();panel.scrollTop=v;return}
   if(a==='travel'){const tw=TOWNS[b.dataset.t];if(!tw)return;closePanel();mode='dialog';(async()=>{veil={on:true,t0:performance.now()};await wait(350);[P.x,P.y]=tw.heal;P.dir='d';P.mv=null;held.length=0;await say(`🐎 Die Kutsche bringt dich nach ${tw.n}.`);hideDlg();veil={on:false,t0:performance.now()};mode='world';enterArea(areaAt(P.x,P.y),true);save()})();return}
   if(a==='teamuse'){const k=b.dataset.it;if(G.bag[k]>0&&G.team.some(m=>m.hp>0&&m.hp<maxhp(m))){const n=teamHeal(k);pmsg=`${ITEMS[k].n}: Dein Team wurde um ${n} KP geheilt.`}else pmsg='Alle Glimmlinge haben volle KP. Erschöpfte heilt nur die Heilstation.'}
@@ -1518,8 +1543,9 @@ function pickStarter(){return new Promise(res=>{starterRes=res;panel.hidden=fals
 
 /* ---------- Start ---------- */
 async function intro(){
+  await setup();
   mode='dialog';
-  await say('Hallo! Willkommen in Glimmwelt. Ich bin Forscherin Alba aus Moosbach.');
+  await say(`Hallo ${G.name}! Willkommen in Glimmwelt. Ich bin Forscherin Alba aus Moosbach.`);
   await say('Hier leben Glimmlinge: kleine Wesen, die mit Glut, Flut, Flor, Fels oder Funk verbunden sind.');
   await say('Bevor du losziehst, brauchst du einen Begleiter. Wähle mit Bedacht!');
   hideDlg();const sp=await pickStarter();
@@ -1542,7 +1568,9 @@ function confirmKey(){
   if(mode==='world'&&!P.mv)interact();
 }
 addEventListener('keydown',e=>{
+  if(!$('#wiki').hidden){if(e.key==='Escape')wikiClose();return}
   if(/^(TEXTAREA|INPUT)$/.test(e.target.tagName))return;
+  if(setupRes)return;
   const k=e.key;
   if(mode==='menu'&&tab==='team'&&sel>=0&&['a','A','d','D','ArrowLeft','ArrowRight'].includes(k)){e.preventDefault();teamStep(/[dD]|Right/.test(k)?1:-1);return}
   if(DK[k]){e.preventDefault();if(bm.contains(e.target)||!bm.hidden){navBm(DK[k]);return}if(!e.repeat)press(DK[k]);return}
@@ -1576,8 +1604,64 @@ const scr=$('.screen');function frame(t){
     if(mode==='trans'){const k=Math.min(1,(t-transT)/600);ctx.fillStyle='#0b0f1a';for(let i=0;i<8;i++){const w=W*k;ctx.fillRect(i%2?W-w:0,i*VH/8,w,VH/8+1)}}}
   requestAnimationFrame(frame);
 }
-if(location.hash==='#dev')window.GW={paint,paintV,SP,battle,mk,PX};
+if(location.hash==='#dev')window.GW={paint,paintV,SP,battle,mk,PX,PL};
 fresh();mode='boot';requestAnimationFrame(frame);(async()=>{await new Promise(r=>setTimeout(r,0));await cloudBoot();begin()})();
+/* ---------- Glimmpedia ---------- */
+const WK={q:'',ty:'',sort:'nr',zone:'',cmp:[],prev:null};
+const STMAX={};for(const[k]of STATN)STMAX[k]=Math.max(...Object.values(SP).map(S=>S[k]));
+const stSum=S=>STATN.reduce((a,[k])=>a+S[k],0);
+function tyRel(t){const ks=Object.keys(TYPES);return{off2:ks.filter(x=>EFF[t][x]===2),offh:ks.filter(x=>EFF[t][x]===.5),def2:ks.filter(x=>EFF[x]&&EFF[x][t]===2),defh:ks.filter(x=>EFF[x]&&EFF[x][t]===.5)}}
+const tyL=a=>a.length?a.map(tyB).join(' '):'<i>keine</i>';
+function wkWhere(id){const S=SP[id],w=where(id),li=Object.entries(w).map(([z,o])=>`<li><b>${ZN[z]}</b> · Lv ${o.lv[0]}–${o.lv[1]}<br><span>${o.day!=null?'☀️ tagsüber '+freq(o.day):'☀️ tagsüber nie'} · ${o.night!=null?'🌙 nachts '+freq(o.night):'🌙 nachts nie'}</span></li>`);
+  if(S.rod)li.push(`<li>🎣 Beißt erst ab <b>Angeln Stufe ${S.rod}</b> an.</li>`);
+  if(['zundel','plaetscha','knospel'].includes(id))li.unshift('<li>🎁 <b>Startpartner</b> von Forscherin Alba</li>');
+  const pre=preOf(id);if(pre)li.push(`<li>✨ Entwickelt sich aus <b>${esc(SP[pre].n)}</b> ab Level ${SP[pre].evo[0]}</li>`);
+  return li.length?`<ul class="wloc">${li.join('')}</ul>`:'<p class="hint">Nicht in der Wildnis zu finden.</p>'}
+function wkZones(id){const z=Object.keys(where(id));if(['zundel','plaetscha','knospel'].includes(id))z.push('start');if(preOf(id))z.push('evo');return z}
+function wkStats(S,cmp){return `<div class="wst">${STATN.map(([k,l])=>`<span>${l}</span><b>${S[k]}</b><i><u style="width:${S[k]/STMAX[k]*100}%;background:${S[k]/STMAX[k]>.8?'#3fa34d':S[k]/STMAX[k]>.55?'#8cc152':S[k]/STMAX[k]>.35?'#f2b233':'#e0782f'}"></u></i>`).join('')}<span>Summe</span><b>${stSum(S)}</b><i></i></div>`}
+function wkCard(id){const S=SP[id],r=tyRel(S.t),ch=chain(id),nr=DEX.indexOf(id)+1,on=WK.cmp.includes(id);
+  const lrn=S.learn.map(([l,m])=>{const M=MOVES[m];return `<tr><td>Lv ${l}</td><td>${esc(M.n)}</td><td>${tyB(M.t)}</td><td>${M.p}</td><td>${M.a}%</td></tr>`}).join('');
+  return `<article class="wc${on?' on':''}" id="wk-${id}"><div class="wch"><canvas width="200" height="150" data-sp="${id}"></canvas><div class="wcn"><small>#${String(nr).padStart(3,'0')}</small><h3>${esc(S.n)}${S.rare?' <span class="rare">★</span>':''}</h3>${tyB(S.t)}<p>${esc(S.d||'')}</p></div></div>
+  <button class="wcmp" data-cmp="${id}" aria-pressed="${on}">${on?'✓ Im Vergleich':'＋ Vergleichen'}</button>
+  ${wkStats(S)}
+  <div class="wty"><div><b>⚔️ Stark gegen</b> ${tyL(r.off2)}</div><div><b>🛡️ Schwach gegen</b> ${tyL(r.def2)}</div><div><b>💪 Widersteht</b> ${tyL(r.defh)}</div></div>
+  <details><summary>📍 Fundorte</summary>${wkWhere(id)}</details>
+  <details><summary>🧬 Entwicklung</summary><p>${ch.length>1?ch.map((k,i)=>`${i?` → <small>Lv ${SP[ch[i-1]].evo[0]}</small> → `:''}<a href="#wk-${k}" data-go="${k}">${esc(SP[k].n)}</a>`).join(''):'Entwickelt sich nicht.'}</p></details>
+  <details><summary>✨ Attacken</summary><table class="wmv"><tr><th>Ab</th><th>Attacke</th><th>Typ</th><th>Stärke</th><th>Treffer</th></tr>${lrn}</table></details></article>`}
+function wkList(){let ids=DEX.slice();const q=WK.q.trim().toLowerCase();
+  if(q)ids=ids.filter(id=>SP[id].n.toLowerCase().includes(q));if(WK.ty)ids=ids.filter(id=>SP[id].t===WK.ty);if(WK.zone)ids=ids.filter(id=>wkZones(id).includes(WK.zone));
+  if(WK.sort==='name')ids.sort((a,b)=>SP[a].n.localeCompare(SP[b].n));else if(WK.sort==='sum')ids.sort((a,b)=>stSum(SP[b])-stSum(SP[a]));else if(WK.sort!=='nr')ids.sort((a,b)=>SP[b][WK.sort]-SP[a][WK.sort]);return ids}
+function wkCompare(){if(WK.cmp.length<1)return'';const L=WK.cmp.map(id=>SP[id]);const best=k=>Math.max(...L.map(S=>S[k]));
+  const row=(l,f)=>`<tr><th>${l}</th>${WK.cmp.map(f).join('')}</tr>`;
+  return `<section class="wcmpbox"><h2>⚖️ Vergleich</h2><div class="wtw"><table class="wct"><tr><th></th>${WK.cmp.map(id=>`<th><canvas width="140" height="105" data-sp="${id}"></canvas><br>${esc(SP[id].n)}<br><button class="wx" data-cmp="${id}">✕ entfernen</button></th>`).join('')}</tr>
+  ${row('Typ',id=>`<td>${tyB(SP[id].t)}</td>`)}
+  ${STATN.map(([k,l])=>row(l,id=>`<td class="${L.length>1&&SP[id][k]===best(k)?'best':''}"><b>${SP[id][k]}</b><i><u style="width:${SP[id][k]/STMAX[k]*100}%"></u></i></td>`)).join('')}
+  ${row('Summe',id=>`<td class="${L.length>1&&stSum(SP[id])===Math.max(...L.map(stSum))?'best':''}"><b>${stSum(SP[id])}</b></td>`)}
+  ${row('Stark gegen',id=>`<td>${tyL(tyRel(SP[id].t).off2)}</td>`)}${row('Schwach gegen',id=>`<td>${tyL(tyRel(SP[id].t).def2)}</td>`)}${row('Widersteht',id=>`<td>${tyL(tyRel(SP[id].t).defh)}</td>`)}
+  ${L.length===2?row('Im Kampf',id=>{const o=WK.cmp.find(x=>x!==id),e=EFF[SP[id].t][SP[o].t]||1;return `<td>${TYPES[SP[id].t].n} gegen ${TYPES[SP[o].t].n}: <b>${e===2?'sehr effektiv (2×)':e===.5?'wenig effektiv (½×)':'normal (1×)'}</b></td>`}):''}
+  </table></div></section>`}
+function wkTypeChart(){const ks=Object.keys(TYPES);return `<details class="wtc"><summary>🔥💧🌿🪨⚡ Typen-Tabelle: wer ist stark gegen wen?</summary><div class="wtw"><table><tr><th>Angriff ↓ / Ziel →</th>${ks.map(k=>`<th>${tyB(k)}</th>`).join('')}</tr>${ks.map(a=>`<tr><th>${tyB(a)}</th>${ks.map(d=>{const e=EFF[a][d]||1;return `<td class="e${String(e).replace('.','')}">${e===2?'2×':e===.5?'½×':'1×'}</td>`}).join('')}</tr>`).join('')}</table></div><p class="hint">Normale Attacken (ohne Typ) treffen alle gleich. Element-Attacken nutzen Sp. Angriff gegen Sp. Verteidigung, normale Attacken Angriff gegen Verteidigung.</p></details>`}
+function wkRender(keep){const el=$('#wiki'),y=el.scrollTop,ids=wkList();
+  el.innerHTML=`<div class="wk-in"><header class="wkh"><div><h1>📚 Glimmpedia</h1><p>Alle ${DEX.length} Glimmlinge mit Werten, Stärken, Schwächen und Fundorten.</p></div><button class="pbtn" data-wk="close">${WK.only?'Zum Spiel ›':'Schließen'}</button></header>
+  ${wkTypeChart()}
+  <div class="wkf"><input id="wkq" type="search" placeholder="🔎 Name suchen" value="${esc(WK.q)}"><div class="chips">${['',...Object.keys(TYPES)].map(t=>`<button class="wchip" data-ty="${t}" aria-pressed="${WK.ty===t}">${t?TYPES[t].n:'Alle Typen'}</button>`).join('')}</div>
+  <label>Sortieren <select id="wks">${[['nr','Glimmdex-Nr.'],['name','Name'],['sum','Summe aller Werte'],...STATN].map(([k,l])=>`<option value="${k}"${WK.sort===k?' selected':''}>${l}</option>`).join('')}</select></label>
+  <label>Fundort <select id="wkz"><option value="">Überall</option>${Object.keys(ZN).map(z=>`<option value="${z}"${WK.zone===z?' selected':''}>${ZN[z]}</option>`).join('')}<option value="start"${WK.zone==='start'?' selected':''}>Startpartner</option><option value="evo"${WK.zone==='evo'?' selected':''}>Nur durch Entwicklung</option></select></label></div>
+  ${wkCompare()}
+  <p class="hint">${ids.length} Glimmlinge gefunden. ${WK.cmp.length?'':'Tippe auf „＋ Vergleichen“, um bis zu 3 Glimmlinge nebeneinander zu sehen.'}</p>
+  <div class="wgrid">${ids.map(wkCard).join('')}</div></div>`;
+  for(const cn of el.querySelectorAll('canvas[data-sp]')){const c=cn.getContext('2d');paint(c,cn.dataset.sp,cn.width/2,cn.height*.93,cn.height*.62,1,0)}
+  if(keep)el.scrollTop=y;
+  const q=$('#wkq');q.oninput=()=>{WK.q=q.value;const p=q.selectionStart;wkRender(true);const n=$('#wkq');n.focus();n.setSelectionRange(p,p)};
+  $('#wks').onchange=e=>{WK.sort=e.target.value;wkRender(true)};$('#wkz').onchange=e=>{WK.zone=e.target.value;wkRender(true)}}
+function wikiOpen(only){const el=$('#wiki');WK.prev=mode;WK.only=!!only;if(mode==='world'||mode==='menu')mode='wiki';el.hidden=false;held.length=0;wkRender();el.scrollTop=0}
+function wikiClose(){const el=$('#wiki');el.hidden=true;if(mode==='wiki')mode=WK.prev==='menu'&&!panel.hidden?'menu':'world';if(location.hash==='#wiki')history.replaceState(null,'',location.pathname+location.search)}
+$('#wiki').addEventListener('click',e=>{const b=e.target.closest('button,a[data-go]');if(!b)return;
+  if(b.dataset.wk==='close')return wikiClose();
+  if(b.dataset.ty!=null){WK.ty=b.dataset.ty;return wkRender(true)}
+  if(b.dataset.cmp){const id=b.dataset.cmp,i=WK.cmp.indexOf(id);if(i>=0)WK.cmp.splice(i,1);else{if(WK.cmp.length>=3)WK.cmp.shift();WK.cmp.push(id)}wkRender(true);if(i<0)$('#wiki .wcmpbox').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(b.dataset.go){e.preventDefault();WK.q='';WK.ty='';WK.zone='';wkRender();const t=$('#wk-'+b.dataset.go);t&&t.scrollIntoView({behavior:'smooth',block:'start'})}});
+if(location.hash==='#wiki')setTimeout(()=>wikiOpen(true),0);
 }
 </script>
 </body>
