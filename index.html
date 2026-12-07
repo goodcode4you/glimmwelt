@@ -178,6 +178,10 @@ h4{font:600 20px Fredoka,sans-serif;margin:16px 0 2px}
 .skt{position:absolute;left:8px;top:8px;z-index:3;min-width:210px;background:rgba(43,34,22,.9);color:#fff6dc;border:2px solid #f2c14e;border-radius:12px;padding:6px 10px;font:600 14px Fredoka,Nunito,sans-serif;opacity:0;transform:translateY(-8px);transition:opacity .3s,transform .3s;pointer-events:none}.skt.on{opacity:1;transform:none}.skt b{display:block;font-weight:600}.skt span{display:block;height:9px;background:#5a4a36;border-radius:9px;overflow:hidden;margin:4px 0 3px}.skt i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7fd36b,#f2c14e);border-radius:9px}.skt small{font:700 12px Nunito,sans-serif;color:#f3e6c4}
 #panel,#wiki,#bm,.dlg{color-scheme:light}#panel button,#panel input,#panel select,#panel label,#wiki button,#wiki input,#wiki select,#wiki label{color:#2b2216}#panel input,#wiki input,#wiki select{background:#fff}#wiki .wcmp[aria-pressed=true]{color:#fff}
 html.wkopen,html.wkopen body{overflow:hidden!important}
+.ib .stt{display:flex;flex-wrap:wrap;gap:3px;margin:2px 0 1px}.ib .stt:empty{display:none}.ib .stt i{font:800 10.5px/1.25 Nunito,sans-serif;font-style:normal;color:#fff;padding:1px 6px;border-radius:7px;background:#6a6a6a}.ib .stt i.su{background:#c9572a}.ib .stt i.sd{background:#3d6fb8}.fxt{display:inline-block;font-weight:800;color:#7a3a10}
+.acht{position:absolute;left:50%;top:8px;z-index:4;transform:translate(-50%,-10px);max-width:min(92%,420px);background:rgba(43,34,22,.94);color:#fff6dc;border:2px solid #f2c14e;border-radius:12px;padding:7px 12px;font:600 14px Fredoka,Nunito,sans-serif;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;text-align:center}.acht.on{opacity:1;transform:translate(-50%,0)}.acht b{display:block}.acht small{display:block;font:600 12.5px Nunito,sans-serif;color:#ffe9a8}
+.achl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}.ach{display:flex;gap:8px;align-items:center;background:#f3ead2;border:2px solid #d9cba6;border-radius:10px;padding:6px 8px;color:#2b2216}.ach.ok{background:#e4f3d6;border-color:#7fb86a}.ach .ai{flex:0 0 34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font:800 13px Nunito,sans-serif}.ach b{display:block;font:700 14px Nunito,sans-serif}.ach small{display:block;font:13px/1.3 Nunito,sans-serif;color:#5a4a36}.dxr{max-width:420px}.sw button.lk{opacity:.45;position:relative;cursor:not-allowed}.sw button.lk::after{content:'🔒';position:absolute;right:-4px;bottom:-4px;font-size:11px}.shn{color:#c9881a;font-weight:800}
+.shf{display:flex;align-items:center;gap:8px;margin:4px 0}.shf canvas{width:80px;height:64px}.shf small{font:13px Nunito,sans-serif;color:#5a4a36}
 </style>
 </head>
 <body>
@@ -197,9 +201,9 @@ html.wkopen,html.wkopen body{overflow:hidden!important}
       <div class="view">
         <canvas id="cv" width="640" height="448" aria-label="Spielwelt"></canvas>
         <div id="qo" class="qo"></div><button class="mapb" data-p="map" aria-label="Karte"><span>🗺️</span></button>
-        <div class="dock"><button data-p="bike" id="dBike" aria-label="Velo" hidden><span>🚲</span><i>Velo</i></button><button data-p="team" aria-label="Team"><span><svg class="kug" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fbf3dc" stroke="#2b2216" stroke-width="2"/><path d="M2 12a10 10 0 0 1 20 0z" fill="#ffc94a" stroke="#2b2216" stroke-width="2"/><circle cx="12" cy="12" r="3.4" fill="#3fb59a" stroke="#2b2216" stroke-width="2"/></svg></span><i>Team</i></button><button data-p="bag" aria-label="Beutel"><span>🎒</span><i>Beutel</i></button><button data-p="dex" aria-label="Glimmdex"><span>📖</span><i>Dex</i></button><button data-p="skill" aria-label="Skills"><span>⭐</span><i>Skills</i></button><button data-p="look" aria-label="Figur"><span>👕</span><i>Figur</i></button><button data-p="help" aria-label="Anleitung"><span>❓</span><i>Hilfe</i></button><button data-p="konto" aria-label="Konto"><span>⚙️</span><i>Konto</i></button></div><div id="areab" class="areab"></div><div id="skt" class="skt"><b></b><span><i></i></span><small></small></div>
-        <div class="ib" id="ibFoe" hidden><div class="ibh"><b></b><span class="ty"></span><span class="lv"></span></div><div class="own"></div><div class="cat"></div><div class="hpb">KP<span><i></i></span></div></div>
-        <div class="ib" id="ibMe" hidden><div class="ibh"><b></b><span class="ty"></span><span class="lv"></span></div><div class="hpb">KP<span><i></i></span></div><div class="hpt"></div><div class="xpb"><i></i></div></div>
+        <div class="dock"><button data-p="bike" id="dBike" aria-label="Velo" hidden><span>🚲</span><i>Velo</i></button><button data-p="team" aria-label="Team"><span><svg class="kug" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fbf3dc" stroke="#2b2216" stroke-width="2"/><path d="M2 12a10 10 0 0 1 20 0z" fill="#ffc94a" stroke="#2b2216" stroke-width="2"/><circle cx="12" cy="12" r="3.4" fill="#3fb59a" stroke="#2b2216" stroke-width="2"/></svg></span><i>Team</i></button><button data-p="bag" aria-label="Beutel"><span>🎒</span><i>Beutel</i></button><button data-p="dex" aria-label="Glimmdex"><span>📖</span><i>Dex</i></button><button data-p="skill" aria-label="Skills"><span>⭐</span><i>Skills</i></button><button data-p="look" aria-label="Figur"><span>👕</span><i>Figur</i></button><button data-p="help" aria-label="Anleitung"><span>❓</span><i>Hilfe</i></button><button data-p="konto" aria-label="Konto"><span>⚙️</span><i>Konto</i></button></div><div id="areab" class="areab"></div><div id="acht" class="acht"></div><div id="skt" class="skt"><b></b><span><i></i></span><small></small></div>
+        <div class="ib" id="ibFoe" hidden><div class="ibh"><b></b><span class="ty"></span><span class="lv"></span></div><div class="own"></div><div class="cat"></div><div class="hpb">KP<span><i></i></span></div><div class="stt"></div></div>
+        <div class="ib" id="ibMe" hidden><div class="ibh"><b></b><span class="ty"></span><span class="lv"></span></div><div class="stt"></div><div class="hpb">KP<span><i></i></span></div><div class="hpt"></div><div class="xpb"><i></i></div></div>
       </div>
       <div class="ctl">
       <div id="dlg" hidden><p id="dlgT"></p></div>
@@ -254,6 +258,24 @@ const MOVES={
   flammenmeer:{n:'Flammenmeer',t:'glut',p:90,a:85,d:'Ein Meer aus Flammen hüllt den Gegner ein.'},flutwelle:{n:'Flutwelle',t:'flut',p:90,a:85,d:'Eine riesige Welle begräbt den Gegner.'},blattsturm:{n:'Blattsturm',t:'flor',p:90,a:85,d:'Ein Sturm aus messerscharfen Blättern.'},
   bergsturz:{n:'Bergsturz',t:'fels',p:95,a:80,d:'Ein ganzer Hang stürzt auf den Gegner.'},donnerkeil:{n:'Donnerkeil',t:'funk',p:90,a:85,d:'Ein greller Blitz schlägt ein.'},
   knistern:{n:'Knistern',t:'funk',p:45,a:100,d:'Ein knisternder Stromstoß, der immer trifft.'},blitzbiss:{n:'Blitzbiss',t:'funk',p:70,a:90,d:'Ein Biss voller Funkenenergie.'}};
+Object.assign(MOVES,{
+  knurren:{n:'Knurren',t:null,p:0,a:100,st:['atk',-1],d:'Knurrt bedrohlich. Der Angriff des Gegners sinkt.'},
+  haerten:{n:'Härten',t:null,p:0,a:100,me:['def',1],d:'Spannt den ganzen Körper an. Die eigene Verteidigung steigt.'},
+  fokus:{n:'Fokus',t:null,p:0,a:100,me:['sat',1],d:'Sammelt Kraft. Der eigene Sp. Angriff steigt.'},
+  schlafpuder:{n:'Schlafpuder',t:'flor',p:0,a:75,s:'slp',d:'Streut feines Puder, das den Gegner einschlafen lässt.'},
+  giftsporen:{n:'Giftsporen',t:'flor',p:0,a:90,s:'psn',d:'Giftige Sporen vergiften den Gegner.'},
+  donnerblick:{n:'Donnerblick',t:'funk',p:0,a:90,s:'par',d:'Ein knisternder Blick, der den Gegner lähmt.'},
+  irrflamme:{n:'Irrflamme',t:'glut',p:0,a:85,s:'brn',d:'Eine tanzende Flamme, die den Gegner verbrennt.'},
+  giftranke:{n:'Giftranke',t:'flor',p:55,a:100,s:'psn',sc:30,d:'Eine giftige Ranke peitscht den Gegner.'},
+  frosthauch:{n:'Frosthauch',t:'flut',p:60,a:95,st:['spd',-1],stc:30,d:'Eisiger Atem, der den Gegner frösteln lässt.'},
+  eissturm:{n:'Eissturm',t:'flut',p:95,a:85,st:['spd',-1],stc:20,d:'Ein Sturm aus Eis und Schnee.'},
+  erdbeben:{n:'Erdbeben',t:'fels',p:100,a:90,d:'Der Boden bebt gewaltig.'},
+  spukstoss:{n:'Spukstoß',t:'funk',p:65,a:100,st:['sdf',-1],stc:20,d:'Ein Stoß aus Nebel und Funken.'},
+  hyperstoss:{n:'Hyperstoß',t:null,p:85,a:90,d:'Ein gewaltiger Stoß mit voller Kraft.'}});
+for(const[k,o]of Object.entries({funkenstoss:{s:'brn',sc:10},glutwelle:{s:'brn',sc:10},flammenmeer:{s:'brn',sc:20},knistern:{s:'par',sc:10},blitzbiss:{s:'par',sc:20},donnerkeil:{s:'par',sc:20},dornenhieb:{s:'psn',sc:20},blattsturm:{s:'psn',sc:10},wogenschlag:{st:['spd',-1],stc:10},flutwelle:{st:['spd',-1],stc:20},felssturz:{st:['def',-1],stc:20},bergsturz:{st:['def',-1],stc:20}}))Object.assign(MOVES[k],o);
+const STS={brn:['VBR','Verbrannt','#e0582f','verbrannt'],psn:['GIF','Vergiftet','#9b5de5','vergiftet'],par:['PAR','Paralysiert','#c9a312','paralysiert'],slp:['SLF','Schläft','#5a6fa8','eingeschlafen']};
+const STGN={atk:'Angriff',def:'Verteidigung',sat:'Sp. Angriff',sdf:'Sp. Verteidigung',spd:'Tempo'};
+const fxTxt=M=>{const a=[];if(M.s)a.push(`${M.sc?M.sc+' % ':''}${STS[M.s][1]}`);if(M.st)a.push(`${M.stc?M.stc+' % ':''}Gegner ${STGN[M.st[0]]} ${M.st[1]<0?'▼':'▲'}`);if(M.me)a.push(`Eigenes ${STGN[M.me[0]]} ▲`);return a.join(' · ')};
 const ITEMS={kugel:{n:'Glimmkugel',price:40,mult:1,col:'#ffc94a',d:'Zum Fangen wilder Glimmlinge.'},superkugel:{n:'Superkugel',price:100,mult:1.6,col:'#4f9be8',d:'Fängt deutlich besser als eine Glimmkugel.'},hyperkugel:{n:'Hyperkugel',price:220,mult:2.4,col:'#9b5de5',d:'Die beste Kugel. Fängt sehr zuverlässig.'},trank:{n:'Heiltrank',price:50,heal:30,d:'Heilt 30 KP eines Glimmlings.'},supertrank:{n:'Supertrank',price:120,heal:999,d:'Heilt alle KP eines Glimmlings.'},beerensaft:{n:'Beerensaft',heal:40,food:1,sell:15,d:'Selbst gekocht. Heilt 40 KP.'},kraeutertee:{n:'Kräutertee',heal:90,food:1,sell:30,d:'Selbst gekocht. Heilt 90 KP.'},fischsuppe:{n:'Fischsuppe',heal:999,food:1,sell:50,d:'Selbst gekocht. Heilt alle KP.'},glutcurry:{n:'Glutcurry',team:.5,food:1,sell:70,d:'Selbst gekocht. Heilt das ganze Team um die Hälfte.'},picknick:{n:'Picknickkorb',team:1,food:1,sell:110,d:'Selbst gekocht. Heilt das ganze Team vollständig.'},goldbeere:{n:'Goldbeere',team:1,food:1,sell:150,d:'Eine seltene Beere vom Feld. Heilt das ganze Team vollständig.'},
   beere:{n:'Beere',sell:4,raw:1,d:'Vom Feld. Zutat zum Kochen.'},kraut:{n:'Kräuter',sell:8,raw:1,d:'Vom Feld. Zutat zum Kochen.'},glutschote:{n:'Glutschote',sell:14,raw:1,d:'Scharf! Vom Feld. Zutat zum Kochen.'},fisch:{n:'Fisch',sell:10,raw:1,d:'Beim Angeln gefangen. Zutat zum Kochen.'},
   kiesel:{n:'Kiesel',sell:6,ore:1,d:'Aus dem Fels gehackt. Ole schmiedet daraus Kugeln.'},erz:{n:'Erz',sell:20,ore:1,d:'Glänzendes Erz. Ole schmiedet daraus Kugeln.'},kristall:{n:'Glimmkristall',sell:70,ore:1,d:'Ein leuchtender Kristall. Sehr wertvoll.'},
@@ -304,10 +326,30 @@ const SP={
   sandling:{n:'Sandling',t:'fels',hp:23,atk:15,def:18,spd:11,xp:70,rate:.4,c:'#e6cf9b',c2:'#fff6dc',body:[1.1,.8],ears:'round',learn:L('1:rempler','1:kieselwurf','22:felssturz','27:bergsturz'),d:'Baut Sandburgen und wohnt dann darin.'},
   quallo:{n:'Quallo',t:'funk',hp:22,atk:16,def:12,spd:15,xp:75,rate:.35,c:'#c79ae8',c2:'#f6e8ff',body:[.95,.85],tent:1,learn:L('1:rempler','1:knistern','22:blitzbiss','28:donnerkeil'),d:'Schwebt im Meer und leuchtet bei Gewitter.'},
   tiefleucht:{rare:1,n:'Tiefleucht',t:'flut',hp:32,atk:19,def:17,spd:17,xp:140,rate:.2,c:'#1f3d6e',c2:'#9fe3ff',body:[1.4,.8],fish:1,big:1,rod:4,learn:L('1:rempler','1:wogenschlag','24:kopfnuss','27:flutwelle'),d:'Lebt tief im Meer. Nur die besten Angler haben es je gesehen.'}};
+Object.assign(SP,{
+  irrlicht:{n:'Irrlicht',t:'funk',hp:24,atk:14,def:13,spd:22,sat:26,sdf:18,xp:110,rate:.35,c:'#8fe3ff',c2:'#f4fdff',body:[.85,.9],tent:1,learn:L('1:knistern','1:donnerblick','30:spukstoss','36:donnerkeil'),d:'Ein schwebendes Licht im Nebel. Wer ihm folgt, verirrt sich.'},
+  quaksel:{n:'Quaksel',t:'flut',hp:26,atk:16,def:16,spd:12,sat:17,sdf:17,xp:100,rate:.4,c:'#5f9c8a',c2:'#e3f2d8',body:[1.15,.8],evo:[36,'moorquak'],learn:L('1:rempler','1:spritzer','30:giftsporen','32:wogenschlag'),d:'Sitzt im Schlamm und quakt den ganzen Tag. Riecht nach Moor.'},
+  moorquak:{n:'Moorquak',t:'flut',hp:38,atk:24,def:24,spd:14,sat:24,sdf:22,xp:170,rate:.12,c:'#3f7a66',c2:'#d8ecc8',body:[1.2,1],big:1,learn:L('1:rempler','1:spritzer','30:giftsporen','32:wogenschlag','36:flutwelle','40:knurren'),d:'Der König des Nebelmoors. Sein Quaken hört man kilometerweit.'},
+  nebelfalter:{n:'Nebelfalter',t:'funk',hp:24,atk:15,def:13,spd:24,sat:25,sdf:18,xp:110,rate:.35,c:'#b7a6e0',c2:'#fff6c8',body:[.85,.8],wings:1,learn:L('1:kratzer','1:knistern','30:fokus','33:schlafpuder','35:blitzbiss'),d:'Seine Flügel streuen glitzernden Staub, der müde macht.'},
+  moderhut:{n:'Moderhut',t:'flor',hp:30,atk:18,def:22,spd:10,sat:22,sdf:22,xp:120,rate:.35,c:'#a89a7a',c2:'#f0ead8',body:[1,.9],cap:'#6a4a8a',learn:L('1:rempler','1:giftsporen','30:giftranke','34:schlafpuder','38:blattsturm'),d:'Ein Pilz mit lila Hut. Seine Sporen sind giftig.'},
+  moorgeist:{rare:1,n:'Moorgeist',t:'funk',hp:32,atk:18,def:18,spd:22,sat:30,sdf:24,xp:180,rate:.2,c:'#5a5a9a',c2:'#c8f0ff',body:[1,1],tent:1,night:1,big:1,learn:L('1:knistern','1:spukstoss','1:donnerblick','38:donnerkeil'),d:'Erscheint nur nachts im dichten Nebel. Kaum jemand hat ihn je gefangen.'},
+  frostling:{n:'Frostling',t:'flut',hp:26,atk:20,def:15,spd:22,sat:20,sdf:16,xp:120,rate:.35,c:'#cfe8f6',c2:'#ffffff',body:[.95,.9],ears:'point',tail:1,evo:[40,'eiswolf'],learn:L('1:kratzer','1:frosthauch','34:knurren','38:kopfnuss'),d:'Ein kleiner Fuchs mit Fell aus Raureif. Liebt Schneeballschlachten.'},
+  eiswolf:{n:'Eiswolf',t:'flut',hp:38,atk:28,def:20,spd:28,sat:24,sdf:20,xp:190,rate:.1,c:'#8fb8d8',c2:'#f4fbff',body:[1.1,1],ears:'point',tail:1,big:1,learn:L('1:kratzer','1:frosthauch','34:knurren','38:kopfnuss','40:eissturm','44:hyperstoss'),d:'Heult in klaren Winternächten. Sein Atem gefriert alles.'},
+  floeckchen:{n:'Flöckchen',t:'flut',hp:28,atk:12,def:18,spd:14,sat:22,sdf:24,xp:110,rate:.4,c:'#eef6ff',c2:'#bfe2ff',body:[1,.85],learn:L('1:rempler','1:frosthauch','36:fokus','40:eissturm'),d:'Eine flauschige Schneeflocke. Schmilzt nie, nicht mal im Sommer.'},
+  frostbrocken:{n:'Frostbrocken',t:'fels',hp:34,atk:24,def:30,spd:8,sat:14,sdf:20,xp:130,rate:.35,c:'#b8c8d8',c2:'#eaf2fa',body:[1.15,.95],spike:'#bfe8ff',learn:L('1:rempler','1:kieselwurf','1:haerten','38:felssturz','42:erdbeben'),d:'Ein Felsbrocken, über den ein ewiger Gletscher gewachsen ist.'},
+  gipfeladler:{n:'Gipfeladler',t:'funk',hp:34,atk:26,def:18,spd:30,sat:24,sdf:20,xp:180,rate:.2,c:'#6a7fa8',c2:'#ffe27a',body:[1,1],wings:1,big:1,learn:L('1:kratzer','1:knistern','40:blitzbiss','44:donnerkeil','46:hyperstoss'),d:'Kreist über den höchsten Gipfeln. Bei Gewitter leuchten seine Federn.'},
+  kristallhirsch:{rare:1,n:'Kristallhirsch',t:'fels',hp:40,atk:26,def:30,spd:22,sat:26,sdf:30,xp:220,rate:.1,c:'#b9d4f0',c2:'#ffffff',body:[1.1,1.05],ears:'point',tail:1,big:1,learn:L('1:rempler','1:haerten','1:felssturz','44:erdbeben','48:bergsturz'),d:'Sein Geweih ist aus reinem Kristall. Zeigt sich nur ganz oben am Gipfel.'}});
+{const AD={zundel:'7:knurren',flammrok:'7:knurren:22:irrflamme',plaetscha:'7:haerten',wogrin:'7:haerten:22:frosthauch',knospel:'7:giftsporen',dornvalt:'7:giftsporen:20:giftranke',moosel:'10:schlafpuder',pilzel:'12:giftsporen',pilzbaron:'12:giftsporen:30:schlafpuder',
+  kieselkopf:'5:haerten',felsgrom:'5:haerten:30:erdbeben',kristallo:'18:haerten',zappix:'5:donnerblick',funzel:'10:donnerblick',funkenfuchs:'10:donnerblick',quallo:'18:donnerblick',sprossi:'8:giftsporen',russling:'6:knurren',aschwolf:'8:knurren',glutwyrm:'18:irrflamme',
+  glutschneck:'14:haerten:24:irrflamme',staubi:'16:haerten',sandling:'18:haerten:30:erdbeben',borkel:'12:haerten',krabbel:'18:haerten',panzerkrebs:'18:haerten',rankling:'12:giftranke',surrling:'6:fokus',schuhu:'12:fokus',nachtschwirr:'6:fokus',moewix:'16:knurren',wogenhai:'16:knurren',perlmuschel:'8:haerten',tiefleucht:'20:frosthauch',brutzel:'16:knurren',magmaros:'16:knurren',feuerfink:'14:irrflamme',glimmkaefer:'15:irrflamme'};
+  for(const[k,v]of Object.entries(AD)){const p=v.split(':');for(let i=0;i<p.length;i+=2)SP[k].learn.push([+p[i],p[i+1]])}
+  for(const k in SP)SP[k].learn.sort((a,b)=>a[0]-b[0])}
 {const TM={glut:[1.2,.95],flut:[1.05,1.15],flor:[1,1.15],fels:[.75,.85],funk:[1.2,.9]};let i=0;for(const k in SP){const S=SP[k],m=TM[S.t];i++;if(S.sat==null)S.sat=Math.max(5,Math.round(S.atk*m[0])+(i*7%3)-1);if(S.sdf==null)S.sdf=Math.max(5,Math.round(S.def*m[1])+(i*5%3)-1)}}
 SP.kristallo.sat=17;SP.perlmuschel.sdf=20;SP.quallo.sdf=16;SP.tiefleucht.sat=21;SP.glutwyrm.sat=23;SP.funkenfuchs.sat=22;SP.nachtschwirr.sat=15;
 const STATN=[['hp','KP'],['atk','Angriff'],['def','Verteidigung'],['sat','Sp. Angriff'],['sdf','Sp. Verteidigung'],['spd','Tempo']];
 const DEX=[];for(const k of Object.keys(SP)){let r=k;while(Object.keys(SP).find(x=>SP[x].evo&&SP[x].evo[1]===r))r=Object.keys(SP).find(x=>SP[x].evo&&SP[x].evo[1]===r);for(let c=r;c;c=SP[c].evo&&SP[c].evo[1])if(!DEX.includes(c))DEX.push(c)}
+const NAT=[['Ausgeglichen'],['Mutig','atk','spd'],['Kühn','def','atk'],['Mäßig','sat','atk'],['Sanft','sdf','def'],['Hastig','spd','def'],['Hart','atk','sat'],['Locker','def','sdf'],['Still','sat','spd'],['Forsch','spd','sat'],['Ruhig','sdf','atk'],['Froh','spd','sdf'],['Gelassen']];
+const natTxt=m=>{const N=NAT[m.nat||0];return N[1]?`${N[0]} (+${STGN[N[1]]}, −${STGN[N[2]]})`:`${N[0]} (keine Vorliebe)`};
 const isRare=(id,wild)=>SP[id].rare||(wild&&['zundel','plaetscha','knospel'].includes(id));
 const ENC={F:{day:[['flossi',50],['quabbel',18],['tropfi',15],['funkaal',10],['perlmuschel',7]],night:[['flossi',40],['quabbel',18],['tropfi',17],['funkaal',12],['perlmuschel',13]],lv:[6,12]},A:{day:[['moosel',30],['zappix',20],['quabbel',20],['kieselkopf',12],['russling',18]],night:[['russling',35],['nachtschwirr',35],['quabbel',30]],lv:[2,4]},
   C:{day:[['sprossi',25],['tropfi',25],['surrling',20],['aschwolf',8],['zappix',12],['quabbel',10]],night:[['aschwolf',30],['nachtschwirr',30],['tropfi',20],['russling',20]],lv:[7,11]},
@@ -317,21 +359,84 @@ const ENC={F:{day:[['flossi',50],['quabbel',18],['tropfi',15],['funkaal',10],['p
   H:{day:[['brutzel',26],['zundel',1],['staubi',22],['feuerfink',20],['glutschneck',16],['russling',10],['aschwolf',6]],night:[['glutschneck',25],['aschwolf',22],['glimmkaefer',25],['brutzel',18],['glutwyrm',10]],lv:[18,22]},
   I:{day:[['krabbel',28],['plaetscha',1],['moewix',26],['sandling',22],['tropfi',12],['quabbel',12]],night:[['krabbel',30],['sandling',25],['nachtschwirr',20],['moewix',25]],lv:[22,26]},
   S:{day:[['flossi',30],['quallo',25],['krabbel',20],['wogenhai',12],['funkaal',8],['tiefleucht',5]],night:[['quallo',35],['flossi',20],['krabbel',15],['wogenhai',15],['funkaal',8],['tiefleucht',7]],lv:[20,26]},
+  N:{day:[['quaksel',26],['nebelfalter',20],['moderhut',20],['irrlicht',12],['pilzel',12],['quallo',10]],night:[['irrlicht',30],['nebelfalter',20],['quaksel',20],['schuhu',15],['moorgeist',4],['moderhut',11]],lv:[30,35]},
+  M:{day:[['quaksel',45],['flossi',25],['funkaal',15],['tropfi',15]],night:[['quaksel',40],['funkaal',25],['flossi',20],['tiefleucht',5],['quallo',10]],lv:[30,35]},
+  O:{day:[['frostling',26],['floeckchen',24],['frostbrocken',22],['kristallo',10],['moewix',8],['sandling',10]],night:[['floeckchen',28],['frostling',26],['frostbrocken',20],['aschwolf',14],['schuhu',12]],lv:[36,41]},
+  P:{day:[['gipfeladler',24],['frostbrocken',22],['frostling',20],['floeckchen',16],['felsgrom',14],['kristallhirsch',4]],night:[['frostling',26],['gipfeladler',20],['floeckchen',18],['frostbrocken',18],['kristallhirsch',6],['funkenfuchs',12]],lv:[42,46]},
+  Q:{day:[['floeckchen',35],['flossi',25],['wogenhai',20],['quallo',20]],night:[['floeckchen',30],['wogenhai',25],['tiefleucht',10],['quallo',20],['flossi',15]],lv:[36,42]},
   B:{day:[['kieselkopf',24],['zappix',22],['quabbel',18],['moosel',15],['russling',12],['zundel',1],['plaetscha',1],['knospel',1]],night:[['nachtschwirr',40],['russling',30],['kieselkopf',30]],lv:[4,7]}};
 
 /* ---------- Kreaturen-Logik ---------- */
 const maxhp=m=>Math.floor(SP[m.sp].hp*(1+m.lv/7))+5;
-const st=(m,k)=>Math.floor(SP[m.sp][k]*(1+m.lv/8));
+const natM=(m,k)=>{const N=NAT[m.nat||0];return N[1]===k?1.1:N[2]===k?.9:1};
+const st=(m,k)=>Math.floor(SP[m.sp][k]*(1+m.lv/8)*natM(m,k));
 const need=lv=>lv*lv+8*lv;
 const nm=m=>SP[m.sp].n;
-function mk(sp,lv){const m={sp,lv,xp:0,hp:0,moves:SP[sp].learn.filter(([l])=>l<=lv).map(x=>x[1]).filter((v,i,a)=>a.indexOf(v)===i).slice(-4)};m.hp=maxhp(m);return m}
+const SHINY=1/300;function wild(sp,lv){const m=mk(sp,lv);if(Math.random()<SHINY)m.shiny=1;return m}
+function mk(sp,lv){const m={sp,lv,xp:0,hp:0,nat:Math.floor(Math.random()*NAT.length),moves:SP[sp].learn.filter(([l])=>l<=lv).map(x=>x[1]).filter((v,i,a)=>a.indexOf(v)===i).slice(-4)};m.hp=maxhp(m);return m}
 
 /* ---------- Spielstand ---------- */
 const KEY='glimmwelt-v1';
 let G,P;
-function fresh(){G={team:[],box:[],balls:5,money:300,bag:{trank:3,supertrank:0,superkugel:0,hyperkugel:0},seen:[],caught:[],beaten:[],badges:[],rod:false,pick:false,skills:{angeln:{lv:1,xp:0},bergbau:{lv:1,xp:0},farm:{lv:1,xp:0},kochen:{lv:1,xp:0}},plots:{},mined:{},home:'moosbach',visited:['moosbach'],areas:[],min:480,quest:null,steps:0};P={x:7,y:23,dir:'d',mv:null,step:0}}
-function snapStr(){return JSON.stringify({G,P:{x:P.x,y:P.y,dir:P.dir}},(k,v)=>['dh','dxp','faint','evo'].includes(k)?undefined:v)}
-function save(){if(!G.team.length)return;G.rev=Date.now().toString(36)+Math.random().toString(36).slice(2,7);G.savedAt=Date.now();try{localStorage.setItem(KEY,snapStr())}catch(e){}cloudPush()}
+function fresh(){G={team:[],box:[],balls:5,money:300,bag:{trank:3,supertrank:0,superkugel:0,hyperkugel:0},seen:[],caught:[],beaten:[],badges:[],rod:false,pick:false,skills:{angeln:{lv:1,xp:0},bergbau:{lv:1,xp:0},farm:{lv:1,xp:0},kochen:{lv:1,xp:0}},plots:{},mined:{},home:'moosbach',visited:['moosbach'],areas:[],min:480,quest:null,steps:0,rival:0,st:{},shinies:[],ach:[],dexr:[],unl:[]};P={x:7,y:23,dir:'d',mv:null,step:0}}
+function snapStr(){return JSON.stringify({G,P:{x:P.x,y:P.y,dir:P.dir}},(k,v)=>['dh','dxp','faint','evo','stg','status','slp'].includes(k)?undefined:v)}
+const S_=k=>(G.st&&G.st[k])||0,maxLv=g=>Math.max(0,...g.team.map(m=>m.lv),...g.box.map(m=>m.lv));
+const ACH=[
+  ['fang1','🎯','Erster Fang','Fange deinen ersten wilden Glimmling.',g=>S_('catch')>=1,['kugel',5]],
+  ['fang25','🎯','Fänger','Fange 25 wilde Glimmlinge.',g=>S_('catch')>=25,['superkugel',5]],
+  ['fang100','🎯','Meisterfänger','Fange 100 wilde Glimmlinge.',g=>S_('catch')>=100,['hyperkugel',10]],
+  ['dex20','📖','Sammler','Fange 20 verschiedene Glimmlinge.',g=>g.caught.length>=20,['money',1000]],
+  ['typen','🌈','Typ-Kenner','Fange von jedem Typ mindestens einen Glimmling.',g=>Object.keys(TYPES).every(t=>g.caught.some(id=>SP[id].t===t)),['look','shirt:#4fd1c5']],
+  ['selten','★','Glückspilz','Fange einen seltenen Glimmling.',g=>g.caught.some(id=>SP[id].rare),['hyperkugel',3]],
+  ['schiller','✨','Schillernd!','Fange einen schillernden Glimmling (etwa 1 von 300).',g=>(g.shinies||[]).length>=1,['look','cap:#e8c547']],
+  ['sieg10','⚔️','Kämpfer','Gewinne 10 Kämpfe gegen wilde Glimmlinge.',g=>S_('win')>=10,['trank',5]],
+  ['sieg100','⚔️','Veteran','Gewinne 100 Kämpfe gegen wilde Glimmlinge.',g=>S_('win')>=100,['supertrank',5]],
+  ['sieg500','⚔️','Legende','Gewinne 500 Kämpfe gegen wilde Glimmlinge.',g=>S_('win')>=500,['look','shirt:#c9a227']],
+  ['tr10','🤝','Herausforderer','Besiege 10 Trainer.',g=>S_('tr')>=10,['money',1500]],
+  ['tr40','🤝','Trainer-Profi','Besiege 40 Trainer.',g=>S_('tr')>=40,['look','pants:#e8e2da']],
+  ['orden1','🏅','Erster Orden','Gewinne deinen ersten Orden.',g=>g.badges.length>=1,['superkugel',3]],
+  ['orden4','🏅','Halbzeit','Gewinne vier Orden.',g=>g.badges.length>=4,['hyperkugel',5]],
+  ['orden8','🏆','Ordensmeister','Gewinne alle acht Orden.',g=>g.badges.length>=8,['look','cap:#c0c8d0']],
+  ['rival3','🔥','Rivalität','Besiege deinen Rivalen Jaro dreimal.',g=>(g.rival||0)>=3,['money',2000]],
+  ['rival8','🔥','Bester Rivale','Besiege Jaro in allen acht Kämpfen.',g=>(g.rival||0)>=8,['look','shoes:#c9a227']],
+  ['status','🌀','Taktiker','Verursache 25 Statuseffekte bei Gegnern.',g=>S_('status')>=25,['supertrank',3]],
+  ['lv30','💪','Gut trainiert','Bringe einen Glimmling auf Level 30.',g=>maxLv(g)>=30,['money',1500]],
+  ['lv50','💪','Kraftpaket','Bringe einen Glimmling auf Level 50.',g=>maxLv(g)>=50,['look','hair:#5fd4ff']],
+  ['evo1','🌟','Verwandlung','Erlebe eine Entwicklung.',g=>S_('evo')>=1,['trank',3]],
+  ['evo10','🌟','Entwicklungsforscher','Erlebe 10 Entwicklungen.',g=>S_('evo')>=10,['hyperkugel',5]],
+  ['team6','🔆','Volles Team','Habe sechs Glimmlinge im Team.',g=>g.team.length>=6,['supertrank',2]],
+  ['fisch25','🎣','Angler','Angle 25 Mal erfolgreich.',g=>S_('fish')>=25,['superkugel',5]],
+  ['fisch100','🎣','Petrijünger','Angle 100 Mal erfolgreich.',g=>S_('fish')>=100,['look','cap:#2fb5a0']],
+  ['mine30','⛏️','Steinbrecher','Baue 30 Felsen ab.',g=>S_('mine')>=30,['money',800]],
+  ['mine150','⛏️','Bergmeister','Baue 150 Felsen ab.',g=>S_('mine')>=150,['look','shirt:#8a8f99']],
+  ['ernte30','🌾','Gärtner','Ernte 30 Mal.',g=>S_('harvest')>=30,['money',800]],
+  ['koch25','🍳','Hobbykoch','Koche 25 Gerichte.',g=>S_('cook')>=25,['look','shirt:#ffffff']],
+  ['skill5','⭐','Könner','Bringe einen Skill auf Stufe 5.',g=>Object.values(g.skills).some(s=>s.lv>=5),['money',1000]],
+  ['skillall','⭐','Allrounder','Bringe alle Skills auf Stufe 5.',g=>Object.values(g.skills).every(s=>s.lv>=5),['look','pants:#2fb5a0']],
+  ['orte','🗺️','Weltenbummler','Besuche alle Orte.',g=>Object.keys(TOWNS).every(t=>(g.visited||[]).includes(t)),['money',2000]],
+  ['gebiete','🧭','Entdecker','Betrete alle Gebiete.',g=>[...new Set(AREAS.map(a=>a.n))].every(n=>(g.areas||[]).includes(n)),['look','shoes:#2fb5a0']],
+  ['schritte','👟','Wanderer','Gehe 10 000 Schritte.',g=>(g.steps||0)>=10000,['look','shoes:#e889b8']],
+  ['reich','💰','Gut bei Kasse','Besitze 20 000 Glimmtaler.',g=>g.money>=20000,['look','cap:#7b4fb0']],
+  ['velo','🚲','Flitzer','Kaufe dir ein Velo.',g=>!!g.bag.velo,['money',300]]];
+const DEXR=[[25,[['superkugel',10]],'Glimm-Forscher'],[50,[['hyperkugel',10],['look','shirt:#2a9df4']],'Glimm-Experte'],[75,[['money',5000],['look','cap:#ff6fb5']],'Glimm-Profi'],[100,[['hyperkugel',20],['look','cap:#ffd84a'],['look','shirt:#ffd84a']],'Glimm-Meister']];
+const LKN={cap:'Mütze',shirt:'Oberteil',pants:'Hose',shoes:'Schuhe',hair:'Haarfarbe'};
+const LOOKX={};for(const a of ACH)if(a[5][0]==='look'){const[k,v]=a[5][1].split(':');(LOOKX[k]=LOOKX[k]||[]).push([v,`Erfolg „${a[2]}“`])}
+for(const d of DEXR)for(const r of d[1])if(r[0]==='look'){const[k,v]=r[1].split(':');(LOOKX[k]=LOOKX[k]||[]).push([v,`Glimmdex ${d[0]} %`])}
+const achRw=r=>r[0]==='look'?`neue Farbe für ${LKN[r[1].split(':')[0]]}`:rwTxt(r);
+function grant(r){if(r[0]==='look'){G.unl=G.unl||[];if(!G.unl.includes(r[1]))G.unl.push(r[1])}else if(r[0]==='money')G.money+=r[1];else if(r[0]==='kugel')G.balls+=r[1];else G.bag[r[0]]=(G.bag[r[0]]||0)+r[1]}
+const dexPct=()=>Math.floor(G.caught.filter(id=>SP[id]).length/DEX.length*100);
+let achQ=[],achT=0;function achToast(h){achQ.push(h);if(achQ.length===1)achNext()}
+function achNext(){const el=$('#acht');if(!el||!achQ.length)return;el.innerHTML=achQ[0];el.classList.add('on');clearTimeout(achT);achT=setTimeout(()=>{el.classList.remove('on');setTimeout(()=>{achQ.shift();achNext()},350)},3400)}
+function checkAch(){if(!G||!G.team.length)return;G.ach=G.ach||[];G.dexr=G.dexr||[];let ch=false;const nw=ACH.filter(a=>!G.ach.includes(a[0])&&a[4](G));
+  for(const a of nw){G.ach.push(a[0]);grant(a[5]);ch=true;if(nw.length<3)achToast(`<b>${a[1]} Erfolg: ${esc(a[2])}</b><small>Belohnung: ${esc(achRw(a[5]))}</small>`)}if(nw.length>=3)achToast(`<b>🏅 ${nw.length} Erfolge freigeschaltet!</b><small>Belohnungen erhalten. Mehr unter Dex › Erfolge.</small>`);
+  const p=dexPct();for(const d of DEXR)if(p>=d[0]&&!G.dexr.includes(d[0])){G.dexr.push(d[0]);d[1].forEach(grant);G.title=d[2];ch=true;achToast(`<b>📖 Glimmdex ${d[0]} %!</b><small>Neuer Titel „${esc(d[2])}“ · ${esc(d[1].map(achRw).join(', '))}</small>`)}
+  if(ch)updHud()}
+function achHtml(){const n=(G.ach||[]).length,p=dexPct();
+  return `<p class="hint">${G.title?`Dein Titel: <b>${esc(G.title)}</b> · `:''}${n} von ${ACH.length} Erfolgen. Belohnungen mit 👕 schalten neue Farben im Figuren-Menü frei.</p>
+  <h4>📖 Glimmdex-Belohnungen</h4><div class="bars dxr"><span>${G.caught.length}/${DEX.length}</span><span class="hp"><i style="width:${p}%;background:#3a8fd6"></i></span><b>${p} %</b></div>
+  <div class="achl">${DEXR.map(d=>{const ok=(G.dexr||[]).includes(d[0]);return `<div class="ach${ok?' ok':''}"><span class="ai">${ok?'✓':d[0]+'%'}</span><span><b>${d[0]} % gefangen: „${esc(d[2])}“</b><small>${esc(d[1].map(achRw).join(', '))}</small></span></div>`}).join('')}</div>
+  <h4>🏅 Erfolge</h4><div class="achl">${ACH.map(a=>{const ok=(G.ach||[]).includes(a[0]);return `<div class="ach${ok?' ok':''}"><span class="ai">${ok?a[1]:'🔒'}</span><span><b>${esc(a[2])}</b><small>${esc(a[3])} · ${a[5][0]==='look'?'👕 ':''}${esc(achRw(a[5]))}</small></span></div>`}).join('')}</div>`}
+function save(){if(!G.team.length)return;checkAch();G.rev=Date.now().toString(36)+Math.random().toString(36).slice(2,7);G.savedAt=Date.now();try{localStorage.setItem(KEY,snapStr())}catch(e){}cloudPush()}
 /* Spielstand im Konto: wird auf jedem Gerät geladen, auf dem du angemeldet bist */
 const SYNC='glimmwelt-sync';let cdoc=null,cBusy=false,cDirty=false,cLast=0,cTimer=0;
 const meta=()=>{try{return JSON.parse(localStorage.getItem(SYNC))||{}}catch(e){return {}}};
@@ -385,7 +490,7 @@ addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='vis
   try{const snap=await within(cdoc.get(),6000);const C=snap&&snap.exists?snap.data():null;
     if(C&&C.rev&&C.rev!==G.rev&&meta().rev===G.rev&&mode==='world'){try{localStorage.setItem(KEY,C.s);localStorage.setItem(SYNC,JSON.stringify({rev:C.rev}))}catch(e){}
       begin();mode='dialog';await say('Dein Spielstand vom anderen Gerät wurde geladen.');hideDlg();mode='world'}}catch(e){}cChecking=false});
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.G&&s.G.team.length){fresh();Object.assign(G,s.G);Object.assign(P,s.P);if(G.money==null)G.money=300;if(!G.beaten)G.beaten=[];if(!G.badges)G.badges=[];if(!G.skills)G.skills={angeln:{lv:1,xp:0}};for(const k of['bergbau','farm','kochen'])if(!G.skills[k])G.skills[k]={lv:1,xp:0};G.plots=G.plots||{};G.mined=G.mined||{};G.home=G.home||'moosbach';G.visited=G.visited||['moosbach'];G.areas=G.areas||[];if(!G.bag)G.bag={trank:3,supertrank:0};G.bag.superkugel=G.bag.superkugel||0;G.bag.hyperkugel=G.bag.hyperkugel||0;delete G.share;return true}}catch(e){}return false}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.G&&s.G.team.length){fresh();Object.assign(G,s.G);Object.assign(P,s.P);if(G.money==null)G.money=300;if(!G.beaten)G.beaten=[];if(!G.badges)G.badges=[];if(!G.skills)G.skills={angeln:{lv:1,xp:0}};for(const k of['bergbau','farm','kochen'])if(!G.skills[k])G.skills[k]={lv:1,xp:0};G.plots=G.plots||{};G.mined=G.mined||{};G.home=G.home||'moosbach';G.visited=G.visited||['moosbach'];G.areas=G.areas||[];if(!G.bag)G.bag={trank:3,supertrank:0};G.bag.superkugel=G.bag.superkugel||0;G.bag.hyperkugel=G.bag.hyperkugel||0;delete G.share;for(const m of[...G.team,...G.box])if(m.nat==null)m.nat=Math.floor(Math.random()*NAT.length);if(s.G.rival==null){const b=G.badges.length;G.rival=RIV.spots.filter(s=>s[3]<b).length;if(!b&&G.team.some(m=>m.lv>=10))G.rival=1}return true}}catch(e){}return false}
 const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
 const QK={catch:{need:2,rw:['kugel',5],s:q=>`${TYPES[q.t].n}-Glimmlinge fangen`,l:q=>`Fange ${q.need} Glimmlinge vom Typ ${TYPES[q.t].n}`},
   win:{need:5,rw:['superkugel',3],s:()=>'wilde Glimmlinge besiegen',l:q=>`Besiege ${q.need} wilde Glimmlinge`},
@@ -395,7 +500,7 @@ const QK={catch:{need:2,rw:['kugel',5],s:q=>`${TYPES[q.t].n}-Glimmlinge fangen`,
   fish:{need:3,rw:['money',300],ok:()=>G.rod,s:()=>'Fänge beim Angeln 🎣',l:q=>`Angle ${q.need} Mal erfolgreich`}};
 const rwTxt=r=>r[0]==='money'?`${r[1]} Taler`:`${r[1]} × ${r[0]==='kugel'?'Glimmkugel':ITEMS[r[0]].n}`;
 function ensureQuest(){const td=today();if(!G.quest||G.quest.d!==td){const ks=Object.keys(TYPES),order=['catch','win','harvest','catch','mine','cook','fish'];let k=order[td%7];if(QK[k].ok&&!QK[k].ok())k='catch';G.quest={d:td,k,t:ks[td%5],need:QK[k].need+(k==='catch'?td%2:0),have:0,done:false}}if(!G.quest.k)G.quest.k='catch'}
-async function questStep(k,t){const q=G.quest;if(!q||q.done||(q.k||'catch')!==k||(k==='catch'&&t!==q.t))return;q.have++;updHud();if(q.have<q.need)return;q.done=true;const r=QK[k].rw;if(r[0]==='money')G.money+=r[1];else if(r[0]==='kugel')G.balls+=r[1];else G.bag[r[0]]=(G.bag[r[0]]||0)+r[1];updHud();save();await say(`✓ Tagesaufgabe erledigt! Du erhältst ${rwTxt(r)}.`)}
+async function questStep(k,t){G.st=G.st||{};G.st[k]=(G.st[k]||0)+1;const q=G.quest;if(!q||q.done||(q.k||'catch')!==k||(k==='catch'&&t!==q.t))return;q.have++;updHud();if(q.have<q.need)return;q.done=true;const r=QK[k].rw;if(r[0]==='money')G.money+=r[1];else if(r[0]==='kugel')G.balls+=r[1];else G.bag[r[0]]=(G.bag[r[0]]||0)+r[1];updHud();save();await say(`✓ Tagesaufgabe erledigt! Du erhältst ${rwTxt(r)}.`)}
 const hour=()=>G.min/60;
 const isNight=()=>hour()>=20||hour()<6;
 function dark(){const h=hour();if(h>=21||h<5)return .55;if(h>=19)return (h-19)/2*.55;if(h<7)return (7-h)/2*.55;return 0}
@@ -412,7 +517,7 @@ function updHud(){
 }
 
 /* ---------- Karte ---------- */
-const MW=112,MH=64;
+const MW=112,MH=96;
 const map=[...Array(MH)].map(()=>Array(MW).fill('.'));
 const R=(x,y,w,h,ch)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(map[j]&&map[j][i]!==undefined)map[j][i]=ch};
 const hash=(x,y)=>{let h=(x*374761393+y*668265263)|0;h=Math.imul(h^(h>>>13),1274126177);return (h^(h>>>16))>>>0};
@@ -452,15 +557,33 @@ for(const[x,y]of[[82,33],[90,33],[100,33],[108,34],[81,40],[94,43],[80,44]])map[
 R(5,55,8,4,'.');R(6,56,6,2,'p');R(4,25,4,2,'p');R(3,58,3,2,'f');R(14,57,4,2,'f');R(24,56,3,3,'f');R(32,56,4,2,'f');
 for(const[x,y]of[[18,29],[21,35],[22,35],[26,40],[31,44],[37,51],[46,50],[52,55],[68,55],[77,51],[84,55],[98,55],[93,40],[94,29],[96,32],[9,26],[16,55],[12,58],[30,55],[62,55],[72,55],[64,46],[20,46],[56,49]]){map[y][x]='.'}
 map[53][38]=map[53][39]='T';
+/* --- Neue Gebiete: Nebelmoor (Südwesten) und Frostgipfel (Südosten) --- */
+const RG=(x,y)=>y>=62?(x<55?'m':'w'):null;
+R(2,62,MW-4,2,'T');R(2,64,MW-4,30,'.');R(54,64,2,30,'T');
+R(4,66,9,5,'~');R(14,70,6,3,'~');R(33,76,8,4,'~');R(46,77,6,5,'~');
+R(18,65,9,5,';');R(4,72,9,4,';');R(31,64,9,6,';');R(22,74,6,8,';');R(36,81,14,4,';');R(42,88,10,4,';');R(26,88,10,4,';');
+R(88,78,12,6,'~');R(60,66,10,5,'~');
+R(72,66,10,7,';');R(88,86,14,6,';');R(58,72,8,5,';');R(100,76,8,8,';');R(74,75,7,4,';');R(88,64,8,6,';');
+R(29,52,1,12,',');R(29,64,1,23,',');R(6,86,50,1,',');R(4,84,20,2,',');R(30,72,16,1,',');R(45,71,1,1,',');
+R(56,86,30,1,',');R(58,84,24,2,',');R(85,72,1,15,',');R(85,72,17,1,',');R(101,71,1,1,',');
+for(let y=64;y<94;y++)for(let x=2;x<110;x++){if(map[y][x]!=='.')continue;const h=hash(x,y)%100,near=[-1,0,1].some(a=>[-1,0,1].some(b=>at(x+a,y+b)===','));if(near)continue;const town=(x<26||x>55&&x<84)&&y>=78;
+  if(h<(town?3:x<55?12:14))map[y][x]='T';else if(h>(x<55?97:94))map[y][x]='r'}
+R(84,64,1,14,'T');R(84,77,26,1,'T');map[77][85]=',';map[78][86]='.';map[85][55]='.';map[61][28]='.';
+for(const[x,y]of[[62,75],[66,74],[90,70],[104,73],[96,85],[106,88],[70,90],[78,90],[92,90],[108,66]])map[y][x]='r';
+R(5,88,4,3,'f');R(14,89,3,2,'f');R(62,88,3,2,'f');R(74,88,3,2,'f');
 
 const BLD=[{id:'home',x:5,y:19,w:5,h:4,roof:'#c0533a',door:7},{id:'heal',x:26,y:19,w:6,h:4,roof:'#3a8fa8',door:28},{id:'shop',x:12,y:19,w:5,h:4,roof:'#d99a2b',door:14},{id:'heal2',x:84,y:18,w:5,h:4,roof:'#3a8fa8',door:86},{id:'arena',x:92,y:15,w:7,h:5,roof:'#6f7a8c',door:95},{id:'shop2',x:100,y:16,w:5,h:4,roof:'#d99a2b',door:102},
   {id:'heal3',x:6,y:48,w:5,h:4,roof:'#3a8fa8',door:8},{id:'shop3',x:12,y:48,w:5,h:4,roof:'#d99a2b',door:14},{id:'arena2',x:20,y:47,w:7,h:5,roof:'#4f8a4a',door:23,gym:'flor'},
   {id:'heal4',x:58,y:48,w:5,h:4,roof:'#3a8fa8',door:60},{id:'shop4',x:64,y:48,w:5,h:4,roof:'#d99a2b',door:66},{id:'arena3',x:70,y:47,w:7,h:5,roof:'#a8452e',door:73,gym:'glut'},
-  {id:'heal5',x:84,y:48,w:5,h:4,roof:'#3a8fa8',door:86},{id:'shop5',x:89,y:48,w:5,h:4,roof:'#d99a2b',door:91},{id:'arena4',x:97,y:47,w:7,h:5,roof:'#2f6fa8',door:100,gym:'flut'}];
+  {id:'heal5',x:84,y:48,w:5,h:4,roof:'#3a8fa8',door:86},{id:'shop5',x:89,y:48,w:5,h:4,roof:'#d99a2b',door:91},{id:'arena4',x:97,y:47,w:7,h:5,roof:'#2f6fa8',door:100,gym:'flut'},
+  {id:'heal6',x:4,y:80,w:5,h:4,roof:'#3a8fa8',door:6},{id:'shop6',x:10,y:80,w:5,h:4,roof:'#d99a2b',door:12},{id:'arena5',x:16,y:79,w:7,h:5,roof:'#c9a312',door:19,gym:'funk'},{id:'arena6',x:42,y:66,w:7,h:5,roof:'#5a5a8a',door:45,gym:'nebel'},
+  {id:'heal7',x:60,y:80,w:5,h:4,roof:'#3a8fa8',door:62},{id:'shop7',x:66,y:80,w:5,h:4,roof:'#d99a2b',door:68},{id:'arena7',x:72,y:79,w:7,h:5,roof:'#6fa3c8',door:75,gym:'frost'},{id:'arena8',x:98,y:66,w:7,h:5,roof:'#4a4a5a',door:101,gym:'gipfel'}];
 BLD[4].gym='fels';
 for(const b of BLD){R(b.x,b.y,b.w,b.h,'H');map[b.y+b.h-1][b.door]='D'}
 const SIGNS={'21,29':'Nach Süden: Flüsterwald und Blütenau. Nur mit Felsorden!','21,32':'Flüsterwald. Hier flüstern die Bäume, sagt man. Nachts fliegt Schuhu.','27,54':'Blütenau, das Blumendorf. Arenaleiterin Linde kämpft mit Flor-Glimmlingen.','36,54':'Nach Osten: Glutsteppe. Nur mit Blütenorden!','55,51':'Glutheim am Rand der Steppe. Arenaleiter Brann liebt das Feuer.','42,51':'Glutsteppe. Vorsicht vor den Lavatümpeln!','80,51':'Wellenstrand. Am Meer beißen ganz andere Glimmlinge an.','94,51':'Perlhafen. Arenaleiterin Maren erwartet dich in der blauen Arena.','94,25':'Nach Süden: Wellenstrand und Perlhafen. Nur mit Glutorden!','10,27':'Dein Feld. Stell dich davor und drücke A, um zu säen oder zu ernten.','21,18':'Nach Norden: Glimmpfad. Im hohen Gras leben wilde Glimmlinge!','17,22':'Moosbach – ein ruhiges Dorf am Rande des Glimmwalds. Laden: gelbes Dach. Heilstation: blaues Dach.','55,22':'Steinpfad. Hinter der Brücke beginnt wildes Land mit Glimmlingen, die es in Moosbach nicht gibt.','67,22':'Nach Norden: Felshang. Dort sollen seltene Kristall-Glimmlinge leben.','91,22':'Felsbruck – Stadt der Steinmetze. In der großen Arena wartet Arenaleiterin Brakka.','76,22':'Nach Osten: Felsbruck. Die Glimmlinge dort sind schon recht stark (Level 11 bis 15).','23,8':'Glimmsee. Mit einer Angel kannst du hier Wasser-Glimmlinge fangen. Angler Jost hilft gern.'};
 map[18][21]='s';map[22][55]='s';map[22][67]='s';map[22][17]='s';map[8][23]='s';map[22][91]='s';map[22][76]='s';for(const k of['21,29','21,32','27,54','36,54','55,51','42,51','80,51','94,51','94,25','10,27']){const[x,y]=k.split(',').map(Number);map[y][x]='s'}
+Object.assign(SIGNS,{'30,60':'Nach Süden: Nebelmoor. Nur mit allen vier Orden!','28,66':'Nebelmoor. Im Nebel verliert man leicht die Orientierung.','24,85':'Moorwacht. Arenaleiter Volt kämpft mit Funk-Glimmlingen.','44,73':'Nebel-Arena. Arenaleiterin Nyra kämpft im dichten Nebel.','57,85':'Frosthain, das Dorf im Schnee. Arenaleiterin Frida kämpft im Hagel.','84,87':'Nach Norden: Gipfelpfad und Gipfel-Arena. Nur mit Frostorden!','53,87':'Nach Osten: Frostgipfel. Nur mit Nebelorden!'});
+for(const k of['30,60','28,66','24,85','44,73','57,85','84,87','53,87']){const[x,y]=k.split(',').map(Number);map[y][x]='s'}
 const NPCS=[
   {x:46,y:21,dir:'d',shirt:'#3a6fc0',hair:'#2b1d14',cap:'#2f9e6a',tr:{id:'kai',name:'Wanderer Kai',team:[['moosel',6],['quabbel',7]],money:120,intro:'He, du! Zeig mal, wie stark dein Team ist!',lose:'Wow, du bist richtig gut!'},lines:['Hinter dem Fluss leben ganz neue Glimmlinge. Viel Spaß beim Fangen!']},
   {x:60,y:22,dir:'d',shirt:'#c2417a',hair:'#f0c15a',tr:{id:'ida',name:'Forscherin Ida',team:[['tropfi',8],['zappix',8],['sprossi',9]],money:180,intro:'Ich erforsche Glimmlinge. Ein Kampf ist die beste Forschung!',lose:'Spannend! Deine Glimmlinge sind gut trainiert.'},lines:['Tropfi und Sprossi gibt es nur hier am Steinpfad.']},
@@ -494,20 +617,53 @@ const NPCS=[
   {x:98,y:55,dir:'u',shirt:'#1f3d6e',hair:'#2b1d14',cap:'#f2f2f2',tr:{id:'hein',name:'Matrose Hein',team:[['moewix',24],['wogrin',25]],money:600,intro:'Ahoi! Bevor du an Bord darfst, wird gekämpft!',lose:'Donnerwetter! Du bist seefest.'},lines:['Vom Steg aus kannst du im Meer angeln. Da beißen ganz andere Glimmlinge an.']},
   {x:93,y:40,dir:'r',shirt:'#f2b234',hair:'#c76a2b',cap:'#2f9e6a',tr:{id:'timo',name:'Surfer Timo',team:[['moewix',25],['flossi',24],['krabbel',25]],money:620,intro:'Welle verpasst? Egal, dann kämpfen wir halt!',lose:'Krass. Du reitest echt jede Welle.'},lines:['Das Meer ist voller Glimmlinge. Am Steg in Perlhafen kann man angeln.']},
   {x:89,y:55,dir:'l',shirt:'#5a8aa8',hair:'#e8e2d0',bun:1,lines:['Fischerin Wilma: Im Meer beißen Quallo und Krabbel an. Ganz selten sogar ein Tiefleucht!','Und manchmal hängt einfach ein Fisch am Haken. Den kannst du kochen.']},
-  {x:80,y:49,dir:'r',shirt:'#3a4a6a',hair:'#d6b07a',cap:'#1f3d6e',lines:['Kapitän Oskar: Arenaleiterin Maren kämpft mit Flut-Glimmlingen.','Funk und Flor treffen Flut sehr hart. Glut hat da nichts zu melden.']}];
+  {x:80,y:49,dir:'r',shirt:'#3a4a6a',hair:'#d6b07a',cap:'#1f3d6e',lines:['Kapitän Oskar: Arenaleiterin Maren kämpft mit Flut-Glimmlingen.','Funk und Flor treffen Flut sehr hart. Glut hat da nichts zu melden.']},
+  {x:29,y:62,dir:'u',shirt:'#4a5a3a',hair:'#2b1d14',cap:'#3a4a2a',gate:{badge:'flut',ax:28,ay:61},lines:['Moorwächter Gero: Dahinter liegt das Nebelmoor (Level 30 bis 35). Erst mit allen vier Orden lasse ich dich durch!'],open:['Moorwächter Gero: Pass gut auf im Nebel! In Moorwacht gibt es eine Heilstation und die Funk-Arena.']},
+  {x:55,y:86,dir:'l',shirt:'#5a7a9a',hair:'#e8e2d0',bun:1,cap:'#2f7fd6',gate:{badge:'nebel',ax:55,ay:85},lines:['Bergführerin Ylvi: Am Frostgipfel ist es eisig (Level 36 bis 41). Erst mit dem Nebelorden aus der Nebel-Arena!'],open:['Bergführerin Ylvi: Zieh dich warm an! Frosthain liegt gleich hier im Osten.']},
+  {x:85,y:77,dir:'d',shirt:'#3a3a4a',hair:'#8a5a2b',cap:'#e8e2d0',gate:{badge:'frost',ax:86,ay:78},lines:['Gipfelwächter Olaf: Oben am Gipfel leben die stärksten Glimmlinge (Level 42 bis 46). Nur mit dem Frostorden aus Frosthain!'],open:['Gipfelwächter Olaf: Ganz oben wartet die Gipfel-Arena. Viel Glück!']},
+  {x:30,y:75,dir:'l',shirt:'#5a6a3a',hair:'#8a5a2b',cap:'#3a4a2a',tr:{id:'moor1',name:'Moorforscher Udo',team:[['quaksel',31],['moderhut',32]],money:700,intro:'Psst! Hier im Nebel lauern Glimmlinge. Und ich!',lose:'Verflixt, der Nebel hat mich verwirrt.'},lines:['Nachts soll hier ein Moorgeist umherschweben.']},
+  {x:38,y:87,dir:'u',shirt:'#7b4fb0',hair:'#f0c15a',bun:1,tr:{id:'moor2',name:'Laternenträgerin Iris',team:[['irrlicht',32],['nebelfalter',33],['quallo',33]],money:740,intro:'Meine Laterne zeigt mir den Weg. Und dir zeige ich mein Team!',lose:'Meine Laterne flackert … du bist stark.'},lines:['Irrlichter lieben Laternen. Folg ihnen aber nie ins Moor!']},
+  {x:24,y:68,dir:'r',shirt:'#3e6a5a',hair:'#2b1d14',tr:{id:'moor3',name:'Sumpfangler Karl',team:[['quaksel',33],['funkaal',33],['moderhut',34]],money:780,intro:'Hier beißt nichts an. Dann kämpfen wir eben!',lose:'Na toll. Jetzt beißt du auch noch besser.'},lines:['Im Moorwasser beißen Quaksel und manchmal ein Funkaal.']},
+  {x:47,y:71,dir:'l',shirt:'#e8e2d0',hair:'#5a3a22',bun:1,heal:1,lines:['Nebelpflegerin Hella: Vor der Nebel-Arena kümmere ich mich um dein Team.']},
+  {x:12,y:87,dir:'u',shirt:'#6a7a4a',hair:'#e8e2d0',lines:['Willkommen in Moorwacht! Im Nebel treffen Attacken schlechter. Härten und Fokus helfen trotzdem immer.']},
+  {x:21,y:88,dir:'l',shirt:'#c9a312',hair:'#2b1d14',cap:'#2b2b33',lines:['Arenaleiter Volt kämpft mit Funk-Glimmlingen. Fels hält Funk gut aus!','Paralysierte Glimmlinge sind langsam und können manchmal nicht angreifen.']},
+  {x:57,y:87,dir:'u',shirt:'#d0453a',hair:'#f0c15a',cap:'#e8e2d0',tr:{id:'frost1',name:'Skifahrer Lars',team:[['frostling',37],['floeckchen',37],['moewix',38]],money:820,intro:'Frisch gewachst und bereit! Kämpfen wir!',lose:'Ich bin wohl zu schnell den Hang runter.'},lines:['Frostling wird ab Level 40 zum Eiswolf.']},
+  {x:86,y:82,dir:'l',shirt:'#8a6a43',hair:'#5a3a22',cap:'#c0533a',tr:{id:'frost2',name:'Bergsteiger Harald',team:[['frostbrocken',38],['felsgrom',39],['kristallo',39]],money:860,intro:'Der Gipfel ruft! Aber erst ruft der Kampf.',lose:'Abgestürzt … zum Glück nur im Kampf.'},lines:['Mit der Spitzhacke findest du hier oben viele Glimmkristalle.']},
+  {x:86,y:75,dir:'l',shirt:'#2f6fa8',hair:'#e8e2d0',bun:1,tr:{id:'frost3',name:'Eiskletterin Sanna',team:[['eiswolf',43],['gipfeladler',43],['frostbrocken',44]],money:1000,intro:'Hier oben hält nur durch, wer richtig stark ist.',lose:'Respekt. Du bist bereit für Boreas.'},lines:['Nachts soll ganz oben ein Hirsch aus Kristall stehen.']},
+  {x:66,y:88,dir:'u',shirt:'#e8e2d0',hair:'#c76a2b',bun:1,cap:'#d0453a',lines:['Willkommen in Frosthain! In Fridas Arena hagelt es immer. Nur Flut- und Fels-Glimmlinge halten das ohne Schaden aus.']},
+  {x:79,y:88,dir:'l',shirt:'#3a5a7a',hair:'#2a221e',lines:['Am Eissee kann man angeln. Flöckchen und Wogenhai beißen dort an.']}];
 for(const n of NPCS)if(!'.;,ang'.includes(map[n.y][n.x]))map[n.y][n.x]='.';
 
 const AREAS=[{n:'Moosbach',x:2,y:17,w:36,h:13,town:'moosbach'},{n:'Glimmsee',x:21,y:2,w:17,h:8,enc:'B'},{n:'Glimmpfad',x:2,y:2,w:16,h:15,enc:'A'},{n:'Glimmpfad',x:18,y:2,w:20,h:15,enc:'B'},
   {n:'Felshang',x:40,y:2,w:38,h:13,enc:'D'},{n:'Steinpfad',x:40,y:15,w:38,h:15,enc:'C'},{n:'Felsbruck',x:80,y:2,w:30,h:28,enc:'E',town:'felsbruck'},
   {n:'Flüsterwald',x:2,y:32,w:36,h:15,enc:'G'},{n:'Blütenau',x:2,y:47,w:36,h:15,enc:'G',town:'bluetenau'},
   {n:'Glutheim',x:56,y:44,w:22,h:15,enc:'H',town:'glutheim'},{n:'Glutsteppe',x:40,y:32,w:38,h:30,enc:'H',lx:52,ly:38},
-  {n:'Perlhafen',x:82,y:44,w:22,h:13,enc:'I',fish:'S',town:'perlhafen'},{n:'Wellenstrand',x:80,y:32,w:30,h:30,enc:'I',fish:'S',lx:95,ly:37}];
+  {n:'Perlhafen',x:82,y:44,w:22,h:13,enc:'I',fish:'S',town:'perlhafen'},{n:'Wellenstrand',x:80,y:32,w:30,h:30,enc:'I',fish:'S',lx:95,ly:37},
+  {n:'Moorwacht',x:2,y:78,w:24,h:16,enc:'N',fish:'M',town:'moorwacht'},{n:'Nebelmoor',x:2,y:62,w:52,h:32,enc:'N',fish:'M',lx:30,ly:76},{n:'Frosthain',x:56,y:78,w:28,h:16,enc:'O',fish:'Q',town:'frosthain'},{n:'Gipfelpfad',x:85,y:64,w:25,h:13,enc:'P',fish:'Q'},{n:'Frostgipfel',x:56,y:62,w:54,h:32,enc:'O',fish:'Q',lx:70,ly:68}];
 const areaAt=(x,y)=>AREAS.find(a=>x>=a.x&&x<a.x+a.w&&y>=a.y&&y<a.y+a.h);
-const TOWNS={moosbach:{n:'Moosbach',heal:[28,23]},felsbruck:{n:'Felsbruck',heal:[86,22]},bluetenau:{n:'Blütenau',heal:[8,52]},glutheim:{n:'Glutheim',heal:[60,52]},perlhafen:{n:'Perlhafen',heal:[86,52]}};
-const HEALN={heal:['moosbach','Schwester Mira'],heal2:['felsbruck','Schwester Nele'],heal3:['bluetenau','Schwester Flora'],heal4:['glutheim','Schwester Glenda'],heal5:['perlhafen','Schwester Wanda']};
-const SHOPN={shop:'Händlerin Pia',shop2:'Händler Edo',shop3:'Händlerin Rosi',shop4:'Händler Kalle',shop5:'Händlerin Merle'};
-const STOCK=k=>['kugel','superkugel','hyperkugel','trank','supertrank','s_beere','s_kraut',...(k==='shop4'||k==='shop5'||k==='shop3'?['s_glut']:[]),'epteiler','velo'];
-function applyGates(){for(const n of NPCS)if(n.gate){const g=n.gate;if(g.x0==null){g.x0=n.x;g.y0=n.y;g.d0=n.dir}const ok=G&&G.badges&&G.badges.includes(g.badge);n.x=ok?g.ax:g.x0;n.y=ok?g.ay:g.y0;n.dir=ok?'d':g.d0}}
+const TOWNS={moosbach:{n:'Moosbach',heal:[28,23]},felsbruck:{n:'Felsbruck',heal:[86,22]},bluetenau:{n:'Blütenau',heal:[8,52]},glutheim:{n:'Glutheim',heal:[60,52]},perlhafen:{n:'Perlhafen',heal:[86,52]},moorwacht:{n:'Moorwacht',heal:[6,84]},frosthain:{n:'Frosthain',heal:[62,84]}};
+const HEALN={heal:['moosbach','Schwester Mira'],heal2:['felsbruck','Schwester Nele'],heal3:['bluetenau','Schwester Flora'],heal4:['glutheim','Schwester Glenda'],heal5:['perlhafen','Schwester Wanda'],heal6:['moorwacht','Schwester Mara'],heal7:['frosthain','Schwester Ylva']};
+const SHOPN={shop:'Händlerin Pia',shop2:'Händler Edo',shop3:'Händlerin Rosi',shop4:'Händler Kalle',shop5:'Händlerin Merle',shop6:'Händler Ruben',shop7:'Händlerin Sigrid'};
+const STOCK=k=>['kugel','superkugel','hyperkugel','trank','supertrank','s_beere','s_kraut',...(['shop3','shop4','shop5','shop6','shop7'].includes(k)?['s_glut']:[]),'epteiler','velo'];
+function applyGates(){for(const n of NPCS)if(n.gate){const g=n.gate;if(g.x0==null){g.x0=n.x;g.y0=n.y;g.d0=n.dir}const ok=G&&G.badges&&G.badges.includes(g.badge);n.x=ok?g.ax:g.x0;n.y=ok?g.ay:g.y0;n.dir=ok?'d':g.d0}applyRival()}
+const RIV={spots:[[21,16,'l',0],[70,22,'d',0],[21,34,'l',1],[48,51,'d',2],[97,38,'l',3],[30,68,'l',4],[60,87,'u',6],[92,73,'u',7]],lv:[5,13,19,25,31,37,43,49]};
+const RIVT=[['Hey! Ich bin Jaro. Ich habe mir den Glimmling geschnappt, der gegen deinen gewinnt. Lass uns gleich testen, wer besser ist!','Was?! Na gut, Anfängerglück. Wir sehen uns!'],
+  ['Da bist du ja! Ich war schon in Felsbruck und habe mir die Arena angeschaut. Zeit für Runde zwei!','Schon wieder verloren … Ich trainiere härter!'],
+  ['Du hast den Felsorden? Ich auch! Mal sehen, wer ihn mehr verdient hat.','Hmpf. Du wirst wirklich stärker.'],
+  ['Die Steppe ist heiß, aber mein Team ist heißer! Los geht es!','Okay, okay. Du bist echt gut. Aber ich hole auf!'],
+  ['Am Meer ist es schön, oder? Noch schöner wäre ein Sieg gegen dich!','Wie machst du das bloß? Ich gebe nicht auf!'],
+  ['Vier Orden, genau wie ich. Im Nebelmoor zeigt sich, wer wirklich stark ist!','Selbst im Nebel siehst du alles. Respekt.'],
+  ['Kalt hier, was? Mein Team ist bereit für den Gipfel. Und für dich!','Brrr … das war eiskalt. Du bist wirklich stark.'],
+  ['Das ist unser letzter Kampf vor dem Gipfel. Ich gebe alles. Du auch?','Du bist einfach unschlagbar! Danke für all die Kämpfe. Wir bleiben Rivalen, ja?']];
+const RIVN={x:-9,y:-9,dir:'d',rival:1,shirt:'#2b2b33',hair:'#c76a2b',cap:'#d0453a',pants:'#3d4a78',lines:['Jaro: Wir sehen uns!']};NPCS.push(RIVN);
+for(const[x,y]of RIV.spots)if(!'.;,'.includes(map[y][x]))map[y][x]='.';
+function rivalStarter(){const s=G.starter||['zundel','plaetscha','knospel'].find(k=>G.caught.includes(k))||'zundel';return{zundel:'plaetscha',plaetscha:'knospel',knospel:'zundel'}[s]||'plaetscha'}
+function rivalTeam(i){const b=rivalStarter(),e=SP[b].evo[1],L=RIV.lv[i];
+  return[[[b,4]],[['zappix',L-2],[e,L]],[['zappix',L-3],['kieselkopf',L-3],[e,L]],[['funzel',L-3],['felsgrom',L-3],['pilzel',L-2],[e,L]],[['funkenfuchs',L-3],['felsgrom',L-3],['pilzel',L-3],['moewix',L-2],[e,L]],
+    [['funkenfuchs',L-3],['felsgrom',L-3],['pilzbaron',L-3],['wogenhai',L-2],['quaksel',L-2],[e,L]],[['funkenfuchs',L-3],['felsgrom',L-3],['pilzbaron',L-3],['wogenhai',L-2],['frostling',L-2],[e,L]],[['funkenfuchs',L-3],['felsgrom',L-2],['pilzbaron',L-2],['moorquak',L-2],['eiswolf',L-1],[e,L]]][i]}
+function applyRival(){const i=G&&G.rival!=null?G.rival:99,s=RIV.spots[i];
+  if(!s||!G.team.length||G.badges.length<s[3]||G.beaten.includes('rival'+i)){RIVN.x=RIVN.y=-9;RIVN.tr=null;return}
+  RIVN.x=s[0];RIVN.y=s[1];RIVN.dir=s[2];RIVN.tr={id:'rival'+i,rival:1,name:'Rivale Jaro',team:rivalTeam(i),money:300+i*350,intro:RIVT[i][0],lose:RIVT[i][1]}}
 const npcAt=(x,y)=>NPCS.find(n=>n.x===x&&n.y===y);
 const walk=(x,y)=>'.;,fD=nag'.includes(at(x,y))&&!npcAt(x,y);
 const isGrass=ch=>ch===';'||ch==='g';
@@ -523,12 +679,12 @@ function wind(gx,gy,t){return Math.sin(t/800-gx*.5-gy*.22)*2.4+Math.sin(t/240+gx
 function rus(gx,gy,t){let a=0;const r=rustle.get(gx+','+gy);if(r!=null){const d=t-r;if(d<800)a+=Math.sin(d/42)*6*(1-d/800);else rustle.delete(gx+','+gy)}
   if(spot&&spot.x===gx&&spot.y===gy)a+=Math.sin(t/50)*3.5*(.6+.4*Math.sin(t/300));return a}
 function shake(gx,gy,t,n){rustle.set(gx+','+gy,t);for(let i=0;i<n;i++)leaves.push({x:gx*TS+8+Math.random()*16,y:gy*TS+14,vx:(Math.random()-.5)*.05,vy:-.06-Math.random()*.05,t0:t,r:Math.random()*6})}
-function tallRows(c,gx,gy,x,y,t,from,to){const dry=at(gx,gy)==='g';
+function tallRows(c,gx,gy,x,y,t,from,to){const dry=at(gx,gy)==='g',rg=RG(gx,gy),PC=rg==='w'?['#7fa3a8','#a9c9cc','#ffffff']:rg==='m'?['#4a5a2a','#71813c','#c2b874']:dry?['#9a6a2a','#c9923a','#f0d07a']:['#327f2d','#4aa23c','#a5e47e'];
   const hs=hash(gx,gy),sw=wind(gx,gy,t)+rus(gx,gy,t),P1=new Path2D(),P2=new Path2D(),P3=new Path2D();
   for(let r=from;r<to;r++){const by=y+11+r*10;for(let k=0;k<4;k++){const bx=x+3+k*8.6+((hs>>(r*4+k))&3)-(r%2)*3.5;
     for(let i=-1;i<=1;i++){const h=(i?9:12.5)+((hs>>(k+r+i+2))&3),l=i*3+sw*h/12,p=i?P1:P2;p.moveTo(bx+i*2,by);p.quadraticCurveTo(bx+i*2+l*.2,by-h*.6,bx+i*2+l,by-h);
       if(!i){P3.moveTo(bx+l*.55,by-h*.62);P3.quadraticCurveTo(bx+l*.8,by-h*.85,bx+l,by-h)}}}}
-  c.lineCap='round';c.lineWidth=2.6;c.strokeStyle=dry?'#9a6a2a':'#327f2d';c.stroke(P1);c.lineWidth=2.8;c.strokeStyle=dry?'#c9923a':'#4aa23c';c.stroke(P2);c.lineWidth=1.8;c.strokeStyle=dry?'#f0d07a':'#a5e47e';c.stroke(P3);
+  c.lineCap='round';c.lineWidth=2.6;c.strokeStyle=PC[0];c.stroke(P1);c.lineWidth=2.8;c.strokeStyle=PC[1];c.stroke(P2);c.lineWidth=1.8;c.strokeStyle=PC[2];c.stroke(P3);
 }
 function drawLeaves(c,cx,cy,t){for(let i=leaves.length-1;i>=0;i--){const L=leaves[i],d=t-L.t0;if(d>900){leaves.splice(i,1);continue}
   const lx=L.x+L.vx*d-cx+Math.sin(d/120+L.r)*3,ly=L.y+L.vy*d+d*d*.00012-cy;c.globalAlpha=1-d/900;c.fillStyle=L.col||(i%2?'#8bd86a':'#4fa83f');c.save();c.translate(lx,ly);c.rotate(d/150+L.r);ell(c,0,0,2.6,1.3);c.fill();c.restore()}c.globalAlpha=1}
@@ -551,10 +707,10 @@ function shore(c,x,y,gx,gy,wt,gb,t){
   let near=false;for(let j=-1;j<=1&&!near;j++)for(let i=-1;i<=1;i++)if(!wt(gx+i,gy+j)){near=true;break}if(!near)return;
   const key=gx+','+gy;let cv=SHC.get(key);
   if(!cv){const S=2,M=2,N=(32+2*M)*S;cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d');
-    const sand=gb==='n'||(gx>=79&&gy>=44);
-    if(sand){g.fillStyle='#f1dfae';g.fillRect(0,0,N,N)}else{grassPat();const p=g.createPattern(GPC,'repeat');g.setTransform(S,0,0,S,(M-gx*32)*S,(M-gy*32)*S);g.fillStyle=p;g.fillRect(gx*32-M,gy*32-M,36,36);g.setTransform(1,0,0,1,0,0)}
+    const rg=RG(gx,gy),sand=!rg&&(gb==='n'||(gx>=79&&gy>=44));
+    if(sand||rg){g.fillStyle=rg==='w'?'#eef4f8':rg==='m'?'#7a8a5a':'#f1dfae';g.fillRect(0,0,N,N)}else{grassPat();const p=g.createPattern(GPC,'repeat');g.setTransform(S,0,0,S,(M-gx*32)*S,(M-gy*32)*S);g.fillStyle=p;g.fillRect(gx*32-M,gy*32-M,36,36);g.setTransform(1,0,0,1,0,0)}
     const im=g.getImageData(0,0,N,N),d=im.data,L=[];for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++)L.push([i,j,wt(gx+i,gy+j)?0:1]);
-    const E1=sand?[201,172,112]:[115,87,58],E2=sand?[217,191,134]:[141,108,69];
+    const E1=rg==='w'?[170,198,216]:rg==='m'?[84,74,48]:sand?[201,172,112]:[115,87,58],E2=rg==='w'?[205,224,236]:rg==='m'?[104,92,60]:sand?[217,191,134]:[141,108,69];
     for(let py=0;py<N;py++)for(let px=0;px<N;px++){const wx=gx*32-M+(px+.5)/S,wy=gy*32-M+(py+.5)/S;let sw=0,sl=0;
       for(const[i,j,l]of L){const dx=(wx-(gx+i)*32-16)/32,dy=(wy-(gy+j)*32-16)/32,w=Math.exp(-(dx*dx+dy*dy)/.32);sw+=w;sl+=w*l}
       const cc=sl/sw,thr=.34+Math.sin(wx/9.5+wy/13)*.035+Math.sin(wx/3.3-wy/4.1)*.015,o=(py*N+px)*4;
@@ -567,18 +723,20 @@ function shore(c,x,y,gx,gy,wt,gb,t){
   c.drawImage(cv,x-2,y-2,36,36)}
 function tile(ch,gx,gy,x,y,t){
   const c=ctx,hs=hash(gx,gy);
-  const gb=(gx>=40&&gx<78&&gy>31&&gy<62)?'a':(gx>=80&&gx<110&&gy>=45&&gy<57)?'n':null;
+  const gb=RG(gx,gy)||((gx>=40&&gx<78&&gy>31&&gy<62)?'a':(gx>=80&&gx<110&&gy>=45&&gy<57)?'n':null);
   if(ch==='='){c.fillStyle='#4a9fe0';c.fillRect(x-.5,y-.5,33,33);c.fillStyle='rgba(0,30,60,.25)';c.fillRect(x,y+4,32,28);
     for(let i=0;i<4;i++){c.fillStyle=(i+gy)%2?'#b88a5c':'#a97b4f';rr(c,x+i*8+.3,y,7.4,32,1.5);c.fill();c.fillStyle='rgba(0,0,0,.18)';c.fillRect(x+i*8+5,y+4,1,24)}
     c.fillStyle='#7a5232';if(at(gx,gy-1)!=='='){rr(c,x-1,y-2,34,5,2);c.fill()}if(at(gx,gy+1)!=='='){rr(c,x-1,y+28,34,5,2);c.fill()}return}
   if(ch==='~'){
     const wt=(a,b)=>'~='.includes(at(a,b)),x0=wt(gx-1,gy)?x-.5:x,y0=wt(gx,gy-1)?y-.5:y,x1=wt(gx+1,gy)?x+32.5:x+32,y1=wt(gx,gy+1)?y+32.5:y+32;
-    c.fillStyle='#4596dc';c.fillRect(x0,y0,x1-x0,y1-y0);c.fillStyle=waterPat(t);c.fillRect(x0,y0,x1-x0,y1-y0);
+    c.fillStyle=gb==='m'?'#3f6f62':gb==='w'?'#6fb0dc':'#4596dc';c.fillRect(x0,y0,x1-x0,y1-y0);c.fillStyle=waterPat(t);c.fillRect(x0,y0,x1-x0,y1-y0);if(gb==='w'){c.fillStyle='rgba(235,248,255,.38)';c.fillRect(x0,y0,x1-x0,y1-y0);c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=1;c.beginPath();c.moveTo(x+4+hs%10,y+8+(hs>>5)%14);c.lineTo(x+14+hs%10,y+4+(hs>>5)%14);c.stroke()}
    shore(c,x,y,gx,gy,wt,gb,t);
-    if(hs%13===0&&gb!=='n'){const lx=x+8+(hs>>>4)%14,ly=y+10+(hs>>>7)%12;c.fillStyle='rgba(0,40,80,.18)';ell(c,lx+1,ly+1.5,6,3.5);c.fill();c.fillStyle='#4f9e4a';c.beginPath();c.arc(lx,ly,5.5,.35,Math.PI*2-.1);c.lineTo(lx,ly);c.fill();if(hs%3===0){c.fillStyle='#ffb3cf';ell(c,lx+1,ly-1,2.2,2.2);c.fill()}}
+    if(hs%13===0&&gb!=='n'&&gb!=='w'){const lx=x+8+(hs>>>4)%14,ly=y+10+(hs>>>7)%12;c.fillStyle='rgba(0,40,80,.18)';ell(c,lx+1,ly+1.5,6,3.5);c.fill();c.fillStyle='#4f9e4a';c.beginPath();c.arc(lx,ly,5.5,.35,Math.PI*2-.1);c.lineTo(lx,ly);c.fill();if(hs%3===0){c.fillStyle='#ffb3cf';ell(c,lx+1,ly-1,2.2,2.2);c.fill()}}
     {const sp=Math.sin(t/300+hs%97);if(sp>.93){c.fillStyle=`rgba(255,255,255,${(sp-.93)*12})`;const sx=x+(hs>>>2)%28+2,sy=y+(hs>>>9)%26+3;c.fillRect(sx-3,sy-.6,6,1.2);c.fillRect(sx-.6,sy-3,1.2,6)}}
     return}
 
+  if(gb==='w'){c.fillStyle='#eef4f8';c.fillRect(x-.5,y-.5,33,33);c.fillStyle='rgba(150,185,215,.22)';for(let i=0;i<3;i++){ell(c,x+3+(hs>>(i*5))%26,y+3+(hs>>(i*5+3))%26,4+(i%2)*2,1.6);c.fill()}c.fillStyle='rgba(255,255,255,.9)';if(hs%4===0){ell(c,x+6+hs%18,y+6+(hs>>4)%18,1.3,1.3);c.fill()}}
+  if(gb==='m'){c.fillStyle='#7a8a5a';c.fillRect(x-.5,y-.5,33,33);c.fillStyle='rgba(50,60,30,.18)';for(let i=0;i<3;i++){ell(c,x+3+(hs>>(i*5))%26,y+3+(hs>>(i*5+3))%26,5+(i%2)*2,2.4);c.fill()}if(hs%6===0&&ch==='.'){c.strokeStyle='#5d6e3a';c.lineWidth=1.6;c.lineCap='round';blade(c,x+8+hs%14,y+24,8,-2);blade(c,x+11+hs%14,y+24,10,1);blade(c,x+14+hs%14,y+24,7,3)}if(hs%11===1&&ch==='.'){c.fillStyle='rgba(60,90,80,.55)';ell(c,x+16,y+18,9,4);c.fill()}}
   if(gb==='a'){c.fillStyle='#d9b27c';c.fillRect(x-.5,y-.5,33,33);c.fillStyle='rgba(120,70,30,.16)';for(let i=0;i<3;i++){ell(c,x+3+(hs>>(i*5))%26,y+3+(hs>>(i*5+3))%26,2+(i%2),1.4);c.fill()}
     if(hs%9===0&&ch==='a'){c.fillStyle='#b5874f';ell(c,x+8+hs%14,y+20,3,2);c.fill()}}
   if(gb==='n'){c.fillStyle='#f1dfae';c.fillRect(x-.5,y-.5,33,33);c.fillStyle='rgba(170,130,70,.18)';for(let i=0;i<4;i++){ell(c,x+3+(hs>>(i*5))%26,y+3+(hs>>(i*5+3))%26,1.3,1);c.fill()}
@@ -596,20 +754,23 @@ function tile(ch,gx,gy,x,y,t){
   if(ch==='.'&&!gb&&hs%7===1){c.fillStyle='rgba(40,90,30,.08)';ell(c,x+10+(hs>>3)%12,y+12+(hs>>6)%10,9,5);c.fill()}
   if(hs%3===0&&ch==='.'&&!gb){c.strokeStyle='#63ae4b';c.lineWidth=1.6;c.lineCap='round';const bx=x+6+hs%18,by=y+12+(hs>>5)%16,w=wind(gx,gy,t)*.5;blade(c,bx,by,6,-2+w);blade(c,bx+3,by,7,1.5+w);blade(c,bx+6,by,5,3+w)}
   if(ch===','||ch==='D'){
-    c.fillStyle='#e6cf9b';c.fillRect(x-.5,y-.5,33,33);
-    c.fillStyle='#d3b77f';for(let i=0;i<3;i++){ell(c,x+3+(hs>>(i*5))%26,y+3+(hs>>(i*5+3))%26,1.6+(i%2),1.2);c.fill()}
+    const PW=gb==='w'?['#d5dde3','#c2ccd4','#b0bcc6']:gb==='m'?['#b39c74','#9d8660','#8a744f']:['#e6cf9b','#d3b77f','#c9a96d'];c.fillStyle=PW[0];c.fillRect(x-.5,y-.5,33,33);
+    c.fillStyle=PW[1];for(let i=0;i<3;i++){ell(c,x+3+(hs>>(i*5))%26,y+3+(hs>>(i*5+3))%26,1.6+(i%2),1.2);c.fill()}
     const p=(a,b)=>','.includes(at(a,b))||at(a,b)==='D'||at(a,b)==='H';
-    c.fillStyle='#c9a96d';if(!p(gx-1,gy))c.fillRect(x,y,2.5,32);if(!p(gx+1,gy))c.fillRect(x+29.5,y,2.5,32);if(!p(gx,gy-1))c.fillRect(x,y,32,2.5);if(!p(gx,gy+1))c.fillRect(x,y+29.5,32,2.5);
-    c.strokeStyle='#6bb653';c.lineWidth=1.6;c.lineCap='round';
+    c.fillStyle=PW[2];if(!p(gx-1,gy))c.fillRect(x,y,2.5,32);if(!p(gx+1,gy))c.fillRect(x+29.5,y,2.5,32);if(!p(gx,gy-1))c.fillRect(x,y,32,2.5);if(!p(gx,gy+1))c.fillRect(x,y+29.5,32,2.5);
+    c.strokeStyle=gb==='w'?'rgba(255,255,255,0)':gb==='m'?'#5d6e3a':'#6bb653';c.lineWidth=1.6;c.lineCap='round';
     if(!p(gx,gy-1)){blade(c,x+6+hs%8,y+3,5,-1.5);blade(c,x+20+hs%6,y+3,6,1.5)}
     if(!p(gx-1,gy))blade(c,x+2,y+12+hs%10,5,-2);if(!p(gx+1,gy))blade(c,x+30,y+10+hs%12,5,2)}
   else if(ch==='g'){c.fillStyle='rgba(150,100,40,.2)';ell(c,x+16,y+18,13,8);c.fill();tallRows(c,gx,gy,x,y,t,0,3)}
-  else if(ch===';'){c.fillStyle='#5aa947';c.fillRect(x-.5,y-.5,33,33);c.fillStyle='rgba(30,80,30,.18)';ell(c,x+16,y+18,13,8);c.fill();tallRows(c,gx,gy,x,y,t,0,3)}
-  else if(ch==='T'&&hs%3===0&&gx>1&&gx<MW-2&&gy>1&&gy<MH-2){
+  else if(ch===';'){c.fillStyle=gb==='w'?'#d4e4ea':gb==='m'?'#5f7448':'#5aa947';c.fillRect(x-.5,y-.5,33,33);c.fillStyle='rgba(30,80,30,.18)';ell(c,x+16,y+18,13,8);c.fill();tallRows(c,gx,gy,x,y,t,0,3)}
+  else if(ch==='T'&&gb==='m'&&hs%3!==0){c.fillStyle='rgba(0,0,0,.22)';ell(c,x+17,y+29,12,4);c.fill();c.strokeStyle='#4a3f30';c.lineCap='round';c.lineWidth=4.5;c.beginPath();c.moveTo(x+16,y+30);c.quadraticCurveTo(x+14,y+18,x+17,y+6);c.stroke();c.lineWidth=2.4;c.beginPath();c.moveTo(x+16,y+19);c.quadraticCurveTo(x+9,y+14,x+6,y+6);c.moveTo(x+16.5,y+14);c.quadraticCurveTo(x+23,y+10,x+26,y+3);c.moveTo(x+17,y+9);c.lineTo(x+13,y+2);c.stroke();c.lineWidth=1.3;c.beginPath();c.moveTo(x+8,y+10);c.lineTo(x+4,y+9);c.moveTo(x+23,y+8);c.lineTo(x+27,y+9);c.stroke();
+    c.fillStyle='rgba(120,140,90,.85)';for(let i=0;i<3;i++){ell(c,x+8+i*7+(hs>>(i*3))%4,y+6+((hs>>(i*2))%6),2.6,4.5);c.fill()}}
+  else if(ch==='T'&&(hs%3===0||gb==='w')&&gx>1&&gx<MW-2&&gy>1&&gy<MH-2){
     c.fillStyle='rgba(0,0,0,.22)';ell(c,x+17,y+29,12,4);c.fill();c.fillStyle='#6a4529';rr(c,x+14,y+22,4,9,1.5);c.fill();
     for(const[ty,w2]of[[-10,8],[-2,11],[6,14]]){c.beginPath();c.moveTo(x+16,y+ty-5);c.lineTo(x+16+w2,y+ty+16);c.quadraticCurveTo(x+16,y+ty+19,x+16-w2,y+ty+16);c.closePath();c.fillStyle='#1f5e33';c.fill();c.strokeStyle='#17462a';c.lineWidth=1.2;c.stroke();
       c.beginPath();c.moveTo(x+16,y+ty-5);c.lineTo(x+16-w2,y+ty+16);c.quadraticCurveTo(x+12,y+ty+18,x+15,y+ty+17);c.closePath();c.fillStyle='#3a8f52';c.fill();
-      c.fillStyle='#5cb06a';c.beginPath();c.moveTo(x+16,y+ty-3);c.lineTo(x+16-w2*.45,y+ty+7);c.lineTo(x+14,y+ty+7);c.closePath();c.fill()}}
+      c.fillStyle='#5cb06a';c.beginPath();c.moveTo(x+16,y+ty-3);c.lineTo(x+16-w2*.45,y+ty+7);c.lineTo(x+14,y+ty+7);c.closePath();c.fill();
+      if(gb==='w'){c.fillStyle='#f6fbff';c.beginPath();c.moveTo(x+16,y+ty-5);c.lineTo(x+16+w2*.62,y+ty+8);c.quadraticCurveTo(x+16,y+ty+4,x+16-w2*.62,y+ty+8);c.closePath();c.fill()}}}
   else if(ch==='T'){
     const cx2=x+16,cy2=y+9,fl=hs%5===0;
     c.fillStyle='rgba(0,0,0,.22)';ell(c,x+17,y+29,14,4.5);c.fill();
@@ -627,7 +788,7 @@ function tile(ch,gx,gy,x,y,t){
   else if(ch==='r'&&rockGone(gx,gy)){c.fillStyle='rgba(0,0,0,.15)';ell(c,x+16,y+27,10,3);c.fill();c.fillStyle='#8f8a80';for(const[a,b2,r]of[[10,24,4],[19,25,5],[15,20,3.5],[23,21,2.5]]){ell(c,x+a,y+b2,r,r*.75);c.fill()}c.fillStyle='#b9b4a8';ell(c,x+18,y+23,2.5,1.5);c.fill()}
   else if(ch==='r'){c.fillStyle='rgba(0,0,0,.18)';ell(c,x+16,y+27,12,4);c.fill();
     c.fillStyle='#8f8a80';c.beginPath();c.moveTo(x+5,y+26);c.quadraticCurveTo(x+3,y+12,x+13,y+8);c.quadraticCurveTo(x+24,y+5,x+28,y+15);c.quadraticCurveTo(x+31,y+25,x+24,y+27);c.closePath();c.fill();
-    c.fillStyle='#b9b4a8';ell(c,x+14,y+13,7,4);c.fill();c.strokeStyle='#6d6860';c.lineWidth=1.2;c.beginPath();c.moveTo(x+19,y+17);c.lineTo(x+22,y+21);c.lineTo(x+20,y+24);c.stroke()}
+    c.fillStyle='#b9b4a8';ell(c,x+14,y+13,7,4);c.fill();c.strokeStyle='#6d6860';c.lineWidth=1.2;c.beginPath();c.moveTo(x+19,y+17);c.lineTo(x+22,y+21);c.lineTo(x+20,y+24);c.stroke();if(gb==='w'){c.fillStyle='#f6fbff';c.beginPath();c.moveTo(x+6,y+16);c.quadraticCurveTo(x+10,y+6,x+18,y+6);c.quadraticCurveTo(x+26,y+7,x+28,y+15);c.quadraticCurveTo(x+20,y+12,x+14,y+14);c.quadraticCurveTo(x+9,y+13,x+6,y+16);c.fill()}}
   else if(ch==='s'){c.fillStyle='rgba(0,0,0,.18)';ell(c,x+16,y+29,7,2.5);c.fill();c.fillStyle='#7a5232';rr(c,x+14,y+16,4,13,1.5);c.fill();
     c.fillStyle='#d6a967';rr(c,x+4,y+6,24,14,3);c.fill();c.strokeStyle='#8a6337';c.lineWidth=1.6;c.stroke();c.strokeStyle='#a8814c';c.beginPath();c.moveTo(x+8,y+11);c.lineTo(x+24,y+11);c.moveTo(x+8,y+15);c.lineTo(x+20,y+15);c.stroke()}
   else if(ch==='b'){c.fillStyle='rgba(0,0,0,.12)';c.fillRect(x,y+24,32,3);c.fillStyle='#b5835a';rr(c,x-1,y+11,34,4,2);c.fill();rr(c,x-1,y+19,34,4,2);c.fill();
@@ -673,7 +834,7 @@ function building(b,cx,cy,lit,t=performance.now()){
   c.fillStyle='#3b2a20';c.fillRect(lampX-1,lampY-8,2,5);rr(c,lampX-4,lampY-4,8,10,2);c.fill();c.fillStyle='#ffe6a0';rr(c,lampX-2.5,lampY-2,5,6,1);c.fill();
   // Schilder
   if(b.id.startsWith('heal')){c.fillStyle='#fff';rr(c,dx+3,y+h-50,26,15,4);c.fill();c.strokeStyle='#2c7088';c.lineWidth=1.5;c.stroke();c.fillStyle='#3a8fa8';c.fillRect(dx+14,y+h-48,4,11);c.fillRect(dx+10.5,y+h-44.5,11,4)}
-  if(b.gym){const gc=TYPES[b.gym].c;c.fillStyle='#e9e4d8';rr(c,dx-3,y+h-56,38,22,5);c.fill();c.strokeStyle='#4a5260';c.lineWidth=2;c.stroke();
+  if(b.gym){const gc=TYPES[b.gym]?TYPES[b.gym].c:{nebel:'#8a7fc0',gipfel:'#e8e2d0'}[b.gym]||b.roof;c.fillStyle='#e9e4d8';rr(c,dx-3,y+h-56,38,22,5);c.fill();c.strokeStyle='#4a5260';c.lineWidth=2;c.stroke();
     c.fillStyle=gc;c.beginPath();c.moveTo(dx+16,y+h-53);c.lineTo(dx+27,y+h-47);c.lineTo(dx+23,y+h-37);c.lineTo(dx+9,y+h-37);c.lineTo(dx+5,y+h-47);c.closePath();c.fill();c.strokeStyle='#3b4250';c.lineWidth=1.3;c.stroke();
     c.fillStyle='rgba(255,255,255,.5)';c.beginPath();c.moveTo(dx+16,y+h-53);c.lineTo(dx+27,y+h-47);c.lineTo(dx+16,y+h-45);c.closePath();c.fill();
     for(const fx of[x+6,x+w-10]){c.fillStyle='#4a3a2a';c.fillRect(fx,y-22,2.5,26);const wv=Math.sin(t/300+fx)*2;c.fillStyle=gc;c.beginPath();c.moveTo(fx+2.5,y-22);c.quadraticCurveTo(fx+10,y-20+wv,fx+17,y-17+wv);c.lineTo(fx+2.5,y-12);c.closePath();c.fill()}}
@@ -795,6 +956,9 @@ const PL={shirt:'#e0582f',hair:'#4a2f1c',cap:'#2f7fd6',hs:'spike',skin:'#f6cda6'
 function ppos(){const k=P.mv?P.mv.t:0;return[(P.x+(P.mv?(P.mv.tx-P.x)*k:0))*TS,(P.y+(P.mv?(P.mv.ty-P.y)*k:0))*TS]}
 const bugs=[...Array(7)].map((_,i)=>({x:(4+i*5)*TS,y:(6+(i*7)%20)*TS,a:i,c:['#ffd34d','#ff9ec4','#ffffff','#a9d8ff'][i%4]}));
 const flies=[...Array(26)].map((_,i)=>({x:(hash(i,11)%(MW*TS)),y:(hash(i,13)%(MH*TS)),p:i}));
+function weather(c,cx,cy,vw,vh,t){const rg=RG(P.x,P.y);if(!rg)return;
+  if(rg==='m'){for(let i=0;i<9;i++){const h=hash(i,77),sp=.006+(h%7)*.0015,x=((h%1600)+t*sp)%(vw+360)-180,y=((h>>>9)%Math.max(1,vh))+Math.sin(t/3000+i)*14,r=110+(h%60);const g=c.createRadialGradient(x,y,4,x,y,r);g.addColorStop(0,'rgba(225,232,226,.30)');g.addColorStop(1,'rgba(225,232,226,0)');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}c.fillStyle='rgba(205,215,205,.10)';c.fillRect(0,0,vw,vh)}
+  else{c.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<70;i++){const h=hash(i,55),sp=.02+(h%5)*.006,x=((h%2000)+Math.sin(t/900+i)*18+t*.008)%(vw+20)-10,y=((h>>>8)%2000+t*sp)%(vh+20)-10,r=.8+(h%3)*.55;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}}}
 function ambience(c,cx,cy,vw,vh,t,dt){
   const d=dark();
   if(d<.35){c.fillStyle=`rgba(20,50,30,${.07*(1-d/.35)})`;for(let i=0;i<3;i++){const x=((t*.012+i*520)%(MW*TS+500))-250-cx,y=(i*330+120)%(MH*TS)-cy+Math.sin(t/9000+i)*40;ell(c,x,y,170,70);c.fill();ell(c,x+90,y+30,110,50);c.fill()}}
@@ -825,7 +989,7 @@ function drawWorld(t){const dtw=Math.min(50,t-(lastW||t));lastW=t;
   ents.sort((a,b)=>a.y-b.y).forEach(e=>e.f());
   if(fishing){const[dx,dy]=DIRS[P.dir],bx=(P.x+dx)*TS-cx+16,by=(P.y+dy)*TS-cy+16+(fishing.state==='bite'?Math.sin(t/40)*3:Math.sin(t/400)*1.5);c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=1;c.beginPath();c.moveTo(px-cx+16+dx*10,py-cy+4);c.quadraticCurveTo((px-cx+16+bx)/2,Math.min(py-cy,by)-14,bx,by);c.stroke();c.fillStyle='#e0482f';ell(c,bx,by-2,3.5,3.5);c.fill();c.fillStyle='#fff';ell(c,bx,by+1,3.5,2);c.fill();if(fishing.state==='bite'){c.strokeStyle='rgba(255,255,255,.7)';ell(c,bx,by+2,8+Math.sin(t/60)*3,3);c.stroke();const pu=1+Math.sin(t/70)*.12,bx0=px-cx+16,by0=py-cy-26;c.save();c.translate(bx0,by0);c.scale(pu,pu);c.fillStyle='#fff';rr(c,-13,-15,26,28,8);c.fill();c.strokeStyle='#d0453a';c.lineWidth=2.5;c.stroke();c.fillStyle='#d0453a';rr(c,-2.5,-10,5,14,2);c.fill();ell(c,0,8,2.8,2.8);c.fill();c.restore();
     for(let i=0;i<3;i++){const k=((t/500)+i/3)%1;c.strokeStyle=`rgba(255,255,255,${.8*(1-k)})`;c.lineWidth=2;ell(c,bx,by+2,6+k*18,2+k*6);c.stroke()}}}
-  drawLeaves(c,cx,cy,t);ambience(c,cx,cy,vw,vh,t,dtw);
+  drawLeaves(c,cx,cy,t);ambience(c,cx,cy,vw,vh,t,dtw);weather(c,cx,cy,vw,vh,t);
   const d=dark();
   if(d>0){c.fillStyle=`rgba(16,22,70,${d})`;c.fillRect(0,0,vw,vh);if(d>.2)for(const b of BLD)building(b,cx,cy,true)}
   nightGlow(c,cx,cy,vw,vh,t);vignette(c,vw,vh);
@@ -836,7 +1000,7 @@ function drawWorld(t){const dtw=Math.min(50,t-(lastW||t));lastW=t;
 function crPath(c,P,k=1){const n=P.length;c.beginPath();c.moveTo(P[0][0],P[0][1]);for(let i=0;i<n;i++){const p0=P[(i-1+n)%n],p1=P[i],p2=P[(i+1)%n],p3=P[(i+2)%n];c.bezierCurveTo(p1[0]+(p2[0]-p0[0])/6*k,p1[1]+(p2[1]-p0[1])/6*k,p2[0]-(p3[0]-p1[0])/6*k,p2[1]-(p3[1]-p1[1])/6*k,p2[0],p2[1])}c.closePath()}
 function formOf(id){const S=SP[id];if(S.fish)return'fish';if(S.tent)return'jelly';if(S.cap)return'shroom';if(S.wings)return'bird';
   if(S.shell)return id==='perlmuschel'?'clam':S.t==='glut'?'snail':S.t==='fels'?'beetle':'crab';if(S.tail)return'quad';
-  if(['moosel','quabbel','tropfi'].includes(id))return'blob';if(S.t==='fels')return'rock';return'biped'}
+  if(['moosel','quabbel','tropfi','quaksel','floeckchen'].includes(id))return'blob';if(S.t==='fels')return'rock';return'biped'}
 const ANCH={quad:b=>{const hy=-56+b;return{h:[34,hy-2,14],b:[0,-28,26,14],e:[[41,hy-4]],m:[50,hy+8]}},biped:b=>{const hy=-58+b;return{h:[1,hy,16],b:[0,-24,15,15],e:[[-1,hy],[10,hy]],m:[5,hy+9]}},
   rock:b=>({h:[4,-38+b,18],b:[0,-30,24,22],e:[[0,-36+b],[13,-36+b]],m:[6,-26]}),shroom:b=>({h:[3,-30+b,12],b:[0,-24,14,16],e:[[-3,-32+b],[9,-32+b]],m:[4,-24],g:[0,-62+b]}),
   blob:b=>({h:[3,-30,20],b:[0,-24,26,18],e:[[-4,-24],[9,-24]],m:[3,-15]}),bird:b=>{const hy=-56+b;return{h:[24,hy-1,11],b:[0,-31,20,13],e:[[26,hy-1]],m:[34,hy+3]}},
@@ -845,16 +1009,17 @@ const ANCH={quad:b=>{const hy=-56+b;return{h:[34,hy-2,14],b:[0,-28,26,14],e:[[41
   snail:b=>({h:[34,-26,9],b:[-6,-30,20,18],e:[[31,-24]],m:[36,-17]}),beetle:b=>({h:[31,-20,8],b:[-4,-26,24,15],e:[[32,-20]],m:[38,-14]})};
 const QSH={zundel:{},flammrok:{leg:1.2,sn:1.2,bulk:1.15,thick:1},plaetscha:{leg:.7,sn:.8,tail:'fin'},wogrin:{leg:.9,bulk:1.25,tail:'fin',thick:1},zappix:{leg:.9,ear:1.7,sn:.9},
   russling:{leg:.8,sn:1.25,tail:'bushy'},aschwolf:{leg:1.3,sn:1.35,ear:1.2,tail:'bushy',claws:1},funzel:{ear:1.5,sn:1.1,tail:'bushy'},funkenfuchs:{leg:1.15,ear:1.6,sn:1.3,tail:'bushy',claws:1},
-  rankling:{leg:.85,tail:'curl',ear:1.2},brutzel:{leg:.75,sn:.75,bulk:1.15,tail:'club',tusk:1,thick:1},magmaros:{leg:1.1,bulk:1.35,tail:'club',tusk:1,thick:1,claws:1}};
+  rankling:{leg:.85,tail:'curl',ear:1.2},frostling:{ear:1.3,sn:1.1,tail:'bushy'},eiswolf:{leg:1.3,sn:1.35,ear:1.2,tail:'bushy',claws:1},kristallhirsch:{leg:1.45,sn:1.2,ear:1.1,bulk:1.1,claws:0},brutzel:{leg:.75,sn:.75,bulk:1.15,tail:'club',tusk:1,thick:1},magmaros:{leg:1.1,bulk:1.35,tail:'club',tusk:1,thick:1,claws:1}};
 const FEAT={zundel:['tuft','fangs'],flammrok:['mane','fangs','stripes'],plaetscha:['spots','freckles'],wogrin:['fin','stripes','horn'],knospel:['freckles','leafcollar'],dornvalt:['thorns','scarf','brows'],
   moosel:['freckles'],quabbel:['spots','antennae'],kieselkopf:['gem','cracks'],zappix:['stripes','whiskers'],russling:['whiskers','brows'],nachtschwirr:['antennae','spots'],sprossi:['leafcollar','freckles'],
   tropfi:['gem','belly'],surrling:['antennae','stripes'],felsgrom:['gem','horns2','cracks'],flossi:['spots'],wogenhai:['fangs','stripes'],perlmuschel:['gem'],funkaal:['stripes','whiskers'],
   funzel:['tuft','whiskers'],funkenfuchs:['mane','stripes','fangs'],glimmkaefer:['horn','spots'],pilzel:['freckles'],pilzbaron:['mustache','brows'],schuhu:['brows','spots'],borkel:['moss','horn'],
   rankling:['leafcollar','stripes'],brutzel:['horn','fangs'],magmaros:['horns2','cracks','mane'],glutschneck:['spots'],staubi:['whiskers','belly'],feuerfink:['crest'],krabbel:['spots'],
-  panzerkrebs:['horns2','spots'],moewix:['crest'],sandling:['stripes','horn'],quallo:['spots','antennae']};
+  panzerkrebs:['horns2','spots'],moewix:['crest'],sandling:['stripes','horn'],quallo:['spots','antennae'],irrlicht:['gem'],quaksel:['spots','belly'],moorquak:['spots','brows','belly'],nebelfalter:['antennae','spots'],moderhut:['freckles','brows'],moorgeist:['antennae','brows'],frostling:['tuft','whiskers'],eiswolf:['mane','fangs'],floeckchen:['gem','freckles'],frostbrocken:['gem','cracks','horns2'],gipfeladler:['crest','brows'],kristallhirsch:['horns2','gem']};
 function paintV(c,id,x,y,s,face=1,t=0,ns=0){
+  let SHN=0;if(id.endsWith('*')){id=id.slice(0,-1);SHN=1}
   const S=SP[id],F=formOf(id),u=s/78,big=S.big?1.12:1,bob=Math.sin(t/260)*1.4,lw=Math.max(1.5,s*.028)/u/big,ol='rgba(32,20,16,.88)';
-  const col=S.c,c2=S.c2,dk=shade(col,-.3),lt=shade(col,.3);
+  const col=SHN?hrot(S.c):S.c,c2=SHN?hrot(S.c2,1):S.c2,dk=shade(col,-.3),lt=shade(col,.3);
   c.save();c.translate(x,y);if(!ns){c.fillStyle='rgba(0,0,0,.2)';ell(c,0,0,s*.36*S.body[0],s*.06);c.fill()}
   c.scale(face*u*big*Math.sqrt(S.body[0]),u*big*Math.sqrt(S.body[1]));c.lineJoin='round';c.lineCap='round';c.lineWidth=lw;c.strokeStyle=ol;
   const fy=F==='fish'||F==='jelly'?-14+Math.sin(t/400)*3:0;c.translate(0,fy);
@@ -870,7 +1035,7 @@ function paintV(c,id,x,y,s,face=1,t=0,ns=0){
   const flame=(fx,fyy,sc)=>{const f=1+Math.sin(t/90)*.1;c.save();c.translate(fx,fyy);c.scale(sc,sc*f);c.beginPath();c.moveTo(-7,0);c.quadraticCurveTo(-9,-12,-1,-22);c.quadraticCurveTo(0,-13,4,-16);c.quadraticCurveTo(10,-8,7,0);c.closePath();c.fillStyle='#ff6a2b';c.fill();c.stroke();c.fillStyle='#ffd54a';c.beginPath();c.moveTo(-3,0);c.quadraticCurveTo(-4,-8,0,-12);c.quadraticCurveTo(4,-6,3,0);c.closePath();c.fill();c.restore()};
   const leaf=(lx,ly,sc,rot)=>{c.save();c.translate(lx,ly);c.rotate(rot);c.scale(sc,sc);c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(7,-6,16,-1);c.quadraticCurveTo(7,6,0,0);c.closePath();c.fillStyle='#4fae3e';c.fill();c.stroke();c.strokeStyle='rgba(20,60,20,.5)';c.lineWidth=lw*.6;c.beginPath();c.moveTo(1,0);c.lineTo(13,-1);c.stroke();c.restore();c.lineWidth=lw;c.strokeStyle=ol};
   const bolt=(bx,by,sc)=>{c.save();c.translate(bx,by);c.scale(sc,sc);c.beginPath();c.moveTo(0,0);c.lineTo(4,-9);c.lineTo(1,-9);c.lineTo(6,-20);c.lineTo(-2,-7);c.lineTo(1,-7);c.closePath();c.fillStyle=c2==='#fff4c4'?'#fff27a':c2;c.fill();c.stroke();c.restore()};
-  const spikes=(xs,yb,h)=>{for(const[i,sx]of xs.entries()){c.beginPath();c.moveTo(sx-6,yb);c.lineTo(sx-1,yb-h-(i%2)*4);c.lineTo(sx+6,yb);c.closePath();c.fillStyle=S.spike?(i%2?S.spike:shade(S.spike,-.2)):(i%2?'#9a9082':'#7d756a');c.fill();c.stroke()}};
+  const spikes=(xs,yb,h)=>{for(const[i,sx]of xs.entries()){c.beginPath();c.moveTo(sx-6,yb);c.lineTo(sx-1,yb-h-(i%2)*4);c.lineTo(sx+6,yb);c.closePath();c.fillStyle=S.spike?(i%2?(SHN?hrot(S.spike):S.spike):shade(SHN?hrot(S.spike):S.spike,-.2)):(i%2?'#9a9082':'#7d756a');c.fill();c.stroke()}};
   const deco=(ax,ay,sc=1)=>{if(S.t==='glut')flame(ax,ay,.9*sc);else if(S.t==='flor'){leaf(ax-1,ay,1*sc,-2.2);leaf(ax+1,ay,1*sc,-.9);if(S.big){for(let i=0;i<5;i++){const a=i/5*Math.PI*2;c.fillStyle='#ff8fb1';ell(c,ax+Math.cos(a)*4,ay-12+Math.sin(a)*4,3.2,3.2);c.fill();c.stroke()}c.fillStyle='#ffd54a';ell(c,ax,ay-12,2.6,2.6);c.fill()}}
     else if(S.t==='funk'){bolt(ax-5,ay+2,.8*sc);bolt(ax+5,ay+2,.8*sc)}else if(S.t==='fels')spikes([ax-9,ax,ax+9],ay+4,10*sc);
     else if(S.t==='flut'){c.beginPath();c.moveTo(ax-10,ay+4);c.quadraticCurveTo(ax-6,ay-14,ax+8,ay-16);c.quadraticCurveTo(ax+2,ay-6,ax+6,ay+4);c.closePath();c.fillStyle=lt;c.fill();c.stroke()}};
@@ -910,7 +1075,7 @@ function paintV(c,id,x,y,s,face=1,t=0,ns=0){
     const rock=F==='rock';limb2(-9,-14,-11,-2,10,dk);limb2(9,-14,11,-2,10,dk);c.fillStyle=dk;ell(c,-11,-2,7,3.2);c.fill();c.stroke();ell(c,12,-2,7,3.2);c.fill();c.stroke();
     if(F==='shroom'){shape([[-14,-10],[-16,-30],[-10,-46],[10,-46],[16,-30],[14,-10],[0,-6]],c2,1,-46,-6);limb2(-13,-30,-22,-20+ph*2,7,c2);limb2(13,-30,22,-22-ph*2,7,c2);
       eye(-3,-32+bob,4.6);eye(9,-32+bob,4.6);cheek(-6,-25);cheek(13,-25);c.beginPath();c.moveTo(1,-24);c.quadraticCurveTo(4,-22,7,-24);c.stroke();
-      const cw=S.big?40:34;shape([[-cw,-44+bob],[-cw*.7,-62+bob],[0,-72+bob],[cw*.7,-62+bob],[cw,-44+bob],[0,-40+bob]],S.cap,1,-72,-40);c.fillStyle='#fff6e8';for(const[a,b2,r]of[[-.55,-52,6],[.1,-63,5],[.55,-50,4.5],[-.1,-49,3.5]]){ell(c,cw*a,b2+bob,r,r*.8);c.fill()}
+      const cw=S.big?40:34;shape([[-cw,-44+bob],[-cw*.7,-62+bob],[0,-72+bob],[cw*.7,-62+bob],[cw,-44+bob],[0,-40+bob]],(SHN?hrot(S.cap):S.cap),1,-72,-40);c.fillStyle='#fff6e8';for(const[a,b2,r]of[[-.55,-52,6],[.1,-63,5],[.55,-50,4.5],[-.1,-49,3.5]]){ell(c,cw*a,b2+bob,r,r*.8);c.fill()}
     }else if(rock){shape([[-24,-8],[-29,-28],[-20,-48],[-2,-56],[18,-50],[28,-32],[24,-10],[0,-4]],col,.35,-56,-4);c.fillStyle=c2;crPath(c,[[-14,-12],[-12,-26],[10,-28],[16,-12],[0,-8]],.5);c.fill();
       limb2(-24,-30,-30,-16+ph*2,8,dk);limb2(24,-32,30,-18-ph*2,8,dk);c.strokeStyle='rgba(40,30,20,.35)';c.beginPath();c.moveTo(-16,-44);c.lineTo(-8,-36);c.lineTo(-12,-28);c.moveTo(14,-46);c.lineTo(8,-40);c.stroke();c.strokeStyle=ol;
       eye(0,-36+bob,4.6,true);eye(13,-36+bob,4.6,true);c.beginPath();c.moveTo(3,-26);c.lineTo(10,-26);c.stroke();spikes(S.spike?[-14,-2,10,20]:[-12,2,14],-50,S.spike?16:10)
@@ -985,13 +1150,19 @@ function paintV(c,id,x,y,s,face=1,t=0,ns=0){
 }
 
 function paint(c,id,x,y,s,face=1,t=0){paintV(c,id,x,y,s,face,t)}
+const HRC={};function hrot(hex,lt){const key=hex+(lt||'');if(HRC[key])return HRC[key];const n=parseInt(hex.slice(1),16);let r=(n>>16)/255,g=(n>>8&255)/255,b=(n&255)/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0,l=(mx+mn)/2;
+  if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h/=6}
+  h=(h+.42)%1;s=Math.min(1,Math.max(.35,s*1.1));if(!lt)l=Math.min(.78,Math.max(.32,l));const f=(p,q,t)=>{t=(t+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p};const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q;
+  const to=v=>Math.round(v*255).toString(16).padStart(2,'0');return HRC[key]='#'+to(f(p,q,h+1/3))+to(f(p,q,h))+to(f(p,q,h-1/3))}
+const spk=m=>m.sp+(m.shiny?'*':'');
 /* ---------- Kampf-Ansicht ---------- */
 let B=null;
 const pcl=pc=>pc>=50?'hi':pc>=25?'mid':'lo';
 function updBox(m,el,me){
   const mh=maxhp(m);if(m.dh==null)m.dh=m.hp;m.dh+=Math.sign(m.hp-m.dh)*Math.min(Math.abs(m.hp-m.dh),Math.max(.3,mh*.015));
-  const r=Math.max(0,m.dh/mh),key=[m.sp,m.lv,Math.round(r*200),m.xp,me||G.caught.includes(m.sp),B.tr?B.tr.i+'/'+B.tr.team.filter(x=>x.hp>0).length:-1,m.dxp==null?-1:Math.round(m.dxp)].join();if(el.dataset.k===key&&!el.hidden)return;el.dataset.k=key;el.hidden=false;
-  const T=TYPES[SP[m.sp].t],ty=el.querySelector('.ty');el.querySelector('b').textContent=nm(m);ty.textContent=T.n;ty.style.setProperty('--c',T.c);el.querySelector('.lv').textContent='Lv '+m.lv;
+  const r=Math.max(0,m.dh/mh),key=[m.sp,m.lv,Math.round(r*200),m.xp,me||G.caught.includes(m.sp),B.tr?B.tr.i+'/'+B.tr.team.filter(x=>x.hp>0).length:-1,m.dxp==null?-1:Math.round(m.dxp),m.status||'',JSON.stringify(m.stg||0),m.shiny?1:0].join();if(el.dataset.k===key&&!el.hidden)return;el.dataset.k=key;el.hidden=false;
+  const T=TYPES[SP[m.sp].t],ty=el.querySelector('.ty');el.querySelector('b').textContent=nm(m)+(m.shiny?' ✨':'');ty.textContent=T.n;ty.style.setProperty('--c',T.c);el.querySelector('.lv').textContent='Lv '+m.lv;
+  {const sb=el.querySelector('.stt'),SA={atk:'Ang',def:'Ver',sat:'SpA',sdf:'SpV',spd:'Tem'};sb.innerHTML=(m.status?`<i style="background:${STS[m.status][2]}">${STS[m.status][1]}</i>`:'')+Object.entries(m.stg||{}).filter(([,v])=>v).map(([k,v])=>`<i class="${v>0?'su':'sd'}">${SA[k]} ${v>0?'▲':'▼'}${Math.abs(v)}</i>`).join('')}
   const bar=el.querySelector('.hpb i');bar.style.width=r*100+'%';bar.style.background=r>.5?'#4caf50':r>.2?'#f2b233':'#e0482f';
   if(!me){const o=el.querySelector('.own'),c=G.caught.includes(m.sp);o.className='own '+(c?'yes':'new');o.innerHTML=(B.rare?'<span class="rare">★ Selten</span> ':'')+(c?'Schon in deiner Sammlung':'Neu! Fehlt noch in deiner Sammlung');const ca=el.querySelector('.cat');if(B.tr){ca.innerHTML=`${esc(B.tr.name)}: <span class="tdots">${B.tr.team.map((x,ix)=>`<i class="${x.hp<=0?'out':ix===B.tr.i?'cur':''}"></i>`).join('')}</span> ${B.tr.team.filter(x=>x.hp>0).length} von ${B.tr.team.length} kampfbereit`}else{ca.innerHTML=['kugel','superkugel','hyperkugel'].map(k=>{const pc=Math.round(catchP(m,k)*100);return `<span class="pc ${pcl(pc)}" title="${ITEMS[k].n}"><i style="background:linear-gradient(${ITEMS[k].col} 50%,#fbf3dc 50%)"></i>${pc} %</span>`}).join('');ca.dataset.l=''}}
   if(me){el.querySelector('.hpt').textContent=`${Math.ceil(m.dh)} / ${mh}`;el.querySelector('.xpb i').style.width=Math.min(1,(m.dxp==null?m.xp:m.dxp)/need(m.lv))*100+'%'}
@@ -1007,12 +1178,13 @@ function drawFx(c,t){
   else if(f.k==='flor'){for(let i=0;i<12;i++){const ang=i/12*Math.PI*2+k*6,r=70-k*55,px=x+Math.cos(ang)*r,py=y+Math.sin(ang)*r*.6;c.globalAlpha=Math.min(1,a*1.6);c.translate(px,py);c.rotate(ang+k*8);c.fillStyle=i%2?'#5fc248':'#9be07a';ell(c,0,0,10,4.5);c.fill();c.setTransform(K,0,0,K,0,0)}}
   else if(f.k==='fels'){for(let i=0;i<7;i++){const d=Math.min(1,k*1.6-i*.08);if(d<=0)continue;const px=x-60+i*20,py=y-140+d*150;c.globalAlpha=a*1.5;c.fillStyle='#8f8a80';c.beginPath();c.moveTo(px-10,py);c.lineTo(px-4,py-12);c.lineTo(px+9,py-9);c.lineTo(px+12,py+4);c.lineTo(px,py+10);c.closePath();c.fill();c.fillStyle='#c3beb2';ell(c,px-2,py-5,4,3);c.fill()}}
   else if(f.k==='funk'){c.globalAlpha=Math.floor(k*14)%2?.35:1;c.lineJoin='round';for(let i=0;i<5;i++){const ang=i/5*Math.PI*2+i,px=x+Math.cos(ang)*20,py=y+Math.sin(ang)*16;c.beginPath();c.moveTo(px,py);let qx=px,qy=py;for(let s=0;s<4;s++){qx+=Math.cos(ang)*18+(s%2?-10:10);qy+=Math.sin(ang)*18+(s%2?8:-8);c.lineTo(qx,qy)}c.strokeStyle='#fff7b0';c.lineWidth=7;c.stroke();c.strokeStyle='#f5c800';c.lineWidth=3.5;c.stroke()}}
+  else if(f.k==='up'||f.k==='down'){const up=f.k==='up';c.globalAlpha=Math.sin(k*Math.PI);c.fillStyle=up?'#ff9a3a':'#5a8ad6';c.strokeStyle='#fff';c.lineWidth=2;for(let i=0;i<6;i++){const px=x-50+i*20,py=y+(up?40-k*90:-40+k*90)+(i%2)*14;c.beginPath();if(up){c.moveTo(px,py-12);c.lineTo(px+9,py);c.lineTo(px+4,py);c.lineTo(px+4,py+10);c.lineTo(px-4,py+10);c.lineTo(px-4,py);c.lineTo(px-9,py)}else{c.moveTo(px,py+12);c.lineTo(px+9,py);c.lineTo(px+4,py);c.lineTo(px+4,py-10);c.lineTo(px-4,py-10);c.lineTo(px-4,py);c.lineTo(px-9,py)}c.closePath();c.fill();c.stroke()}}
   else{c.globalAlpha=a;c.strokeStyle='#fff';c.lineWidth=5;c.lineCap='round';for(let i=0;i<8;i++){const ang=i/8*Math.PI*2,r1=15+k*25,r2=35+k*45;c.beginPath();c.moveTo(x+Math.cos(ang)*r1,y+Math.sin(ang)*r1);c.lineTo(x+Math.cos(ang)*r2,y+Math.sin(ang)*r2);c.stroke()}}
   c.restore();c.setTransform(K,0,0,K,0,BOY);
 }
 function drawDmg(c,t){const d=B.dmg;if(!d)return;const k=(t-d.t)/900;if(k>1){B.dmg=null;return}const[x,y]=d.w==='foe'?[470,110]:[170,200];
   c.save();c.globalAlpha=Math.min(1,(1-k)*2);c.font='800 34px Nunito,sans-serif';c.textAlign='center';c.lineWidth=6;c.strokeStyle='#2b2216';c.fillStyle=d.eff>1?'#ffd24a':d.eff<1?'#cfd6e0':'#fff';const yy=y-k*40;c.strokeText('-'+d.n,x,yy);c.fillText('-'+d.n,x,yy);c.restore()}
-const BIO={meadow:['#7cbf5c','#eaf6d6','#a6d885','#86c27a','#9fd18c','#8fd06a','#6fb24f'],forest:['#4f9a4a','#dcefd0','#7fbf68','#3f8a4a','#6aae62','#79b85a','#5a9a42'],steppe:['#d9a868','#fbe9c8','#ecc88e','#c9955a','#e3bd84','#e8c48a','#c99a5c'],beach:['#e6cf9b','#e8f6ff','#f3e2b5','#7fc4e8','#f1dfae','#f6e6bb','#d9c08a']};
+const BIO={moor:['#6f7f52','#dfe6d6','#8a9a6a','#55663f','#7a8a5a','#7f8f5c','#5f6f45'],snow:['#e6eef4','#f4f9ff','#f0f6fa','#b8cad8','#dce8f0','#eef4f8','#c8d8e4'],meadow:['#7cbf5c','#eaf6d6','#a6d885','#86c27a','#9fd18c','#8fd06a','#6fb24f'],forest:['#4f9a4a','#dcefd0','#7fbf68','#3f8a4a','#6aae62','#79b85a','#5a9a42'],steppe:['#d9a868','#fbe9c8','#ecc88e','#c9955a','#e3bd84','#e8c48a','#c99a5c'],beach:['#e6cf9b','#e8f6ff','#f3e2b5','#7fc4e8','#f1dfae','#f6e6bb','#d9c08a']};
 function drawBattle(t){
   const c=ctx;const nt=isNight(),bp=BIO[B.bio]||BIO.meadow;if(BOY){c.setTransform(K,0,0,K,0,0);c.fillStyle=nt?'#1a2150':'#bfe6ff';c.fillRect(0,0,W,VH/2);c.fillStyle=nt?'#1f3628':bp[0];c.fillRect(0,VH/2,W,VH/2)}c.setTransform(K,0,0,K,0,BOY);
   const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,nt?'#1a2150':'#bfe6ff');g.addColorStop(.48,nt?'#39407a':bp[1]);g.addColorStop(.5,nt?'#2e4a3a':bp[2]);g.addColorStop(1,nt?'#1f3628':bp[0]);c.fillStyle=g;c.fillRect(0,0,W,H);
@@ -1031,10 +1203,10 @@ function drawBattle(t){
   const blink=w=>B.hit&&B.hit.w===w&&t-B.hit.t<480&&Math.floor((t-B.hit.t)/70)%2;
   const fa=m=>m.faint?Math.min(1,(t-m.faint)/450):0;
   const inBall=B.ball&&t-B.ball.t>=520;
-  if(!inBall&&!blink('foe')&&fa(B.foe)<1){c.globalAlpha=1-fa(B.foe);paint(c,B.foe.sp,ex,194+fa(B.foe)*30,118,-1,t);c.globalAlpha=1}
-  if(!blink('me')&&fa(B.me)<1){c.globalAlpha=1-fa(B.me);paint(c,B.me.sp,mx,316+fa(B.me)*30,150,1,t+500);c.globalAlpha=1}
+  if(!inBall&&!blink('foe')&&fa(B.foe)<1){c.globalAlpha=1-fa(B.foe);paint(c,spk(B.foe),ex,194+fa(B.foe)*30,118,-1,t);c.globalAlpha=1}
+  if(!blink('me')&&fa(B.me)<1){c.globalAlpha=1-fa(B.me);paint(c,spk(B.me),mx,316+fa(B.me)*30,150,1,t+500);c.globalAlpha=1}
   if(B.ball){const k=(t-B.ball.t)/520;if(k<1){const bx=150+(470-150)*k,by=300+(170-300)*k-Math.sin(k*Math.PI)*120;ballAt(c,bx,by,14,k*12,B.ball.col)}else{const wb=B.ball.wob&&t-B.ball.wob<420?Math.sin((t-B.ball.wob)/420*Math.PI*3)*.5:0;ballAt(c,470,178,14,wb,B.ball.col);if(t-B.ball.t<760){c.fillStyle=`rgba(255,240,170,${1-(t-B.ball.t-520)/240})`;ell(c,470,170,60,60);c.fill()}}}
-  if(B.rare&&!B.ball&&!B.foe.faint){for(let i=0;i<7;i++){const a=t/900+i*0.9,r=70+Math.sin(t/400+i)*12,sx=ex+Math.cos(a)*r,sy=150+Math.sin(a)*r*.7,k=(Math.sin(t/180+i*2)+1)/2;c.fillStyle=`rgba(255,220,90,${.4+k*.6})`;c.beginPath();for(let q=0;q<8;q++){const rr2=q%2?2:7*k+3,aa=q*Math.PI/4;c.lineTo(sx+Math.cos(aa)*rr2,sy+Math.sin(aa)*rr2)}c.closePath();c.fill()}}
+  if((B.rare||B.foe.shiny&&t-B.t0<6000)&&!B.ball&&!B.foe.faint){for(let i=0;i<7;i++){const a=t/900+i*0.9,r=70+Math.sin(t/400+i)*12,sx=ex+Math.cos(a)*r,sy=150+Math.sin(a)*r*.7,k=(Math.sin(t/180+i*2)+1)/2;c.fillStyle=`rgba(255,220,90,${.4+k*.6})`;c.beginPath();for(let q=0;q<8;q++){const rr2=q%2?2:7*k+3,aa=q*Math.PI/4;c.lineTo(sx+Math.cos(aa)*rr2,sy+Math.sin(aa)*rr2)}c.closePath();c.fill()}}
   drawFx(c,t);drawDmg(c,t);c.setTransform(K,0,0,K,0,BOY);
   updBox(B.foe,ibFoe,false);updBox(B.me,ibMe,true);
   if(t-B.t0<300){c.fillStyle=`rgba(0,0,0,${1-(t-B.t0)/300})`;c.fillRect(0,0,W,H)}
@@ -1085,7 +1257,7 @@ function arrive(){
   if(isGrass(ch)&&ar&&ar.enc&&(hid||Math.random()<.1)){
     const z=ENC[ar.enc],tb=isNight()?z.night:z.day,tot=tb.reduce((a,b)=>a+b[1],0);let r=Math.random()*tot,sp=tb[0][0];
     for(const[id,wt]of tb){if((r-=wt)<0){sp=id;break}}
-    mode='trans';transT=performance.now();const foe=mk(sp,rnd(...z.lv));setTimeout(()=>battle(foe),650);
+    mode='trans';transT=performance.now();const foe=wild(sp,rnd(...z.lv));setTimeout(()=>battle(foe),650);
   }
 }
 async function shopVisit(who='Händlerin Pia',sid='shop'){shopName=who;shopId=sid;await say(`${who}: Hallo! Schau dich ruhig um.`);hideDlg();await shop();await say('Bis bald und viel Erfolg!')}
@@ -1127,7 +1299,7 @@ async function mine(x,y){mode='dialog';held.length=0;const sk=G.skills.bergbau;
   if(rockGone(x,y)){const m=Math.max(1,Math.ceil((ROCK_MS-(Date.now()-G.mined[x+','+y]))/60000));await say(`Hier ist schon alles abgebaut. In etwa ${m} Min. gibt es wieder etwas.`);hideDlg();mode='world';return}
   showDlg('⛏ Du hackst auf den Fels …');dlg.classList.remove('more');swing={t0:performance.now()};await wait(230);for(let i=0;i<3;i++){chips(x,y);try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}await wait(420)}swing=null;
   G.mined[x+','+y]=Date.now();
-  if(sk.lv>=5&&Math.random()<.12){await say('Der Fels wackelt! Ein wilder Glimmling steckt darin!');await skillUp('bergbau',8);hideDlg();const ar=areaAt(x,y),lv=ar&&ar.enc?rnd(...ENC[ar.enc].lv):15;mode='trans';transT=performance.now();setTimeout(()=>battle(mk(pick(['kristallo','kristallo','kieselkopf','borkel']),lv)),650);save();return}
+  if(sk.lv>=5&&Math.random()<.12){await say('Der Fels wackelt! Ein wilder Glimmling steckt darin!');await skillUp('bergbau',8);hideDlg();const ar=areaAt(x,y),lv=ar&&ar.enc?rnd(...ENC[ar.enc].lv):15;mode='trans';transT=performance.now();setTimeout(()=>battle(wild(pick(RG(x,y)==='w'?['frostbrocken','frostbrocken','kristallo']:['kristallo','kristallo','kieselkopf','borkel']),lv)),650);save();return}
   const r=Math.random(),k=sk.lv>=4&&r<.12?'kristall':r<(sk.lv>=2?.5:.22)?'erz':'kiesel',n=sk.lv>=3&&Math.random()<.35?2:1;
   G.bag[k]=(G.bag[k]||0)+n;await say(`Du findest ${n} × ${ITEMS[k].n}!`);await skillUp('bergbau',8);await questStep('mine');hideDlg();mode='world';save()}
 async function oleTalk(){mode='dialog';const n=NPCS.find(n=>n.smith);
@@ -1199,7 +1371,7 @@ async function fish(){
   hideDlg();if(sk.lv>=5&&Math.random()<.2){G.bag.superkugel++;updHud();await say('Am Haken hängt auch eine Superkugel! Du steckst sie ein.')}hideDlg();
   if(isFish){mode='world';save();return}
   const z=ENC[(areaAt(P.x,P.y)||{}).fish||'F'],tb=(isNight()?z.night:z.day).filter(([id])=>!SP[id].rod||sk.lv>=SP[id].rod).map(([id,w])=>[id,id==='perlmuschel'?w+sk.lv*2:w]),tot=tb.reduce((a,b)=>a+b[1],0);let r=Math.random()*tot,sp=tb[0][0];for(const[id,w]of tb){if((r-=w)<0){sp=id;break}}
-  const foe=mk(sp,Math.min(z.lv[1]+3,rnd(z.lv[0],z.lv[1])+Math.floor(sk.lv/3)));mode='trans';transT=performance.now();setTimeout(()=>battle(foe),650);save();
+  const foe=wild(sp,Math.min(z.lv[1]+3,rnd(z.lv[0],z.lv[1])+Math.floor(sk.lv/3)));mode='trans';transT=performance.now();setTimeout(()=>battle(foe),650);save();
 }
 function healAll(){for(const m of[...G.team,...G.box])m.hp=maxhp(m)}
 const GYMS={
@@ -1219,18 +1391,39 @@ const GYMS={
     tr:[{id:'arena4a',name:'Arenaschüler Finn',team:[['krabbel',26],['moewix',27]],money:600,intro:'Maren ist unschlagbar. Und ich bin fast so gut!',lose:'Glück gehabt … aber Maren schaffst du nie!'},
       {id:'maren',name:'Arenaleiterin Maren',team:[['moewix',28],['wogenhai',29],['panzerkrebs',31]],money:2000,intro:'Ich bin Maren. Meine Glimmlinge sind stark wie die Brandung. Los geht es!',lose:'Was für ein Sturm! Du hast dir den Wellenorden verdient.'}],
     after:'Arenaleiterin Maren: Du hast alle vier Orden! Ganz Glimmwelt wird von dir sprechen.'}};
-const GYM_ORDER=['fels','flor','glut','flut'];
+Object.assign(GYMS,{
+  funk:{town:'Moorwacht',leader:'Arenaleiter Volt',badge:'Funkenorden',prize:['hyperkugel',5],shine:'Er knistert leise in deiner Hand.',again:'Bzzt! Was für ein Kampf. Im Osten des Moors, in der Nebel-Arena, wartet Nyra.',
+    tr:[{id:'arena5a',name:'Arenaschülerin Mila',team:[['zappix',32],['quallo',33],['irrlicht',33]],money:700,intro:'Volt hat mir alles beigebracht. Spürst du das Knistern?',lose:'Kurzschluss! Volt ist viel stärker als ich.'},
+      {id:'volt',name:'Arenaleiter Volt',team:[['funkenfuchs',34],['quallo',34],['nebelfalter',35],['irrlicht',36]],money:2600,intro:'Ich bin Volt! Meine Glimmlinge stehen unter Hochspannung. Bereit?',lose:'Wow! Du hast mich glatt geerdet. Der Funkenorden gehört dir.'}],
+    after:'Arenaleiter Volt: Die Nebel-Arena liegt im Osten des Moors. Dort kämpft Nyra im dichten Nebel. Nimm Glimmlinge mit, die viel aushalten!'},
+  nebel:{town:'Nebelmoor',ty:null,style:'gemischten Glimmlingen im dichten Nebel',field:'nebel',leader:'Arenaleiterin Nyra',badge:'Nebelorden',prize:['supertrank',5],shine:'Er schimmert wie Mondlicht im Nebel.',again:'Der Nebel lichtet sich für dich. Bergführerin Ylvi lässt dich jetzt zum Frostgipfel.',
+    tr:[{id:'arena6a',name:'Nebelschüler Kilian',team:[['nebelfalter',36],['moderhut',36]],money:800,intro:'Siehst du mich? Nein? Gut so!',lose:'Huch, du hast mich trotzdem gefunden.'},
+      {id:'arena6b',name:'Nebelschülerin Runa',team:[['quaksel',36],['irrlicht',37],['pilzbaron',37]],money:850,intro:'Im Nebel verfehlen alle. Nur Nyra nicht!',lose:'Der Nebel war diesmal auf deiner Seite.'},
+      {id:'nyra',name:'Arenaleiterin Nyra',team:[['moderhut',38],['moorquak',39],['nebelfalter',39],['moorgeist',40]],money:3000,intro:'Willkommen im Nebel. Hier zählt nicht nur Kraft, sondern auch Geduld.',lose:'Du hast durch den Nebel gesehen. Der Nebelorden gehört dir.'}],
+    after:'Arenaleiterin Nyra: Mit dem Nebelorden darfst du nach Osten zum Frostgipfel. In Frosthain wartet Frida.'},
+  frost:{town:'Frosthain',ty:'flut',style:'Eis- und Flut-Glimmlingen im Hagel',field:'hagel',leader:'Arenaleiterin Frida',badge:'Frostorden',prize:['hyperkugel',8],shine:'Er ist eiskalt und glitzert wie Schnee.',again:'Brrr, das war ein Kampf! Oben am Gipfel wartet Boreas.',
+    tr:[{id:'arena7a',name:'Eisläufer Sven',team:[['floeckchen',40],['frostling',40],['moewix',41]],money:900,intro:'Pass auf, hier ist es glatt!',lose:'Ausgerutscht …'},
+      {id:'frida',name:'Arenaleiterin Frida',team:[['floeckchen',42],['panzerkrebs',42],['wogenhai',43],['eiswolf',44]],money:3400,intro:'Ich bin Frida. In meiner Arena hagelt es immer. Hältst du die Kälte aus?',lose:'Du hast das Eis geschmolzen. Der Frostorden gehört dir!'}],
+    after:'Arenaleiterin Frida: Mit dem Frostorden lässt dich Gipfelwächter Olaf nach oben. Die Gipfel-Arena ist die letzte und schwerste.'},
+  gipfel:{town:'Gipfelpfad',ty:null,style:'den stärksten Glimmlingen aller Typen',leader:'Arenaleiter Boreas',badge:'Gipfelorden',prize:['hyperkugel',10],shine:'Er funkelt wie der Sternenhimmel über dem Gipfel.',again:'Du bist eine echte Legende! Hast du schon alle Glimmlinge gefangen?',
+    tr:[{id:'arena8a',name:'Gipfelschüler Jens',team:[['gipfeladler',44],['frostbrocken',44],['magmaros',44]],money:1000,intro:'Bis hierher hast du es geschafft. Aber nicht weiter!',lose:'Du bist wirklich gut. Aber Boreas …'},
+      {id:'arena8b',name:'Gipfelschülerin Edda',team:[['eiswolf',45],['funkenfuchs',45],['dornvalt',45]],money:1050,intro:'Meine Glimmlinge kennen alle Typen. Kennst du sie auch?',lose:'Gut gekämpft! Boreas wartet.'},
+      {id:'boreas',name:'Arenaleiter Boreas',team:[['gipfeladler',46],['felsgrom',46],['magmaros',47],['moorquak',47],['eiswolf',48],['kristallhirsch',49]],money:5000,intro:'Ich bin Boreas, Hüter des Gipfels. Nur wer alle Typen meistert, besteht hier. Zeig mir alles!',lose:'Unglaublich. Du hast den Gipfel bezwungen. Der Gipfelorden gehört dir!'}],
+    after:'Arenaleiter Boreas: Du hast alle acht Orden von Glimmwelt! Man munkelt, dass irgendwo eine Glimm-Liga entsteht …'}});
+for(const k in GYMS)if(GYMS[k].ty===undefined)GYMS[k].ty=k;
+const GYM_ORDER=['fels','flor','glut','flut','funk','nebel','frost','gipfel'];
+const gymStyle=g=>g.ty?`${TYPES[g.ty].n}-Glimmlingen`:g.style;
 async function arena(gk){const g=GYMS[gk];
   if(G.badges.includes(gk)){await say(`${g.leader}: ${g.again}`);return}
-  await say(`Arena von ${g.town}. ${g.leader} kämpft mit ${TYPES[gk].n}-Glimmlingen.`);
+  await say(`Arena von ${g.town}. ${g.leader} kämpft mit ${gymStyle(g)}.`);
   const left=g.tr.filter(t=>!G.beaten.includes(t.id));
   const i=await choose('Möchtest du die Arena herausfordern?',[{l:'Herausfordern',sub:`${left.length} ${left.length>1?'Kämpfe, keine Heilung dazwischen':'Kampf'}`},{l:'Später'}]);
   if(i)return;
-  for(const t of left){await say(`${t.name}: ${t.intro}`);hideDlg();const tr={...t,team:t.team.map(([sp,lv])=>mk(sp,lv)),i:0};
+  for(const t of left){await say(`${t.name}: ${t.intro}`);hideDlg();const tr={...t,field:g.field,team:t.team.map(([sp,lv])=>mk(sp,lv)),i:0};
     mode='trans';transT=performance.now();await wait(650);const r=await battle(tr.team[0],tr);mode='dialog';held.length=0;if(r!=='win')return 'lose'}
   G.badges.push(gk);G.bag[g.prize[0]]=(G.bag[g.prize[0]]||0)+g.prize[1];applyGates();updHud();save();
   await say(`Du erhältst den ${g.badge}! ${g.shine}`);await say(`Dazu gibt es ${g.prize[1]} × ${ITEMS[g.prize[0]].n}.`);
-  await say(g.after);if(G.badges.length>=4)await say('🏆 Glückwunsch! Du hast alle Orden von Glimmwelt gesammelt. Kannst du jetzt noch den Glimmdex vervollständigen?')}
+  await say(g.after);if(G.badges.length===4)await say('🏅 Vier Orden! Südlich von Blütenau öffnet Moorwächter Gero jetzt den Weg ins Nebelmoor. Dort warten vier weitere Arenen.');if(G.badges.length>=GYM_ORDER.length)await say('🏆 Glückwunsch! Du hast alle acht Orden von Glimmwelt gesammelt. Kannst du jetzt noch den Glimmdex vervollständigen?');await checkAch()}
 async function door(){
   const b=BLD.find(b=>b.door===P.x&&b.y+b.h-1===P.y);mode='dialog';held.length=0;veil={on:true,t0:performance.now()};P.inside=true;await wait(350);
   if(HEALN[b.id]){const[tw,nn]=HEALN[b.id];G.home=tw;await say(`${nn}: Willkommen in der Heilstation von ${TOWNS[tw].n}!`);healAll();updHud();await say('Deine Glimmlinge sind wieder topfit!');if(canCook())await kitchen('Küche')}
@@ -1267,16 +1460,17 @@ function updateWorld(dt){
 /* ---------- Kampf-Ablauf ---------- */
 async function battle(foe,tr){
   const me=G.team.find(m=>m.hp>0);mode='battle';
-  const t=performance.now();const ar0=areaAt(P.x,P.y),an=ar0?ar0.n:'';B={bio:/Glut/.test(an)?'steppe':/Wellen|Perl/.test(an)?'beach':/Flüster/.test(an)?'forest':'meadow',foe,me,tr,rare:!tr&&isRare(foe.sp,true),t0:t,foeT:t,meT:t,hit:null,ball:null,part:new Set([me])};
+  const t=performance.now();const ar0=areaAt(P.x,P.y),an=ar0?ar0.n:'';B={bio:/Nebel|Moor/.test(an)?'moor':/Frost|Gipfel/.test(an)?'snow':/Glut/.test(an)?'steppe':/Wellen|Perl/.test(an)?'beach':/Flüster/.test(an)?'forest':'meadow',foe,me,tr,rare:!tr&&isRare(foe.sp,true),field:tr&&tr.field,t0:t,foeT:t,meT:t,hit:null,ball:null,part:new Set([me])};
   if(!G.seen.includes(foe.sp))G.seen.push(foe.sp);
-  await wait(650);await say(tr?`${tr.name} schickt ${nm(foe)} (Lv ${foe.lv}) in den Kampf!`:`Ein wildes ${nm(foe)} (Lv ${foe.lv}) taucht auf!`);if(B.rare)await say(`Wow, ein seltener Glimmling: ${nm(foe)}! Den siehst du nicht oft. Gib dir besonders Mühe!`);await say(`Los, ${nm(me)}!`);
+  await wait(650);await say(tr?`${tr.name} schickt ${nm(foe)} (Lv ${foe.lv}) in den Kampf!`:`Ein wildes ${nm(foe)} (Lv ${foe.lv}) taucht auf!`);if(foe.shiny)await say(`✨ Unglaublich! Dieses ${nm(foe)} schillert in einer ganz anderen Farbe! So etwas sieht man fast nie.`);if(B.rare)await say(`Wow, ein seltener Glimmling: ${nm(foe)}! Den siehst du nicht oft. Gib dir besonders Mühe!`);await say(`Los, ${nm(me)}!`);
+  if(B.field==='nebel')await say('Dichter Nebel liegt über der Arena. Alle Attacken treffen schlechter.');if(B.field==='hagel')await say('Es hagelt! Nur Flut- und Fels-Glimmlinge halten das ohne Schaden aus.');
   let res=null;
   while(!res){const a=await pickAction();if(a)res=await turn(a)}
-  for(const m of G.team)delete m.faint;
-  if(res==='win'&&tr){await say(`${tr.name}: ${tr.lose}`);G.money+=tr.money;updHud();await say(`Du erhältst ${tr.money} Glimmtaler.`);if(!G.beaten.includes(tr.id))G.beaten.push(tr.id)}
+  for(const m of G.team){delete m.faint;delete m.stg;delete m.status;delete m.slp}
+  if(res==='win'&&tr){await say(`${tr.name}: ${tr.lose}`);G.money+=tr.money;updHud();await say(`Du erhältst ${tr.money} Glimmtaler.`);G.st=G.st||{};G.st.tr=(G.st.tr||0)+1;if(!G.beaten.includes(tr.id))G.beaten.push(tr.id);if(tr.rival){G.rival=(G.rival||0)+1;applyRival()}}
   if(res==='lose'){await say('Du hast keine kampfbereiten Glimmlinge mehr …');const tw=TOWNS[G.home]||TOWNS.moosbach;await say(`Du eilst zurück zur Heilstation von ${tw.n}.`);healAll();[P.x,P.y]=tw.heal;P.dir='d';P.mv=null}
   for(const m of G.team)if(m.evo){delete m.evo;const from=m.sp,to=SP[m.sp].evo[1];B={evo:m,from,to,t0:performance.now()};
-    await say(`Nanu? ${SP[from].n} entwickelt sich!`);await wait(2400);const r=m.hp/maxhp(m);m.sp=to;m.hp=Math.max(1,Math.round(maxhp(m)*r));B.evoDone=true;
+    await say(`Nanu? ${SP[from].n} entwickelt sich!`);await wait(2400);const r=m.hp/maxhp(m);m.sp=to;m.hp=Math.max(1,Math.round(maxhp(m)*r));B.evoDone=true;G.st=G.st||{};G.st.evo=(G.st.evo||0)+1;
     if(!G.seen.includes(to))G.seen.push(to);if(!G.caught.includes(to))G.caught.push(to);await say(`Glückwunsch! ${SP[from].n} wurde zu ${SP[to].n}!`)}
   hideDlg();B=null;held.length=0;mode='world';updHud();save();return res;
 }
@@ -1288,7 +1482,7 @@ const swapOpt=(m,dis)=>{const x=matchup(m,B.foe),ft=SP[B.foe.sp].t,atk=Math.max(
   return {l:`${nm(m)} Lv ${m.lv}`,e:dis?undefined:x.e,h:`${TYPES[SP[m.sp].t].n} ♥${m.hp}${dis?'':`  ⚔<b class="${a[0]}">${a[1]}</b> 🛡<b class="${d[0]}">${d[1]}</b>`}`,dis}};
 async function pickAction(){
   const me=B.me,i=await choose(`Was soll ${nm(me)} tun?`,[{l:'Kampf'},{l:'Team'},{l:'Beutel',sub:`${G.balls+G.bag.superkugel+G.bag.hyperkugel} Kugeln · ${G.bag.trank+G.bag.supertrank} Tränke`},{l:'Flucht'}]);
-  if(i===0){const ms=me.moves.map(id=>{const M=MOVES[id],f=M.t?(EFF[M.t][SP[B.foe.sp].t]||1):1,e=f>1?'up':f<1?'down':'mid';return {l:M.n,e,h:`<b class="${e}">${f>1?'▲':f<1?'▼':'●'}</b> ${M.t?TYPES[M.t].n+' ✨':'Normal ✊'}  ⚔${M.p}  ◎${M.a}%`}});const j=await choose('Welche Attacke?',[...ms,{l:'Zurück'}]);return j<ms.length?{k:'move',id:me.moves[j]}:null}
+  if(i===0){const ms=me.moves.map(id=>{const M=MOVES[id],f=M.t?(EFF[M.t][SP[B.foe.sp].t]||1):1,e=f>1?'up':f<1?'down':'mid';return {l:M.n,e,h:`<b class="${e}">${f>1?'▲':f<1?'▼':'●'}</b> ${M.t?TYPES[M.t].n+' ✨':'Normal ✊'}  ${M.p?'⚔'+M.p:'✦ Status'}  ◎${M.a}%`}});const j=await choose('Welche Attacke?',[...ms,{l:'Zurück'}]);return j<ms.length?{k:'move',id:me.moves[j]}:null}
   if(i===1){const o=G.team.map(m=>swapOpt(m,m===me||m.hp<=0));const j=await choose('Wen einwechseln?',[...o,{l:'Zurück'}]);return j<o.length?{k:'swap',m:G.team[j]}:null}
   if(i===2){const bc=k=>k==='kugel'?G.balls:G.bag[k],BK=['kugel','superkugel','hyperkugel'];
     const it=[...BK.map(k=>({l:ITEMS[k].n,e:B.tr?undefined:{hi:'up',mid:'warn',lo:'down'}[pcl(Math.round(catchP(B.foe,k)*100))],sub:B.tr?'Nicht bei Trainern':`${Math.round(catchP(B.foe,k)*100)} % · ${bc(k)}×`,dis:!bc(k)||!!B.tr})),{l:'Heilen',sub:`${healKeys().reduce((a,k)=>a+G.bag[k],0)} Tränke & Essen`,dis:!healKeys().length},{l:'Zurück'}];
@@ -1303,15 +1497,45 @@ const healKeys=()=>Object.keys(ITEMS).filter(k=>(ITEMS[k].heal||ITEMS[k].team)&&
 const healTxt=k=>{const I=ITEMS[k];return I.team?`Team ♥${I.team<1?'½':'voll'}`:I.heal>=999?'♥ voll':`♥+${I.heal}`};
 function teamHeal(item){G.bag[item]--;let n=0;for(const m of G.team)if(m.hp>0){const b=m.hp;m.hp=Math.min(maxhp(m),m.hp+Math.ceil(maxhp(m)*ITEMS[item].team));n+=m.hp-b}updHud();save();return n}
 async function useItem(m,item){const before=m.hp;G.bag[item]--;m.hp=Math.min(maxhp(m),m.hp+ITEMS[item].heal);updHud();save();return m.hp-before}
+const stgM=n=>n>=0?(2+n)/2:2/(2-n);
+const est=(m,k)=>st(m,k)*stgM((m.stg&&m.stg[k])||0)*(k==='spd'&&m.status==='par'?.5:1);
+const who=x=>(B&&x===B.foe?(B.tr?'Gegnerisches ':'Wildes '):'')+nm(x);
+const immune=(m,s)=>(s==='brn'&&SP[m.sp].t==='glut')||(s==='par'&&SP[m.sp].t==='funk')||(s==='psn'&&SP[m.sp].t==='fels');
+async function inflict(d,s,direct){
+  if(d.status||immune(d,s)){if(direct)await say(`Bei ${who(d)} hat das keine Wirkung.`);return false}
+  d.status=s;if(s==='slp')d.slp=rnd(2,4);if(d===B.foe){G.st=G.st||{};G.st.status=(G.st.status||0)+1}
+  await say(`${who(d)} ${{brn:'wurde verbrannt!',psn:'wurde vergiftet!',par:'ist paralysiert! Es kann sich manchmal nicht bewegen.',slp:'ist eingeschlafen!'}[s]}`);return true}
+async function stage(m,k,n){m.stg=m.stg||{};const cur=m.stg[k]||0,nv=Math.max(-6,Math.min(6,cur+n));
+  if(nv===cur){await say(`${who(m)}: ${STGN[k]} kann nicht weiter ${n>0?'steigen':'sinken'}.`);return}
+  m.stg[k]=nv;B.fx={k:n>0?'up':'down',w:m===B.me?'me':'foe',t:performance.now()};await wait(420);await say(`${who(m)}: ${STGN[k]} ${n>1?'steigt stark':n>0?'steigt':n<-1?'sinkt stark':'sinkt'}!`)}
 async function attack(a,d,mv,mine){
-  const M=MOVES[mv];await say(`${mine?'':B.tr?'Gegnerisches ':'Wildes '}${nm(a)} setzt ${M.n} ein!`);
-  if(Math.random()*100>M.a){await say('Daneben!');return}
+  const M=MOVES[mv];
+  if(a.status==='slp'){if(--a.slp<=0){a.status=null;delete a.slp;await say(`${who(a)} ist aufgewacht!`)}else{await say(`${who(a)} schläft tief und fest …`);return}}
+  if(a.status==='par'&&Math.random()<.25){await say(`${who(a)} ist paralysiert und kann sich nicht bewegen!`);return}
+  await say(`${who(a)} setzt ${M.n} ein!`);
+  const acc=M.a*(B.field==='nebel'?.85:1);
+  if(Math.random()*100>acc){await say(B.field==='nebel'?'Daneben! Im dichten Nebel sieht man kaum etwas.':'Daneben!');return}
+  if(!M.p){B.lunge={w:mine?'me':'foe',t:performance.now()};await wait(260);
+    if(M.me){await stage(a,M.me[0],M.me[1]);return}
+    B.fx={k:M.t||'normal',w:mine?'foe':'me',t:performance.now()};await wait(420);
+    if(M.st){await stage(d,M.st[0],M.st[1]);return}
+    if(M.s)await inflict(d,M.s,true);return}
   const eff=M.t?(EFF[M.t][SP[d.sp].t]||1):1,stab=M.t===SP[a.sp].t?1.5:1;
-  const phys=!M.t,dmg=Math.max(1,Math.floor(((2*a.lv/5+2)*M.p*st(a,phys?'atk':'sat')/st(d,phys?'def':'sdf')/50+2)*stab*eff*(.85+Math.random()*.15)));
+  const phys=!M.t,burn=phys&&a.status==='brn'?.5:1,dmg=Math.max(1,Math.floor(((2*a.lv/5+2)*M.p*est(a,phys?'atk':'sat')/est(d,phys?'def':'sdf')/50+2)*stab*eff*burn*(.85+Math.random()*.15)));
   B.lunge={w:mine?'me':'foe',t:performance.now()};await wait(220);B.fx={k:M.t||'normal',w:mine?'foe':'me',t:performance.now()};await wait(380);
   const nw=performance.now();B.hit={w:mine?'foe':'me',t:nw};B.dmg={n:dmg,w:mine?'foe':'me',t:nw,eff};if(eff>1)B.shake=nw;d.hp=Math.max(0,d.hp-dmg);await wait(650);
   if(eff>1)await say('Das ist sehr effektiv!');else if(eff<1)await say('Das ist nicht sehr effektiv …');
+  if(d.hp>0){if(M.s&&Math.random()*100<M.sc)await inflict(d,M.s,false);if(M.st&&Math.random()*100<M.stc)await stage(d,M.st[0],M.st[1])}
 }
+async function endTurn(){
+  for(const m of[B.me,B.foe]){if(m.hp<=0)continue;const w=m===B.me?'me':'foe';
+    const hurt=async(n,txt)=>{m.hp=Math.max(0,m.hp-n);const nw=performance.now();B.hit={w,t:nw};B.dmg={n,w,t:nw,eff:1};await wait(450);await say(txt)};
+    if(m.status==='brn'||m.status==='psn')await hurt(Math.max(1,Math.floor(maxhp(m)/(m.status==='brn'?16:8))),`${who(m)} leidet unter ${m.status==='brn'?'der Verbrennung':'dem Gift'}.`);
+    if(m.hp>0&&B.field==='hagel'&&!['flut','fels'].includes(SP[m.sp].t))await hurt(Math.max(1,Math.floor(maxhp(m)/16)),`${who(m)} wird vom Hagel getroffen.`)}
+  return await checkFaint()}
+function aiMove(a,d){const ok=a.moves.filter(id=>{const M=MOVES[id];if(M.p)return true;if(M.s)return !d.status&&!immune(d,M.s);if(M.me)return((a.stg||{})[M.me[0]]||0)<2;if(M.st)return((d.stg||{})[M.st[0]]||0)>-2;return true}),Lm=ok.length?ok:a.moves;
+  if(!B.tr||Math.random()<.35)return pick(Lm);
+  const sc=id=>{const M=MOVES[id];if(!M.p)return 38;const e=M.t?(EFF[M.t][SP[d.sp].t]||1):1;return M.p*e*(M.t===SP[a.sp].t?1.5:1)*M.a/100};return Lm.reduce((b,x)=>sc(x)>sc(b)?x:b)}
 async function checkFaint(){
   if(B.foe.hp<=0){B.foe.faint=performance.now();await wait(500);await say(`${B.tr?'Gegnerisches':'Wildes'} ${nm(B.foe)} wurde besiegt!`);if(!B.tr){const coins=6*B.foe.lv+rnd(2,9);G.money+=coins;updHud();await say(`Du erhältst ${coins} Glimmtaler.`)}await gainXp();
     if(!B.tr)await questStep('win');
@@ -1336,28 +1560,29 @@ async function gainXp(){
     await giveXp(m,xp,vis,tween);await say(`${nm(m)} hat ${xp} Erfahrungspunkte erhalten.`)}
   if(split){await say(`${nm(h)} trägt den EP-Teiler und erhält ${xp} Erfahrungspunkte.`);await giveXp(h,xp,false,tween)}
 }
-async function turn(a){
+async function turn(a){const r=await turn0(a);if(r||!B.foe||B.foe.hp<=0)return r;return await endTurn()}
+async function turn0(a){
   const foe=B.foe;
   if(a.k==='run'&&B.tr){await say('Vor einem Trainerkampf kannst du nicht weglaufen!');return null}
-  if(a.k==='run'){if(Math.random()<.6+(st(B.me,'spd')-st(foe,'spd'))*.04){await say('Du bist sicher entkommen!');return 'run'}await say('Flucht misslungen!')}
-  else if(a.k==='swap'){await say(`${nm(B.me)}, komm zurück!`);B.me=a.m;B.me.dh=B.me.hp;B.meT=performance.now();B.part.add(a.m);await say(`Los, ${nm(a.m)}!`)}
+  if(a.k==='run'){if(Math.random()<.6+(est(B.me,'spd')-est(foe,'spd'))*.04){await say('Du bist sicher entkommen!');return 'run'}await say('Flucht misslungen!')}
+  else if(a.k==='swap'){await say(`${nm(B.me)}, komm zurück!`);delete B.me.stg;B.me=a.m;B.me.dh=B.me.hp;B.meT=performance.now();B.part.add(a.m);await say(`Los, ${nm(a.m)}!`)}
   else if(a.k==='ball'){if(a.ball==='kugel')G.balls--;else G.bag[a.ball]--;updHud();if(await throwBall(a.ball))return 'caught'}
   else if(a.k==='teamheal'){const n=teamHeal(a.item);B.fx={k:'heal',w:'me',t:performance.now()};await say(`${ITEMS[a.item].n}: Dein Team wird um ${n} KP geheilt.`)}
   else if(a.k==='heal'){const n=await useItem(a.m,a.item);B.fx={k:'heal',w:a.m===B.me?'me':'none',t:performance.now()};await say(`${nm(a.m)} wird um ${n} KP geheilt.`)}
-  else{const fm=pick(foe.moves),first=st(B.me,'spd')>=st(foe,'spd')*(.9+Math.random()*.2);
+  else{const fm=aiMove(foe,B.me),first=est(B.me,'spd')>=est(foe,'spd')*(.9+Math.random()*.2);
     const order=first?[[B.me,foe,a.id,true],[foe,B.me,fm,false]]:[[foe,B.me,fm,false],[B.me,foe,a.id,true]];
     for(const[x,y,mv,mine]of order){if(x.hp<=0||(mine&&x!==B.me))continue;await attack(x,y,mv,mine);const r=await checkFaint();if(r)return r}
     return null}
-  await attack(foe,B.me,pick(foe.moves),false);return await checkFaint();
+  await attack(foe,B.me,aiMove(foe,B.me),false);return await checkFaint();
 }
-const catchP=(m,k='kugel')=>Math.min(.97,SP[m.sp].rate*(1.3-m.hp/maxhp(m))*ITEMS[k].mult);
+const catchP=(m,k='kugel')=>Math.min(.97,SP[m.sp].rate*(1.3-m.hp/maxhp(m))*ITEMS[k].mult*(m.status==='slp'||m.status==='par'?1.5:m.status?1.2:1));
 async function throwBall(kind='kugel'){
   const S=SP[B.foe.sp],p=catchP(B.foe,kind),ok=Math.random()<p,sh=ok?3:Math.floor(Math.random()*3);
   B.ball={t:performance.now(),col:ITEMS[kind].col};dlgT.textContent=`Du wirfst eine ${ITEMS[kind].n}!`;dlg.hidden=false;await wait(900);
   for(let i=0;i<sh;i++){B.ball.wob=performance.now();await wait(700)}
   if(!ok){B.ball=null;await say(['Oh nein! Es hat sich sofort befreit!','Fast! Es ist wieder herausgesprungen.','So knapp! Beinahe hätte es geklappt.'][sh]);return false}
   await say(`Geschafft! ${S.n} wurde gefangen!`);const m=B.foe;delete m.dh;
-  if(!G.caught.includes(m.sp))G.caught.push(m.sp);
+  if(!G.caught.includes(m.sp))G.caught.push(m.sp);if(m.shiny){G.shinies=G.shinies||[];if(!G.shinies.includes(m.sp))G.shinies.push(m.sp)}
   if(G.team.length<6)G.team.push(m);else{G.box.push(m);await say(`Dein Team ist voll. ${S.n} wurde in die Box geschickt.`)}
   await questStep('catch',S.t);
   updHud();return true;
@@ -1382,7 +1607,7 @@ function shopClick(b){const a=b.dataset.a,k=b.dataset.k;if(!a)return false;
   if(a==='qm')shopQ[k]=Math.max(1,(shopQ[k]||1)-1);if(a==='qp')shopQ[k]=Math.min(mx,(shopQ[k]||1)+1);if(a==='qx')shopQ[k]=Math.max(1,mx);
   if(a==='buy'){const q=Math.min(shopQ[k]||1,mx);if(q>0){G.money-=q*it.price;if(k==='kugel')G.balls+=q;else G.bag[k]=(G.bag[k]||0)+q;updHud();save();pmsg=k==='velo'?'Viel Spaß mit dem Velo! Steig mit dem 🚲-Symbol unten rechts auf.':it.once?`Danke! Gib den ${it.n} im Team einem Glimmling: Glimmling antippen, dann „EP-Teiler geben“.`:`Danke! Du hast ${q} × ${it.n} gekauft.`;shopQ[k]=1}}
   const st0=panel.scrollTop;panel.innerHTML=shopHtml();panel.scrollTop=st0;pmsg='';const nb=panel.querySelector(`[data-a="${a}"][data-k="${k}"]:not([disabled])`)||panel.querySelector(`[data-a="buy"][data-k="${k}"]`);nb&&nb.focus({preventScroll:true});return true}
-const ZN={A:'Glimmpfad, hohes Gras im Westen',B:'Glimmpfad, hohes Gras im Osten',C:'Steinpfad, hohes Gras',D:'Felshang, hohes Gras',F:'Angeln am Glimmsee, am Fluss und an Teichen',E:'Felsbruck, hohes Gras rund um die Stadt',G:'Flüsterwald, hohes Gras',H:'Glutsteppe, trockenes Gras',I:'Wellenstrand, hohes Gras',S:'Angeln im Meer bei Perlhafen'};
+const ZN={A:'Glimmpfad, hohes Gras im Westen',B:'Glimmpfad, hohes Gras im Osten',C:'Steinpfad, hohes Gras',D:'Felshang, hohes Gras',F:'Angeln am Glimmsee, am Fluss und an Teichen',E:'Felsbruck, hohes Gras rund um die Stadt',G:'Flüsterwald, hohes Gras',H:'Glutsteppe, trockenes Gras',I:'Wellenstrand, hohes Gras',S:'Angeln im Meer bei Perlhafen',N:'Nebelmoor und Moorwacht, hohes Gras',M:'Angeln im Nebelmoor',O:'Frostgipfel und Frosthain, verschneites Gras',P:'Gipfelpfad, verschneites Gras',Q:'Angeln am Eissee und im Frostgipfel'};
 const preOf=id=>Object.keys(SP).find(k=>SP[k].evo&&SP[k].evo[1]===id);
 function chain(id){let r=id;while(preOf(r))r=preOf(r);const c=[r];while(SP[c[c.length-1]].evo)c.push(SP[c[c.length-1]].evo[1]);return c}
 function where(id){const out={};for(const z in ENC)for(const tm of['day','night']){const tb=ENC[z][tm];if(!tb)continue;const tot=tb.reduce((a,b)=>a+b[1],0),e=tb.find(x=>x[0]===id);if(e){out[z]=out[z]||{lv:ENC[z].lv};out[z][tm]=e[1]/tot}}return out}
@@ -1395,7 +1620,7 @@ function dexDetail(id){const S=SP[id],s=G.seen.includes(id),c=G.caught.includes(
   return `<button class="pbtn" data-a="dexback">‹ Zurück zum Glimmdex</button>
   <div class="dt"><canvas width="320" height="260" data-sp="${id}"${s?'':' data-sil="1"'}></canvas><div><h3>${s?esc(S.n):'???'} ${s?tyB(S.t):''} ${S.rare?'<span class="rare">★ Selten</span>':''}</h3>
   <p class="ds">${c?esc(S.d):s?'Gesehen, aber noch nicht gefangen. Fange es, um mehr zu erfahren.':'Noch unbekannt. Hier siehst du, wo du es finden kannst.'}</p>
-  <p class="hint">${c?'In deiner Sammlung.':'Fehlt noch in deiner Sammlung.'}</p>${c?`<div class="bstat">${STATN.map(([k,l])=>`<span>${l}</span><span class="hp"><i style="width:${Math.min(100,S[k]/35*100)}%;background:${k==='hp'?'#4caf50':k==='spd'?'#f2b233':k==='sat'||k==='sdf'?'#9b5de5':'#e0582f'}"></i></span><b>${S[k]}</b>`).join('')}</div>`:''}</div></div>
+  <p class="hint">${c?'In deiner Sammlung.':'Fehlt noch in deiner Sammlung.'}${(G.shinies||[]).includes(id)?' <span class="shn">✨ Schillernd gefangen!</span>':''}</p>${s?`<div class="shf"><canvas width="160" height="128" data-sp="${id}*"${(G.shinies||[]).includes(id)?'':' style="opacity:.55"'}></canvas><small>✨ So sieht die seltene schillernde Form aus.</small></div>`:''}${c?`<div class="bstat">${STATN.map(([k,l])=>`<span>${l}</span><span class="hp"><i style="width:${Math.min(100,S[k]/35*100)}%;background:${k==='hp'?'#4caf50':k==='spd'?'#f2b233':k==='sat'||k==='sdf'?'#9b5de5':'#e0582f'}"></i></span><b>${S[k]}</b>`).join('')}</div>`:''}</div></div>
   <h4>Wo und wann</h4><ul class="loc">${loc}${extra.join('')}${!loc&&!extra.length?'<li>Unbekannt.</li>':''}</ul>${chainH}`}
 
 let tab='team',sel=-1,dsel=null,starterRes=null,pmsg='';
@@ -1403,16 +1628,16 @@ function portraits(){for(const cn of panel.querySelectorAll('canvas[data-sp]')){
 const tyB=t=>t?`<span class="ty" style="--c:${TYPES[t].c}">${TYPES[t].n}</span>`:'<span class="ty" style="--c:#8a8070">Normal</span>';
 const hpCol=r=>r>.5?'#4caf50':r>.2?'#f2b233':'#e0482f';
 function monRow(m,i,box){const S=SP[m.sp],mh=maxhp(m),r=m.hp/mh;
-  return `<div class="row"><button class="rowb" ${box?'':`data-a="open" data-i="${i}"`} aria-label="${esc(S.n)} ansehen"><canvas width="128" height="104" data-sp="${m.sp}"></canvas><span class="ri"><b>${esc(S.n)}</b> ${tyB(S.t)} <span class="lvl">Lv ${m.lv}</span>${i===0&&!box?' <span class="lead">vorne</span>':''}${m.share&&!box?' <span class="lead" style="background:#3a8fd6">EP-Teiler</span>':''}<span class="hp"><i style="width:${r*100}%;background:${hpCol(r)}"></i></span><small>KP ${m.hp}/${mh}${m.hp<=0?' · erschöpft':''}</small></span>${box?'':'<span class="go">Details ›</span>'}</button>${box?`<button class="pbtn" data-a="take" data-i="${i}"${G.team.length>=6?' disabled':''}>Ins Team</button>`:''}</div>`}
+  return `<div class="row"><button class="rowb" ${box?'':`data-a="open" data-i="${i}"`} aria-label="${esc(S.n)} ansehen"><canvas width="128" height="104" data-sp="${spk(m)}"></canvas><span class="ri"><b>${esc(S.n)}${m.shiny?' <span class="shn">✨</span>':''}</b> ${tyB(S.t)} <span class="lvl">Lv ${m.lv}</span>${i===0&&!box?' <span class="lead">vorne</span>':''}${m.share&&!box?' <span class="lead" style="background:#3a8fd6">EP-Teiler</span>':''}<span class="hp"><i style="width:${r*100}%;background:${hpCol(r)}"></i></span><small>KP ${m.hp}/${mh}${m.hp<=0?' · erschöpft':''}</small></span>${box?'':'<span class="go">Details ›</span>'}</button>${box?`<button class="pbtn" data-a="take" data-i="${i}"${G.team.length>=6?' disabled':''}>Ins Team</button>`:''}</div>`}
 function detail(i){const m=G.team[i],S=SP[m.sp],mh=maxhp(m),r=m.hp/mh,nx=S.learn.filter(([l,mv])=>l>m.lv&&!m.moves.includes(mv)).sort((a,b)=>a[0]-b[0])[0];
-  const stat=(l,k)=>`<div class="st"><span>${l}</span><b>${st(m,k)}</b></div>`;
+  const stat=(l,k)=>{const f=natM(m,k);return `<div class="st"><span>${l}${f>1?' <b class="up">▲</b>':f<1?' <b class="down">▼</b>':''}</span><b>${st(m,k)}</b></div>`};
   return `<div class="tnav"><button class="pbtn" data-a="back">‹ Team</button><span class="sp"></span>${G.team.length>1?`<button class="pbtn" data-a="mprev" aria-label="Vorheriger Glimmling">◀</button><b>${i+1} / ${G.team.length}</b><button class="pbtn" data-a="mnext" aria-label="Nächster Glimmling">▶</button>`:''}</div>${pmsg?`<p class="pmsg">${esc(pmsg)}</p>`:''}
-  <div class="dt"><canvas width="320" height="260" data-sp="${m.sp}"></canvas><div><h3>${esc(S.n)} ${tyB(S.t)} <span class="lvl">Lv ${m.lv}</span></h3><p class="ds">${esc(S.d)}</p>
+  <div class="dt"><canvas width="320" height="260" data-sp="${spk(m)}"></canvas><div><h3>${esc(S.n)}${m.shiny?' <span class="shn">✨ Schillernd</span>':''} ${tyB(S.t)} <span class="lvl">Lv ${m.lv}</span></h3><p class="ds">${esc(S.d)}</p><p class="hint">Wesen: <b>${esc(natTxt(m))}</b></p>
   <div class="bars"><span>KP</span><span class="hp"><i style="width:${r*100}%;background:${hpCol(r)}"></i></span><b>${m.hp}/${mh}</b><span>EP</span><span class="hp"><i style="width:${Math.min(1,m.xp/need(m.lv))*100}%;background:#3a8fd6"></i></span><b>${m.xp}/${need(m.lv)}</b></div>
   <div class="sts"><div class="st"><span>KP</span><b>${mh}</b></div>${STATN.slice(1).map(([k,l])=>stat(l,k)).join('')}</div>
   <div class="acts">${i?`<button class="pbtn" data-a="lead" data-i="${i}">Nach vorn</button>`:''}${G.team.length>1?`<button class="pbtn" data-a="box" data-i="${i}">In die Box</button>`:''}${G.bag.epteiler?(m.share?`<button class="pbtn" data-a="untake" data-i="${i}">EP-Teiler abnehmen</button>`:`<button class="pbtn" data-a="give" data-i="${i}">EP-Teiler geben</button>`):''}${Object.keys(ITEMS).filter(k=>ITEMS[k].heal&&(k==='trank'||k==='supertrank'||G.bag[k]>0)).map(k=>`<button class="pbtn" data-a="use" data-it="${k}" data-i="${i}"${!G.bag[k]||m.hp>=mh||m.hp<=0?' disabled':''}>${ITEMS[k].n} (${G.bag[k]||0})</button>`).join('')}</div></div></div>
   <h4>Attacken</h4><p class="hint">Mit den Pfeilen legst du die Reihenfolge fest. So stehen sie auch im Kampfmenü.</p>
-  <ol class="mvl">${m.moves.map((x,j)=>{const M=MOVES[x];return `<li><div class="mi"><b>${M.n}</b> ${tyB(M.t)}<span class="mp"><span>Stärke <b>${M.p}</b></span><span class="pw"><i style="width:${Math.min(100,M.p)}%"></i></span><span>Treffer <b>${M.a} %</b></span><span>${M.t?'✨ Spezial':'✊ Körper'}</span></span><small>${esc(M.d)}</small></div><div class="mbs"><button class="mb" data-a="mup" data-i="${i}" data-j="${j}" aria-label="${M.n} nach oben"${j?'':' disabled'}>&#9650;</button><button class="mb" data-a="mdn" data-i="${i}" data-j="${j}" aria-label="${M.n} nach unten"${j<m.moves.length-1?'':' disabled'}>&#9660;</button></div></li>`}).join('')}</ol>
+  <ol class="mvl">${m.moves.map((x,j)=>{const M=MOVES[x];return `<li><div class="mi"><b>${M.n}</b> ${tyB(M.t)}<span class="mp"><span>Stärke <b>${M.p||'–'}</b></span><span class="pw"><i style="width:${Math.min(100,M.p)}%"></i></span><span>Treffer <b>${M.a} %</b></span><span>${!M.p?'✦ Status':M.t?'✨ Spezial':'✊ Körper'}</span></span><small>${esc(M.d)}${fxTxt(M)?` <b class="fxt">${fxTxt(M)}</b>`:''}</small></div><div class="mbs"><button class="mb" data-a="mup" data-i="${i}" data-j="${j}" aria-label="${M.n} nach oben"${j?'':' disabled'}>&#9650;</button><button class="mb" data-a="mdn" data-i="${i}" data-j="${j}" aria-label="${M.n} nach unten"${j<m.moves.length-1?'':' disabled'}>&#9660;</button></div></li>`}).join('')}</ol>
   ${nx?`<p class="hint">Nächste neue Attacke: <b>${MOVES[nx[1]].n}</b> ab Level ${nx[0]}.</p>`:''}${S.evo?`<p class="hint">Entwickelt sich ab Level ${S.evo[0]}.</p>`:''}`}
 function kontoHtml(){return `<div class="guide">${window.GW_SB?'':`<h4>Speicherstand</h4><p>${cdoc?'Dein Spielstand wird automatisch in deinem Konto gespeichert und auf allen Geräten geladen, auf denen du angemeldet bist.':'Dein Spielstand wird auf diesem Gerät gespeichert.'} Aktuell: <b>${esc($('#cloud').textContent||'wird geprüft')}</b></p>`}${window.GW_SB?acctHtml():''}<h4>Spielstand übertragen</h4><p>So nimmst du deinen Spielstand auf ein anderes Gerät oder in eine andere Version des Spiels mit: Hier auf „Spielstand kopieren“ tippen, den Text dorthin schicken (zum Beispiel per Nachricht an dich selbst), dort in das Feld einfügen und „Spielstand laden“ tippen.</p>
 ${xmsg?`<p class="pmsg">${esc(xmsg)}</p>`:''}<div class="acts" style="margin:6px 0"><button class="pbtn" data-a="export">Spielstand kopieren</button></div>
@@ -1429,8 +1654,9 @@ function acctHtml(){return `<h4 id="konto">Konto und Synchronisierung</h4>${amsg
 function guideHtml(){const T=(t)=>`<span class="ty" style="--c:${TYPES[t].c}">${TYPES[t].n}</span>`;return `<div class="guide">
 <h4>Steuerung</h4><ul><li>Laufen: Pfeiltasten oder WASD. Am Handy das Steuerkreuz.</li><li>Zurück / Menü schließen: Esc oder Rücktaste.</li><li>Sprechen, Schilder lesen, bestätigen, angeln: Leertaste oder Enter. Am Handy der A-Knopf.</li><li>Unten rechts im Bild: 🐾 Team, 🎒 Beutel, 📖 Glimmdex, ⭐ Fähigkeiten, ❓ Anleitung und ⚙️ Konto. Oben rechts: 🗺️ Karte. Tasten: T für Team, M für Karte.</li><li>🚲 Mit dem Velo fährst du doppelt so schnell. Es gibt eins im Laden von Moosbach. Auf- und absteigen mit dem Velo-Symbol oder Taste B.</li></ul>
 <h4>Kämpfe</h4><ul><li>Im hohen Gras begegnest du wilden Glimmlingen. Wo das Gras raschelt, wartet sicher einer.</li><li>Unter „Kampf“ wählst du eine Attacke. Grün ▲ wirkt sehr stark, Rot ▼ nur schwach, Grau ● normal. ⚔ ist die Stärke der Attacke, ◎ die Trefferchance in Prozent.</li><li>Jeder Glimmling hat sechs Werte: KP, Angriff, Verteidigung, Spezial-Angriff, Spezial-Verteidigung und Tempo. Normale Attacken (✊) nutzen Angriff und Verteidigung, Element-Attacken wie Flut (✨) die Spezial-Werte. Tempo entscheidet, wer zuerst angreift. Alle Werte steigen mit jedem Level.</li><li>Beim Einwechseln zeigt ⚔, ob deine Attacken den Gegner stark treffen, und 🛡, ob dein Glimmling seine Angriffe gut aushält (▲) oder viel einsteckt (▼). ♥ sind die KP.</li><li>Nach einem Sieg gibt es Erfahrungspunkte (EP) und Glimmtaler. Beim Levelaufstieg wird ein Glimmling voll geheilt. Manche entwickeln sich ab einem bestimmten Level.</li><li>Den EP-Teiler gibt es im Laden. Gib ihn im Team einem Glimmling: Der bekommt nach jedem Sieg die Hälfte der EP, auch ohne zu kämpfen. Wer gekämpft hat, bekommt dafür nur die andere Hälfte.</li><li>Verlierst du, bringt man dich zur letzten Heilstation, in der du warst.</li></ul>
+<h4>Statuseffekte und Wertestufen</h4><ul><li>Manche Attacken verursachen einen Statuseffekt: <b>Verbrannt</b> (verliert jede Runde etwas KP, Körper-Attacken sind schwächer), <b>Vergiftet</b> (verliert jede Runde KP), <b>Paralysiert</b> (langsamer, kann manchmal nicht angreifen) und <b>Schläft</b> (kann 1 bis 3 Runden nicht angreifen). Statuseffekte enden nach dem Kampf.</li><li>Glut-Glimmlinge verbrennen nicht, Funk-Glimmlinge werden nicht paralysiert und Fels-Glimmlinge nicht vergiftet.</li><li>Status-Attacken (✦) wie Knurren, Härten oder Fokus senken Werte des Gegners oder steigern eigene, bis zu 6 Stufen. Die Stufen gelten bis zum Auswechseln oder Kampfende.</li><li>Schlafende und paralysierte Glimmlinge lassen sich leichter fangen.</li><li>Jeder Glimmling hat ein <b>Wesen</b>: Es steigert einen Wert um 10 % und senkt einen anderen um 10 %. Du siehst es in den Details unter „Team“ (▲ und ▼ bei den Werten).</li></ul>
 <h4>Typen</h4><ul><li>${T('glut')} schlägt ${T('flor')}, ${T('flor')} schlägt ${T('flut')}, ${T('flut')} schlägt ${T('glut')}.</li><li>${T('funk')} trifft ${T('flut')} hart. ${T('fels')} hält ${T('glut')} und ${T('funk')} gut aus, ist aber schwach gegen ${T('flut')} und ${T('flor')}.</li></ul>
-<h4>Fangen</h4><ul><li>Schwäche einen wilden Glimmling erst, dann wirf eine Kugel. Die Prozentzahl zeigt die Fangchance: grün gut, gelb mittel, rot schlecht.</li><li>Superkugel und Hyperkugel fangen besser als die Glimmkugel.</li><li>Seltene Glimmlinge tragen ein goldenes ★ und funkeln.</li><li>Im Glimmdex siehst du, wo und wann jeder Glimmling vorkommt, auch die, die du noch nicht kennst.</li></ul>
+<h4>Fangen</h4><ul><li>Schwäche einen wilden Glimmling erst, dann wirf eine Kugel. Die Prozentzahl zeigt die Fangchance: grün gut, gelb mittel, rot schlecht.</li><li>Superkugel und Hyperkugel fangen besser als die Glimmkugel.</li><li>Seltene Glimmlinge tragen ein goldenes ★ und funkeln.</li><li>✨ Ganz selten (etwa 1 von 300) begegnest du einem <b>schillernden</b> Glimmling in einer anderen Farbe. Im Glimmdex siehst du, wie die schillernde Form aussieht.</li><li>Unter „Dex“ › „Erfolge“ findest du über 30 Erfolge und Belohnungen für 25, 50, 75 und 100 % Glimmdex. Viele schalten neue Farben im Figuren-Menü frei.</li><li>Im Glimmdex siehst du, wo und wann jeder Glimmling vorkommt, auch die, die du noch nicht kennst.</li></ul>
 <h4>Skills</h4><ul><li>🎣 <b>Angeln</b>: Angler Jost am Glimmsee schenkt dir eine Angel. Stell dich ans Wasser, drück ${KN} und warte. Erscheint das rote „!“, drück sofort nochmal. Manchmal hängt ein Fisch zum Kochen dran.</li>
 <li>⛏ <b>Bergbau</b>: Steinmetz Ole in Felsbruck schenkt dir eine Spitzhacke. Hack Felsbrocken für Kiesel, Erz und Kristalle. Ole schmiedet daraus Kugeln, der Laden kauft sie.</li>
 <li>🌱 <b>Landwirtschaft</b>: Bäuerin Greta in Moosbach erklärt dir dein Feld. Samen säen, ein paar Minuten warten, ernten. Die Pflanzen wachsen auch, wenn du nicht spielst.</li>
@@ -1438,21 +1664,23 @@ function guideHtml(){const T=(t)=>`<span class="ty" style="--c:${TYPES[t].c}">${
 <li>Jede Fähigkeit steigt mit der Übung. Was jede Stufe bringt, steht unter „Skills“.</li></ul>
 <h4>Orte und Karte</h4><ul><li>Betrittst du ein neues Gebiet, siehst du oben seinen Namen und die Level der wilden Glimmlinge.</li><li>Unter „Karte“ siehst du die ganze Welt. Mit der Kutsche fährst du kostenlos in jedes Dorf, das du schon kennst.</li>
 <li><b>Moosbach</b>: Zuhause (ausruhen, kochen), Laden, Heilstation, dein Feld. Nördlich liegen <b>Glimmpfad</b> und <b>Glimmsee</b>, östlich <b>Steinpfad</b>, <b>Felshang</b> und <b>Felsbruck</b>.</li>
-<li>Im Süden: <b>Flüsterwald</b> und <b>Blütenau</b>, dann <b>Glutsteppe</b> und <b>Glutheim</b>, zuletzt <b>Wellenstrand</b> und <b>Perlhafen</b> am Meer. Wächter lassen dich erst mit dem richtigen Orden durch.</li></ul>
-<h4>Arenen und Orden</h4><ul><li>Vier Arenen: Felsbruck ${T('fels')}, Blütenau ${T('flor')}, Glutheim ${T('glut')}, Perlhafen ${T('flut')}.</li><li>In jeder Arena kämpfst du gegen einen Arenaschüler und danach gegen die Leitung, ohne Pause dazwischen. Heil dein Team vorher!</li><li>Jeder Orden öffnet den Weg ins nächste Gebiet.</li></ul>
+<li>Im Süden: <b>Flüsterwald</b> und <b>Blütenau</b>, dann <b>Glutsteppe</b> und <b>Glutheim</b>, zuletzt <b>Wellenstrand</b> und <b>Perlhafen</b> am Meer. Wächter lassen dich erst mit dem richtigen Orden durch.</li><li>Mit vier Orden geht es südlich von Blütenau ins <b>Nebelmoor</b> mit dem Dorf <b>Moorwacht</b>. Danach folgen <b>Frostgipfel</b>, <b>Frosthain</b> und ganz oben der <b>Gipfelpfad</b>.</li><li>🔥 Dein Rivale <b>Jaro</b> taucht unterwegs immer wieder auf und fordert dich heraus. Sein Team wächst mit dir.</li></ul>
+<h4>Arenen und Orden</h4><ul><li>Acht Arenen: Felsbruck ${T('fels')}, Blütenau ${T('flor')}, Glutheim ${T('glut')}, Perlhafen ${T('flut')}, Moorwacht ${T('funk')}, die Nebel-Arena im Nebelmoor (gemischt, im Nebel treffen alle Attacken schlechter), Frosthain (Hagel: nur Flut und Fels nehmen keinen Schaden) und die Gipfel-Arena (alle Typen).</li><li>In jeder Arena kämpfst du gegen einen Arenaschüler und danach gegen die Leitung, ohne Pause dazwischen. Heil dein Team vorher!</li><li>Jeder Orden öffnet den Weg ins nächste Gebiet.</li></ul>
 <h4>Tagesaufgabe und Uhrzeit</h4><ul><li>Jeden Tag gibt es eine neue Aufgabe: fangen, kämpfen, angeln, Felsen abbauen, ernten oder kochen. Als Belohnung gibt es Kugeln, Tränke oder Taler.</li><li>Tagsüber und nachts leben im Gras unterschiedliche Glimmlinge.</li><li>Der Spielstand wird automatisch gespeichert. Anmelden, Spielstand übertragen und ein neues Spiel beginnen findest du unten rechts unter ⚙️ Konto.</li></ul></div>`}
 const LOOKO={cap:['','#2f7fd6','#d0453a','#3e9a4a','#2b2b33','#f2b234','#e889b8'],hs:[['spike','Stachelig'],['kurz','Kurz'],['locken','Locken'],['iro','Irokese'],['bob','Bob'],['lang','Lang'],['pferd','Pferdeschwanz'],['zoepfe','Zöpfe'],['bun','Dutt']],
   skin:['#fde0c4','#f6cda6','#e3b088','#c68a5e','#9a6640','#6e4630'],hair:['#4a2f1c','#2a221e','#8a5a2b','#c76a2b','#e8d070','#e8e2d0','#4a6fd0','#d6578f'],
   shirt:['#e0582f','#3e78c8','#3e9a4a','#7b4fb0','#f2b234','#2b2b33','#e8e2d0','#d6578f'],pants:['#3d4a78','#2b2b33','#6b4a2e','#4a6a3a','#8a8070','#a8463e'],shoes:['#4a3a36','#2b2b33','#e8e2da','#d0453a','#2f7fd6']};
 const LOOKN={cap:'🧢 Mütze',hs:'💇 Frisur',skin:'✋ Hautfarbe',hair:'🎨 Haarfarbe',shirt:'👕 Oberteil',pants:'👖 Hose',shoes:'👟 Schuhe'};
-function lookHtml(){return `<div class="lookw"><div class="lookp"><canvas id="lk0" class="big" width="64" height="84"></canvas><div><canvas id="lk1" width="64" height="84"></canvas><canvas id="lk2" width="64" height="84"></canvas></div><label class="lwalk"><input type="checkbox" id="lkw" ${lookWalk?'checked':''} onchange="lookWalk=this.checked"> laufen</label></div><div class="lookopt">${setupRes?'':`<h4>✏️ Name</h4><div class="sw"><input id="pname2" maxlength="12" value="${esc(G.name||'')}" class="nin"><button class="tx" data-a="rename">Speichern</button></div>`}`+Object.keys(LOOKO).map(k=>`<h4>${LOOKN[k]}</h4><div class="sw">${LOOKO[k].map(v=>{const[val,lab]=Array.isArray(v)?v:[v,''];const on=(PL[k]||'')===val;return lab||val===''?`<button class="tx" data-a="look" data-k="${k}" data-v="${val}" aria-pressed="${on}">${lab||'Ohne'}</button>`:`<button data-a="look" data-k="${k}" data-v="${val}" aria-pressed="${on}" style="background:${val}" aria-label="${val}"></button>`}).join('')}</div>`).join('')+'</div></div>'}
+function lookHtml(){return `<div class="lookw"><div class="lookp"><canvas id="lk0" class="big" width="64" height="84"></canvas><div><canvas id="lk1" width="64" height="84"></canvas><canvas id="lk2" width="64" height="84"></canvas></div><label class="lwalk"><input type="checkbox" id="lkw" ${lookWalk?'checked':''} onchange="lookWalk=this.checked"> laufen</label></div><div class="lookopt">${setupRes?'':`<h4>✏️ Name</h4><div class="sw"><input id="pname2" maxlength="12" value="${esc(G.name||'')}" class="nin"><button class="tx" data-a="rename">Speichern</button></div>`}`+Object.keys(LOOKO).map(k=>`<h4>${LOOKN[k]}</h4><div class="sw">${[...LOOKO[k],...(LOOKX[k]||[]).map(([v,how])=>[v,'',how])].map(v=>{if(Array.isArray(v)&&v[2]){const ok=(G.unl||[]).includes(k+':'+v[0]),on=(PL[k]||'')===v[0];return ok?`<button data-a="look" data-k="${k}" data-v="${v[0]}" aria-pressed="${on}" style="background:${v[0]}" aria-label="${esc(v[2])}" title="Freigeschaltet: ${esc(v[2])}"></button>`:`<button class="lk" disabled style="background:${v[0]}" aria-label="Gesperrt: ${esc(v[2])}" title="Gesperrt. Freischalten mit: ${esc(v[2])}"></button>`}const[val,lab]=Array.isArray(v)?v:[v,''];const on=(PL[k]||'')===val;return lab||val===''?`<button class="tx" data-a="look" data-k="${k}" data-v="${val}" aria-pressed="${on}">${lab||'Ohne'}</button>`:`<button data-a="look" data-k="${k}" data-v="${val}" aria-pressed="${on}" style="background:${val}" aria-label="${val}"></button>`}).join('')}</div>`).join('')+'</div></div>'}
 let lookRAF=0,lookWalk=true;function lookDraw(){cancelAnimationFrame(lookRAF);const step=now=>{const c0=$('#lk0');if(!c0||panel.hidden||(tab!=='look'&&tab!=='name'))return;const w=$('#lkw'),walk=!w||w.checked,p=walk?now/180*Math.PI:0,q=walk?Math.round(Math.sin(p)*2)/2:0,bob=walk?Math.round(-Math.abs(Math.cos(p))*3):0;
   ['d','r','u'].forEach((d,i)=>{const cv=$('#lk'+i);if(!cv)return;const g=cv.getContext('2d');g.clearRect(0,0,64,84);g.drawImage(PX(PL,d,q),0,3+bob)});lookRAF=requestAnimationFrame(step)};lookRAF=requestAnimationFrame(step)}
 function renderPanel(){
   const tb=(id,l)=>`<button class="pbtn" data-tab="${id}" aria-pressed="${tab===id}">${l}</button>`;
-  const TT={name:'✏️ Name',look:'👕 Figur',team:'🔆 Team',box:'🔆 Team',bag:'🎒 Beutel',dex:'📖 Glimmdex',map:'🗺️ Karte',skill:'⭐ Skills',help:'❓ Anleitung',konto:'⚙️ Konto'};
+  const TT={ach:'🏅 Erfolge',name:'✏️ Name',look:'👕 Figur',team:'🔆 Team',box:'🔆 Team',bag:'🎒 Beutel',dex:'📖 Glimmdex',map:'🗺️ Karte',skill:'⭐ Skills',help:'❓ Anleitung',konto:'⚙️ Konto'};
   let h=`<div class="ptop"><b class="ptitle">${TT[tab]}</b>${tab==='name'?'':`<button class="pbtn x" data-a="close">${setupRes?'Weiter ›':'Schließen'}</button>`}</div>${setupRes&&tab==='look'?'<p class="hint">Gestalte zuerst deine Figur. Du kannst sie später jederzeit unter „Figur“ ändern.</p>':''}`;
   if(tab==='team'||tab==='box')h+=`<div class="subt">${tb('team',`Team (${G.team.length}/6)`)}${tb('box',`Box (${G.box.length})`)}</div>`;
+  if(tab==='dex'&&!dsel||tab==='ach')h+=`<div class="subt">${tb('dex',`Glimmdex (${G.caught.length}/${DEX.length})`)}${tb('ach',`Erfolge (${(G.ach||[]).length}/${ACH.length})`)}</div>`;
+  if(tab==='ach')h+=achHtml();
   if(tab==='team'&&!(sel>=0&&G.team[sel]))h+=`<p class="qline">${$('#quest').innerHTML}</p>`;
   if(tab==='team')h+=sel>=0&&G.team[sel]?detail(sel):`<p class="hint">Tippe auf einen Glimmling für Werte, Attacken und Tränke.</p><div class="rows">${G.team.map((m,i)=>monRow(m,i,false)).join('')}</div>`;
   if(tab==='bag'){const own=k=>G.bag[k]||0,food=Object.keys(ITEMS).filter(k=>ITEMS[k].food&&own(k)),raw=Object.keys(ITEMS).filter(k=>(ITEMS[k].raw||ITEMS[k].ore||ITEMS[k].seed)&&own(k));
@@ -1462,7 +1690,7 @@ function renderPanel(){
     <h4>Besondere Gegenstände</h4><div class="rows"><div class="item"><b>EP-Teiler</b><span class="cnt">${G.bag.epteiler?(holder()?`trägt ${esc(nm(holder()))}`:'liegt im Beutel'):'nicht vorhanden'}</span><small>${G.bag.epteiler?'Wer ihn trägt, bekommt nach jedem Sieg die Hälfte der EP, auch ohne zu kämpfen. Geben oder abnehmen im Team.':'Gibt es für 600 Taler im Laden.'}</small></div>
     <div class="item"><b>🎣 Angel</b><span class="cnt">${G.rod?'vorhanden':'fehlt'}</span><small>${G.rod?'Stell dich ans Wasser und drücke '+KN+'.':'Angler Jost am Glimmsee schenkt dir eine.'}</small></div>
     <div class="item"><b>⛏ Spitzhacke</b><span class="cnt">${G.pick?'vorhanden':'fehlt'}</span><small>${G.pick?'Stell dich vor einen Felsbrocken und drücke '+KN+'.':'Steinmetz Ole in Felsbruck schenkt dir eine.'}</small></div>
-    <div class="item"><b>🏅 Orden</b><span class="cnt">${G.badges.length} von 4</span><small>${GYM_ORDER.map(g=>G.badges.includes(g)?`✓ ${GYMS[g].badge}`:`○ ${GYMS[g].badge} (${GYMS[g].town})`).join(' · ')}</small></div></div>`}
+    <div class="item"><b>🏅 Orden</b><span class="cnt">${G.badges.length} von ${GYM_ORDER.length}</span><small>${GYM_ORDER.map(g=>G.badges.includes(g)?`✓ ${GYMS[g].badge}`:`○ ${GYMS[g].badge} (${GYMS[g].town})`).join(' · ')}</small></div></div>`}
   if(tab==='skill'){const pl=Object.values(G.plots||{}),ripe=pl.filter(x=>plotStage(x)>=3).length;
     const how={angeln:G.rod?`Stell dich ans Wasser und drücke ${KN}. Wenn das rote „!“ erscheint, drück nochmal. Du hast dafür ${(biteWin(G.skills.angeln.lv)/1000).toFixed(2).replace('.',',')} Sekunden.`:'Du brauchst eine Angel. Frag Angler Jost am Glimmsee.',
       bergbau:G.pick?`Stell dich vor einen Felsbrocken und drücke ${KN}. Abgebaute Felsen wachsen nach 4 Minuten nach. Ole in Felsbruck schmiedet aus Erz Kugeln.`:'Du brauchst eine Spitzhacke. Frag Steinmetz Ole in Felsbruck.',
@@ -1485,7 +1713,7 @@ const MC={'.':'#7cc55f',';':'#4f9a3e','T':'#2f6d36',',':'#e6cf9b','D':'#e6cf9b',
 function drawMap(cn){if(!cn)return;const dpr=Math.min(3,window.devicePixelRatio||1),cw=cn.getBoundingClientRect().width||MW*6;cn.width=Math.round(cw*dpr);cn.height=Math.round(cn.width*MH/MW);
   const c=cn.getContext('2d'),k=cn.width/MW,u=dpr;
   const lo=document.createElement('canvas');lo.width=MW;lo.height=MH;const l=lo.getContext('2d');
-  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const ch=map[y][x];l.fillStyle=ch==='T'?'#4b8f45':ch==='~'?'#4a9fe0':MC[ch]||'#5d9e4c';l.fillRect(x,y,1,1)}
+  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const ch=map[y][x];const rg=RG(x,y);l.fillStyle=rg==='w'?(ch==='T'?'#3f6a5a':ch==='~'?'#8cc4e8':ch===';'?'#bcd4dc':ch===','||ch==='D'?'#c8d2da':'#e8f0f4'):rg==='m'?(ch==='T'?'#4a4a38':ch==='~'?'#3f6f62':ch===';'?'#4f6a3a':ch===','||ch==='D'?'#b39c74':'#73845a'):ch==='T'?'#4b8f45':ch==='~'?'#4a9fe0':MC[ch]||'#5d9e4c';l.fillRect(x,y,1,1)}
   c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(lo,0,0,cn.width,cn.height);
   const blob=(test,col,r)=>{const T=(x,y)=>map[y]&&map[y][x]!==undefined&&test(map[y][x]);c.fillStyle=col;c.beginPath();for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(T(x,y)){const X=(x+.5)*k,Y=(y+.5)*k,R=r*k;c.moveTo(X+R,Y);c.arc(X,Y,R,0,Math.PI*2);if(T(x+1,y))c.rect(X,Y-R,k,2*R);if(T(x,y+1))c.rect(X-R,Y,2*R,k);if(T(x+1,y)&&T(x,y+1)&&T(x+1,y+1))c.rect(X,Y,k,k)}c.fill('nonzero')};
   const isW=ch=>ch==='~',isP=ch=>ch===','||ch==='D',isT=ch=>ch==='T';
@@ -1568,7 +1796,7 @@ async function intro(){
   await say('Hier leben Glimmlinge: kleine Wesen, die mit Glut, Flut, Flor, Fels oder Funk verbunden sind.');
   await say('Bevor du losziehst, brauchst du einen Begleiter. Wähle mit Bedacht!');
   hideDlg();const sp=await pickStarter();
-  G.team=[mk(sp,5)];G.seen.push(sp);G.caught.push(sp);updHud();
+  G.team=[mk(sp,5)];G.starter=sp;G.rival=0;applyRival();G.seen.push(sp);G.caught.push(sp);updHud();
   await say(`${SP[sp].n} ist jetzt dein Partner! Hier hast du 5 Glimmkugeln.`);
   await say('Im hohen Gras nördlich des Dorfes warten wilde Glimmlinge. Die Heilstation mit dem blauen Dach hilft, wenn dein Team erschöpft ist.');
   hideDlg();mode='world';save();
@@ -1641,7 +1869,7 @@ function wkWhere(id){const S=SP[id],w=where(id),li=Object.entries(w).map(([z,o])
 function wkZones(id){const z=Object.keys(where(id));if(['zundel','plaetscha','knospel'].includes(id))z.push('start');if(preOf(id))z.push('evo');return z}
 function wkStats(S,cmp){return `<div class="wst">${STATN.map(([k,l])=>{const v=sv(S,k),r=v/WK.mx[k];return `<span>${l}</span><b>${v}</b><i><u style="width:${r*100}%;background:${r>.8?'#3fa34d':r>.55?'#8cc152':r>.35?'#f2b233':'#e0782f'}"></u></i>`}).join('')}<span>Summe</span><b>${stSum(S)}</b><i></i></div>`}
 function wkCard(id){const S=SP[id],r=tyRel(S.t),ch=chain(id),nr=DEX.indexOf(id)+1,on=WK.cmp.includes(id);
-  const lrn=S.learn.map(([l,m])=>{const M=MOVES[m];return `<tr><td>Lv ${l}</td><td>${esc(M.n)}</td><td>${tyB(M.t)}</td><td>${M.p}</td><td>${M.a}%</td></tr>`}).join('');
+  const lrn=S.learn.map(([l,m])=>{const M=MOVES[m];return `<tr><td>Lv ${l}</td><td>${esc(M.n)}</td><td>${tyB(M.t)}</td><td>${M.p||'–'}</td><td>${M.a}%</td></tr>`}).join('');
   return `<article class="wc${on?' on':''}" id="wk-${id}"><div class="wch"><canvas width="200" height="150" data-sp="${id}"></canvas><div class="wcn"><small>#${String(nr).padStart(3,'0')}</small><h3>${esc(S.n)}${S.rare?' <span class="rare">★</span>':''}</h3>${tyB(S.t)}<p>${esc(S.d||'')}</p></div></div>
   <button class="wcmp" data-cmp="${id}" aria-pressed="${on}">${on?'✓ Im Vergleich':'＋ Vergleichen'}</button>
   ${wkStats(S)}
