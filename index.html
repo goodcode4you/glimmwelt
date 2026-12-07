@@ -177,6 +177,7 @@ h4{font:600 20px Fredoka,sans-serif;margin:16px 0 2px}
 @media(max-width:560px){.wgrid{grid-template-columns:1fr}.wkh h1{font-size:22px}.wct td i{width:60px}}
 .skt{position:absolute;left:8px;top:8px;z-index:3;min-width:210px;background:rgba(43,34,22,.9);color:#fff6dc;border:2px solid #f2c14e;border-radius:12px;padding:6px 10px;font:600 14px Fredoka,Nunito,sans-serif;opacity:0;transform:translateY(-8px);transition:opacity .3s,transform .3s;pointer-events:none}.skt.on{opacity:1;transform:none}.skt b{display:block;font-weight:600}.skt span{display:block;height:9px;background:#5a4a36;border-radius:9px;overflow:hidden;margin:4px 0 3px}.skt i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7fd36b,#f2c14e);border-radius:9px}.skt small{font:700 12px Nunito,sans-serif;color:#f3e6c4}
 #panel,#wiki,#bm,.dlg{color-scheme:light}#panel button,#panel input,#panel select,#panel label,#wiki button,#wiki input,#wiki select,#wiki label{color:#2b2216}#panel input,#wiki input,#wiki select{background:#fff}#wiki .wcmp[aria-pressed=true]{color:#fff}
+html.wkopen,html.wkopen body{overflow:hidden!important}
 </style>
 </head>
 <body>
@@ -1676,8 +1677,8 @@ function wkRender(keep){const el=$('#wiki'),y=el.scrollTop;WK.mx={};for(const[k]
   const q=$('#wkq');q.oninput=()=>{WK.q=q.value;const p=q.selectionStart;wkRender(true);const n=$('#wkq');n.focus();n.setSelectionRange(p,p)};
   const lv=$('#wklv');let lvq=0;lv.oninput=()=>{WK.lv=+lv.value;$('#wklvn').textContent=WK.lv;cancelAnimationFrame(lvq);lvq=requestAnimationFrame(()=>{wkRender(true);const n=$('#wklv');n.focus()})};
   $('#wks').onchange=e=>{WK.sort=e.target.value;wkRender(true)};$('#wkz').onchange=e=>{WK.zone=e.target.value;wkRender(true)}}
-function wikiOpen(only){const el=$('#wiki');WK.prev=mode;WK.only=!!only;if(mode==='world'||mode==='menu')mode='wiki';el.hidden=false;held.length=0;wkRender();el.scrollTop=0}
-function wikiClose(){const el=$('#wiki');el.hidden=true;if(mode==='wiki')mode=WK.prev==='menu'&&!panel.hidden?'menu':'world';if(location.hash==='#wiki')history.replaceState(null,'',location.pathname+location.search)}
+function wikiOpen(only){const el=$('#wiki');WK.prev=mode;WK.only=!!only;if(mode==='world'||mode==='menu')mode='wiki';el.hidden=false;document.documentElement.classList.add('wkopen');held.length=0;wkRender();el.scrollTop=0}
+function wikiClose(){const el=$('#wiki');el.hidden=true;document.documentElement.classList.remove('wkopen');if(mode==='wiki')mode=WK.prev==='menu'&&!panel.hidden?'menu':'world';if(location.hash==='#wiki')history.replaceState(null,'',location.pathname+location.search)}
 $('#wiki').addEventListener('click',e=>{const b=e.target.closest('button,a[data-go]');if(!b)return;
   if(b.dataset.wk==='close')return wikiClose();
   if(b.dataset.ty!=null){WK.ty=b.dataset.ty;return wkRender(true)}
