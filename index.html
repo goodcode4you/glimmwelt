@@ -2189,7 +2189,7 @@ function renderPanel(){
       farm:`Säe auf deinem Feld in Moosbach oder in Blütenau. Samen gibt es im Laden. ${pl.length?`Beete: ${pl.length} bepflanzt, ${ripe} reif.`:'Gerade wächst nichts.'}`,
       kochen:'Koche zuhause in Moosbach oder in einer Heilstation. Essen heilt wie ein Trank.'};
     h+=`<div class="rows">${Object.keys(SK).map(k=>{const sk=G.skills[k],nd=skillNeed(sk.lv);return `<div class="item"><b>${SK[k].ic} ${SK[k].n}</b><span class="cnt">Stufe ${sk.lv}</span><div class="bars"><span>EP</span><span class="hp"><i style="width:${sk.xp/nd*100}%;background:#3a8fd6"></i></span><b>${sk.xp}/${nd}</b></div><small>${how[k]}</small><ul class="perks">${SK[k].perks.map(([l,t])=>`<li class="${sk.lv>=l?'ok':''}">${sk.lv>=l?'✓':'○'} <b>Stufe ${l}:</b> ${t}</li>`).join('')}</ul></div>`}).join('')}</div>`}
-  if(tab==='map'){const here=areaAt(P.x,P.y),vt=G.visited||[];h+=`<div class="mapw"><canvas id="mapc" width="${MW*6}" height="${MH*6}" style="aspect-ratio:${MW}/${MH}"></canvas></div><p class="hint">📍 Du bist hier: <b>${here?esc(here.n):'unterwegs'}</b>. Unbekannte Gebiete sind dunkel.</p>
+  if(tab==='map'){const here=areaAt(P.x,P.y),vt=G.visited||[];h+=`<div class="mapw"><canvas id="mapc" width="${MW*6}" height="${MH*6}" style="aspect-ratio:${MW}/${MH}"></canvas></div>${pmsg?`<p class="pmsg">${esc(pmsg)}</p>`:''}<p class="hint">📍 Du bist hier: <b>${here?esc(here.n):'unterwegs'}</b>. 🐎 Tippe auf ein besuchtes Dorf, um mit der Kutsche hinzufahren.</p>
     <h4>🐎 Kutsche</h4><p class="hint">Fahr kostenlos in jedes Dorf, das du schon besucht hast.</p><div class="trv">${Object.keys(TOWNS).filter(t=>vt.includes(t)).map(t=>`<button class="pbtn" data-a="travel" data-t="${t}"${here&&here.town===t?' disabled':''}>${TOWNS[t].n}</button>`).join('')}</div>`}
   if(tab==='help')h+='<button class="pbtn wkbtn" data-a="wiki">📚 Glimmpedia öffnen: alle Glimmlinge im Überblick</button>'+guideHtml();
   if(tab==='konto')h+=kontoHtml();
@@ -2203,6 +2203,12 @@ function renderPanel(){
 }
 
 const MC={'.':'#7cc55f',';':'#4f9a3e','T':'#2f6d36',',':'#e6cf9b','D':'#e6cf9b','~':'#4a9fe0','=':'#b88a5c','r':'#8f8a80','f':'#a6d86a','s':'#d6a967','b':'#b5835a','p':'#7a5232','n':'#f1dfae','a':'#d9b27c','g':'#c9923a','v':'#e8501f','k':'#b08a5a'};
+function travelTo(t){const tw=TOWNS[t];if(!tw)return;closePanel();mode='dialog';(async()=>{veil={on:true,t0:performance.now()};await wait(350);[P.x,P.y]=tw.heal;P.dir='d';P.mv=null;held.length=0;await say(`🐎 Die Kutsche bringt dich nach ${tw.n}.`);hideDlg();veil={on:false,t0:performance.now()};mode='world';enterArea(areaAt(P.x,P.y),true);save()})()}
+panel.addEventListener('click',e=>{const cn=e.target.closest&&e.target.closest('#mapc');if(!cn||!cn._hits)return;const r=cn.getBoundingClientRect(),sx=cn.width/r.width,x=(e.clientX-r.left)*sx,y=(e.clientY-r.top)*sx,pad=8*sx;
+  let h=cn._hits.find(q=>x>=q.x-pad&&x<=q.x+q.w+pad&&y>=q.y-pad&&y<=q.y+q.h+pad);
+  if(!h){const tx=x/cn._k,ty=y/cn._k,a=AREAS.find(a=>a.town&&tx>=a.x&&tx<a.x+a.w&&ty>=a.y&&ty<a.y+a.h);if(a)h=cn._hits.find(q=>q.t===a.town)||{t:a.town,no:1}}
+  if(!h)return;const here=areaAt(P.x,P.y);if(h.no||!(G.visited||[]).includes(h.t)){pmsg='Dort warst du noch nicht. Die Kutsche fährt nur in Dörfer, die du schon besucht hast.';renderPanel();return}
+  if(here&&here.town===h.t){pmsg=`Du bist schon in ${TOWNS[h.t].n}.`;renderPanel();return}travelTo(h.t)});
 function drawMap(cn){if(!cn)return;const dpr=Math.min(3,window.devicePixelRatio||1),cw=cn.getBoundingClientRect().width||MW*6;cn.width=Math.round(cw*dpr);cn.height=Math.round(cn.width*MH/MW);
   const c=cn.getContext('2d'),k=cn.width/MW,u=dpr;
   const lo=document.createElement('canvas');lo.width=MW;lo.height=MH;const l=lo.getContext('2d');
@@ -2221,9 +2227,10 @@ function drawMap(cn){if(!cn)return;const dpr=Math.min(3,window.devicePixelRatio|
   const seen=G.areas||[];c.fillStyle='rgba(16,24,20,.8)';for(const a of AREAS)if(!seen.includes(a.n)){c.fillRect(a.x*k-.5,a.y*k-.5,a.w*k+1,a.h*k+1)}
   const lab={};for(const a of AREAS){if(lab[a.n])continue;lab[a.n]=a.lx?[a.lx*k,a.ly*k]:[(a.x+a.w/2)*k,(a.y+(a.town?a.h*.2:a.h/2))*k]}
   c.textAlign='center';c.textBaseline='middle';
-  for(const[n,[x,y]]of Object.entries(lab)){const kn=seen.includes(n),town=AREAS.find(a=>a.n===n&&a.town),tx=kn?n:'???',fs=(town?14:12.5)*u;c.font=`${town?800:700} ${fs}px Nunito,sans-serif`;const w=c.measureText(tx).width+12*u,h=fs+8*u;
+  cn._k=k;cn._hits=[];const vt=G.visited||[],hr=areaAt(P.x,P.y);
+  for(const[n,[x,y]]of Object.entries(lab)){const kn=seen.includes(n),town=AREAS.find(a=>a.n===n&&a.town),go=town&&vt.includes(town.town)&&!(hr&&hr.town===town.town),tx=kn?(go?'🐎 '+n:n):'???',fs=(town?14:12.5)*u;c.font=`${town?800:700} ${fs}px Nunito,sans-serif`;const w=c.measureText(tx).width+12*u,h=fs+8*u;
     c.fillStyle=kn?(town?'rgba(43,34,22,.88)':'rgba(255,255,255,.88)'):'rgba(40,48,42,.85)';rr(c,x-w/2,y-h/2,w,h,h/2);c.fill();if(town){c.strokeStyle='#f2c94c';c.lineWidth=1.5*u;c.stroke()}
-    c.fillStyle=kn?(town?'#fff1b0':'#2b2216'):'#9aa89a';c.fillText(tx,x,y+.5*u)}
+    c.fillStyle=kn?(town?'#fff1b0':'#2b2216'):'#9aa89a';c.fillText(tx,x,y+.5*u);if(go)cn._hits.push({t:town.town,x:x-w/2,y:y-h/2,w,h})}
   const px=(P.x+.5)*k,py=(P.y+.5)*k;c.fillStyle='rgba(224,72,47,.3)';c.beginPath();c.arc(px,py,9*u,0,Math.PI*2);c.fill();c.fillStyle='#e0482f';c.strokeStyle='#fff';c.lineWidth=2.5*u;c.beginPath();c.arc(px,py,5*u,0,Math.PI*2);c.fill();c.stroke()}
 let swX=null;panel.addEventListener('pointerdown',e=>{swX=tab==='team'&&sel>=0&&e.pointerType!=='mouse'?[e.clientX,e.clientY]:null});panel.addEventListener('pointerup',e=>{if(!swX)return;const dx=e.clientX-swX[0],dy=e.clientY-swX[1];swX=null;if(Math.abs(dx)>70&&Math.abs(dy)<50)teamStep(dx<0?1:-1)});
 function teamStep(d){const n=G.team.length;if(tab!=='team'||sel<0||n<2)return;sel=(sel+d+n)%n;renderPanel();panel.scrollTop=0}
@@ -2281,7 +2288,7 @@ panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
   if(a==='nameok'){const v=($('#pname').value||'').trim().replace(/[<>]/g,'');if(!v){$('#nmsg').textContent='Bitte gib einen Namen ein.';return}G.name=v.slice(0,12);return closePanel()}
   if(a==='gstyle'){G.pixel=b.dataset.v==='px';save();const v=panel.scrollTop;renderPanel();panel.scrollTop=v;return}
   if(a==='look'){PL[b.dataset.k]=b.dataset.v;G.look={...PL};save();const v=panel.scrollTop;renderPanel();panel.scrollTop=v;return}
-  if(a==='travel'){const tw=TOWNS[b.dataset.t];if(!tw)return;closePanel();mode='dialog';(async()=>{veil={on:true,t0:performance.now()};await wait(350);[P.x,P.y]=tw.heal;P.dir='d';P.mv=null;held.length=0;await say(`🐎 Die Kutsche bringt dich nach ${tw.n}.`);hideDlg();veil={on:false,t0:performance.now()};mode='world';enterArea(areaAt(P.x,P.y),true);save()})();return}
+  if(a==='travel'){travelTo(b.dataset.t);return}
   if(a==='teamuse'){const k=b.dataset.it;if(G.bag[k]>0&&G.team.some(m=>m.hp>0&&m.hp<maxhp(m))){const n=teamHeal(k);pmsg=`${ITEMS[k].n}: Dein Team wurde um ${n} KP geheilt.`}else pmsg='Alle Glimmlinge haben volle KP. Erschöpfte heilt nur die Heilstation.'}
   if(a==='give'){for(const x of[...G.team,...G.box])delete x.share;G.team[i].share=true;pmsg=`${nm(G.team[i])} trägt jetzt den EP-Teiler.`}
   if(a==='untake'){delete G.team[i].share;pmsg='Der EP-Teiler liegt wieder im Beutel.'}
