@@ -860,6 +860,8 @@ function tile(ch,gx,gy,x,y,t){
     if(hs%13===0){c.fillStyle='#ffd0dc';c.beginPath();c.arc(x+10+hs%12,y+18,3,Math.PI,0);c.fill()}}
   if(ch==='v'){const pul=.5+.5*Math.sin(t/500+gx+gy);c.fillStyle='#3a1a12';rr(c,x+1,y+1,30,30,7);c.fill();c.fillStyle=`rgb(${230+pul*25|0},${80+pul*50|0},30)`;rr(c,x+3,y+3,26,26,6);c.fill();c.fillStyle='rgba(255,230,120,.75)';ell(c,x+10+(hs%10),y+12+((hs>>3)%8),3+pul*2,2+pul);c.fill();
     if(Math.sin(t/300+hs%50)>.9){c.fillStyle='rgba(255,180,80,.8)';ell(c,x+16,y+8-((t/20)%10),1.5,1.5);c.fill()}return}
+  if(ch==='C'){c.fillStyle='rgba(0,0,0,.25)';ell(c,x+16,y+29,16,4);c.fill();c.lineWidth=2;c.strokeStyle='#5a3a22';c.fillStyle='#d9823a';c.beginPath();c.moveTo(x+1,y+29);c.lineTo(x+16,y+3);c.lineTo(x+31,y+29);c.closePath();c.fill();c.stroke();c.fillStyle='#f0b25a';c.beginPath();c.moveTo(x+16,y+3);c.lineTo(x+31,y+29);c.lineTo(x+22,y+29);c.closePath();c.fill();c.fillStyle='#3b2a1e';c.beginPath();c.moveTo(x+11,y+29);c.lineTo(x+16,y+15);c.lineTo(x+21,y+29);c.closePath();c.fill();return}
+  if(ch==='F'){const t=performance.now(),fl2=Math.sin(t/90)*1.5;c.fillStyle='rgba(255,170,60,.25)';ell(c,x+16,y+24,16,8);c.fill();c.strokeStyle='#5a3a22';c.lineWidth=3.5;c.lineCap='round';c.beginPath();c.moveTo(x+7,y+27);c.lineTo(x+25,y+22);c.moveTo(x+7,y+22);c.lineTo(x+25,y+27);c.stroke();c.fillStyle='#ff8a2a';c.beginPath();c.moveTo(x+9,y+24);c.quadraticCurveTo(x+12+fl2,y+8,x+16,y+5+fl2);c.quadraticCurveTo(x+20-fl2,y+10,x+23,y+24);c.closePath();c.fill();c.fillStyle='#ffd34d';c.beginPath();c.moveTo(x+12,y+24);c.quadraticCurveTo(x+15,y+14-fl2,x+16,y+12);c.quadraticCurveTo(x+18,y+16,x+20,y+24);c.closePath();c.fill();for(const[i,r2]of[[0,.9],[1,1.3]]){const k=(t/700+i*.5)%1;c.fillStyle=`rgba(120,110,100,${.4*(1-k)})`;c.beginPath();c.arc(x+16+Math.sin(k*6+i)*3,y+6-k*18,2+k*3,0,Math.PI*2);c.fill()}return}
   if(ch==='X'){c.fillStyle='rgba(0,0,0,.25)';ell(c,x+16,y+29,15,4.5);c.fill();c.lineWidth=2;c.strokeStyle='#4f4a42';c.fillStyle='#9a958a';c.beginPath();c.moveTo(x+2,y+28);c.quadraticCurveTo(x-1,y+10,x+11,y+4);c.quadraticCurveTo(x+22,y-1,x+29,y+9);c.quadraticCurveTo(x+34,y+21,x+28,y+29);c.closePath();c.fill();c.stroke();c.fillStyle='#c4bfb2';ell(c,x+13,y+11,8,4.5);c.fill();c.strokeStyle='#5e594f';c.lineWidth=1.6;c.beginPath();c.moveTo(x+17,y+6);c.lineTo(x+15,y+14);c.lineTo(x+20,y+19);c.lineTo(x+18,y+26);c.moveTo(x+15,y+14);c.lineTo(x+9,y+18);c.stroke();return}
   if(ch==='Y'){c.fillStyle='rgba(0,0,0,.22)';ell(c,x+16,y+29,15,4);c.fill();for(const[a,b2,r,cl]of[[9,22,9,'#2f6b2a'],[23,22,9,'#2f6b2a'],[16,14,11,'#3f8a35'],[10,13,6,'#4e9e3f'],[23,12,6,'#4e9e3f']]){c.fillStyle=cl;c.beginPath();c.arc(x+a,y+b2,r,0,Math.PI*2);c.fill()}c.strokeStyle='#5a3a22';c.lineWidth=2;c.beginPath();c.moveTo(x+4,y+26);c.quadraticCurveTo(x+12,y+8,x+28,y+24);c.moveTo(x+6,y+10);c.quadraticCurveTo(x+18,y+26,x+27,y+8);c.stroke();c.fillStyle='#c0396b';for(const[a,b2]of[[8,16],[20,9],[25,19],[13,24],[17,17]]){c.beginPath();c.moveTo(x+a,y+b2-3);c.lineTo(x+a+2,y+b2);c.lineTo(x+a-2,y+b2);c.closePath();c.fill()}return}
   if(ch==='k'){c.fillStyle='rgba(0,0,0,.18)';ell(c,x+16,y+28,10,3);c.fill();c.strokeStyle='#6b4a2a';c.lineCap='round';c.lineWidth=3;c.beginPath();c.moveTo(x+16,y+28);c.lineTo(x+16,y+12);c.moveTo(x+16,y+20);c.lineTo(x+9,y+12);c.moveTo(x+16,y+17);c.lineTo(x+23,y+9);c.moveTo(x+16,y+12);c.lineTo(x+13,y+5);c.stroke();c.lineWidth=1.5;c.beginPath();c.moveTo(x+9,y+12);c.lineTo(x+6,y+10);c.moveTo(x+23,y+9);c.lineTo(x+26,y+10);c.stroke();return}
@@ -1600,13 +1602,15 @@ function interact(){
   const[dx,dy]=DIRS[P.dir],x=P.x+dx,y=P.y+dy,n=npcAt(x,y),ch=at(x,y);
   if(n){n.dir={u:'d',d:'u',l:'r',r:'l'}[P.dir];if(n.tr&&!G.beaten.includes(n.tr.id)){trainerFight(n);return}if(n.rodGiver){(async()=>{mode='dialog';if(!G.rod){await say('Angler Jost: Du willst angeln lernen? Hier, nimm meine alte Angel!');G.rod=true;save();await say('Du hast eine Angel erhalten!');await jostHow()}else await jostTalk();hideDlg();mode='world'})();return}
   if(n.heal){(async()=>{mode='dialog';for(const l of n.lines)await say(l);healAll();updHud();await say('Dein Team ist wieder voll geheilt!');hideDlg();mode='world';save()})();return}
-  if(n.gate&&gateOk(n.gate)){talk(n.open);return}if(n.pens){pension();return}if(n.turm){if(!G.badges.length){talk(['Turmleiterin Kira: Der Kampfturm ist nur für Trainer mit mindestens einem Orden. Brakka in der Arena wartet!'])}else turm();return}if(n.farmGiver){gretaTalk();return}if(n.cookGiver){rosaTalk();return}if(n.smith){oleTalk();return}talk(n.lines);return}
+  if(n.gate&&gateOk(n.gate)){talk(n.open);return}if(n.pens){pension();return}if(n.rast){(async()=>{mode='dialog';for(const l of n.lines)await say(l);healAll();updHud();G.rast=G.rast||[];const nw=!G.rast.includes(n.rast);if(nw)G.rast.push(n.rast);await say('🔥 Dein Team ruht sich am Feuer aus und ist wieder voll geheilt!');if(nw)await say('⛺ Dieser Rastplatz ist jetzt auf deiner Karte. Ab 6 Orden kannst du mit einem fliegenden Glimmling hierher fliegen.');const i=await choose('Möchtest du etwas kaufen?',[{l:'Laden ansehen'},{l:'Nein, danke'}]);hideDlg();if(!i){shopName='Rastplatz-Laden';shopId='rast';await shop()}save();hideDlg();mode='world'})();return}if(n.turm){if(!G.badges.length){talk(['Turmleiterin Kira: Der Kampfturm ist nur für Trainer mit mindestens einem Orden. Brakka in der Arena wartet!'])}else turm();return}if(n.farmGiver){gretaTalk();return}if(n.cookGiver){rosaTalk();return}if(n.smith){oleTalk();return}talk(n.lines);return}
   {const L=legAt(x,y);if(L){legend(L);return}}
   {const o=itAt(x,y);if(o){(async()=>{mode='dialog';G.got=G.got||[];G.got.push(o.id);giveRw(o.it);updHud();save();await say(`✨ Du hast ${o.it[1]} × ${o.it[0]==='kugel'?'Glimmkugel':ITEMS[o.it[0]].n} gefunden!`);hideDlg();mode='world';await checkAch()})();return}}
   if(ch==='P'){talk(['Eine uralte Säule. Seltsame Zeichen sind eingeritzt.']);return}
   if(ch==='s'){talk([SIGNS[`${x},${y}`]||'Das Schild ist verwittert.']);return}
   if(ch==='v'){talk(['Brodelnde Lava! Viel zu heiß, um hindurchzulaufen.']);return}
   if(ch==='k'){talk(['Ein vertrockneter Strauch.']);return}
+  if(ch==='C'){talk(['Ein gemütliches Zelt. Hier übernachten Reisende.']);return}
+  if(ch==='F'){talk(['Das Lagerfeuer knistert und wärmt.']);return}
   if(ch==='p'){farmPlot(x,y);return}
   if(ch==='X'||ch==='Y'){const fe=ch==='X'?['fels',2,'Felsbrocken','zertrümmert den Felsbrocken','Ein riesiger Felsbrocken. Ein Fels-Glimmling könnte ihn zertrümmern, sobald du 2 Orden hast.']:['flor',3,'Ranken','schneidet die Dornenranken weg','Dichte Dornenranken. Ein Flor-Glimmling könnte sie wegschneiden, sobald du 3 Orden hast.'],m=G.team.find(q=>hasT(q.sp,fe[0])&&q.hp>0);
     (async()=>{mode='dialog';if(G.badges.length<fe[1]||!m){await say(fe[4]);hideDlg();mode='world';return}const i=await choose(`${fe[2]}: ${nm(m)} einsetzen?`,[{l:'Ja'},{l:'Nein'}]);if(i){hideDlg();mode='world';return}
@@ -1943,6 +1947,17 @@ const OBS=[];
   isle(30,5,'isl_see',['hyperkugel',3]);isle(107,47,'isl_meer',['money',5000]);isle(96,59,'isl_hafen',['hyperkugel',5]);isle(92,81,'isl_frost',['supertrank',6]);
 })();
 const obsAt=(x,y)=>OBS.find(o=>o.x===x&&o.y===y);
+/* Rastplätze (Plan 2, Schritt 4) */
+const RAST=[];
+(function rastplaetze(){const isP=(x,y)=>at(x,y)===',',fl=(x,y)=>'.an'.includes(at(x,y)),free=(x,y)=>fl(x,y)&&!NPCS.some(n=>Math.abs(n.x-x)+Math.abs(n.y-y)<3)&&!ITW.some(o=>o.x===x&&o.y===y);
+  const W=['Steinpfad','Flüsterwald','Glutsteppe','Wellenstrand','Nebelmoor','Frostgipfel','Siegesstraße'],NM=['Wirtin Uschi','Wirt Toni','Wirtin Lotte','Wirt Sepp','Wirtin Hedi','Wirt Gustl','Wirtin Moni'];
+  W.forEach((an,wi)=>{const a=AREAS.find(q=>q.n===an&&!q.town);if(!a)return;const mx=a.x+a.w/2,my=a.y+a.h/2;
+    const c=FR.filter(([x,y])=>x>=a.x+2&&x<a.x+a.w-2&&y>=a.y+2&&y<a.y+a.h-2).map(([x,y])=>{const d=Object.entries(DIRS).find(([k,[dx,dy]])=>isP(x+dx,y+dy));if(!d)return null;const[dx,dy]=d[1],tx=x-dx,ty=y-dy,fx2=x+dy,fy2=y+dx;if(!free(x,y)||!free(tx,ty)||!fl(fx2,fy2)||isP(fx2,fy2)||isP(tx,ty))return null;return{x,y,d:d[0],tx,ty,fx2,fy2,sx:x+dx,sy:y+dy,dist:Math.abs(x-mx)+Math.abs(y-my)}}).filter(Boolean).sort((p,q)=>p.dist-q.dist)[0];
+    if(!c)return;map[c.ty][c.tx]='C';map[c.fy2][c.fx2]='F';const id='r'+wi;RAST.push({id,n:'Rastplatz '+an,x:c.x,y:c.y,sx:c.sx,sy:c.sy});
+    NPCS.push({x:c.x,y:c.y,dir:c.d,shirt:'#b5651d',hair:['#5a3a22','#e8e2d0','#c76a2b'][wi%3],...(wi%2?{}:{bun:1}),rast:id,lines:[`${NM[wi]}: Willkommen am Rastplatz! Setz dich ans Feuer und ruh dich aus.`]})});
+})();
+const FLY=['gipfeladler','polarfalke','rabenfuerst','blattgreif','aurorafalter','schuhu','moewix','feuerfink','frostfink','kraehling','lichtfalter','nebelfalter','surrling','nachtschwirr','flatterblatt','strahlquall'];
+const canFly=()=>G.badges.length>=6&&G.team.find(m=>FLY.includes(m.sp)&&m.hp>0);
 function applyObs(){for(const o of OBS)map[o.y][o.x]=G&&(G.clr||[]).includes(o.x+','+o.y)?o.fl:o.t}
 const hasTy=t=>G.team.some(m=>hasT(m.sp,t)),canSurf=()=>G.badges.length>=5&&G.team.find(m=>hasT(m.sp,'flut')&&m.lv>=30&&m.hp>0);
 const itAt=(x,y)=>G&&ITW.find(o=>o.x===x&&o.y===y&&!(G.got||[]).includes(o.id));
@@ -2268,7 +2283,7 @@ function renderPanel(){
       farm:`Säe auf deinem Feld in Moosbach oder in Blütenau. Samen gibt es im Laden. ${pl.length?`Beete: ${pl.length} bepflanzt, ${ripe} reif.`:'Gerade wächst nichts.'}`,
       kochen:'Koche zuhause in Moosbach oder in einer Heilstation. Essen heilt wie ein Trank.'};
     h+=`<div class="rows">${Object.keys(SK).map(k=>{const sk=G.skills[k],nd=skillNeed(sk.lv);return `<div class="item"><b>${SK[k].ic} ${SK[k].n}</b><span class="cnt">Stufe ${sk.lv}</span><div class="bars"><span>EP</span><span class="hp"><i style="width:${sk.xp/nd*100}%;background:#3a8fd6"></i></span><b>${sk.xp}/${nd}</b></div><small>${how[k]}</small><ul class="perks">${SK[k].perks.map(([l,t])=>`<li class="${sk.lv>=l?'ok':''}">${sk.lv>=l?'✓':'○'} <b>Stufe ${l}:</b> ${t}</li>`).join('')}</ul></div>`}).join('')}</div>`}
-  if(tab==='map'){const here=areaAt(P.x,P.y),vt=G.visited||[];h+=`<div class="mapw"><canvas id="mapc" width="${MW*6}" height="${MH*6}" style="aspect-ratio:${MW}/${MH}"></canvas></div>${pmsg?`<p class="pmsg">${esc(pmsg)}</p>`:''}<p class="hint">📍 Du bist hier: <b>${here?esc(here.n):'unterwegs'}</b>. 🐎 Tippe auf ein besuchtes Dorf, um mit der Kutsche hinzufahren.</p>
+  if(tab==='map'){const here=areaAt(P.x,P.y),vt=G.visited||[];h+=`<div class="mapw"><canvas id="mapc" width="${MW*6}" height="${MH*6}" style="aspect-ratio:${MW}/${MH}"></canvas></div>${pmsg?`<p class="pmsg">${esc(pmsg)}</p>`:''}<p class="hint">📍 Du bist hier: <b>${here?esc(here.n):'unterwegs'}</b>. 🐎 Tippe auf ein besuchtes Dorf, um mit der Kutsche hinzufahren.${canFly()?' 🕊️ Mit deinem fliegenden Glimmling erreichst du auch alle ⛺ Rastplätze.':''}</p>
     <h4>🐎 Kutsche</h4><p class="hint">Fahr kostenlos in jedes Dorf, das du schon besucht hast.</p><div class="trv">${Object.keys(TOWNS).filter(t=>vt.includes(t)).map(t=>`<button class="pbtn" data-a="travel" data-t="${t}"${here&&here.town===t?' disabled':''}>${TOWNS[t].n}</button>`).join('')}</div>`}
   if(tab==='help')h+='<button class="pbtn wkbtn" data-a="wiki">📚 Glimmpedia öffnen: alle Glimmlinge im Überblick</button>'+guideHtml();
   if(tab==='konto')h+=kontoHtml();
@@ -2282,11 +2297,11 @@ function renderPanel(){
 }
 
 const MC={'.':'#7cc55f',';':'#4f9a3e','T':'#2f6d36',',':'#e6cf9b','D':'#e6cf9b','~':'#4a9fe0','=':'#b88a5c','r':'#8f8a80','f':'#a6d86a','s':'#d6a967','b':'#b5835a','p':'#7a5232','n':'#f1dfae','a':'#d9b27c','g':'#c9923a','v':'#e8501f','k':'#b08a5a'};
-function travelTo(t){const tw=TOWNS[t];if(!tw)return;closePanel();mode='dialog';(async()=>{veil={on:true,t0:performance.now()};await wait(350);[P.x,P.y]=tw.heal;P.dir='d';P.mv=null;held.length=0;await say(`🐎 Die Kutsche bringt dich nach ${tw.n}.`);hideDlg();veil={on:false,t0:performance.now()};mode='world';enterArea(areaAt(P.x,P.y),true);save()})()}
+function travelTo(t){const R=t.startsWith('rast:')?RAST.find(r=>'rast:'+r.id===t):null,tw=R?{n:R.n,heal:[R.sx,R.sy]}:TOWNS[t];if(!tw)return;const fm=canFly();closePanel();mode='dialog';(async()=>{veil={on:true,t0:performance.now()};await wait(350);[P.x,P.y]=tw.heal;P.dir='d';P.mv=null;P.surf=false;held.length=0;await say(fm?`🕊️ ${nm(fm)} fliegt dich nach ${tw.n}.`:`🐎 Die Kutsche bringt dich nach ${tw.n}.`);hideDlg();veil={on:false,t0:performance.now()};mode='world';enterArea(areaAt(P.x,P.y),true);save()})()}
 panel.addEventListener('click',e=>{const cn=e.target.closest&&e.target.closest('#mapc');if(!cn||!cn._hits)return;const r=cn.getBoundingClientRect(),sx=cn.width/r.width,x=(e.clientX-r.left)*sx,y=(e.clientY-r.top)*sx,pad=8*sx;
   let h=cn._hits.find(q=>x>=q.x-pad&&x<=q.x+q.w+pad&&y>=q.y-pad&&y<=q.y+q.h+pad);
   if(!h){const tx=x/cn._k,ty=y/cn._k,a=AREAS.find(a=>a.town&&tx>=a.x&&tx<a.x+a.w&&ty>=a.y&&ty<a.y+a.h);if(a)h=cn._hits.find(q=>q.t===a.town)||{t:a.town,no:1}}
-  if(!h)return;const here=areaAt(P.x,P.y);if(h.no||!(G.visited||[]).includes(h.t)){pmsg='Dort warst du noch nicht. Die Kutsche fährt nur in Dörfer, die du schon besucht hast.';renderPanel();return}
+  if(!h)return;if(h.t.startsWith('rast:')){if(!canFly()){pmsg='Zu Rastplätzen kannst du ab 6 Orden mit einem fliegenden Glimmling fliegen.';renderPanel();return}travelTo(h.t);return}const here=areaAt(P.x,P.y);if(h.no||!(G.visited||[]).includes(h.t)){pmsg='Dort warst du noch nicht. Die Kutsche fährt nur in Dörfer, die du schon besucht hast.';renderPanel();return}
   if(here&&here.town===h.t){pmsg=`Du bist schon in ${TOWNS[h.t].n}.`;renderPanel();return}travelTo(h.t)});
 function drawMap(cn){if(!cn)return;const dpr=Math.min(3,window.devicePixelRatio||1),cw=cn.getBoundingClientRect().width||MW*6;cn.width=Math.round(cw*dpr);cn.height=Math.round(cn.width*MH/MW);
   const c=cn.getContext('2d'),k=cn.width/MW,u=dpr;
@@ -2310,6 +2325,7 @@ function drawMap(cn){if(!cn)return;const dpr=Math.min(3,window.devicePixelRatio|
   for(const[n,[x,y]]of Object.entries(lab)){const kn=seen.includes(n),town=AREAS.find(a=>a.n===n&&a.town),go=town&&vt.includes(town.town)&&!(hr&&hr.town===town.town),tx=kn?(go?'🐎 '+n:n):'???',fs=(town?14:12.5)*u;c.font=`${town?800:700} ${fs}px Nunito,sans-serif`;const w=c.measureText(tx).width+12*u,h=fs+8*u;
     c.fillStyle=kn?(town?'rgba(43,34,22,.88)':'rgba(255,255,255,.88)'):'rgba(40,48,42,.85)';rr(c,x-w/2,y-h/2,w,h,h/2);c.fill();if(town){c.strokeStyle='#f2c94c';c.lineWidth=1.5*u;c.stroke()}
     c.fillStyle=kn?(town?'#fff1b0':'#2b2216'):'#9aa89a';c.fillText(tx,x,y+.5*u);if(go)cn._hits.push({t:town.town,x:x-w/2,y:y-h/2,w,h})}
+  for(const R of RAST)if((G.rast||[]).includes(R.id)){const x=(R.x+.5)*k,y=(R.y+.5)*k,s=11*u;c.fillStyle='rgba(43,34,22,.88)';c.beginPath();c.arc(x,y,s,0,Math.PI*2);c.fill();c.strokeStyle='#f2c94c';c.lineWidth=1.5*u;c.stroke();c.font=`${13*u}px sans-serif`;c.fillText('⛺',x,y+.5*u);cn._hits.push({t:'rast:'+R.id,x:x-s,y:y-s,w:2*s,h:2*s})}
   const px=(P.x+.5)*k,py=(P.y+.5)*k;c.fillStyle='rgba(224,72,47,.3)';c.beginPath();c.arc(px,py,9*u,0,Math.PI*2);c.fill();c.fillStyle='#e0482f';c.strokeStyle='#fff';c.lineWidth=2.5*u;c.beginPath();c.arc(px,py,5*u,0,Math.PI*2);c.fill();c.stroke()}
 let swX=null;panel.addEventListener('pointerdown',e=>{swX=tab==='team'&&sel>=0&&e.pointerType!=='mouse'?[e.clientX,e.clientY]:null});panel.addEventListener('pointerup',e=>{if(!swX)return;const dx=e.clientX-swX[0],dy=e.clientY-swX[1];swX=null;if(Math.abs(dx)>70&&Math.abs(dy)<50)teamStep(dx<0?1:-1)});
 function teamStep(d){const n=G.team.length;if(tab!=='team'||sel<0||n<2)return;sel=(sel+d+n)%n;renderPanel();panel.scrollTop=0}
@@ -2449,7 +2465,7 @@ const scr=$('.screen');function frame(t){
     if(mode==='trans'){const k=Math.min(1,(t-transT)/600);ctx.fillStyle='#0b0f1a';for(let i=0;i<8;i++){const w=W*k;ctx.fillRect(i%2?W-w:0,i*VH/8,w,VH/8+1)}}}
   requestAnimationFrame(frame);
 }
-if(location.hash==='#dev')window.GW={HX,paint,paintV,SP,battle,mk,PX,PL,map,p:()=>P,g:()=>G,b:()=>B,night:v=>{window.__nt=v},LIGA,ZB,AREAS,NPCS,BLD,TOWNS,SIGNS,LEGS,RIV,at,walk,fx,fy,ITW};
+if(location.hash==='#dev')window.GW={HX,paint,paintV,SP,battle,mk,PX,PL,map,p:()=>P,g:()=>G,b:()=>B,night:v=>{window.__nt=v},LIGA,ZB,AREAS,NPCS,BLD,TOWNS,SIGNS,LEGS,RIV,at,walk,fx,fy,ITW,RAST};
 fresh();mode='boot';requestAnimationFrame(frame);(async()=>{await new Promise(r=>setTimeout(r,0));await cloudBoot();begin()})();
 /* ---------- Glimmpedia ---------- */
 const WK={q:'',ty:'',sort:'nr',zone:'',cmp:[],prev:null,lv:5};
