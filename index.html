@@ -34,6 +34,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system
 .chip{font:15px Fredoka,sans-serif;background:rgba(0,0,0,.28);border-radius:99px;padding:4px 12px;white-space:nowrap}
 .screen{position:relative;border-radius:14px;overflow:hidden;border:4px solid #0b170f;background:#14261b}
 .view{position:relative;aspect-ratio:640/448}
+.credits{position:absolute;inset:0;z-index:40;background:radial-gradient(ellipse at 50% 30%,#2b3a6a,#0d1226 75%);color:#fff6dc;overflow:hidden;font-family:inherit;text-align:center}
+.credits .crin{position:absolute;left:0;right:0;top:100%;animation:crs 15s linear forwards;padding:0 8%}
+.credits h2{font-size:30px;color:#ffd84a;margin:.2em 0}.credits h3{font-size:22px;color:#ffe9a8;margin:.6em 0}.credits p{opacity:.9;margin:.5em 0}.credits ul{list-style:none;padding:0;margin:.4em 0;line-height:1.6}
+.credits.end .crin{animation:none;top:50%;transform:translateY(-50%)}
+.credits button{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);padding:8px 22px;border-radius:12px;border:2px solid #ffd84a;background:#2a2244;color:#ffd84a;font:inherit;font-weight:800;cursor:pointer}
+@keyframes crs{from{top:100%;transform:translateY(0)}to{top:50%;transform:translateY(-50%)}}
 .ib{position:absolute;width:43%;background:rgba(251,243,220,.97);color:#2b2216;border:3px solid #2b2216;border-radius:12px;padding:6px 12px 8px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
 #ibFoe{left:3.5%;top:5%}#ibMe{right:3%;top:46%}
 .ibh{display:flex;align-items:center;gap:8px}.ibh b{font:600 clamp(15px,2.6vw,22px)/1.2 Fredoka,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ibh .lv{margin-left:auto;font:600 clamp(14px,2.2vw,18px) Fredoka,sans-serif;white-space:nowrap}
@@ -338,7 +344,10 @@ Object.assign(SP,{
   floeckchen:{n:'Flöckchen',t:'flut',hp:28,atk:12,def:18,spd:14,sat:22,sdf:24,xp:110,rate:.4,c:'#eef6ff',c2:'#bfe2ff',body:[1,.85],learn:L('1:rempler','1:frosthauch','36:fokus','40:eissturm'),d:'Eine flauschige Schneeflocke. Schmilzt nie, nicht mal im Sommer.'},
   frostbrocken:{n:'Frostbrocken',t:'fels',hp:34,atk:24,def:30,spd:8,sat:14,sdf:20,xp:130,rate:.35,c:'#b8c8d8',c2:'#eaf2fa',body:[1.15,.95],spike:'#bfe8ff',learn:L('1:rempler','1:kieselwurf','1:haerten','38:felssturz','42:erdbeben'),d:'Ein Felsbrocken, über den ein ewiger Gletscher gewachsen ist.'},
   gipfeladler:{n:'Gipfeladler',t:'funk',hp:34,atk:26,def:18,spd:30,sat:24,sdf:20,xp:180,rate:.2,c:'#6a7fa8',c2:'#ffe27a',body:[1,1],wings:1,big:1,learn:L('1:kratzer','1:knistern','40:blitzbiss','44:donnerkeil','46:hyperstoss'),d:'Kreist über den höchsten Gipfeln. Bei Gewitter leuchten seine Federn.'},
-  kristallhirsch:{rare:1,n:'Kristallhirsch',t:'fels',hp:40,atk:26,def:30,spd:22,sat:26,sdf:30,xp:220,rate:.1,c:'#b9d4f0',c2:'#ffffff',body:[1.1,1.05],spike:'#9fe3ff',ears:'point',tail:1,big:1,learn:L('1:rempler','1:haerten','1:felssturz','44:erdbeben','48:bergsturz'),d:'Sein Geweih ist aus reinem Kristall. Zeigt sich nur ganz oben am Gipfel.'}});
+  kristallhirsch:{rare:1,n:'Kristallhirsch',t:'fels',hp:40,atk:26,def:30,spd:22,sat:26,sdf:30,xp:220,rate:.1,c:'#b9d4f0',c2:'#ffffff',body:[1.1,1.05],spike:'#9fe3ff',ears:'point',tail:1,big:1,learn:L('1:rempler','1:haerten','1:felssturz','44:erdbeben','48:bergsturz'),d:'Sein Geweih ist aus reinem Kristall. Zeigt sich nur ganz oben am Gipfel.'},
+  sonnhorn:{rare:1,legend:1,n:'Sonnhorn',t:'glut',hp:48,atk:34,def:26,spd:30,sat:36,sdf:28,xp:320,rate:.05,c:'#f2a03a',c2:'#fff0b0',body:[1.15,1.1],ears:'point',tail:1,big:1,learn:L('1:flammenmeer','1:irrflamme','1:fokus','1:hyperstoss'),d:'Legendär. Man sagt, sein Horn habe einst die erste Glut der Welt entzündet.'},
+  tiefkron:{rare:1,legend:1,n:'Tiefkron',t:'flut',hp:52,atk:30,def:30,spd:26,sat:34,sdf:34,xp:320,rate:.05,c:'#2a6fc0',c2:'#9fe8ff',body:[1.2,1.05],tail:1,big:1,learn:L('1:flutwelle','1:eissturm','1:haerten','1:wogenschlag'),d:'Legendär. Schläft tief unter den Ruinen und hütet die Quellen von Glimmwelt.'},
+  urgrund:{rare:1,legend:1,n:'Urgrund',t:'fels',hp:56,atk:34,def:40,spd:14,sat:24,sdf:34,xp:320,rate:.05,c:'#7a6a8a',c2:'#cdb8ff',spike:'#c48aff',body:[1.2,1.1],big:1,learn:L('1:erdbeben','1:bergsturz','1:haerten','1:felssturz'),d:'Legendär. So alt wie die Berge selbst. Auf seinem Rücken wächst uraltes Moos.'}});
 {const AD={zundel:'7:knurren',flammrok:'7:knurren:22:irrflamme',plaetscha:'7:haerten',wogrin:'7:haerten:22:frosthauch',knospel:'7:giftsporen',dornvalt:'7:giftsporen:20:giftranke',moosel:'10:schlafpuder',pilzel:'12:giftsporen',pilzbaron:'12:giftsporen:30:schlafpuder',
   kieselkopf:'5:haerten',felsgrom:'5:haerten:30:erdbeben',kristallo:'18:haerten',zappix:'5:donnerblick',funzel:'10:donnerblick',funkenfuchs:'10:donnerblick',quallo:'18:donnerblick',sprossi:'8:giftsporen',russling:'6:knurren',aschwolf:'8:knurren',glutwyrm:'18:irrflamme',
   glutschneck:'14:haerten:24:irrflamme',staubi:'16:haerten',sandling:'18:haerten:30:erdbeben',borkel:'12:haerten',krabbel:'18:haerten',panzerkrebs:'18:haerten',rankling:'12:giftranke',surrling:'6:fokus',schuhu:'12:fokus',nachtschwirr:'6:fokus',moewix:'16:knurren',wogenhai:'16:knurren',perlmuschel:'8:haerten',tiefleucht:'20:frosthauch',brutzel:'16:knurren',magmaros:'16:knurren',feuerfink:'14:irrflamme',glimmkaefer:'15:irrflamme'};
@@ -351,7 +360,7 @@ const DEX=[];for(const k of Object.keys(SP)){let r=k;while(Object.keys(SP).find(
 const NAT=[['Ausgeglichen'],['Mutig','atk','spd'],['Kühn','def','atk'],['Mäßig','sat','atk'],['Sanft','sdf','def'],['Hastig','spd','def'],['Hart','atk','sat'],['Locker','def','sdf'],['Still','sat','spd'],['Forsch','spd','sat'],['Ruhig','sdf','atk'],['Froh','spd','sdf'],['Gelassen']];
 const natTxt=m=>{const N=NAT[m.nat||0];return N[1]?`${N[0]} (+${STGN[N[1]]}, −${STGN[N[2]]})`:`${N[0]} (keine Vorliebe)`};
 const isRare=(id,wild)=>SP[id].rare||(wild&&['zundel','plaetscha','knospel'].includes(id));
-const ENC={F:{day:[['flossi',50],['quabbel',18],['tropfi',15],['funkaal',10],['perlmuschel',7]],night:[['flossi',40],['quabbel',18],['tropfi',17],['funkaal',12],['perlmuschel',13]],lv:[6,12]},A:{day:[['moosel',30],['zappix',20],['quabbel',20],['kieselkopf',12],['russling',18]],night:[['russling',35],['nachtschwirr',35],['quabbel',30]],lv:[2,4]},
+const ENC={R:{day:[['eiswolf',12],['gipfeladler',10],['magmaros',12],['moorquak',12],['pilzbaron',10],['panzerkrebs',10],['funkenfuchs',12],['felsgrom',12],['wogenhai',10]],night:[['eiswolf',14],['moorgeist',4],['nebelfalter',14],['magmaros',12],['moorquak',12],['funkenfuchs',14],['felsgrom',12]],lv:[48,53]},U:{day:[['kristallhirsch',6],['magmaros',14],['moorquak',14],['eiswolf',14],['gipfeladler',14],['dornvalt',12],['flammrok',12],['wogrin',12]],night:[['kristallhirsch',6],['moorgeist',8],['magmaros',14],['moorquak',14],['eiswolf',14],['gipfeladler',14],['dornvalt',12]],lv:[54,58]},F:{day:[['flossi',50],['quabbel',18],['tropfi',15],['funkaal',10],['perlmuschel',7]],night:[['flossi',40],['quabbel',18],['tropfi',17],['funkaal',12],['perlmuschel',13]],lv:[6,12]},A:{day:[['moosel',30],['zappix',20],['quabbel',20],['kieselkopf',12],['russling',18]],night:[['russling',35],['nachtschwirr',35],['quabbel',30]],lv:[2,4]},
   C:{day:[['sprossi',25],['tropfi',25],['surrling',20],['aschwolf',8],['zappix',12],['quabbel',10]],night:[['aschwolf',30],['nachtschwirr',30],['tropfi',20],['russling',20]],lv:[7,11]},
   D:{day:[['kieselkopf',30],['kristallo',15],['sprossi',20],['surrling',15],['russling',20]],night:[['kristallo',30],['kieselkopf',35],['nachtschwirr',35]],lv:[9,13]},
   E:{day:[['funzel',30],['glimmkaefer',22],['kieselkopf',18],['surrling',15],['sprossi',15]],night:[['glimmkaefer',35],['funzel',25],['nachtschwirr',25],['aschwolf',15]],lv:[11,15]},
@@ -417,7 +426,10 @@ const ACH=[
   ['gebiete','🧭','Entdecker','Betrete alle Gebiete.',g=>[...new Set(AREAS.map(a=>a.n))].every(n=>(g.areas||[]).includes(n)),['look','shoes:#2fb5a0']],
   ['schritte','👟','Wanderer','Gehe 10 000 Schritte.',g=>(g.steps||0)>=10000,['look','shoes:#e889b8']],
   ['reich','💰','Gut bei Kasse','Besitze 20 000 Glimmtaler.',g=>g.money>=20000,['look','cap:#7b4fb0']],
-  ['velo','🚲','Flitzer','Kaufe dir ein Velo.',g=>!!g.bag.velo,['money',300]]];
+  ['velo','🚲','Flitzer','Kaufe dir ein Velo.',g=>!!g.bag.velo,['money',300]],
+  ['zirkel','🕶️','Schattenjäger','Besiege den Schattenzirkel in seinem Bau.',g=>zDone(3),['hyperkugel',10]],
+  ['champ','👑','Champion','Besiege die Glimm-Liga.',g=>!!g.champ,['look','cap:#c9962a']],
+  ['legende','🌟','Legendenfänger','Fange alle drei legendären Glimmlinge.',g=>['sonnhorn','tiefkron','urgrund'].every(i=>g.caught.includes(i)),['look','shirt:#f2a03a']]];
 const DEXR=[[25,[['superkugel',10]],'Glimm-Forscher'],[50,[['hyperkugel',10],['look','shirt:#2a9df4']],'Glimm-Experte'],[75,[['money',5000],['look','cap:#ff6fb5']],'Glimm-Profi'],[100,[['hyperkugel',20],['look','cap:#ffd84a'],['look','shirt:#ffd84a']],'Glimm-Meister']];
 const LKN={cap:'Mütze',shirt:'Oberteil',pants:'Hose',shoes:'Schuhe',hair:'Haarfarbe'};
 const LOOKX={};for(const a of ACH)if(a[5][0]==='look'){const[k,v]=a[5][1].split(':');(LOOKX[k]=LOOKX[k]||[]).push([v,`Erfolg „${a[2]}“`])}
@@ -517,7 +529,7 @@ function updHud(){
 }
 
 /* ---------- Karte ---------- */
-const MW=112,MH=96;
+const MW=112,MH=128;
 const map=[...Array(MH)].map(()=>Array(MW).fill('.'));
 const R=(x,y,w,h,ch)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(map[j]&&map[j][i]!==undefined)map[j][i]=ch};
 const hash=(x,y)=>{let h=(x*374761393+y*668265263)|0;h=Math.imul(h^(h>>>13),1274126177);return (h^(h>>>16))>>>0};
@@ -558,7 +570,7 @@ R(5,55,8,4,'.');R(6,56,6,2,'p');R(4,25,4,2,'p');R(3,58,3,2,'f');R(14,57,4,2,'f')
 for(const[x,y]of[[18,29],[21,35],[22,35],[26,40],[31,44],[37,51],[46,50],[52,55],[68,55],[77,51],[84,55],[98,55],[93,40],[94,29],[96,32],[9,26],[16,55],[12,58],[30,55],[62,55],[72,55],[64,46],[20,46],[56,49]]){map[y][x]='.'}
 map[53][38]=map[53][39]='T';
 /* --- Neue Gebiete: Nebelmoor (Südwesten) und Frostgipfel (Südosten) --- */
-const RG=(x,y)=>y>=62?(x<55?'m':'w'):null;
+const RG=(x,y)=>y>=96?(y>=112&&x<56?'u':null):y>=62?(x<55?'m':'w'):null;
 R(2,62,MW-4,2,'T');R(2,64,MW-4,30,'.');R(54,64,2,30,'T');
 R(4,66,9,5,'~');R(14,70,6,3,'~');R(33,76,8,4,'~');R(46,77,6,5,'~');
 R(18,65,9,5,';');R(4,72,9,4,';');R(31,64,9,6,';');R(22,74,6,8,';');R(36,81,14,4,';');R(42,88,10,4,';');R(26,88,10,4,';');
@@ -571,19 +583,35 @@ for(let y=64;y<94;y++)for(let x=2;x<110;x++){if(map[y][x]!=='.')continue;const h
 R(84,64,1,14,'T');R(84,77,26,1,'T');map[77][85]=',';map[78][86]='.';map[85][55]='.';map[61][28]='.';
 for(const[x,y]of[[62,75],[66,74],[90,70],[104,73],[96,85],[106,88],[70,90],[78,90],[92,90],[108,66]])map[y][x]='r';
 R(5,88,4,3,'f');R(14,89,3,2,'f');R(62,88,3,2,'f');R(74,88,3,2,'f');
+/* --- Endspiel: Siegesdorf, Schattenschlucht, Siegesstraße, Glimm-Liga, Ruinen der Urzeit --- */
+R(2,94,MW-4,2,'T');R(2,96,MW-4,30,'.');
+R(70,87,1,14,',');R(4,101,104,1,',');R(71,93,1,1,'.');
+R(10,102,1,7,',');R(10,108,9,1,',');
+R(2,110,54,2,'T');R(30,110,1,2,',');R(56,102,2,24,'T');R(56,101,2,1,',');
+R(88,102,1,21,',');R(88,122,10,1,',');R(87,102,1,1,'.');
+R(60,104,8,4,';');R(100,104,8,6,';');R(62,112,10,5,';');R(76,106,8,5,';');R(100,113,6,4,';');R(4,103,5,5,';');R(26,103,10,5,';');R(40,103,12,5,';');
+R(4,113,8,4,';');R(36,121,10,4,';');R(16,122,8,3,';');R(23,117,10,3,'~');R(26,116,4,1,'~');
+for(let y=102;y<126;y++)for(let x=2;x<110;x++){if(map[y][x]!=='.')continue;const h=hash(x,y)%100,near=[-1,0,1].some(a=>[-1,0,1].some(b=>at(x+a,y+b)===','));if(near)continue;
+  if(y>=112&&x<56){if(h<6)map[y][x]='T';else if(h<12)map[y][x]='P';else if(h>96)map[y][x]='r'}else if(h<(x>56?16:12))map[y][x]='T';else if(h>95)map[y][x]='r'}
+for(let y=96;y<101;y++)for(let x=2;x<110;x++){if(map[y][x]==='.'&&hash(x,y)%100<6&&(x<58||x>94))map[y][x]='T'}
+for(const[x,y]of[[12,116],[28,121],[46,116]])for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)if('TPr'.includes(map[y+j][x+i]))map[y+j][x+i]='.';
+for(const[x,y]of[[9,114],[15,114],[9,118],[15,118],[43,113],[49,113],[43,119],[49,119],[25,124],[31,124]])map[y][x]='P';
+R(78,98,3,2,'f');R(92,98,2,2,'f');R(70,104,1,1,'.');
 
 const BLD=[{id:'home',x:5,y:19,w:5,h:4,roof:'#c0533a',door:7},{id:'heal',x:26,y:19,w:6,h:4,roof:'#3a8fa8',door:28},{id:'shop',x:12,y:19,w:5,h:4,roof:'#d99a2b',door:14},{id:'heal2',x:84,y:18,w:5,h:4,roof:'#3a8fa8',door:86},{id:'arena',x:92,y:15,w:7,h:5,roof:'#6f7a8c',door:95},{id:'shop2',x:100,y:16,w:5,h:4,roof:'#d99a2b',door:102},
   {id:'heal3',x:6,y:48,w:5,h:4,roof:'#3a8fa8',door:8},{id:'shop3',x:12,y:48,w:5,h:4,roof:'#d99a2b',door:14},{id:'arena2',x:20,y:47,w:7,h:5,roof:'#4f8a4a',door:23,gym:'flor'},
   {id:'heal4',x:58,y:48,w:5,h:4,roof:'#3a8fa8',door:60},{id:'shop4',x:64,y:48,w:5,h:4,roof:'#d99a2b',door:66},{id:'arena3',x:70,y:47,w:7,h:5,roof:'#a8452e',door:73,gym:'glut'},
   {id:'heal5',x:84,y:48,w:5,h:4,roof:'#3a8fa8',door:86},{id:'shop5',x:89,y:48,w:5,h:4,roof:'#d99a2b',door:91},{id:'arena4',x:97,y:47,w:7,h:5,roof:'#2f6fa8',door:100,gym:'flut'},
   {id:'heal6',x:4,y:80,w:5,h:4,roof:'#3a8fa8',door:6},{id:'shop6',x:10,y:80,w:5,h:4,roof:'#d99a2b',door:12},{id:'arena5',x:16,y:79,w:7,h:5,roof:'#c9a312',door:19,gym:'funk'},{id:'arena6',x:42,y:66,w:7,h:5,roof:'#5a5a8a',door:45,gym:'nebel'},
-  {id:'heal7',x:60,y:80,w:5,h:4,roof:'#3a8fa8',door:62},{id:'shop7',x:66,y:80,w:5,h:4,roof:'#d99a2b',door:68},{id:'arena7',x:72,y:79,w:7,h:5,roof:'#6fa3c8',door:75,gym:'frost'},{id:'arena8',x:98,y:66,w:7,h:5,roof:'#4a4a5a',door:101,gym:'gipfel'}];
+  {id:'heal7',x:60,y:80,w:5,h:4,roof:'#3a8fa8',door:62},{id:'shop7',x:66,y:80,w:5,h:4,roof:'#d99a2b',door:68},{id:'arena7',x:72,y:79,w:7,h:5,roof:'#6fa3c8',door:75,gym:'frost'},{id:'arena8',x:98,y:66,w:7,h:5,roof:'#4a4a5a',door:101,gym:'gipfel'},
+  {id:'heal8',x:62,y:97,w:5,h:4,roof:'#3a8fa8',door:64},{id:'shop8',x:73,y:97,w:5,h:4,roof:'#d99a2b',door:75},{id:'zirkel',x:14,y:103,w:9,h:5,roof:'#3a2a4a',door:18,sign:'zirkel'},{id:'liga',x:92,y:116,w:11,h:6,roof:'#c9962a',door:97,sign:'liga'}];
 BLD[4].gym='fels';
 for(const b of BLD){R(b.x,b.y,b.w,b.h,'H');map[b.y+b.h-1][b.door]='D'}
 const SIGNS={'21,29':'Nach Süden: Flüsterwald und Blütenau. Nur mit Felsorden!','21,32':'Flüsterwald. Hier flüstern die Bäume, sagt man. Nachts fliegt Schuhu.','27,54':'Blütenau, das Blumendorf. Arenaleiterin Linde kämpft mit Flor-Glimmlingen.','36,54':'Nach Osten: Glutsteppe. Nur mit Blütenorden!','55,51':'Glutheim am Rand der Steppe. Arenaleiter Brann liebt das Feuer.','42,51':'Glutsteppe. Vorsicht vor den Lavatümpeln!','80,51':'Wellenstrand. Am Meer beißen ganz andere Glimmlinge an.','94,51':'Perlhafen. Arenaleiterin Maren erwartet dich in der blauen Arena.','94,25':'Nach Süden: Wellenstrand und Perlhafen. Nur mit Glutorden!','10,27':'Dein Feld. Stell dich davor und drücke A, um zu säen oder zu ernten.','21,18':'Nach Norden: Glimmpfad. Im hohen Gras leben wilde Glimmlinge!','17,22':'Moosbach – ein ruhiges Dorf am Rande des Glimmwalds. Laden: gelbes Dach. Heilstation: blaues Dach.','55,22':'Steinpfad. Hinter der Brücke beginnt wildes Land mit Glimmlingen, die es in Moosbach nicht gibt.','67,22':'Nach Norden: Felshang. Dort sollen seltene Kristall-Glimmlinge leben.','91,22':'Felsbruck – Stadt der Steinmetze. In der großen Arena wartet Arenaleiterin Brakka.','76,22':'Nach Osten: Felsbruck. Die Glimmlinge dort sind schon recht stark (Level 11 bis 15).','23,8':'Glimmsee. Mit einer Angel kannst du hier Wasser-Glimmlinge fangen. Angler Jost hilft gern.'};
 map[18][21]='s';map[22][55]='s';map[22][67]='s';map[22][17]='s';map[8][23]='s';map[22][91]='s';map[22][76]='s';for(const k of['21,29','21,32','27,54','36,54','55,51','42,51','80,51','94,51','94,25','10,27']){const[x,y]=k.split(',').map(Number);map[y][x]='s'}
 Object.assign(SIGNS,{'30,60':'Nach Süden: Nebelmoor. Nur mit allen vier Orden!','28,66':'Nebelmoor. Im Nebel verliert man leicht die Orientierung.','24,85':'Moorwacht. Arenaleiter Volt kämpft mit Funk-Glimmlingen.','44,73':'Nebel-Arena. Arenaleiterin Nyra kämpft im dichten Nebel.','57,85':'Frosthain, das Dorf im Schnee. Arenaleiterin Frida kämpft im Hagel.','84,87':'Nach Norden: Gipfelpfad und Gipfel-Arena. Nur mit Frostorden!','53,87':'Nach Osten: Frostgipfel. Nur mit Nebelorden!'});
-for(const k of['30,60','28,66','24,85','44,73','57,85','84,87','53,87']){const[x,y]=k.split(',').map(Number);map[y][x]='s'}
+Object.assign(SIGNS,{'69,92':'Nach Süden: Siegesdorf und die Glimm-Liga. Nur mit allen acht Orden!','68,100':'Siegesdorf – das letzte Dorf vor der Glimm-Liga.','12,100':'Schattenschlucht. Hier soll sich ein seltsamer Bau verstecken …','86,104':'Siegesstraße. Nur die besten Trainer kommen hier durch. Am Ende wartet die Glimm-Liga.','29,108':'Ruinen der Urzeit. Uralte Mauern, uralte Glimmlinge.'});
+for(const k of['30,60','28,66','24,85','44,73','57,85','84,87','53,87','69,92','68,100','12,100','86,104','29,108']){const[x,y]=k.split(',').map(Number);map[y][x]='s'}
 const NPCS=[
   {x:46,y:21,dir:'d',shirt:'#3a6fc0',hair:'#2b1d14',cap:'#2f9e6a',tr:{id:'kai',name:'Wanderer Kai',team:[['moosel',6],['quabbel',7]],money:120,intro:'He, du! Zeig mal, wie stark dein Team ist!',lose:'Wow, du bist richtig gut!'},lines:['Hinter dem Fluss leben ganz neue Glimmlinge. Viel Spaß beim Fangen!']},
   {x:60,y:22,dir:'d',shirt:'#c2417a',hair:'#f0c15a',tr:{id:'ida',name:'Forscherin Ida',team:[['tropfi',8],['zappix',8],['sprossi',9]],money:180,intro:'Ich erforsche Glimmlinge. Ein Kampf ist die beste Forschung!',lose:'Spannend! Deine Glimmlinge sind gut trainiert.'},lines:['Tropfi und Sprossi gibt es nur hier am Steinpfad.']},
@@ -631,22 +659,41 @@ const NPCS=[
   {x:86,y:82,dir:'l',shirt:'#8a6a43',hair:'#5a3a22',cap:'#c0533a',tr:{id:'frost2',name:'Bergsteiger Harald',team:[['frostbrocken',38],['felsgrom',39],['kristallo',39]],money:860,intro:'Der Gipfel ruft! Aber erst ruft der Kampf.',lose:'Abgestürzt … zum Glück nur im Kampf.'},lines:['Mit der Spitzhacke findest du hier oben viele Glimmkristalle.']},
   {x:86,y:75,dir:'l',shirt:'#2f6fa8',hair:'#e8e2d0',bun:1,tr:{id:'frost3',name:'Eiskletterin Sanna',team:[['eiswolf',43],['gipfeladler',43],['frostbrocken',44]],money:1000,intro:'Hier oben hält nur durch, wer richtig stark ist.',lose:'Respekt. Du bist bereit für Boreas.'},lines:['Nachts soll ganz oben ein Hirsch aus Kristall stehen.']},
   {x:66,y:88,dir:'u',shirt:'#e8e2d0',hair:'#c76a2b',bun:1,cap:'#d0453a',lines:['Willkommen in Frosthain! In Fridas Arena hagelt es immer. Nur Flut- und Fels-Glimmlinge halten das ohne Schaden aus.']},
-  {x:79,y:88,dir:'l',shirt:'#3a5a7a',hair:'#2a221e',lines:['Am Eissee kann man angeln. Flöckchen und Wogenhai beißen dort an.']}];
-for(const n of NPCS)if(!'.;,ang'.includes(map[n.y][n.x]))map[n.y][n.x]='.';
+  {x:79,y:88,dir:'l',shirt:'#3a5a7a',hair:'#2a221e',lines:['Am Eissee kann man angeln. Flöckchen und Wogenhai beißen dort an.']},
+  {x:70,y:93,dir:'u',shirt:'#c9962a',hair:'#2b1d14',cap:'#7a4fb0',gate:{badge:'gipfel',ax:71,ay:93},lines:['Ligabotin Selma: Nach Siegesdorf und zur Glimm-Liga dürfen nur Trainer mit allen acht Orden.'],open:['Ligabotin Selma: Acht Orden! Im Süden liegt Siegesdorf. Aber Vorsicht: In der Schattenschlucht treibt sich der Schattenzirkel herum.']},
+  {x:88,y:102,dir:'u',shirt:'#c9962a',hair:'#e8e2d0',cap:'#c9962a',gate:{ok:()=>zDone(3),ax:87,ay:102},lines:['Ligawächter Bertram: Solange der Schattenzirkel die Ruinen bedroht, bleibt die Siegesstraße gesperrt. Ihr Bau liegt im Westen, in der Schattenschlucht.'],open:['Ligawächter Bertram: Du hast den Schattenzirkel vertrieben! Die Siegesstraße ist offen. Am Ende wartet die Glimm-Liga.']},
+  {x:30,y:110,dir:'u',shirt:'#8a6a43',hair:'#c76a2b',bun:1,cap:'#c9a978',gate:{ok:()=>!!G.champ,ax:31,ay:109},lines:['Archäologin Talia: Die Ruinen der Urzeit sind gesperrt. Nur der Champion der Glimm-Liga darf hinein.'],open:['Archäologin Talia: Champion! In den Ruinen schlafen drei legendäre Glimmlinge. Sei vorsichtig, sie sind Level 60.']},
+  {x:80,y:99,dir:'d',shirt:'#5a5a6a',hair:'#e8e2d0',lines:['Veteranin Hedda: Die Glimm-Liga besteht aus vier Top-Trainern und dem Champion. Zwischen den Kämpfen gibt es kaum Pause.','Nimm viele Tränke mit. Und Glimmlinge, die verschiedene Typen abdecken!']},
+  {x:89,y:106,dir:'l',shirt:'#4a4a6a',hair:'#2b1d14',cap:'#c9962a',tr:{id:'sieg1',name:'Ass-Trainer Konrad',team:[['funkenfuchs',50],['wogenhai',50],['felsgrom',51]],money:1800,intro:'Nur die Besten schaffen die Siegesstraße!',lose:'Du gehörst wirklich zu den Besten.'},lines:['Die Liga-Top-Trainer sind noch viel stärker als ich.']},
+  {x:87,y:110,dir:'r',shirt:'#a83a5a',hair:'#f0c15a',bun:1,tr:{id:'sieg2',name:'Ass-Trainerin Pia',team:[['eiswolf',51],['pilzbaron',51],['magmaros',52]],money:1900,intro:'Hier oben wird es ernst. Bereit?',lose:'Wow. Die Liga wird zittern.'},lines:['Champion Aurelia hat noch nie verloren, sagt man.']},
+  {x:89,y:114,dir:'l',shirt:'#2f6fa8',hair:'#8a5a2b',cap:'#1f4f7a',tr:{id:'sieg3',name:'Ass-Trainer Malte',team:[['moorquak',52],['gipfeladler',52],['kristallhirsch',53]],money:2000,intro:'Ich trainiere seit Jahren für die Liga. Zeig mir, was du hast!',lose:'Jahre umsonst … nein, du bist einfach stark.'},lines:['Das Liga-Gebäude ist gleich da unten.']},
+  {x:87,y:119,dir:'r',shirt:'#3e6a3a',hair:'#e8e2d0',bun:1,tr:{id:'sieg4',name:'Ass-Trainerin Greta',team:[['dornvalt',52],['panzerkrebs',53],['funkenfuchs',53],['eiswolf',54]],money:2200,intro:'Die letzte Prüfung vor der Liga bin ich!',lose:'Geh nur. Die Liga erwartet dich.'},lines:['Viel Glück in der Liga!']},
+  {x:60,y:40,dir:'l',zc:2,shirt:'#2b2238',hair:'#9a8ab0',cap:'#6a3a8a',pants:'#1d1a26',tr:{id:'z1a',name:'Schattenrüpel',team:[['russling',20],['nachtschwirr',20]],money:500,intro:'Hey! Wir vom Schattenzirkel zapfen hier Glimm-Energie aus der Lava. Verschwinde!',lose:'Mist! Das melde ich Vex!'},lines:[]},
+  {x:68,y:38,dir:'d',zc:2,shirt:'#2b2238',hair:'#2b1d14',bun:1,cap:'#6a3a8a',pants:'#1d1a26',tr:{id:'z1b',name:'Schattenrüpelin',team:[['aschwolf',21],['glimmkaefer',21]],money:520,intro:'Die Energie gehört dem Schattenzirkel! Mach Platz!',lose:'Na warte, Vex regelt das!'},lines:[]},
+  {x:71,y:36,dir:'d',zc:2,shirt:'#3a2a4a',hair:'#d0453a',cap:'#8a4fc0',pants:'#1d1a26',tr:{id:'vex1',name:'Schattenzirkel-Vex',team:[['nachtschwirr',22],['aschwolf',23],['brutzel',23]],money:1200,intro:'Ich bin Vex vom Schattenzirkel. Unser Anführer Morvan braucht Glimm-Energie. Viel Energie. Du störst!',lose:'Tch. Diesmal hast du gewonnen. Aber Morvan findet einen anderen Weg …',post:'Vex verschwindet in einer Rauchwolke. Was hat der Schattenzirkel nur vor?',prize:['superkugel',5]},lines:[]},
+  {x:36,y:70,dir:'r',zc:5,shirt:'#2b2238',hair:'#9a8ab0',cap:'#6a3a8a',pants:'#1d1a26',tr:{id:'z2a',name:'Schattenrüpel',team:[['moderhut',36],['nachtschwirr',37]],money:900,intro:'Im Nebel sieht uns keiner. Außer dir. Leider für dich!',lose:'Wie hast du mich im Nebel gefunden?'},lines:[]},
+  {x:40,y:76,dir:'l',zc:5,shirt:'#2b2238',hair:'#c76a2b',bun:1,cap:'#6a3a8a',pants:'#1d1a26',tr:{id:'z2b',name:'Schattenrüpelin',team:[['irrlicht',37],['aschwolf',37],['moorquak',38]],money:950,intro:'Die Irrlichter hier sind voller Energie. Wir nehmen sie mit!',lose:'Ach, verflixt!'},lines:[]},
+  {x:34,y:79,dir:'u',zc:5,shirt:'#3a2a4a',hair:'#d0453a',cap:'#8a4fc0',pants:'#1d1a26',tr:{id:'vex2',name:'Schattenzirkel-Vex',team:[['nebelfalter',38],['moorgeist',39],['magmaros',39],['nachtschwirr',38]],money:2200,intro:'Du schon wieder! Morvan hat gesagt: In den Ruinen der Urzeit schlafen drei Legenden. Mit ihrer Energie wird er unbesiegbar!',lose:'Gut, gut … Komm doch in unseren Bau in der Schattenschlucht. Wenn du dich traust!',post:'Vex flieht nach Süden. Der Bau des Schattenzirkels liegt in der Schattenschlucht, hinter dem Frostgipfel.',prize:['hyperkugel',5]},lines:[]}];
+for(const n of NPCS){if(!'.;,ang'.includes(map[n.y][n.x]))map[n.y][n.x]=RG(n.x,n.y)?'.':map[n.y][n.x]==='v'||map[n.y][n.x]==='k'||map[n.y][n.x]==='r'?'a':'.';if(n.zc){n.hx=n.x;n.hy=n.y}}
 
 const AREAS=[{n:'Moosbach',x:2,y:17,w:36,h:13,town:'moosbach'},{n:'Glimmsee',x:21,y:2,w:17,h:8,enc:'B'},{n:'Glimmpfad',x:2,y:2,w:16,h:15,enc:'A'},{n:'Glimmpfad',x:18,y:2,w:20,h:15,enc:'B'},
   {n:'Felshang',x:40,y:2,w:38,h:13,enc:'D'},{n:'Steinpfad',x:40,y:15,w:38,h:15,enc:'C'},{n:'Felsbruck',x:80,y:2,w:30,h:28,enc:'E',town:'felsbruck'},
   {n:'Flüsterwald',x:2,y:32,w:36,h:15,enc:'G'},{n:'Blütenau',x:2,y:47,w:36,h:15,enc:'G',town:'bluetenau'},
   {n:'Glutheim',x:56,y:44,w:22,h:15,enc:'H',town:'glutheim'},{n:'Glutsteppe',x:40,y:32,w:38,h:30,enc:'H',lx:52,ly:38},
   {n:'Perlhafen',x:82,y:44,w:22,h:13,enc:'I',fish:'S',town:'perlhafen'},{n:'Wellenstrand',x:80,y:32,w:30,h:30,enc:'I',fish:'S',lx:95,ly:37},
-  {n:'Moorwacht',x:2,y:78,w:24,h:16,enc:'N',fish:'M',town:'moorwacht'},{n:'Nebelmoor',x:2,y:62,w:52,h:32,enc:'N',fish:'M',lx:30,ly:76},{n:'Frosthain',x:56,y:78,w:28,h:16,enc:'O',fish:'Q',town:'frosthain'},{n:'Gipfelpfad',x:85,y:64,w:25,h:13,enc:'P',fish:'Q'},{n:'Frostgipfel',x:56,y:62,w:54,h:32,enc:'O',fish:'Q',lx:70,ly:68}];
+  {n:'Moorwacht',x:2,y:78,w:24,h:16,enc:'N',fish:'M',town:'moorwacht'},{n:'Nebelmoor',x:2,y:62,w:52,h:32,enc:'N',fish:'M',lx:30,ly:76},{n:'Frosthain',x:56,y:78,w:28,h:16,enc:'O',fish:'Q',town:'frosthain'},{n:'Gipfelpfad',x:85,y:64,w:25,h:13,enc:'P',fish:'Q'},{n:'Frostgipfel',x:56,y:62,w:54,h:32,enc:'O',fish:'Q',lx:70,ly:68},
+  {n:'Siegesdorf',x:58,y:96,w:36,h:6,town:'siegesdorf'},{n:'Schattenschlucht',x:2,y:96,w:56,h:14,enc:'R'},{n:'Siegesstraße',x:58,y:96,w:52,h:30,enc:'R',lx:96,ly:108},{n:'Ruinen der Urzeit',x:2,y:110,w:54,h:16,enc:'U',fish:'Q',lx:28,ly:114}];
 const areaAt=(x,y)=>AREAS.find(a=>x>=a.x&&x<a.x+a.w&&y>=a.y&&y<a.y+a.h);
-const TOWNS={moosbach:{n:'Moosbach',heal:[28,23]},felsbruck:{n:'Felsbruck',heal:[86,22]},bluetenau:{n:'Blütenau',heal:[8,52]},glutheim:{n:'Glutheim',heal:[60,52]},perlhafen:{n:'Perlhafen',heal:[86,52]},moorwacht:{n:'Moorwacht',heal:[6,84]},frosthain:{n:'Frosthain',heal:[62,84]}};
-const HEALN={heal:['moosbach','Schwester Mira'],heal2:['felsbruck','Schwester Nele'],heal3:['bluetenau','Schwester Flora'],heal4:['glutheim','Schwester Glenda'],heal5:['perlhafen','Schwester Wanda'],heal6:['moorwacht','Schwester Mara'],heal7:['frosthain','Schwester Ylva']};
-const SHOPN={shop:'Händlerin Pia',shop2:'Händler Edo',shop3:'Händlerin Rosi',shop4:'Händler Kalle',shop5:'Händlerin Merle',shop6:'Händler Ruben',shop7:'Händlerin Sigrid'};
-const STOCK=k=>['kugel','superkugel','hyperkugel','trank','supertrank','s_beere','s_kraut',...(['shop3','shop4','shop5','shop6','shop7'].includes(k)?['s_glut']:[]),'epteiler','velo'];
-function applyGates(){for(const n of NPCS)if(n.gate){const g=n.gate;if(g.x0==null){g.x0=n.x;g.y0=n.y;g.d0=n.dir}const ok=G&&G.badges&&G.badges.includes(g.badge);n.x=ok?g.ax:g.x0;n.y=ok?g.ay:g.y0;n.dir=ok?'d':g.d0}applyRival()}
-const RIV={spots:[[21,16,'l',0],[70,22,'d',0],[21,34,'l',1],[48,51,'d',2],[97,38,'l',3],[30,68,'l',4],[60,87,'u',6],[92,73,'u',7]],lv:[5,13,19,25,31,37,43,49]};
+const TOWNS={moosbach:{n:'Moosbach',heal:[28,23]},felsbruck:{n:'Felsbruck',heal:[86,22]},bluetenau:{n:'Blütenau',heal:[8,52]},glutheim:{n:'Glutheim',heal:[60,52]},perlhafen:{n:'Perlhafen',heal:[86,52]},moorwacht:{n:'Moorwacht',heal:[6,84]},frosthain:{n:'Frosthain',heal:[62,84]},siegesdorf:{n:'Siegesdorf',heal:[64,101]}};
+const HEALN={heal:['moosbach','Schwester Mira'],heal2:['felsbruck','Schwester Nele'],heal3:['bluetenau','Schwester Flora'],heal4:['glutheim','Schwester Glenda'],heal5:['perlhafen','Schwester Wanda'],heal6:['moorwacht','Schwester Mara'],heal7:['frosthain','Schwester Ylva'],heal8:['siegesdorf','Schwester Liv']};
+const SHOPN={shop:'Händlerin Pia',shop2:'Händler Edo',shop3:'Händlerin Rosi',shop4:'Händler Kalle',shop5:'Händlerin Merle',shop6:'Händler Ruben',shop7:'Händlerin Sigrid',shop8:'Händler Viktor'};
+const STOCK=k=>['kugel','superkugel','hyperkugel','trank','supertrank','s_beere','s_kraut',...(['shop3','shop4','shop5','shop6','shop7','shop8'].includes(k)?['s_glut']:[]),'epteiler','velo'];
+const ZM=[[],['z1a','z1b','vex1'],['z2a','z2b','vex2'],['z3a','z3b','vex3','morvan']];
+const zDone=k=>!!G&&ZM[k].every(id=>(G.beaten||[]).includes(id));
+const gateOk=g=>!!G&&(g.ok?g.ok():(G.badges||[]).includes(g.badge));
+function applyGates(){for(const n of NPCS)if(n.zc){const vis=G&&G.team&&G.team.length&&G.badges.length>=n.zc&&!G.beaten.includes(n.tr.id);n.x=vis?n.hx:-9;n.y=vis?n.hy:-9}
+  for(const n of NPCS)if(n.gate){const g=n.gate;if(g.x0==null){g.x0=n.x;g.y0=n.y;g.d0=n.dir}const ok=gateOk(g);n.x=ok?g.ax:g.x0;n.y=ok?g.ay:g.y0;n.dir=ok?'d':g.d0}applyRival()}
+const RIV={spots:[[21,16,'l',0],[70,22,'d',0],[21,34,'l',1],[48,51,'d',2],[97,38,'l',3],[30,68,'l',4],[60,87,'u',6],[92,73,'u',7],[82,102,'u',8]],lv:[5,13,19,25,31,37,43,49,55]};
 const RIVT=[['Hey! Ich bin Jaro. Ich habe mir den Glimmling geschnappt, der gegen deinen gewinnt. Lass uns gleich testen, wer besser ist!','Was?! Na gut, Anfängerglück. Wir sehen uns!'],
   ['Da bist du ja! Ich war schon in Felsbruck und habe mir die Arena angeschaut. Zeit für Runde zwei!','Schon wieder verloren … Ich trainiere härter!'],
   ['Du hast den Felsorden? Ich auch! Mal sehen, wer ihn mehr verdient hat.','Hmpf. Du wirst wirklich stärker.'],
@@ -654,18 +701,19 @@ const RIVT=[['Hey! Ich bin Jaro. Ich habe mir den Glimmling geschnappt, der gege
   ['Am Meer ist es schön, oder? Noch schöner wäre ein Sieg gegen dich!','Wie machst du das bloß? Ich gebe nicht auf!'],
   ['Vier Orden, genau wie ich. Im Nebelmoor zeigt sich, wer wirklich stark ist!','Selbst im Nebel siehst du alles. Respekt.'],
   ['Kalt hier, was? Mein Team ist bereit für den Gipfel. Und für dich!','Brrr … das war eiskalt. Du bist wirklich stark.'],
-  ['Das ist unser letzter Kampf vor dem Gipfel. Ich gebe alles. Du auch?','Du bist einfach unschlagbar! Danke für all die Kämpfe. Wir bleiben Rivalen, ja?']];
+  ['Das ist unser letzter Kampf vor dem Gipfel. Ich gebe alles. Du auch?','Du bist einfach unschlagbar! Danke für all die Kämpfe. Wir bleiben Rivalen, ja?'],
+  ['Siegesdorf! Wir haben es beide geschafft. Bevor einer von uns zur Liga geht: ein allerletzter Kampf!','Okay. Du gehst zur Liga. Ich feuere dich an, versprochen!']];
 const RIVN={x:-9,y:-9,dir:'d',rival:1,shirt:'#2b2b33',hair:'#c76a2b',cap:'#d0453a',pants:'#3d4a78',lines:['Jaro: Wir sehen uns!']};NPCS.push(RIVN);
 for(const[x,y]of RIV.spots)if(!'.;,'.includes(map[y][x]))map[y][x]='.';
 function rivalStarter(){const s=G.starter||['zundel','plaetscha','knospel'].find(k=>G.caught.includes(k))||'zundel';return{zundel:'plaetscha',plaetscha:'knospel',knospel:'zundel'}[s]||'plaetscha'}
 function rivalTeam(i){const b=rivalStarter(),e=SP[b].evo[1],L=RIV.lv[i];
   return[[[b,4]],[['zappix',L-2],[e,L]],[['zappix',L-3],['kieselkopf',L-3],[e,L]],[['funzel',L-3],['felsgrom',L-3],['pilzel',L-2],[e,L]],[['funkenfuchs',L-3],['felsgrom',L-3],['pilzel',L-3],['moewix',L-2],[e,L]],
-    [['funkenfuchs',L-3],['felsgrom',L-3],['pilzbaron',L-3],['wogenhai',L-2],['quaksel',L-2],[e,L]],[['funkenfuchs',L-3],['felsgrom',L-3],['pilzbaron',L-3],['wogenhai',L-2],['frostling',L-2],[e,L]],[['funkenfuchs',L-3],['felsgrom',L-2],['pilzbaron',L-2],['moorquak',L-2],['eiswolf',L-1],[e,L]]][i]}
+    [['funkenfuchs',L-3],['felsgrom',L-3],['pilzbaron',L-3],['wogenhai',L-2],['quaksel',L-2],[e,L]],[['funkenfuchs',L-3],['felsgrom',L-3],['pilzbaron',L-3],['wogenhai',L-2],['frostling',L-2],[e,L]],[['funkenfuchs',L-3],['felsgrom',L-2],['pilzbaron',L-2],['moorquak',L-2],['eiswolf',L-1],[e,L]],[['funkenfuchs',L-2],['felsgrom',L-2],['pilzbaron',L-2],['moorquak',L-1],['kristallhirsch',L-1],[e,L]]][i]}
 function applyRival(){const i=G&&G.rival!=null?G.rival:99,s=RIV.spots[i];
   if(!s||!G.team.length||G.badges.length<s[3]||G.beaten.includes('rival'+i)){RIVN.x=RIVN.y=-9;RIVN.tr=null;return}
   RIVN.x=s[0];RIVN.y=s[1];RIVN.dir=s[2];RIVN.tr={id:'rival'+i,rival:1,name:'Rivale Jaro',team:rivalTeam(i),money:300+i*350,intro:RIVT[i][0],lose:RIVT[i][1]}}
 const npcAt=(x,y)=>NPCS.find(n=>n.x===x&&n.y===y);
-const walk=(x,y)=>'.;,fD=nag'.includes(at(x,y))&&!npcAt(x,y);
+const walk=(x,y)=>'.;,fD=nagu'.includes(at(x,y))&&!npcAt(x,y)&&!legAt(x,y);
 const isGrass=ch=>ch===';'||ch==='g';
 
 /* ---------- Zeichnen: Welt (glatt, in voller Auflösung) ---------- */
@@ -737,6 +785,13 @@ function tile(ch,gx,gy,x,y,t){
 
   if(gb==='w'){c.fillStyle='#eef4f8';c.fillRect(x-.5,y-.5,33,33);c.fillStyle='rgba(150,185,215,.22)';for(let i=0;i<3;i++){ell(c,x+3+(hs>>(i*5))%26,y+3+(hs>>(i*5+3))%26,4+(i%2)*2,1.6);c.fill()}c.fillStyle='rgba(255,255,255,.9)';if(hs%4===0){ell(c,x+6+hs%18,y+6+(hs>>4)%18,1.3,1.3);c.fill()}}
   if(gb==='m'){c.fillStyle='#7a8a5a';c.fillRect(x-.5,y-.5,33,33);c.fillStyle='rgba(50,60,30,.18)';for(let i=0;i<3;i++){ell(c,x+3+(hs>>(i*5))%26,y+3+(hs>>(i*5+3))%26,5+(i%2)*2,2.4);c.fill()}if(hs%6===0&&ch==='.'){c.strokeStyle='#5d6e3a';c.lineWidth=1.6;c.lineCap='round';blade(c,x+8+hs%14,y+24,8,-2);blade(c,x+11+hs%14,y+24,10,1);blade(c,x+14+hs%14,y+24,7,3)}if(hs%11===1&&ch==='.'){c.fillStyle='rgba(60,90,80,.55)';ell(c,x+16,y+18,9,4);c.fill()}}
+  if(gb==='u'&&ch!=='~'){c.fillStyle='#c9c0a2';c.fillRect(x-.5,y-.5,33,33);c.fillStyle='#bdb393';for(const[a,b2]of[[0,0],[16,0],[0,16],[16,16]]){if((hs>>(a+b2)%7)%3===0)c.fillRect(x+a+1,y+b2+1,14,14)}c.strokeStyle='rgba(90,80,55,.35)';c.lineWidth=1;c.beginPath();c.moveTo(x,y+16);c.lineTo(x+32,y+16);c.moveTo(x+(gy%2?8:16),y);c.lineTo(x+(gy%2?8:16),y+16);c.moveTo(x+(gy%2?24:4),y+16);c.lineTo(x+(gy%2?24:4),y+32);c.stroke();
+    if(hs%5===0){c.fillStyle='rgba(90,140,70,.55)';ell(c,x+6+hs%20,y+8+(hs>>4)%18,4,2.2);c.fill();ell(c,x+9+hs%20,y+10+(hs>>4)%18,3,1.6);c.fill()}if(hs%9===1){c.strokeStyle='rgba(70,60,40,.45)';c.beginPath();c.moveTo(x+6,y+20);c.lineTo(x+12,y+24);c.lineTo(x+11,y+29);c.stroke()}}
+  if(ch==='P'){c.fillStyle='rgba(0,0,0,.2)';ell(c,x+17,y+29,11,3.5);c.fill();const ht=hs%3===0?30:hs%3===1?22:14;c.fillStyle='#a79f86';rr(c,x+7,y+26,18,5,1.5);c.fill();
+    const pg=c.createLinearGradient(x+9,0,x+23,0);pg.addColorStop(0,'#e6dfc8');pg.addColorStop(.6,'#cfc6aa');pg.addColorStop(1,'#a99f84');c.fillStyle=pg;c.fillRect(x+9,y+26-ht,14,ht);
+    c.strokeStyle='rgba(90,80,60,.4)';c.lineWidth=1;for(const lx of[13,17,21]){c.beginPath();c.moveTo(x+lx,y+27-ht);c.lineTo(x+lx,y+26);c.stroke()}
+    c.fillStyle='#d8d0b6';c.beginPath();c.moveTo(x+8,y+26-ht);c.lineTo(x+12,y+23-ht+(hs%4));c.lineTo(x+17,y+26-ht-2);c.lineTo(x+21,y+22-ht+(hs%3));c.lineTo(x+24,y+26-ht);c.closePath();c.fill();
+    if(hs%2){c.fillStyle='rgba(90,140,70,.7)';ell(c,x+11,y+24-ht*.3,3,5);c.fill()}if(ht===30){c.fillStyle='#bfb69a';rr(c,x+6,y+26-ht-3,20,4,1.5);c.fill()}return}
   if(gb==='a'){c.fillStyle='#d9b27c';c.fillRect(x-.5,y-.5,33,33);c.fillStyle='rgba(120,70,30,.16)';for(let i=0;i<3;i++){ell(c,x+3+(hs>>(i*5))%26,y+3+(hs>>(i*5+3))%26,2+(i%2),1.4);c.fill()}
     if(hs%9===0&&ch==='a'){c.fillStyle='#b5874f';ell(c,x+8+hs%14,y+20,3,2);c.fill()}}
   if(gb==='n'){c.fillStyle='#f1dfae';c.fillRect(x-.5,y-.5,33,33);c.fillStyle='rgba(170,130,70,.18)';for(let i=0;i<4;i++){ell(c,x+3+(hs>>(i*5))%26,y+3+(hs>>(i*5+3))%26,1.3,1);c.fill()}
@@ -802,7 +857,7 @@ function building(b,cx,cy,lit,t=performance.now()){
     const g=c.createRadialGradient(lampX,lampY,1,lampX,lampY,40);g.addColorStop(0,'rgba(255,220,130,.75)');g.addColorStop(1,'rgba(255,220,130,0)');c.fillStyle=g;c.fillRect(lampX-40,lampY-40,80,80);c.fillStyle='#fff1b0';ell(c,lampX,lampY,3,4);c.fill();return}
   c.fillStyle='rgba(20,40,20,.22)';rr(c,x+4,y+h-4,w+6,9,4);c.fill();
   // Wand
-  const g=c.createLinearGradient(0,wy0,0,y+h);g.addColorStop(0,'#f8ecd0');g.addColorStop(1,'#e9d6ae');c.fillStyle=g;c.fillRect(x+3,wy0-6,w-6,h-(wy0-y)+6);
+  const g=c.createLinearGradient(0,wy0,0,y+h);g.addColorStop(0,b.id==='zirkel'?'#5a5068':b.id==='liga'?'#fffaf0':'#f8ecd0');g.addColorStop(1,b.id==='zirkel'?'#3e3650':b.id==='liga'?'#efe3c4':'#e9d6ae');c.fillStyle=g;c.fillRect(x+3,wy0-6,w-6,h-(wy0-y)+6);
   c.fillStyle='rgba(90,60,30,.22)';c.fillRect(x+3,wy0-6,w-6,9);
   c.fillStyle=bm;c.fillRect(x+3,wy0-6,4,h-(wy0-y)+2);c.fillRect(x+w-7,wy0-6,4,h-(wy0-y)+2);c.fillRect(x+3,wy0+4,w-6,3);
   for(let i=1;i<b.w;i++){const bx=x+i*TS-2;if(Math.abs(bx+2-(dx))<2||Math.abs(bx+2-(dx+TS))<2)continue;c.fillRect(bx,wy0-6,3,h-(wy0-y)-2)}
@@ -834,7 +889,7 @@ function building(b,cx,cy,lit,t=performance.now()){
   c.fillStyle='#3b2a20';c.fillRect(lampX-1,lampY-8,2,5);rr(c,lampX-4,lampY-4,8,10,2);c.fill();c.fillStyle='#ffe6a0';rr(c,lampX-2.5,lampY-2,5,6,1);c.fill();
   // Schilder
   if(b.id.startsWith('heal')){c.fillStyle='#fff';rr(c,dx+3,y+h-50,26,15,4);c.fill();c.strokeStyle='#2c7088';c.lineWidth=1.5;c.stroke();c.fillStyle='#3a8fa8';c.fillRect(dx+14,y+h-48,4,11);c.fillRect(dx+10.5,y+h-44.5,11,4)}
-  if(b.gym){const gc=TYPES[b.gym]?TYPES[b.gym].c:{nebel:'#8a7fc0',gipfel:'#e8e2d0'}[b.gym]||b.roof;c.fillStyle='#e9e4d8';rr(c,dx-3,y+h-56,38,22,5);c.fill();c.strokeStyle='#4a5260';c.lineWidth=2;c.stroke();
+  if(b.gym||b.sign){const gk=b.gym||b.sign,gc=TYPES[gk]?TYPES[gk].c:{nebel:'#8a7fc0',gipfel:'#e8e2d0',liga:'#ffd84a',zirkel:'#8a4fc0'}[gk]||b.roof;c.fillStyle='#e9e4d8';rr(c,dx-3,y+h-56,38,22,5);c.fill();c.strokeStyle='#4a5260';c.lineWidth=2;c.stroke();
     c.fillStyle=gc;c.beginPath();c.moveTo(dx+16,y+h-53);c.lineTo(dx+27,y+h-47);c.lineTo(dx+23,y+h-37);c.lineTo(dx+9,y+h-37);c.lineTo(dx+5,y+h-47);c.closePath();c.fill();c.strokeStyle='#3b4250';c.lineWidth=1.3;c.stroke();
     c.fillStyle='rgba(255,255,255,.5)';c.beginPath();c.moveTo(dx+16,y+h-53);c.lineTo(dx+27,y+h-47);c.lineTo(dx+16,y+h-45);c.closePath();c.fill();
     for(const fx of[x+6,x+w-10]){c.fillStyle='#4a3a2a';c.fillRect(fx,y-22,2.5,26);const wv=Math.sin(t/300+fx)*2;c.fillStyle=gc;c.beginPath();c.moveTo(fx+2.5,y-22);c.quadraticCurveTo(fx+10,y-20+wv,fx+17,y-17+wv);c.lineTo(fx+2.5,y-12);c.closePath();c.fill()}}
@@ -1142,6 +1197,7 @@ function drawWorld(t){const dtw=Math.min(50,t-(lastW||t));lastW=t;
   for(const b of BLD)building(b,cx,cy,false);
   const ents=[...NPCS.map(n=>({y:n.y*TS,f:()=>{human(n.x*TS-cx,n.y*TS-cy,n.dir,0,false,n,t);if(n.alert&&t-n.alert<1000){const bx=n.x*TS-cx+16,by=n.y*TS-cy-22;c.fillStyle='#fff';rr(c,bx-8,by-14,16,18,5);c.fill();c.strokeStyle='#2b2216';c.lineWidth=1.5;c.stroke();c.fillStyle='#d0453a';c.fillRect(bx-1.5,by-11,3,8);c.fillRect(bx-1.5,by-1.5,3,3)}}})),{y:py,f:()=>{if(P.inside)return;if(P.bike)bikeDraw(px-cx,py-cy,P.dir,P.ph||0,!!P.mv,t);else{human(px-cx,py-cy,P.dir,P.ph||0,!!P.mv,PL,t);if(swing)drawPick(c,px-cx,py-cy,P.dir,t)}
     for(const[gx,gy]of[[P.x,P.y],P.mv?[P.mv.tx,P.mv.ty]:null].filter(Boolean))if(isGrass(at(gx,gy))){const ox=gx*TS-cx,oy=gy*TS-cy;c.save();c.beginPath();c.rect(ox-4,oy+14,40,20);c.clip();tallRows(c,gx,gy,ox,oy,t,1,3);c.restore()}}}];
+  if(G.champ)for(const L of LEGS)if(!(G.legs||[]).includes(L.sp)){const lx=L.x*TS-cx+16,ly=L.y*TS-cy;if(lx<-60||lx>vw+60||ly<-80||ly>vh+60)continue;ents.push({y:L.y*TS,f:()=>{const gl=c.createRadialGradient(lx,ly+20,4,lx,ly+20,46);gl.addColorStop(0,`rgba(255,240,180,${.35+.15*Math.sin(t/400)})`);gl.addColorStop(1,'rgba(255,240,180,0)');c.fillStyle=gl;c.fillRect(lx-50,ly-30,100,100);paint(c,L.sp,lx,ly+30,46,P.x<L.x?-1:1,t)}})}
   ents.sort((a,b)=>a.y-b.y).forEach(e=>e.f());
   if(fishing){const[dx,dy]=DIRS[P.dir],bx=(P.x+dx)*TS-cx+16,by=(P.y+dy)*TS-cy+16+(fishing.state==='bite'?Math.sin(t/40)*3:Math.sin(t/400)*1.5);c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=1;c.beginPath();c.moveTo(px-cx+16+dx*10,py-cy+4);c.quadraticCurveTo((px-cx+16+bx)/2,Math.min(py-cy,by)-14,bx,by);c.stroke();c.fillStyle='#e0482f';ell(c,bx,by-2,3.5,3.5);c.fill();c.fillStyle='#fff';ell(c,bx,by+1,3.5,2);c.fill();if(fishing.state==='bite'){c.strokeStyle='rgba(255,255,255,.7)';ell(c,bx,by+2,8+Math.sin(t/60)*3,3);c.stroke();const pu=1+Math.sin(t/70)*.12,bx0=px-cx+16,by0=py-cy-26;c.save();c.translate(bx0,by0);c.scale(pu,pu);c.fillStyle='#fff';rr(c,-13,-15,26,28,8);c.fill();c.strokeStyle='#d0453a';c.lineWidth=2.5;c.stroke();c.fillStyle='#d0453a';rr(c,-2.5,-10,5,14,2);c.fill();ell(c,0,8,2.8,2.8);c.fill();c.restore();
     for(let i=0;i<3;i++){const k=((t/500)+i/3)%1;c.strokeStyle=`rgba(255,255,255,${.8*(1-k)})`;c.lineWidth=2;ell(c,bx,by+2,6+k*18,2+k*6);c.stroke()}}}
@@ -1163,10 +1219,10 @@ const ANCH={quad:b=>{const hy=-56+b;return{h:[34,hy-2,14],b:[0,-28,26,14],e:[[41
   fish:b=>({h:[24,-31,10],b:[-2,-30,30,14],e:[[24,-31]],m:[31,-23],g:[6,-40]}),jelly:b=>({h:[3,-50,20],b:[0,-48,24,14],e:[[-3,-46],[9,-46]],m:[3,-38]}),
   crab:b=>({h:[1,-38,14],b:[0,-22,26,12],e:[[-7,-43+b],[9,-43+b]],m:[1,-20]}),clam:b=>({h:[0,-40,18],b:[0,-38,26,14],e:[[-8,-15],[-18,-14]],m:[-12,-9],g:[0,-48]}),
   snail:b=>({h:[34,-26,9],b:[-6,-30,20,18],e:[[31,-24]],m:[36,-17]}),beetle:b=>({h:[31,-20,8],b:[-4,-26,24,15],e:[[32,-20]],m:[38,-14]})};
-const QSH={zundel:{},flammrok:{leg:1.2,sn:1.2,bulk:1.15,thick:1},plaetscha:{leg:.7,sn:.8,tail:'fin'},wogrin:{leg:.9,bulk:1.25,tail:'fin',thick:1},zappix:{leg:.9,ear:1.7,sn:.9},
+const QSH={sonnhorn:{leg:1.35,sn:1.2,ear:1.25,bulk:1.2,tail:'bushy',claws:1},tiefkron:{leg:1.1,sn:1.1,bulk:1.35,tail:'fin',claws:1,thick:1},zundel:{},flammrok:{leg:1.2,sn:1.2,bulk:1.15,thick:1},plaetscha:{leg:.7,sn:.8,tail:'fin'},wogrin:{leg:.9,bulk:1.25,tail:'fin',thick:1},zappix:{leg:.9,ear:1.7,sn:.9},
   russling:{leg:.8,sn:1.25,tail:'bushy'},aschwolf:{leg:1.3,sn:1.35,ear:1.2,tail:'bushy',claws:1},funzel:{ear:1.5,sn:1.1,tail:'bushy'},funkenfuchs:{leg:1.15,ear:1.6,sn:1.3,tail:'bushy',claws:1},
   rankling:{leg:.85,tail:'curl',ear:1.2},frostling:{ear:1.3,sn:1.1,tail:'bushy'},eiswolf:{leg:1.3,sn:1.35,ear:1.2,tail:'bushy',claws:1},kristallhirsch:{leg:1.45,sn:1.2,ear:1.1,bulk:1.1,claws:0},brutzel:{leg:.75,sn:.75,bulk:1.15,tail:'club',tusk:1,thick:1},magmaros:{leg:1.1,bulk:1.35,tail:'club',tusk:1,thick:1,claws:1}};
-const FEAT={zundel:['tuft','fangs'],flammrok:['mane','fangs','stripes'],plaetscha:['spots','freckles'],wogrin:['fin','stripes','horn'],knospel:['freckles','leafcollar'],dornvalt:['thorns','scarf','brows'],
+const FEAT={sonnhorn:['mane','horn','gem'],tiefkron:['gem','fin','whiskers'],urgrund:['gem','moss','cracks'],zundel:['tuft','fangs'],flammrok:['mane','fangs','stripes'],plaetscha:['spots','freckles'],wogrin:['fin','stripes','horn'],knospel:['freckles','leafcollar'],dornvalt:['thorns','scarf','brows'],
   moosel:['freckles'],quabbel:['spots','antennae'],kieselkopf:['gem','cracks'],zappix:['stripes','whiskers'],russling:['whiskers','brows'],nachtschwirr:['antennae','spots'],sprossi:['leafcollar','freckles'],
   tropfi:['gem','belly'],surrling:['antennae','stripes'],felsgrom:['gem','cracks'],flossi:['spots'],wogenhai:['fangs','stripes'],perlmuschel:['gem'],funkaal:['stripes','whiskers'],
   funzel:['tuft','whiskers'],funkenfuchs:['mane','stripes','fangs'],glimmkaefer:['horn','spots'],pilzel:['freckles'],pilzbaron:['mustache','brows'],schuhu:['brows','spots'],borkel:['moss','horn'],
@@ -1174,10 +1230,10 @@ const FEAT={zundel:['tuft','fangs'],flammrok:['mane','fangs','stripes'],plaetsch
   panzerkrebs:['horns2','spots'],moewix:['crest'],sandling:['stripes','horn'],quallo:['spots','antennae'],irrlicht:['gem'],quaksel:['spots','belly'],moorquak:['spots','brows','belly'],nebelfalter:['antennae','spots'],moderhut:['freckles','brows'],moorgeist:['antennae','brows'],frostling:['tuft','whiskers'],eiswolf:['mane','fangs'],floeckchen:['gem','freckles'],frostbrocken:['gem','cracks'],gipfeladler:['crest','brows'],kristallhirsch:['gem','stripes']};
 function paintV(c,id,x,y,s,face=1,t=0,ns=0){
   let SHN=0;if(id.endsWith('*')){id=id.slice(0,-1);SHN=1}
-  const S=SP[id],F=formOf(id),u=s/78,big=S.big?1.12:1,bob=Math.sin(t/260)*1.4,lw=Math.max(1.5,s*.028)/u/big,ol='rgba(32,20,16,.88)';
+  const S=SP[id],F=formOf(id),u=s/78,big=S.legend?1.32:S.big?1.12:1,bob=Math.sin(t/260)*1.4,lw=Math.max(1.5,s*.028)/u/big,ol='rgba(32,20,16,.88)';
   const col=SHN?hrot(S.c):S.c,c2=SHN?hrot(S.c2,1):S.c2,dk=shade(col,-.3),lt=shade(col,.3);
   let hsh=0;for(const ch of id)hsh=(hsh*31+ch.charCodeAt(0))%9973;const blk=t>0&&((t+hsh*577)%3900)<130,br=Math.sin(t/560+hsh)*(t>0?1:0);
-  c.save();c.translate(x,y);if(!ns){const sr=s*.36*S.body[0],sg=c.createRadialGradient(0,0,1,0,0,sr);sg.addColorStop(0,'rgba(20,30,20,.34)');sg.addColorStop(.6,'rgba(20,30,20,.18)');sg.addColorStop(1,'rgba(20,30,20,0)');c.save();c.scale(1,s*.075/sr);c.fillStyle=sg;ell(c,0,0,sr,sr);c.fill();c.restore()}
+  c.save();c.translate(x,y);if(S.legend&&!ns){const gc={glut:'255,170,60',flut:'80,180,255',fels:'190,140,255'}[S.t]||'255,240,180',a=.32+.1*Math.sin(t/500),hr=s*.62,g=c.createRadialGradient(0,-s*.38,s*.05,0,-s*.38,hr);g.addColorStop(0,`rgba(${gc},${a})`);g.addColorStop(1,`rgba(${gc},0)`);c.fillStyle=g;c.fillRect(-hr,-s*.38-hr,hr*2,hr*2);c.fillStyle=`rgba(${gc},.9)`;for(let i=0;i<6;i++){const an=t/1400+i*1.05,rr2=s*.42+Math.sin(t/600+i)*s*.04,sx=Math.cos(an)*rr2,sy=-s*.38+Math.sin(an)*rr2*.55,k=(Math.sin(t/300+i*2)+1)/2;ell(c,sx,sy,1+k*2,1+k*2);c.fill()}}if(!ns){const sr=s*.36*S.body[0],sg=c.createRadialGradient(0,0,1,0,0,sr);sg.addColorStop(0,'rgba(20,30,20,.34)');sg.addColorStop(.6,'rgba(20,30,20,.18)');sg.addColorStop(1,'rgba(20,30,20,0)');c.save();c.scale(1,s*.075/sr);c.fillStyle=sg;ell(c,0,0,sr,sr);c.fill();c.restore()}
   c.scale(face*u*big*Math.sqrt(S.body[0]),u*big*Math.sqrt(S.body[1]));c.scale(1-br*.012,1+br*.024);c.lineJoin='round';c.lineCap='round';c.lineWidth=lw;c.strokeStyle=ol;
   const fy=F==='fish'||F==='jelly'?-14+Math.sin(t/400)*3:0;c.translate(0,fy);
   // shape filler: gradient + underside shade + outline
@@ -1246,7 +1302,7 @@ function paintV(c,id,x,y,s,face=1,t=0,ns=0){
       eye(-1,hy,4.6);eye(10,hy,4.6);cheek(-7,hy+7);cheek(14,hy+7);c.beginPath();c.moveTo(2,hy+8);c.quadraticCurveTo(5,hy+11,8,hy+8);c.stroke();deco(3,hy-14)}
   }else if(F==='blob'){const sq=1+Math.sin(t/320)*.03;c.save();c.scale(1/sq,sq);
     shape([[-28,-4],[-30,-18],[-20,-32],[-6,-44],[2,-58],[6,-44],[22,-32],[30,-16],[26,-4],[0,-2]],col,1,-58,-2);c.fillStyle=c2;crPath(c,[[-16,-6],[-12,-18],[10,-20],[18,-6],[0,-4]],1);c.fill();
-    if(id==='moosel'){c.fillStyle=shade(col,-.15);for(const[a,b2]of[[-14,-30],[-4,-40],[10,-30],[0,-50]]){ell(c,a,b2,6,4);c.fill();c.stroke()}leaf(2,-56,.9,-1.8)}
+    if(id==='moosel'){c.fillStyle=shade(col,-.15);for(const[a,b2]of[[-19,-33],[-4,-43],[17,-35],[2,-52]]){ell(c,a,b2,6,4);c.fill();c.stroke()}leaf(2,-56,.9,-1.8)}
     eye(-4,-24,4.8);eye(9,-24,4.8);cheek(-10,-16);cheek(15,-16);c.beginPath();c.moveTo(0,-15);c.quadraticCurveTo(3,-12,6,-15);c.stroke();c.restore()
   }else if(F==='bird'){const fl=Math.sin(t/90)*10;
     for(const k of[0,1]){if(k===1)continue}
@@ -1283,8 +1339,8 @@ function paintV(c,id,x,y,s,face=1,t=0,ns=0){
   }else if(F==='beetle'){for(const g of[-1,1])for(let i=0;i<3;i++)limb2(-12+i*12,-10,-14+i*12+g*3,-1,3.5,dk);
     shape([[18,-12],[22,-26],[34,-28],[40,-18],[34,-10]],dk,1,-28,-10);eye(32,-20,3.8);limb2(36,-26,44,-36,2.5,dk);
     shape([[-30,-10],[-30,-30],[-12,-42],[10,-40],[22,-26],[20,-10],[0,-6]],col,.7,-42,-6);c.strokeStyle='rgba(50,30,15,.45)';c.beginPath();c.moveTo(-4,-41);c.lineTo(-6,-8);for(const yy of[-34,-26,-18]){c.moveTo(-26,yy);c.lineTo(16,yy-2)}c.stroke();c.strokeStyle=ol;spikes([-16,-4,8],-38,7)}
-  {const A=ANCH[F]&&ANCH[F](bob),fl=FEAT[id]||[];if(A)for(const f of fl){const[hx,hy,hr]=A.h,[bx,by,bw,bh]=A.b;c.strokeStyle=ol;c.lineWidth=lw;
-    if(f==='spots'){c.fillStyle=shade(col,-.2);for(const[a,b2,r]of[[-.45,-.25,.16],[.05,-.5,.13],[.4,-.1,.12],[-.05,.15,.1],[.25,-.75,.09]]){ell(c,bx+bw*a,by+bh*b2,bw*r,bw*r*.8);c.fill()}}
+  {const A=ANCH[F]&&ANCH[F](bob),fl=FEAT[id]||[],nearE=(px,py,r)=>A&&A.e.some(([ex,ey])=>Math.hypot(px-ex,py-ey)<r+8);if(A)for(const f of fl){const[hx,hy,hr]=A.h,[bx,by,bw,bh]=A.b;c.strokeStyle=ol;c.lineWidth=lw;
+    if(f==='spots'){c.fillStyle=shade(col,-.2);for(const[a,b2,r]of[[-.45,-.25,.16],[.05,-.5,.13],[.4,-.1,.12],[-.05,.15,.1],[.25,-.75,.09]]){const sx=bx+bw*a,sy=by+bh*b2;if(nearE(sx,sy,bw*r))continue;ell(c,sx,sy,bw*r,bw*r*.8);c.fill()}}
     else if(f==='stripes'){c.strokeStyle=dk;c.lineWidth=lw*1.7;for(const i of[-1,0,1]){c.beginPath();c.moveTo(bx+i*bw*.38-3,by-bh*.92);c.quadraticCurveTo(bx+i*bw*.38+5,by-bh*.55,bx+i*bw*.38+1,by-bh*.2);c.stroke()}}
     else if(f==='horn'){c.beginPath();c.moveTo(hx-4,hy-hr*.8);c.quadraticCurveTo(hx+2,hy-hr-12,hx+7,hy-hr-18);c.quadraticCurveTo(hx+5,hy-hr-6,hx+5,hy-hr*.75);c.closePath();c.fillStyle='#f4ecd8';c.fill();c.stroke()}
     else if(f==='horns2'){for(const g of[-1,1]){c.beginPath();c.moveTo(hx+g*hr*.55-4,hy-hr*.7);c.quadraticCurveTo(hx+g*hr*.9,hy-hr-10,hx+g*hr*1.2,hy-hr-14);c.quadraticCurveTo(hx+g*hr*.6+3,hy-hr-2,hx+g*hr*.55+4,hy-hr*.75);c.closePath();c.fillStyle='#e8dcc0';c.fill();c.stroke()}}
@@ -1304,7 +1360,7 @@ function paintV(c,id,x,y,s,face=1,t=0,ns=0){
     else if(f==='fin'){c.beginPath();c.moveTo(bx-bw*.35,by-bh*.85);c.quadraticCurveTo(bx-bw*.1,by-bh*1.9,bx+bw*.25,by-bh*1.7);c.quadraticCurveTo(bx+bw*.1,by-bh*1.2,bx+bw*.2,by-bh*.85);c.closePath();c.fillStyle=lt;c.fill();c.stroke()}
     else if(f==='mustache'){const[mx,my]=A.m;c.fillStyle='#5a3a24';for(const g of[-1,1]){c.beginPath();c.moveTo(mx,my-3);c.quadraticCurveTo(mx+g*7,my-6,mx+g*10,my-1);c.quadraticCurveTo(mx+g*6,my-1,mx,my-1);c.closePath();c.fill();c.lineWidth=lw*.6;c.stroke()}}
     else if(f==='moss'){c.fillStyle='#5aa84a';for(const[a,r]of[[-.4,5],[0,6],[.35,4.5]]){ell(c,bx+bw*a,by-bh*.85,r,r*.7);c.fill();c.stroke()}}
-    else if(f==='belly'){c.strokeStyle='rgba(60,40,30,.35)';c.lineWidth=lw*.8;for(const d of[-.2,.1,.4]){c.beginPath();c.moveTo(bx-bw*.25,by+bh*d);c.lineTo(bx+bw*.3,by+bh*d);c.stroke()}}
+    else if(f==='belly'){c.strokeStyle='rgba(60,40,30,.35)';c.lineWidth=lw*.8;for(const d of[-.2,.1,.4]){if(A.e.some(([,ey])=>Math.abs(by+bh*d-ey)<9))continue;c.beginPath();c.moveTo(bx-bw*.25,by+bh*d);c.lineTo(bx+bw*.3,by+bh*d);c.stroke()}}
     else if(f==='scarf'){const sc2=S.t==='flor'?'#e85a5a':'#3e78c8';c.fillStyle=sc2;c.beginPath();c.ellipse(hx-2,hy+hr*.85,hr*.75,3.2,0,0,Math.PI*2);c.fill();c.stroke();c.beginPath();c.moveTo(hx-hr*.5,hy+hr*.9);c.lineTo(hx-hr*.9,hy+hr*1.7);c.lineTo(hx-hr*.3,hy+hr*1.5);c.closePath();c.fill();c.stroke()}
   }}
   c.restore();
@@ -1468,7 +1524,9 @@ function interact(){
   const[dx,dy]=DIRS[P.dir],x=P.x+dx,y=P.y+dy,n=npcAt(x,y),ch=at(x,y);
   if(n){n.dir={u:'d',d:'u',l:'r',r:'l'}[P.dir];if(n.tr&&!G.beaten.includes(n.tr.id)){trainerFight(n);return}if(n.rodGiver){(async()=>{mode='dialog';if(!G.rod){await say('Angler Jost: Du willst angeln lernen? Hier, nimm meine alte Angel!');G.rod=true;save();await say('Du hast eine Angel erhalten!');await jostHow()}else await jostTalk();hideDlg();mode='world'})();return}
   if(n.heal){(async()=>{mode='dialog';for(const l of n.lines)await say(l);healAll();updHud();await say('Dein Team ist wieder voll geheilt!');hideDlg();mode='world';save()})();return}
-  if(n.gate&&G.badges.includes(n.gate.badge)){talk(n.open);return}if(n.farmGiver){gretaTalk();return}if(n.cookGiver){rosaTalk();return}if(n.smith){oleTalk();return}talk(n.lines);return}
+  if(n.gate&&gateOk(n.gate)){talk(n.open);return}if(n.farmGiver){gretaTalk();return}if(n.cookGiver){rosaTalk();return}if(n.smith){oleTalk();return}talk(n.lines);return}
+  {const L=legAt(x,y);if(L){legend(L);return}}
+  if(ch==='P'){talk(['Eine uralte Säule. Seltsame Zeichen sind eingeritzt.']);return}
   if(ch==='s'){talk([SIGNS[`${x},${y}`]||'Das Schild ist verwittert.']);return}
   if(ch==='v'){talk(['Brodelnde Lava! Viel zu heiß, um hindurchzulaufen.']);return}
   if(ch==='k'){talk(['Ein vertrockneter Strauch.']);return}
@@ -1643,12 +1701,15 @@ Object.assign(GYMS,{
     tr:[{id:'arena8a',name:'Gipfelschüler Jens',team:[['gipfeladler',44],['frostbrocken',44],['magmaros',44]],money:1000,intro:'Bis hierher hast du es geschafft. Aber nicht weiter!',lose:'Du bist wirklich gut. Aber Boreas …'},
       {id:'arena8b',name:'Gipfelschülerin Edda',team:[['eiswolf',45],['funkenfuchs',45],['dornvalt',45]],money:1050,intro:'Meine Glimmlinge kennen alle Typen. Kennst du sie auch?',lose:'Gut gekämpft! Boreas wartet.'},
       {id:'boreas',name:'Arenaleiter Boreas',team:[['gipfeladler',46],['felsgrom',46],['magmaros',47],['moorquak',47],['eiswolf',48],['kristallhirsch',49]],money:5000,intro:'Ich bin Boreas, Hüter des Gipfels. Nur wer alle Typen meistert, besteht hier. Zeig mir alles!',lose:'Unglaublich. Du hast den Gipfel bezwungen. Der Gipfelorden gehört dir!'}],
-    after:'Arenaleiter Boreas: Du hast alle acht Orden von Glimmwelt! Man munkelt, dass irgendwo eine Glimm-Liga entsteht …'}});
+    after:'Arenaleiter Boreas: Du hast alle acht Orden von Glimmwelt! Südlich von Frosthain lässt dich Ligabotin Selma jetzt nach Siegesdorf. Dort wartet die Glimm-Liga.'}});
 for(const k in GYMS)if(GYMS[k].ty===undefined)GYMS[k].ty=k;
 const GYM_ORDER=['fels','flor','glut','flut','funk','nebel','frost','gipfel'];
 const gymStyle=g=>g.ty?`${TYPES[g.ty].n}-Glimmlingen`:g.style;
 async function arena(gk){const g=GYMS[gk];
-  if(G.badges.includes(gk)){await say(`${g.leader}: ${g.again}`);return}
+  if(G.badges.includes(gk)){await say(`${g.leader}: ${g.again}`);if(!G.champ)return;
+    const ld=g.tr[g.tr.length-1];const i=await choose(`${g.leader}: Champion! Lust auf eine Revanche auf höchstem Niveau?`,[{l:'Revanche!',sub:'Level 55 bis 60'},{l:'Später'}]);if(i)return;
+    const tr={...ld,id:'rm_'+gk,gym:1,field:g.field,money:4000,intro:'Diesmal halte ich mich nicht zurück!',lose:'Wahnsinn. Du bist zu Recht Champion.',team:ld.team.map(([sp,l],k)=>mk(SP[sp].evo&&SP[sp].evo[0]<=55?SP[sp].evo[1]:sp,55+k)),i:0};
+    hideDlg();mode='trans';transT=performance.now();await wait(650);const r=await battle(tr.team[0],tr);mode='dialog';held.length=0;return r==='win'?undefined:'lose'}
   await say(`Arena von ${g.town}. ${g.leader} kämpft mit ${gymStyle(g)}.`);
   const left=g.tr.filter(t=>!G.beaten.includes(t.id));
   const i=await choose('Möchtest du die Arena herausfordern?',[{l:'Herausfordern',sub:`${left.length} ${left.length>1?'Kämpfe, keine Heilung dazwischen':'Kampf'}`},{l:'Später'}]);
@@ -1657,11 +1718,58 @@ async function arena(gk){const g=GYMS[gk];
     mode='trans';transT=performance.now();await wait(650);const r=await battle(tr.team[0],tr);mode='dialog';held.length=0;if(r!=='win')return 'lose'}
   G.badges.push(gk);G.bag[g.prize[0]]=(G.bag[g.prize[0]]||0)+g.prize[1];applyGates();updHud();save();
   await say(`Du erhältst den ${g.badge}! ${g.shine}`);await say(`Dazu gibt es ${g.prize[1]} × ${ITEMS[g.prize[0]].n}.`);
-  await say(g.after);if(G.badges.length===4)await say('🏅 Vier Orden! Südlich von Blütenau öffnet Moorwächter Gero jetzt den Weg ins Nebelmoor. Dort warten vier weitere Arenen.');if(G.badges.length>=GYM_ORDER.length)await say('🏆 Glückwunsch! Du hast alle acht Orden von Glimmwelt gesammelt. Kannst du jetzt noch den Glimmdex vervollständigen?');await checkAch()}
+  await say(g.after);if(G.badges.length===4)await say('🏅 Vier Orden! Südlich von Blütenau öffnet Moorwächter Gero jetzt den Weg ins Nebelmoor. Dort warten vier weitere Arenen.');if(G.badges.length>=GYM_ORDER.length)await say('🏆 Glückwunsch! Du hast alle acht Orden von Glimmwelt gesammelt. Jetzt wartet die Glimm-Liga im Süden. Aber zuerst muss jemand den Schattenzirkel stoppen …');await checkAch()}
+const ZB=[{id:'z3a',name:'Schattenwache',team:[['nachtschwirr',48],['moorgeist',48]],money:1500,intro:'Halt! Niemand betritt den Schattenbau!',lose:'Aaah! Alarm!'},
+  {id:'z3b',name:'Schattenwache',team:[['aschwolf',49],['nebelfalter',49],['magmaros',49]],money:1550,intro:'Morvan darf nicht gestört werden!',lose:'Ich … ich hole Verstärkung …'},
+  {id:'vex3',name:'Schattenzirkel-Vex',team:[['moorgeist',50],['magmaros',50],['nebelfalter',50],['eiswolf',51]],money:3000,intro:'Zum dritten Mal! Aber hier, im Bau, gewinnst du nicht!',lose:'Unmöglich … Morvan, es tut mir leid …'},
+  {id:'morvan',name:'Anführer Morvan',team:[['moorgeist',51],['eiswolf',51],['magmaros',52],['gipfeladler',52],['moorquak',52],['kristallhirsch',53]],money:6000,intro:'Ich bin Morvan, Anführer des Schattenzirkels. Mit der Energie der drei Legenden aus den Ruinen will ich ganz Glimmwelt beherrschen. Du wirst mich nicht aufhalten!',lose:'Nein … meine Pläne … Gut. Der Schattenzirkel löst sich auf. Die Legenden sollen weiterschlafen.'}];
+async function zirkelBau(){
+  if(zDone(3)){await say('Der Schattenbau ist verlassen. Nur ein paar zerbrochene Maschinen liegen noch herum.');return}
+  if(G.badges.length<8){await say('Die Tür ist verschlossen. Von drinnen hört man leises Murmeln …');return}
+  await say('Der Schattenbau. Dunkle Maschinen summen. Hier will der Schattenzirkel die Energie der Legenden stehlen.');
+  const left=ZB.filter(t=>!G.beaten.includes(t.id));
+  const i=await choose('Willst du den Bau stürmen?',[{l:'Hinein!',sub:`${left.length} Kämpfe, keine Heilung dazwischen`},{l:'Später'}]);if(i)return;
+  for(const t of left){await say(`${t.name}: ${t.intro}`);hideDlg();const tr={...t,team:t.team.map(([sp,lv])=>mk(sp,lv)),i:0};
+    mode='trans';transT=performance.now();await wait(650);const r=await battle(tr.team[0],tr);mode='dialog';held.length=0;if(r!=='win')return 'lose'}
+  G.bag.hyperkugel=(G.bag.hyperkugel||0)+10;applyGates();updHud();save();
+  await say('🕶️ Der Schattenzirkel ist besiegt! Du findest 10 × Hyperkugel in Morvans Lager.');
+  await say('Ligawächter Bertram öffnet jetzt die Siegesstraße. Am Ende wartet die Glimm-Liga!');await checkAch()}
+const LIGA=[{id:'liga1',name:'Top-Trainerin Sylva',ty:'Flor und Fels',team:[['dornvalt',52],['felsgrom',52],['pilzbaron',53],['kristallhirsch',53],['moderhut',54]],money:5000,intro:'Willkommen in der Glimm-Liga! Ich bin Sylva. Meine Glimmlinge sind tief verwurzelt wie uralte Bäume.',lose:'Du hast meinen Wald entwurzelt. Geh weiter!'},
+  {id:'liga2',name:'Top-Trainer Ignaz',ty:'Glut',team:[['magmaros',53],['flammrok',53],['glutschneck',54],['funkenfuchs',54],['magmaros',55]],money:5500,intro:'Ich bin Ignaz. In meinem Raum brennt die Luft. Hältst du die Hitze aus?',lose:'Mein Feuer ist erloschen. Respekt!'},
+  {id:'liga3',name:'Top-Trainerin Undine',ty:'Flut und Eis',team:[['wogrin',54],['panzerkrebs',54],['moorquak',55],['wogenhai',55],['eiswolf',56]],money:6000,intro:'Ich bin Undine. Das Meer ist geduldig. Und gnadenlos.',lose:'Die Welle ist gebrochen. Nur noch einer vor dem Champion.'},
+  {id:'liga4',name:'Top-Trainer Fulgor',ty:'Funk',team:[['gipfeladler',55],['funkenfuchs',55],['moorgeist',56],['quallo',56],['nebelfalter',57]],money:6500,intro:'Ich bin Fulgor, der letzte der Top-Trainer. Spürst du die Spannung?',lose:'Kurzschluss … Der Champion wartet hinter dieser Tür.'},
+  {id:'liga5',name:'Champion Aurelia',ty:'allen Typen',team:[['kristallhirsch',58],['eiswolf',58],['magmaros',58],['moorquak',59],['gipfeladler',59],['dornvalt',60]],money:12000,intro:'Du hast es bis zu mir geschafft. Ich bin Aurelia, Champion von Glimmwelt. Lass uns einen Kampf führen, an den sich alle erinnern!',lose:'Was für ein Kampf … Du bist der neue Champion von Glimmwelt!'}];
+async function liga(){
+  if(!zDone(3)){await say('Die Türen der Liga sind verschlossen.');return}
+  await say(G.champ?'Die Glimm-Liga. Als Champion kannst du die Liga jederzeit erneut herausfordern.':'Die Glimm-Liga! Vier Top-Trainer und der Champion warten. Wer alle fünf besiegt, wird Champion von Glimmwelt.');
+  const i=await choose('Liga herausfordern?',[{l:'Herausfordern',sub:'5 Kämpfe, zwischendurch heilt dein Team zur Hälfte'},{l:'Später'}]);if(i)return;
+  for(const[k,t]of LIGA.entries()){if(k){for(const m of G.team)if(m.hp>0)m.hp=Math.min(maxhp(m),m.hp+Math.ceil(maxhp(m)/2));await say('Die Liga-Pflegerin versorgt dein Team ein wenig. Weiter geht es!')}
+    await say(`${t.name} kämpft mit ${t.ty}. ${t.name.split(' ').pop()}: ${t.intro}`);hideDlg();const tr={...t,gym:1,team:t.team.map(([sp,lv])=>mk(sp,lv)),i:0};
+    mode='trans';transT=performance.now();await wait(650);const r=await battle(tr.team[0],tr);mode='dialog';held.length=0;if(r!=='win')return 'lose'}
+  const first=!G.champ;G.champ=(G.champ||0)+1;G.hof=G.hof||[];G.hof.push({d:Date.now(),team:G.team.map(m=>({sp:m.sp,lv:m.lv,sh:m.shiny?1:0}))});
+  if(first){G.bag.hyperkugel=(G.bag.hyperkugel||0)+20}
+  healAll();applyGates();updHud();save();
+  await say('👑 Glückwunsch! Du bist Champion von Glimmwelt! Dein Team wird in der Ruhmeshalle verewigt.');
+  hideDlg();await credits();
+  if(first){await say('Du erhältst 20 × Hyperkugel. Archäologin Talia öffnet jetzt die Ruinen der Urzeit im Westen.');await say('Und die Arenaleiter wollen eine Revanche auf höchstem Niveau!')}
+  await checkAch()}
+function credits(){return new Promise(res=>{const v=cv.parentElement,el=document.createElement('div');el.className='credits';
+  const tm=G.team.map(m=>`<li>${m.shiny?'✨ ':''}${esc(nm(m))} · Lv ${m.lv}</li>`).join('');
+  el.innerHTML=`<div class="crin"><h2>🏆 Glimmwelt</h2><p>Champion</p><h3>${esc(G.name||'Du')}</h3><p>Dein Team in der Ruhmeshalle</p><ul>${tm}</ul>
+    <p>8 Orden · ${G.caught.length} Glimmlinge gefangen · ${G.steps||0} Schritte</p><p>Besiegt: Rivale Jaro, der Schattenzirkel, die Top-Trainer und Champion Aurelia</p>
+    <p>Neu offen: die Ruinen der Urzeit mit drei legendären Glimmlingen</p><p>Arenaleiter wollen Revanche</p><h3>Danke fürs Spielen!</h3></div><button>Weiter</button>`;
+  v.appendChild(el);const done=()=>{el.remove();res()};el.querySelector('button').onclick=done;setTimeout(()=>el.classList.add('end'),15000)})}
+const LEGS=[{sp:'sonnhorn',x:12,y:116},{sp:'tiefkron',x:28,y:121},{sp:'urgrund',x:46,y:116}];
+const legAt=(x,y)=>G&&G.champ?LEGS.find(L=>L.x===x&&L.y===y&&!(G.legs||[]).includes(L.sp)):null;
+async function legend(L){mode='dialog';held.length=0;
+  await say({sonnhorn:'Eine glühende Hitze geht von diesem Glimmling aus. Sein Horn leuchtet wie die Sonne.',tiefkron:'Das Wasser um diesen Glimmling schimmert tiefblau. Er öffnet langsam die Augen.',urgrund:'Der Boden bebt leise. Ein uralter Glimmling erhebt sich aus dem Stein.'}[L.sp]);
+  hideDlg();mode='trans';transT=performance.now();await wait(650);const foe=wild(L.sp,60);await battle(foe);
+  if([...G.team,...G.box].some(m=>m.sp===L.sp)){G.legs=G.legs||[];if(!G.legs.includes(L.sp))G.legs.push(L.sp);save()}}
 async function door(){
   const b=BLD.find(b=>b.door===P.x&&b.y+b.h-1===P.y);mode='dialog';held.length=0;veil={on:true,t0:performance.now()};P.inside=true;await wait(350);
   if(HEALN[b.id]){const[tw,nn]=HEALN[b.id];G.home=tw;await say(`${nn}: Willkommen in der Heilstation von ${TOWNS[tw].n}!`);healAll();updHud();await say('Deine Glimmlinge sind wieder topfit!');if(canCook())await kitchen('Küche')}
   else if(SHOPN[b.id]){await shopVisit(SHOPN[b.id],b.id)}
+  else if(b.id==='liga'||b.id==='zirkel'){const r=await(b.id==='liga'?liga():zirkelBau());if(r==='lose'){hideDlg();veil={on:false,t0:performance.now()};P.inside=false;mode='world';save();return}}
   else if(b.gym){const r=await arena(b.gym);if(r==='lose'){hideDlg();veil={on:false,t0:performance.now()};P.inside=false;mode='world';save();return}}
   else{for(;;){const i=await choose('Zuhause. Was möchtest du tun?',[{l:'Bis zum Abend ruhen',sub:'20:30 Uhr'},{l:'Bis zum Morgen schlafen',sub:'07:00 Uhr'},{l:'Kochen',sub:canCook()?'🍳 Zutaten da':'Keine Zutaten'},{l:'Nichts'}]);
     if(i<2){G.min=i?420:1230;healAll();updHud();G.home='moosbach';await say(i?'Gut geschlafen! Ein neuer Morgen beginnt.':'Du döst bis zum Abend. Draußen wird es dunkel …');break}
@@ -1701,7 +1809,7 @@ async function battle(foe,tr){
   let res=null;
   while(!res){const a=await pickAction();if(a)res=await turn(a)}
   for(const m of G.team){delete m.faint;delete m.stg;delete m.status;delete m.slp}
-  if(res==='win'&&tr){await say(`${tr.name}: ${tr.lose}`);G.money+=tr.money;updHud();await say(`Du erhältst ${tr.money} Glimmtaler.`);G.st=G.st||{};G.st.tr=(G.st.tr||0)+1;if(!G.beaten.includes(tr.id))G.beaten.push(tr.id);if(tr.rival){G.rival=(G.rival||0)+1;applyRival()}}
+  if(res==='win'&&tr){await say(`${tr.name}: ${tr.lose}`);G.money+=tr.money;updHud();await say(`Du erhältst ${tr.money} Glimmtaler.`);G.st=G.st||{};G.st.tr=(G.st.tr||0)+1;if(!G.beaten.includes(tr.id))G.beaten.push(tr.id);if(tr.rival){G.rival=(G.rival||0)+1;applyRival()}if(tr.prize){G.bag[tr.prize[0]]=(G.bag[tr.prize[0]]||0)+tr.prize[1];await say(`Du findest ${tr.prize[1]} × ${ITEMS[tr.prize[0]].n}.`)}if(tr.post)await say(tr.post);applyGates()}
   if(res==='lose'){await say('Du hast keine kampfbereiten Glimmlinge mehr …');const tw=TOWNS[G.home]||TOWNS.moosbach;await say(`Du eilst zurück zur Heilstation von ${tw.n}.`);healAll();[P.x,P.y]=tw.heal;P.dir='d';P.mv=null}
   for(const m of G.team)if(m.evo){delete m.evo;const from=m.sp,to=SP[m.sp].evo[1];B={evo:m,from,to,t0:performance.now()};
     await say(`Nanu? ${SP[from].n} entwickelt sich!`);await wait(2400);const r=m.hp/maxhp(m);m.sp=to;m.hp=Math.max(1,Math.round(maxhp(m)*r));B.evoDone=true;G.st=G.st||{};G.st.evo=(G.st.evo||0)+1;
@@ -1841,7 +1949,7 @@ function shopClick(b){const a=b.dataset.a,k=b.dataset.k;if(!a)return false;
   if(a==='qm')shopQ[k]=Math.max(1,(shopQ[k]||1)-1);if(a==='qp')shopQ[k]=Math.min(mx,(shopQ[k]||1)+1);if(a==='qx')shopQ[k]=Math.max(1,mx);
   if(a==='buy'){const q=Math.min(shopQ[k]||1,mx);if(q>0){G.money-=q*it.price;if(k==='kugel')G.balls+=q;else G.bag[k]=(G.bag[k]||0)+q;updHud();save();pmsg=k==='velo'?'Viel Spaß mit dem Velo! Steig mit dem 🚲-Symbol unten rechts auf.':it.once?`Danke! Gib den ${it.n} im Team einem Glimmling: Glimmling antippen, dann „EP-Teiler geben“.`:`Danke! Du hast ${q} × ${it.n} gekauft.`;shopQ[k]=1}}
   const st0=panel.scrollTop;panel.innerHTML=shopHtml();panel.scrollTop=st0;pmsg='';const nb=panel.querySelector(`[data-a="${a}"][data-k="${k}"]:not([disabled])`)||panel.querySelector(`[data-a="buy"][data-k="${k}"]`);nb&&nb.focus({preventScroll:true});return true}
-const ZN={A:'Glimmpfad, hohes Gras im Westen',B:'Glimmpfad, hohes Gras im Osten',C:'Steinpfad, hohes Gras',D:'Felshang, hohes Gras',F:'Angeln am Glimmsee, am Fluss und an Teichen',E:'Felsbruck, hohes Gras rund um die Stadt',G:'Flüsterwald, hohes Gras',H:'Glutsteppe, trockenes Gras',I:'Wellenstrand, hohes Gras',S:'Angeln im Meer bei Perlhafen',N:'Nebelmoor und Moorwacht, hohes Gras',M:'Angeln im Nebelmoor',O:'Frostgipfel und Frosthain, verschneites Gras',P:'Gipfelpfad, verschneites Gras',Q:'Angeln am Eissee und im Frostgipfel'};
+const ZN={R:'Siegesstraße und Schattenschlucht',U:'Ruinen der Urzeit',A:'Glimmpfad, hohes Gras im Westen',B:'Glimmpfad, hohes Gras im Osten',C:'Steinpfad, hohes Gras',D:'Felshang, hohes Gras',F:'Angeln am Glimmsee, am Fluss und an Teichen',E:'Felsbruck, hohes Gras rund um die Stadt',G:'Flüsterwald, hohes Gras',H:'Glutsteppe, trockenes Gras',I:'Wellenstrand, hohes Gras',S:'Angeln im Meer bei Perlhafen',N:'Nebelmoor und Moorwacht, hohes Gras',M:'Angeln im Nebelmoor',O:'Frostgipfel und Frosthain, verschneites Gras',P:'Gipfelpfad, verschneites Gras',Q:'Angeln am Eissee und im Frostgipfel'};
 const preOf=id=>Object.keys(SP).find(k=>SP[k].evo&&SP[k].evo[1]===id);
 function chain(id){let r=id;while(preOf(r))r=preOf(r);const c=[r];while(SP[c[c.length-1]].evo)c.push(SP[c[c.length-1]].evo[1]);return c}
 function where(id){const out={};for(const z in ENC)for(const tm of['day','night']){const tb=ENC[z][tm];if(!tb)continue;const tot=tb.reduce((a,b)=>a+b[1],0),e=tb.find(x=>x[0]===id);if(e){out[z]=out[z]||{lv:ENC[z].lv};out[z][tm]=e[1]/tot}}return out}
@@ -1947,7 +2055,7 @@ const MC={'.':'#7cc55f',';':'#4f9a3e','T':'#2f6d36',',':'#e6cf9b','D':'#e6cf9b',
 function drawMap(cn){if(!cn)return;const dpr=Math.min(3,window.devicePixelRatio||1),cw=cn.getBoundingClientRect().width||MW*6;cn.width=Math.round(cw*dpr);cn.height=Math.round(cn.width*MH/MW);
   const c=cn.getContext('2d'),k=cn.width/MW,u=dpr;
   const lo=document.createElement('canvas');lo.width=MW;lo.height=MH;const l=lo.getContext('2d');
-  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const ch=map[y][x];const rg=RG(x,y);l.fillStyle=rg==='w'?(ch==='T'?'#3f6a5a':ch==='~'?'#8cc4e8':ch===';'?'#bcd4dc':ch===','||ch==='D'?'#c8d2da':'#e8f0f4'):rg==='m'?(ch==='T'?'#4a4a38':ch==='~'?'#3f6f62':ch===';'?'#4f6a3a':ch===','||ch==='D'?'#b39c74':'#73845a'):ch==='T'?'#4b8f45':ch==='~'?'#4a9fe0':MC[ch]||'#5d9e4c';l.fillRect(x,y,1,1)}
+  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const ch=map[y][x];const rg=RG(x,y);l.fillStyle=rg==='w'?(ch==='T'?'#3f6a5a':ch==='~'?'#8cc4e8':ch===';'?'#bcd4dc':ch===','||ch==='D'?'#c8d2da':'#e8f0f4'):rg==='u'?(ch==='T'?'#4b7a45':ch==='P'?'#e6dfc8':ch==='~'?'#4a9fe0':ch===';'?'#7a9a5a':ch===','?'#d9c9a0':'#c9c0a2'):rg==='m'?(ch==='T'?'#4a4a38':ch==='~'?'#3f6f62':ch===';'?'#4f6a3a':ch===','||ch==='D'?'#b39c74':'#73845a'):ch==='T'?'#4b8f45':ch==='~'?'#4a9fe0':MC[ch]||'#5d9e4c';l.fillRect(x,y,1,1)}
   c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(lo,0,0,cn.width,cn.height);
   const blob=(test,col,r)=>{const T=(x,y)=>map[y]&&map[y][x]!==undefined&&test(map[y][x]);c.fillStyle=col;c.beginPath();for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(T(x,y)){const X=(x+.5)*k,Y=(y+.5)*k,R=r*k;c.moveTo(X+R,Y);c.arc(X,Y,R,0,Math.PI*2);if(T(x+1,y))c.rect(X,Y-R,k,2*R);if(T(x,y+1))c.rect(X-R,Y,2*R,k);if(T(x+1,y)&&T(x,y+1)&&T(x+1,y+1))c.rect(X,Y,k,k)}c.fill('nonzero')};
   const isW=ch=>ch==='~',isP=ch=>ch===','||ch==='D',isT=ch=>ch==='T';
@@ -2087,7 +2195,7 @@ const scr=$('.screen');function frame(t){
     if(mode==='trans'){const k=Math.min(1,(t-transT)/600);ctx.fillStyle='#0b0f1a';for(let i=0;i<8;i++){const w=W*k;ctx.fillRect(i%2?W-w:0,i*VH/8,w,VH/8+1)}}}
   requestAnimationFrame(frame);
 }
-if(location.hash==='#dev')window.GW={HX,paint,paintV,SP,battle,mk,PX,PL,map,p:()=>P,g:()=>G,b:()=>B,night:v=>{window.__nt=v}};
+if(location.hash==='#dev')window.GW={HX,paint,paintV,SP,battle,mk,PX,PL,map,p:()=>P,g:()=>G,b:()=>B,night:v=>{window.__nt=v},LIGA,ZB};
 fresh();mode='boot';requestAnimationFrame(frame);(async()=>{await new Promise(r=>setTimeout(r,0));await cloudBoot();begin()})();
 /* ---------- Glimmpedia ---------- */
 const WK={q:'',ty:'',sort:'nr',zone:'',cmp:[],prev:null,lv:5};
