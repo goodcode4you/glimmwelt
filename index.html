@@ -1268,6 +1268,8 @@ function drawWorld(t){const dtw=Math.min(50,t-(lastW||t));lastW=t;
   for(const b of BLD)building(b,cx,cy,false);
   const ents=[...NPCS.map(n=>({y:n.y*TS,f:()=>{human(n.x*TS-cx,n.y*TS-cy,n.dir,0,false,n,t);if(n.alert&&t-n.alert<1000){const bx=n.x*TS-cx+16,by=n.y*TS-cy-22;c.fillStyle='#fff';rr(c,bx-8,by-14,16,18,5);c.fill();c.strokeStyle='#2b2216';c.lineWidth=1.5;c.stroke();c.fillStyle='#d0453a';c.fillRect(bx-1.5,by-11,3,8);c.fillRect(bx-1.5,by-1.5,3,3)}}})),{y:py,f:()=>{if(P.inside)return;if(P.surf){const m=G.team.find(q=>hasT(q.sp,'flut'))||G.team[0],bb=Math.sin(t/350)*1.5;c.fillStyle='rgba(255,255,255,.35)';ell(c,px-cx+16,py-cy+30,22,5);c.fill();paint(c,m.sp,px-cx+16,py-cy+34+bb,40,P.dir==='l'?-1:1,t);human(px-cx,py-cy-12+bb,P.dir,0,false,PL,t);return}if(P.bike)bikeDraw(px-cx,py-cy,P.dir,P.ph||0,!!P.mv,t);else{human(px-cx,py-cy,P.dir,P.ph||0,!!P.mv,PL,t);if(swing)drawPick(c,px-cx,py-cy,P.dir,t)}
     for(const[gx,gy]of[[P.x,P.y],P.mv?[P.mv.tx,P.mv.ty]:null].filter(Boolean))if(isGrass(at(gx,gy))){const ox=gx*TS-cx,oy=gy*TS-cy;c.save();c.beginPath();c.rect(ox-4,oy+14,40,20);c.clip();tallRows(c,gx,gy,ox,oy,t,1,3);c.restore()}}}];
+  {const m=G.team[0];if(m&&!G.nofol&&!P.inside&&!P.surf&&FOL.x!=null&&m.hp>0&&!(FOL.x===P.x&&FOL.y===P.y&&!P.mv)){const k=P.mv?P.mv.t:1,fr=FOL.from||[FOL.x,FOL.y],fxp=(fr[0]+(FOL.x-fr[0])*k)*TS,fyp=(fr[1]+(FOL.y-fr[1])*k)*TS;if(Math.abs(fxp-px)+Math.abs(fyp-py)<TS*2.2){const dx=FOL.x-fr[0],flip=dx<0?-1:dx>0?1:(P.x<FOL.x?-1:1),hop=P.mv?-Math.abs(Math.sin(k*Math.PI))*3:Math.sin(t/400)*.8,sz=SP[m.sp].big?40:32;
+    ents.push({y:fyp-1,f:()=>{c.fillStyle='rgba(0,0,0,.2)';ell(c,fxp-cx+16,fyp-cy+29,11,3.5);c.fill();paint(c,spk(m),fxp-cx+16,fyp-cy+31+hop,sz,flip,t);if(FOL.heart&&t-FOL.heart<1400){const a=1-(t-FOL.heart)/1400;c.globalAlpha=a;c.font='16px sans-serif';c.textAlign='center';c.fillText(FOL.emo||'❤️',fxp-cx+16,fyp-cy-6-(1-a)*10);c.globalAlpha=1}}})}}}
   for(const o of ITW)if(!(G.got||[]).includes(o.id)){const ix=o.x*TS-cx+16,iy=o.y*TS-cy+18;if(ix<-40||ix>vw+40||iy<-40||iy>vh+40)continue;ents.push({y:o.y*TS,f:()=>{const b=Math.sin(t/300+o.x)*1.5;c.fillStyle='rgba(0,0,0,.18)';ell(c,ix,iy+8,7,2.5);c.fill();c.lineWidth=1.6;c.strokeStyle='#2b2216';c.fillStyle='#fbf3dc';c.beginPath();c.arc(ix,iy+b,7,0,Math.PI*2);c.fill();c.stroke();c.fillStyle='#ffc94a';c.beginPath();c.arc(ix,iy+b,7,Math.PI,0);c.closePath();c.fill();c.stroke();c.fillStyle='#3fb59a';c.beginPath();c.arc(ix,iy+b,2.4,0,Math.PI*2);c.fill();c.stroke();const s=(Math.sin(t/220+o.y)+1)/2;c.fillStyle=`rgba(255,255,255,${s})`;c.fillRect(ix+4,iy+b-9,2,2)}})}
   if(G.champ)for(const L of LEGS)if(!(G.legs||[]).includes(L.sp)){const lx=L.x*TS-cx+16,ly=L.y*TS-cy;if(lx<-60||lx>vw+60||ly<-80||ly>vh+60)continue;ents.push({y:L.y*TS,f:()=>{const gl=c.createRadialGradient(lx,ly+20,4,lx,ly+20,46);gl.addColorStop(0,`rgba(255,240,180,${.35+.15*Math.sin(t/400)})`);gl.addColorStop(1,'rgba(255,240,180,0)');c.fillStyle=gl;c.fillRect(lx-50,ly-30,100,100);paint(c,L.sp,lx,ly+30,46,P.x<L.x?-1:1,t)}})}
   ents.sort((a,b)=>a.y-b.y).forEach(e=>e.f());
@@ -1600,6 +1602,7 @@ const DIRS={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]};
 async function talk(lines){mode='dialog';for(const l of lines)await say(l);hideDlg();mode='world'}
 function interact(){
   const[dx,dy]=DIRS[P.dir],x=P.x+dx,y=P.y+dy,n=npcAt(x,y),ch=at(x,y);
+  {const m=G.team[0];if(m&&!G.nofol&&!n&&FOL.x===x&&FOL.y===y&&m.hp>0){const a=m.aff||0;FOL.heart=performance.now();FOL.emo=m.hp<maxhp(m)/3?'💦':a>=160?'💖':a>=50?'❤️':'🎵';talk([m.hp<maxhp(m)/3?`${nm(m)} sieht erschöpft aus. Eine Pause in der Heilstation täte gut.`:a>=220?`${nm(m)} strahlt dich an. Ihr seid ein unzertrennliches Team!`:a>=160?`${nm(m)} kuschelt sich an dich. Es vertraut dir voll und ganz.`:a>=100?`${nm(m)} hüpft fröhlich um dich herum.`:a>=50?`${nm(m)} schaut dich neugierig an.`:`${nm(m)} beobachtet die Umgebung.`]);addAff(m,1);return}}
   if(n){n.dir={u:'d',d:'u',l:'r',r:'l'}[P.dir];if(n.tr&&!G.beaten.includes(n.tr.id)){trainerFight(n);return}if(n.rodGiver){(async()=>{mode='dialog';if(!G.rod){await say('Angler Jost: Du willst angeln lernen? Hier, nimm meine alte Angel!');G.rod=true;save();await say('Du hast eine Angel erhalten!');await jostHow()}else await jostTalk();hideDlg();mode='world'})();return}
   if(n.heal){(async()=>{mode='dialog';for(const l of n.lines)await say(l);healAll();updHud();await say('Dein Team ist wieder voll geheilt!');hideDlg();mode='world';save()})();return}
   if(n.gate&&gateOk(n.gate)){talk(n.open);return}if(n.pens){pension();return}if(n.rast){(async()=>{mode='dialog';for(const l of n.lines)await say(l);healAll();updHud();G.rast=G.rast||[];const nw=!G.rast.includes(n.rast);if(nw)G.rast.push(n.rast);await say('🔥 Dein Team ruht sich am Feuer aus und ist wieder voll geheilt!');if(nw)await say('⛺ Dieser Rastplatz ist jetzt auf deiner Karte. Ab 6 Orden kannst du mit einem fliegenden Glimmling hierher fliegen.');const i=await choose('Möchtest du etwas kaufen?',[{l:'Laden ansehen'},{l:'Nein, danke'}]);hideDlg();if(!i){shopName='Rastplatz-Laden';shopId='rast';await shop()}save();hideDlg();mode='world'})();return}if(n.turm){if(!G.badges.length){talk(['Turmleiterin Kira: Der Kampfturm ist nur für Trainer mit mindestens einem Orden. Brakka in der Arena wartet!'])}else turm();return}if(n.farmGiver){gretaTalk();return}if(n.cookGiver){rosaTalk();return}if(n.smith){oleTalk();return}talk(n.lines);return}
@@ -1627,6 +1630,7 @@ function enterArea(ar,force){if(!force&&curArea===ar.n)return;curArea=ar.n;if(!G
   updHud();const wx0=wxNow(P.x,P.y);const el=$('#areab');el.innerHTML=`<b>📍 ${esc(ar.n)}</b>${WXI[wx0]&&!['nebel','schnee'].includes(wx0)?' '+WXI[wx0]:''}${ar.enc&&!ar.town?` <span>Lv ${ENC[ar.enc].lv[0]}–${ENC[ar.enc].lv[1]}</span>`:''}`;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(bannerT);bannerT=setTimeout(()=>el.classList.remove('on'),2600)}
 function arrive(){
   if(P.surf&&at(P.x,P.y)!=='~')P.surf=false;
+  if(G.steps%25===0)addAff(G.team[0],1);
   G.steps++;if(G.steps%12===0)save();
   if(G.eggs&&G.eggs.length){for(const e of G.eggs)e.steps--;const h=G.eggs.find(e=>e.steps<=0);if(h){hatch(h);return}}
   const ch=at(P.x,P.y);
@@ -1957,6 +1961,10 @@ const RAST=[];
     NPCS.push({x:c.x,y:c.y,dir:c.d,shirt:'#b5651d',hair:['#5a3a22','#e8e2d0','#c76a2b'][wi%3],...(wi%2?{}:{bun:1}),rast:id,lines:[`${NM[wi]}: Willkommen am Rastplatz! Setz dich ans Feuer und ruh dich aus.`]})});
 })();
 const FLY=['gipfeladler','polarfalke','rabenfuerst','blattgreif','aurorafalter','schuhu','moewix','feuerfink','frostfink','kraehling','lichtfalter','nebelfalter','surrling','nachtschwirr','flatterblatt','strahlquall'];
+const AFFE={russling:'aschwolf',surrling:'gipfeladler',tropfi:'tiefleucht'};
+const affH=m=>{const a=m.aff||0,n=a>=220?5:a>=160?4:a>=100?3:a>=50?2:a>=15?1:0;return '❤️'.repeat(n)+'🤍'.repeat(5-n)};
+const addAff=(m,n)=>{if(m)m.aff=Math.max(0,Math.min(255,(m.aff||0)+n))};
+const FOL={x:null,y:null,from:null};
 const canFly=()=>G.badges.length>=6&&G.team.find(m=>FLY.includes(m.sp)&&m.hp>0);
 function applyObs(){for(const o of OBS)map[o.y][o.x]=G&&(G.clr||[]).includes(o.x+','+o.y)?o.fl:o.t}
 const hasTy=t=>G.team.some(m=>hasT(m.sp,t)),canSurf=()=>G.badges.length>=5&&G.team.find(m=>hasT(m.sp,'flut')&&m.lv>=30&&m.hp>0);
@@ -1998,7 +2006,7 @@ function updateWorld(dt){
   if(d!==P.dir){P.dir=d;if(!P.was){P.turn=now;return}}
   if(now-(P.turn||0)<90)return;
   const[dx,dy]=DIRS[d];
-  if(P.surf?(at(P.x+dx,P.y+dy)==='~'&&!npcAt(P.x+dx,P.y+dy)&&!itAt(P.x+dx,P.y+dy))||walk(P.x+dx,P.y+dy):walk(P.x+dx,P.y+dy)){P.mv={tx:P.x+dx,ty:P.y+dy,t:0};const n=performance.now();if(isGrass(at(P.x,P.y)))shake(P.x,P.y,n,1);if(isGrass(at(P.x+dx,P.y+dy)))shake(P.x+dx,P.y+dy,n,3)}else{P.was=false;P.ph=0}
+  if(P.surf?(at(P.x+dx,P.y+dy)==='~'&&!npcAt(P.x+dx,P.y+dy)&&!itAt(P.x+dx,P.y+dy))||walk(P.x+dx,P.y+dy):walk(P.x+dx,P.y+dy)){P.mv={tx:P.x+dx,ty:P.y+dy,t:0};if(FOL.x==null||Math.abs(FOL.x-P.x)+Math.abs(FOL.y-P.y)>1){FOL.x=P.x;FOL.y=P.y}FOL.from=[FOL.x,FOL.y];FOL.x=P.x;FOL.y=P.y;const n=performance.now();if(isGrass(at(P.x,P.y)))shake(P.x,P.y,n,1);if(isGrass(at(P.x+dx,P.y+dy)))shake(P.x+dx,P.y+dy,n,3)}else{P.was=false;P.ph=0}
 }
 
 /* ---------- Kampf-Ablauf ---------- */
@@ -2010,10 +2018,11 @@ async function battle(foe,tr){
   if(B.field==='nebel')await say('Dichter Nebel liegt über der Arena. Alle Attacken treffen schlechter.');if(B.field==='hagel')await say('Es hagelt! Nur Flut-, Frost- und Fels-Glimmlinge halten das ohne Schaden aus.');if(B.wx==='regen')await say('🌧️ Es regnet. Flut-Attacken werden stärker, Glut-Attacken schwächer.');if(B.wx==='sonne')await say('☀️ Die Sonne brennt. Glut-Attacken werden stärker, Flut-Attacken schwächer.');if(B.wx==='gewitter')await say('⛈️ Ein Gewitter tobt. Funk-Attacken werden stärker.');
   let res=null;
   while(!res){const a=await pickAction();if(a)res=await turn(a)}
+  if(res==='win')for(const m of B.part)if(G.team.includes(m))addAff(m,m.hp>0?3:0);for(const m of G.team)if(m.faint)addAff(m,-3);
   for(const m of G.team){delete m.faint;delete m.stg;delete m.status;delete m.slp}
   if(res==='win'&&tr){await say(`${tr.name}: ${tr.lose}`);G.money+=tr.money;updHud();if(tr.money)await say(`Du erhältst ${tr.money} Glimmtaler.`);if(tr.frd){G.st=G.st||{};G.st.frdw=(G.st.frdw||0)+1}await questStep('tr');if(!G.beaten.includes(tr.id))G.beaten.push(tr.id);if(tr.rival){G.rival=(G.rival||0)+1;applyRival()}if(tr.prize){G.bag[tr.prize[0]]=(G.bag[tr.prize[0]]||0)+tr.prize[1];await say(`Du findest ${tr.prize[1]} × ${ITEMS[tr.prize[0]].n}.`)}if(tr.post)await say(tr.post);applyGates()}
   if(res==='lose'&&tr&&tr.turm){await say('Deine Serie im Kampfturm ist vorbei.')}else if(res==='lose'&&tr&&tr.frd){await say('Knapp verloren! Fordere das Team einfach nochmal heraus.')}else if(res==='lose'){await say('Du hast keine kampfbereiten Glimmlinge mehr …');const tw=TOWNS[G.home]||TOWNS.moosbach;await say(`Du eilst zurück zur Heilstation von ${tw.n}.`);healAll();[P.x,P.y]=tw.heal;P.dir='d';P.mv=null}
-  for(const m of G.team)if(m.evo){delete m.evo;const from=m.sp,to=SP[m.sp].evo[1];B={evo:m,from,to,t0:performance.now()};
+  for(const m of G.team)if(m.evo){const from=m.sp,to=typeof m.evo==='string'?m.evo:SP[m.sp].evo[1];delete m.evo;B={evo:m,from,to,t0:performance.now()};
     await say(`Nanu? ${SP[from].n} entwickelt sich!`);await wait(2400);const r=m.hp/maxhp(m);m.sp=to;m.hp=Math.max(1,Math.round(maxhp(m)*r));B.evoDone=true;G.st=G.st||{};G.st.evo=(G.st.evo||0)+1;
     if(!G.seen.includes(to))G.seen.push(to);if(!G.caught.includes(to))G.caught.push(to);await say(`Glückwunsch! ${SP[from].n} wurde zu ${SP[to].n}!`)}
   hideDlg();B=null;held.length=0;mode='world';updHud();save();return res;
@@ -2067,7 +2076,7 @@ async function attack(a,d,mv,mine){
   const eff=effOn(M.t,d.sp),stab=(hasT(a.sp,M.t)?1.5:1)*(B.wx==='regen'?(M.t==='flut'?1.3:M.t==='glut'?.7:1):B.wx==='sonne'?(M.t==='glut'?1.3:M.t==='flut'?.7:1):B.wx==='gewitter'&&M.t==='funk'?1.3:1);
   const phys=!M.t,burn=phys&&a.status==='brn'?.5:1,dmg=Math.max(1,Math.floor(((2*a.lv/5+2)*M.p*est(a,phys?'atk':'sat')/est(d,phys?'def':'sdf')/50+2)*stab*eff*burn*(.85+Math.random()*.15)));
   B.lunge={w:mine?'me':'foe',t:performance.now()};await wait(220);B.fx={k:M.t||'normal',w:mine?'foe':'me',t:performance.now()};await wait(380);
-  const nw=performance.now();B.hit={w:mine?'foe':'me',t:nw};B.dmg={n:dmg,w:mine?'foe':'me',t:nw,eff};if(eff>1)B.shake=nw;d.hp=Math.max(0,d.hp-dmg);await wait(650);
+  const nw=performance.now();B.hit={w:mine?'foe':'me',t:nw};B.dmg={n:dmg,w:mine?'foe':'me',t:nw,eff};if(eff>1)B.shake=nw;const hold=!mine&&d.hp>1&&dmg>=d.hp&&(d.aff||0)>=200&&Math.random()<.15;d.hp=hold?1:Math.max(0,d.hp-dmg);await wait(650);if(hold)await say(`${nm(d)} hält durch, um dich nicht zu enttäuschen! ❤️`);
   if(eff>2)await say('Das ist extrem effektiv!');else if(eff>1)await say('Das ist sehr effektiv!');else if(eff<1)await say('Das ist nicht sehr effektiv …');
   if(d.hp>0){if(M.s&&Math.random()*100<M.sc)await inflict(d,M.s,false);if(M.st&&Math.random()*100<M.stc)await stage(d,M.st[0],M.st[1])}
 }
@@ -2095,13 +2104,13 @@ async function giveXp(m,xp,vis,tween){
   for(;;){const add=Math.min(rem,need(m.lv)-m.xp);if(vis)await tween(m,m.xp,m.xp+add);m.xp+=add;rem-=add;if(m.xp<need(m.lv))break;
     m.xp=0;m.dxp=0;m.lv++;m.hp=maxhp(m);await say(`${nm(m)} erreicht Level ${m.lv} und ist wieder voll geheilt!`);
     for(const[l,mv]of SP[m.sp].learn)if(l===m.lv&&!m.moves.includes(mv)){if(m.moves.length<4){m.moves.push(mv);await say(`${nm(m)} lernt ${MOVES[mv].n}!`)}else{const o=m.moves.shift();m.moves.push(mv);await say(`${nm(m)} vergisst ${MOVES[o].n} und lernt ${MOVES[mv].n}!`)}}
-    const ev=SP[m.sp].evo;if(ev&&m.lv>=ev[0])m.evo=true;if(!rem)break}
+    const ev=SP[m.sp].evo;if(ev&&m.lv>=ev[0])m.evo=true;if(AFFE[m.sp]&&(m.aff||0)>=220)m.evo=AFFE[m.sp];if(!rem)break}
   delete m.dxp}
 async function gainXp(){
   const full=Math.round(SP[B.foe.sp].xp*B.foe.lv/3),h=holder(),split=h&&h.hp>0&&!B.part.has(h),xp=split?Math.max(1,Math.round(full/2)):full;
   const tween=async(m,a,b)=>{const t0=performance.now(),d=Math.min(900,250+(b-a)/need(m.lv)*900);for(;;){const k=Math.min(1,(performance.now()-t0)/d);m.dxp=a+(b-a)*k;if(k>=1)break;await wait(16)}};
-  for(const m of B.part){if(m.hp<=0||!G.team.includes(m))continue;const vis=m===B.me;dlgT.textContent=`${nm(m)} erhält ${xp} Erfahrungspunkte.`;dlg.hidden=false;
-    await giveXp(m,xp,vis,tween);await say(`${nm(m)} hat ${xp} Erfahrungspunkte erhalten.`)}
+  for(const m of B.part){if(m.hp<=0||!G.team.includes(m))continue;const vis=m===B.me,x2=(m.aff||0)>=150?Math.round(xp*1.1):xp;dlgT.textContent=`${nm(m)} erhält ${x2} Erfahrungspunkte.`;dlg.hidden=false;
+    await giveXp(m,x2,vis,tween);await say(`${nm(m)} hat ${x2} Erfahrungspunkte erhalten.${x2>xp?' ❤️ Bonus durch Zuneigung!':''}`)}
   if(split){await say(`${nm(h)} trägt den EP-Teiler und erhält ${xp} Erfahrungspunkte.`);await giveXp(h,xp,false,tween)}
 }
 async function turn(a){const r=await turn0(a);if(r||!B.foe||B.foe.hp<=0)return r;return await endTurn()}
@@ -2159,6 +2168,7 @@ const freq=p=>p>=.25?'häufig':p>=.12?'gelegentlich':'selten';
 function dexDetail(id){const S=SP[id],s=G.seen.includes(id),c=G.caught.includes(id),w=where(id),ch=chain(id),pre=preOf(id);
   const loc=Object.entries(w).map(([z,o])=>`<li><b>${ZN[z]}</b><br>${o.day!=null?`tagsüber ${freq(o.day)}`:'tagsüber nie'} · ${o.night!=null?`nachts ${freq(o.night)}`:'nachts nie'} · Level ${o.lv[0]} bis ${o.lv[1]}</li>`).join('');
   const extra=[];if(['zundel','plaetscha','knospel'].includes(id))extra.push('<li><b>Startpartner</b><br>Forscherin Alba schenkt dir zu Beginn einen der drei.</li>');
+  const ap=Object.keys(AFFE).find(k=>AFFE[k]===id);if(ap)extra.push(`<li><b>Durch Zuneigung</b><br>${G.seen.includes(ap)?esc(SP[ap].n):'???'} entwickelt sich beim Levelaufstieg, wenn es dir sehr zugetan ist (5 Herzen).</li>`);if(AFFE[id])extra.push(`<li><b>Zuneigungs-Entwicklung</b><br>Entwickelt sich mit 5 Herzen beim nächsten Levelaufstieg.</li>`);
   const tp=Object.keys(TRADE).find(k=>TRADE[k]===id);if(tp)extra.push(`<li><b>Durch Tausch</b><br>${G.seen.includes(tp)?esc(SP[tp].n):'???'} entwickelt sich, wenn du es von einem Freund per Tausch-Code bekommst (Konto › Freunde).</li>`);if(TRADE[id])extra.push(`<li><b>Tausch-Entwicklung</b><br>Entwickelt sich zu ${G.seen.includes(TRADE[id])?esc(SP[TRADE[id]].n):'???'}, wenn es getauscht wird.</li>`);
   if(pre)extra.push(`<li><b>Durch Entwicklung</b><br>Entwickelt sich aus ${G.seen.includes(pre)?esc(SP[pre].n):'???'} ab Level ${SP[pre].evo[0]}.</li>`);
   const chainH=ch.length>1?`<h4>Entwicklung</h4><div class="chain">${ch.map((k,i)=>`${i?`<span class="arr">Lv ${SP[ch[i-1]].evo[0]} ›</span>`:''}<button class="cbtn${k===id?' on':''}" data-a="dex" data-id="${k}"><canvas width="160" height="128" data-sp="${k}"${G.seen.includes(k)?'':' data-sil="1"'}></canvas><b>${G.seen.includes(k)?esc(SP[k].n):'???'}</b></button>`).join('')}</div>`:'<p class="hint">Dieser Glimmling entwickelt sich nicht weiter.</p>';
@@ -2177,7 +2187,7 @@ function monRow(m,i,box){const S=SP[m.sp],mh=maxhp(m),r=m.hp/mh;
 function detail(i){const m=G.team[i],S=SP[m.sp],mh=maxhp(m),r=m.hp/mh,nx=S.learn.filter(([l,mv])=>l>m.lv&&!m.moves.includes(mv)).sort((a,b)=>a[0]-b[0])[0];
   const stat=(l,k)=>{const f=natM(m,k);return `<div class="st"><span>${l}${f>1?' <b class="up">▲</b>':f<1?' <b class="down">▼</b>':''}</span><b>${st(m,k)}</b></div>`};
   return `<div class="tnav"><button class="pbtn" data-a="back">‹ Team</button><span class="sp"></span>${G.team.length>1?`<button class="pbtn" data-a="mprev" aria-label="Vorheriger Glimmling">◀</button><b>${i+1} / ${G.team.length}</b><button class="pbtn" data-a="mnext" aria-label="Nächster Glimmling">▶</button>`:''}</div>${pmsg?`<p class="pmsg">${esc(pmsg)}</p>`:''}
-  <div class="dt"><canvas width="320" height="260" data-sp="${spk(m)}"></canvas><div><h3>${esc(S.n)}${m.shiny?' <span class="shn">✨ Schillernd</span>':''} ${tyBs(S)} <span class="lvl">Lv ${m.lv}</span></h3><p class="ds">${esc(S.d)}</p><p class="hint">Wesen: <b>${esc(natTxt(m))}</b></p>
+  <div class="dt"><canvas width="320" height="260" data-sp="${spk(m)}"></canvas><div><h3>${esc(S.n)}${m.shiny?' <span class="shn">✨ Schillernd</span>':''} ${tyBs(S)} <span class="lvl">Lv ${m.lv}</span></h3><p class="ds">${esc(S.d)}</p><p class="hint">Wesen: <b>${esc(natTxt(m))}</b> · Zuneigung: <b title="${m.aff||0}/255">${affH(m)}</b>${AFFE[m.sp]?` · <span class="lead" style="background:#e0588a">♥ entwickelt sich durch Zuneigung</span>`:''}</p>
   <div class="bars"><span>KP</span><span class="hp"><i style="width:${r*100}%;background:${hpCol(r)}"></i></span><b>${m.hp}/${mh}</b><span>EP</span><span class="hp"><i style="width:${Math.min(1,m.xp/need(m.lv))*100}%;background:#3a8fd6"></i></span><b>${m.xp}/${need(m.lv)}</b></div>
   <div class="sts"><div class="st"><span>KP</span><b>${mh}</b></div>${STATN.slice(1).map(([k,l])=>stat(l,k)).join('')}</div>
   <div class="acts">${i?`<button class="pbtn" data-a="lead" data-i="${i}">Nach vorn</button>`:''}${G.team.length>1?`<button class="pbtn" data-a="box" data-i="${i}">In die Box</button>`:''}${G.bag.epteiler?(m.share?`<button class="pbtn" data-a="untake" data-i="${i}">EP-Teiler abnehmen</button>`:`<button class="pbtn" data-a="give" data-i="${i}">EP-Teiler geben</button>`):''}${Object.keys(ITEMS).filter(k=>ITEMS[k].heal&&(k==='trank'||k==='supertrank'||G.bag[k]>0)).map(k=>`<button class="pbtn" data-a="use" data-it="${k}" data-i="${i}"${!G.bag[k]||m.hp>=mh||m.hp<=0?' disabled':''}>${ITEMS[k].n} (${G.bag[k]||0})</button>`).join('')}</div></div></div>
@@ -2268,7 +2278,7 @@ function renderPanel(){
   if(tab==='konto'||tab==='freunde')h+=`<div class="subt">${tb('konto','⚙️ Konto')}${tb('freunde','🤝 Freunde')}</div>`;
   if(tab==='ach')h+=achHtml();
   if(tab==='team'&&!(sel>=0&&G.team[sel]))h+=`<p class="qline">${$('#quest').innerHTML}</p>`+(G.eggs&&G.eggs.length?`<p class="qline">🥚 <b>${G.eggs.length} ${G.eggs.length>1?'Eier':'Ei'}</b> · das nächste schlüpft in ca. ${Math.max(1,Math.min(...G.eggs.map(e=>e.steps)))} Schritten</p>`:'');
-  if(tab==='team')h+=sel>=0&&G.team[sel]?detail(sel):`<p class="hint">Tippe auf einen Glimmling für Werte, Attacken und Tränke.</p><div class="rows">${G.team.map((m,i)=>monRow(m,i,false)).join('')}</div>`;
+  if(tab==='team')h+=sel>=0&&G.team[sel]?detail(sel):`<p class="hint">Tippe auf einen Glimmling für Werte, Attacken und Tränke. <button class="pbtn" data-a="nofol" style="margin-left:6px">🐾 Begleiter: ${G.nofol?'aus':'an'}</button></p><div class="rows">${G.team.map((m,i)=>monRow(m,i,false)).join('')}</div>`;
   if(tab==='bag'){const own=k=>G.bag[k]||0,food=Object.keys(ITEMS).filter(k=>ITEMS[k].food&&own(k)),raw=Object.keys(ITEMS).filter(k=>(ITEMS[k].raw||ITEMS[k].ore||ITEMS[k].seed)&&own(k));
     h+=`<p><b>${G.money} Glimmtaler</b>. Für jeden Sieg gibt es Taler. Im Laden kannst du einkaufen und verkaufen.</p><div class="rows">${[['kugel',G.balls],['superkugel',G.bag.superkugel],['hyperkugel',G.bag.hyperkugel],['trank',G.bag.trank],['supertrank',G.bag.supertrank]].map(([k,n])=>`<div class="item"><b>${ITEMS[k].n}</b><span class="cnt">${n} Stück</span><small>${ITEMS[k].d}</small></div>`).join('')}</div>
     <h4>🍳 Essen</h4>${food.length?`<div class="rows">${food.map(k=>`<div class="item"><b>${ITEMS[k].n}</b><span class="cnt">${own(k)} Stück</span><small>${ITEMS[k].d}</small>${ITEMS[k].team?`<button class="pbtn" data-a="teamuse" data-it="${k}" style="margin-top:4px">Jetzt essen: ganzes Team heilen</button>`:''}</div>`).join('')}</div><p class="hint">Essen für einen Glimmling gibst du in der Detailansicht im Team oder im Kampf über „Beutel“.</p>`:'<p class="hint">Noch nichts gekocht. Koche zuhause oder in einer Heilstation.</p>'}
@@ -2297,7 +2307,7 @@ function renderPanel(){
 }
 
 const MC={'.':'#7cc55f',';':'#4f9a3e','T':'#2f6d36',',':'#e6cf9b','D':'#e6cf9b','~':'#4a9fe0','=':'#b88a5c','r':'#8f8a80','f':'#a6d86a','s':'#d6a967','b':'#b5835a','p':'#7a5232','n':'#f1dfae','a':'#d9b27c','g':'#c9923a','v':'#e8501f','k':'#b08a5a'};
-function travelTo(t){const R=t.startsWith('rast:')?RAST.find(r=>'rast:'+r.id===t):null,tw=R?{n:R.n,heal:[R.sx,R.sy]}:TOWNS[t];if(!tw)return;const fm=canFly();closePanel();mode='dialog';(async()=>{veil={on:true,t0:performance.now()};await wait(350);[P.x,P.y]=tw.heal;P.dir='d';P.mv=null;P.surf=false;held.length=0;await say(fm?`🕊️ ${nm(fm)} fliegt dich nach ${tw.n}.`:`🐎 Die Kutsche bringt dich nach ${tw.n}.`);hideDlg();veil={on:false,t0:performance.now()};mode='world';enterArea(areaAt(P.x,P.y),true);save()})()}
+function travelTo(t){const R=t.startsWith('rast:')?RAST.find(r=>'rast:'+r.id===t):null,tw=R?{n:R.n,heal:[R.sx,R.sy]}:TOWNS[t];if(!tw)return;const fm=canFly();closePanel();mode='dialog';(async()=>{veil={on:true,t0:performance.now()};await wait(350);[P.x,P.y]=tw.heal;P.dir='d';P.mv=null;P.surf=false;FOL.x=null;held.length=0;await say(fm?`🕊️ ${nm(fm)} fliegt dich nach ${tw.n}.`:`🐎 Die Kutsche bringt dich nach ${tw.n}.`);hideDlg();veil={on:false,t0:performance.now()};mode='world';enterArea(areaAt(P.x,P.y),true);save()})()}
 panel.addEventListener('click',e=>{const cn=e.target.closest&&e.target.closest('#mapc');if(!cn||!cn._hits)return;const r=cn.getBoundingClientRect(),sx=cn.width/r.width,x=(e.clientX-r.left)*sx,y=(e.clientY-r.top)*sx,pad=8*sx;
   let h=cn._hits.find(q=>x>=q.x-pad&&x<=q.x+q.w+pad&&y>=q.y-pad&&y<=q.y+q.h+pad);
   if(!h){const tx=x/cn._k,ty=y/cn._k,a=AREAS.find(a=>a.town&&tx>=a.x&&tx<a.x+a.w&&ty>=a.y&&ty<a.y+a.h);if(a)h=cn._hits.find(q=>q.t===a.town)||{t:a.town,no:1}}
@@ -2385,6 +2395,7 @@ panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
   if(a==='gstyle'){G.pixel=b.dataset.v==='px';save();const v=panel.scrollTop;renderPanel();panel.scrollTop=v;return}
   if(a==='look'){PL[b.dataset.k]=b.dataset.v;G.look={...PL};save();const v=panel.scrollTop;renderPanel();panel.scrollTop=v;return}
   if(a==='travel'){travelTo(b.dataset.t);return}
+  if(a==='nofol'){G.nofol=!G.nofol;save();const v=panel.scrollTop;renderPanel();panel.scrollTop=v;return}
   if(a==='teamuse'){const k=b.dataset.it;if(G.bag[k]>0&&G.team.some(m=>m.hp>0&&m.hp<maxhp(m))){const n=teamHeal(k);pmsg=`${ITEMS[k].n}: Dein Team wurde um ${n} KP geheilt.`}else pmsg='Alle Glimmlinge haben volle KP. Erschöpfte heilt nur die Heilstation.'}
   if(a==='give'){for(const x of[...G.team,...G.box])delete x.share;G.team[i].share=true;pmsg=`${nm(G.team[i])} trägt jetzt den EP-Teiler.`}
   if(a==='untake'){delete G.team[i].share;pmsg='Der EP-Teiler liegt wieder im Beutel.'}
@@ -2394,7 +2405,7 @@ panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
   if(a==='lead'){G.team.unshift(...G.team.splice(i,1));sel=0}
   if(a==='box'&&G.team.length>1){delete G.team[i].share;G.box.push(...G.team.splice(i,1));sel=-1}
   if(a==='take'&&G.team.length<6)G.team.push(...G.box.splice(i,1));
-  if(a==='use'){const m=G.team[i],it=b.dataset.it;if(G.bag[it]>0&&m.hp>0&&m.hp<maxhp(m)){const before=m.hp;G.bag[it]--;m.hp=Math.min(maxhp(m),m.hp+ITEMS[it].heal);pmsg=`${nm(m)} wurde um ${m.hp-before} KP geheilt.`;updHud()}}
+  if(a==='use'){const m=G.team[i],it=b.dataset.it;if(G.bag[it]>0&&m.hp>0&&m.hp<maxhp(m)){const before=m.hp;G.bag[it]--;m.hp=Math.min(maxhp(m),m.hp+ITEMS[it].heal);if(ITEMS[it].food)addAff(m,4);pmsg=`${nm(m)} wurde um ${m.hp-before} KP geheilt.${ITEMS[it].food?' Es hat geschmeckt! ❤️':''}`;updHud()}}
   if(a==='mup'||a==='mdn'){const mv=G.team[i].moves,j=+b.dataset.j,k=a==='mup'?j-1:j+1;if(k>=0&&k<mv.length){[mv[j],mv[k]]=[mv[k],mv[j]];const st0=panel.scrollTop;renderPanel();panel.scrollTop=st0;save();const nb=panel.querySelector(`[data-a="${a}"][data-i="${i}"][data-j="${k}"]`);(nb&&!nb.disabled?nb:panel.querySelector(`[data-i="${i}"][data-j="${k}"]`))?.focus({preventScroll:true})}return}
   const st0=panel.scrollTop;renderPanel();panel.scrollTop=st0;save()});
 function pickStarter(){return new Promise(res=>{starterRes=res;panel.hidden=false;
@@ -2465,7 +2476,7 @@ const scr=$('.screen');function frame(t){
     if(mode==='trans'){const k=Math.min(1,(t-transT)/600);ctx.fillStyle='#0b0f1a';for(let i=0;i<8;i++){const w=W*k;ctx.fillRect(i%2?W-w:0,i*VH/8,w,VH/8+1)}}}
   requestAnimationFrame(frame);
 }
-if(location.hash==='#dev')window.GW={HX,paint,paintV,SP,battle,mk,PX,PL,map,p:()=>P,g:()=>G,b:()=>B,night:v=>{window.__nt=v},LIGA,ZB,AREAS,NPCS,BLD,TOWNS,SIGNS,LEGS,RIV,at,walk,fx,fy,ITW,RAST};
+if(location.hash==='#dev')window.GW={HX,paint,paintV,SP,battle,mk,PX,PL,map,p:()=>P,g:()=>G,b:()=>B,night:v=>{window.__nt=v},LIGA,ZB,AREAS,NPCS,BLD,TOWNS,SIGNS,LEGS,RIV,at,walk,fx,fy,ITW,RAST,need};
 fresh();mode='boot';requestAnimationFrame(frame);(async()=>{await new Promise(r=>setTimeout(r,0));await cloudBoot();begin()})();
 /* ---------- Glimmpedia ---------- */
 const WK={q:'',ty:'',sort:'nr',zone:'',cmp:[],prev:null,lv:5};
