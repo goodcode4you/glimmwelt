@@ -420,7 +420,7 @@ function mk(sp,lv){const m={sp,lv,xp:0,hp:0,nat:Math.floor(Math.random()*NAT.len
 /* ---------- Spielstand ---------- */
 const KEY='glimmwelt-v1';
 let G,P;
-function fresh(){G={team:[],box:[],balls:5,money:300,bag:{trank:3,supertrank:0,superkugel:0,hyperkugel:0},seen:[],caught:[],beaten:[],badges:[],rod:false,pick:false,skills:{angeln:{lv:1,xp:0},bergbau:{lv:1,xp:0},farm:{lv:1,xp:0},kochen:{lv:1,xp:0}},plots:{},mined:{},home:'moosbach',visited:['moosbach'],areas:[],min:480,quest:null,steps:0,rival:0,st:{},shinies:[],ach:[],dexr:[],unl:[]};P={x:7,y:23,dir:'d',mv:null,step:0}}
+function fresh(){G={mapv:2,team:[],box:[],balls:5,money:300,bag:{trank:3,supertrank:0,superkugel:0,hyperkugel:0},seen:[],caught:[],beaten:[],badges:[],rod:false,pick:false,skills:{angeln:{lv:1,xp:0},bergbau:{lv:1,xp:0},farm:{lv:1,xp:0},kochen:{lv:1,xp:0}},plots:{},mined:{},home:'moosbach',visited:['moosbach'],areas:[],min:480,quest:null,steps:0,rival:0,st:{},shinies:[],ach:[],dexr:[],unl:[]};P={x:7,y:23,dir:'d',mv:null,step:0}}
 function snapStr(){return JSON.stringify({G,P:{x:P.x,y:P.y,dir:P.dir}},(k,v)=>['dh','dxp','faint','evo','stg','status','slp'].includes(k)?undefined:v)}
 const S_=k=>(G.st&&G.st[k])||0,maxLv=g=>Math.max(0,...g.team.map(m=>m.lv),...g.box.map(m=>m.lv));
 const ACH=[
@@ -541,7 +541,7 @@ addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='vis
   try{const snap=await within(cdoc.get(),6000);const C=snap&&snap.exists?snap.data():null;
     if(C&&C.rev&&C.rev!==G.rev&&meta().rev===G.rev&&mode==='world'){try{localStorage.setItem(KEY,C.s);localStorage.setItem(SYNC,JSON.stringify({rev:C.rev}))}catch(e){}
       begin();mode='dialog';await say('Dein Spielstand vom anderen Gerät wurde geladen.');hideDlg();mode='world'}}catch(e){}cChecking=false});
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.G&&s.G.team.length){fresh();Object.assign(G,s.G);Object.assign(P,s.P);if(G.money==null)G.money=300;if(!G.beaten)G.beaten=[];if(!G.badges)G.badges=[];if(!G.skills)G.skills={angeln:{lv:1,xp:0}};for(const k of['bergbau','farm','kochen'])if(!G.skills[k])G.skills[k]={lv:1,xp:0};G.plots=G.plots||{};G.mined=G.mined||{};G.home=G.home||'moosbach';G.visited=G.visited||['moosbach'];G.areas=G.areas||[];if(!G.bag)G.bag={trank:3,supertrank:0};G.bag.superkugel=G.bag.superkugel||0;G.bag.hyperkugel=G.bag.hyperkugel||0;delete G.share;for(const m of[...G.team,...G.box])if(m.nat==null)m.nat=Math.floor(Math.random()*NAT.length);if(s.G.rival==null){const b=G.badges.length;G.rival=RIV.spots.filter(s=>s[3]<b).length;if(!b&&G.team.some(m=>m.lv>=10))G.rival=1}return true}}catch(e){}return false}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.G&&s.G.team.length){fresh();Object.assign(G,s.G);Object.assign(P,s.P);if(s.G.mapv!==2){P.x=fx(P.x);P.y=fy(P.y);for(const f of['plots','mined'])if(G[f]){const o={};for(const k in G[f]){const[x,y]=k.split(',').map(Number);o[fx(x)+','+fy(y)]=G[f][k]}G[f]=o}G.mapv=2}if(G.money==null)G.money=300;if(!G.beaten)G.beaten=[];if(!G.badges)G.badges=[];if(!G.skills)G.skills={angeln:{lv:1,xp:0}};for(const k of['bergbau','farm','kochen'])if(!G.skills[k])G.skills[k]={lv:1,xp:0};G.plots=G.plots||{};G.mined=G.mined||{};G.home=G.home||'moosbach';G.visited=G.visited||['moosbach'];G.areas=G.areas||[];if(!G.bag)G.bag={trank:3,supertrank:0};G.bag.superkugel=G.bag.superkugel||0;G.bag.hyperkugel=G.bag.hyperkugel||0;delete G.share;for(const m of[...G.team,...G.box])if(m.nat==null)m.nat=Math.floor(Math.random()*NAT.length);if(s.G.rival==null){const b=G.badges.length;G.rival=RIV.spots.filter(s=>s[3]<b).length;if(!b&&G.team.some(m=>m.lv>=10))G.rival=1}return true}}catch(e){}return false}
 const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
 const QK={catch:{need:2,rw:['kugel',5],s:q=>`${TYPES[q.t].n}-Glimmlinge fangen`,l:q=>`Fange ${q.need} Glimmlinge vom Typ ${TYPES[q.t].n}`},
   win:{need:5,rw:['superkugel',3],s:()=>'wilde Glimmlinge besiegen',l:q=>`Besiege ${q.need} wilde Glimmlinge`},
@@ -569,7 +569,7 @@ async function questStep(k,t){G.st=G.st||{};G.st[k]=(G.st[k]||0)+1;if(!G.qd)retu
   updHud();if(msgs.length){save();for(const m of msgs)await say(m)}}
 const hour=()=>G.min/60;
 const WXI={klar:'',sonne:'☀️',regen:'🌧️',gewitter:'⛈️',nebel:'🌫️',schnee:'❄️'},WXN={sonne:'Sonnig',regen:'Regen',gewitter:'Gewitter',nebel:'Nebel',schnee:'Schnee',klar:'Klar'};
-function wxNow(x,y){const rg=RG(x,y);if(rg==='m')return 'nebel';if(rg==='w')return 'schnee';if(window.__wx)return window.__wx;const slot=Math.floor(Date.now()/9e5),reg=y<30?1:y<62?2:3,h=hash(slot,reg*7+1)%100;const w=h<45?'klar':h<65?'sonne':h<88?'regen':'gewitter';return w==='sonne'&&isNight()?'klar':w}
+function wxNow(x,y){const rg=RG(x,y);if(rg==='m')return 'nebel';if(rg==='w')return 'schnee';if(window.__wx)return window.__wx;const slot=Math.floor(Date.now()/9e5),reg=oy_(y)<30?1:oy_(y)<62?2:3,h=hash(slot,reg*7+1)%100;const w=h<45?'klar':h<65?'sonne':h<88?'regen':'gewitter';return w==='sonne'&&isNight()?'klar':w}
 const isNight=()=>window.__nt!=null?window.__nt:hour()>=20||hour()<6;
 function dark(){const h=hour();if(h>=21||h<5)return .55;if(h>=19)return (h-19)/2*.55;if(h<7)return (7-h)/2*.55;return 0}
 function updHud(){
@@ -584,7 +584,7 @@ function updHud(){
 }
 
 /* ---------- Karte ---------- */
-const MW=112,MH=128;
+let MW=112,MH=128,IX=[],IY=[],FR=[];const ox_=x=>IX[x]??x,oy_=y=>IY[y]??y;
 const map=[...Array(MH)].map(()=>Array(MW).fill('.'));
 const R=(x,y,w,h,ch)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(map[j]&&map[j][i]!==undefined)map[j][i]=ch};
 const hash=(x,y)=>{let h=(x*374761393+y*668265263)|0;h=Math.imul(h^(h>>>13),1274126177);return (h^(h>>>16))>>>0};
@@ -625,7 +625,7 @@ R(5,55,8,4,'.');R(6,56,6,2,'p');R(4,25,4,2,'p');R(3,58,3,2,'f');R(14,57,4,2,'f')
 for(const[x,y]of[[18,29],[21,35],[22,35],[26,40],[31,44],[37,51],[46,50],[52,55],[68,55],[77,51],[84,55],[98,55],[93,40],[94,29],[96,32],[9,26],[16,55],[12,58],[30,55],[62,55],[72,55],[64,46],[20,46],[56,49]]){map[y][x]='.'}
 map[53][38]=map[53][39]='T';
 /* --- Neue Gebiete: Nebelmoor (Südwesten) und Frostgipfel (Südosten) --- */
-const RG=(x,y)=>y>=96?(y>=112&&x<56?'u':null):y>=62?(x<55?'m':'w'):null;
+const RG0=(x,y)=>y>=96?(y>=112&&x<56?'u':null):y>=62?(x<55?'m':'w'):null;let RG=RG0;
 R(2,62,MW-4,2,'T');R(2,64,MW-4,30,'.');R(54,64,2,30,'T');
 R(4,66,9,5,'~');R(14,70,6,3,'~');R(33,76,8,4,'~');R(46,77,6,5,'~');
 R(18,65,9,5,';');R(4,72,9,4,';');R(31,64,9,6,';');R(22,74,6,8,';');R(36,81,14,4,';');R(42,88,10,4,';');R(26,88,10,4,';');
@@ -770,7 +770,7 @@ function applyRival(){const i=G&&G.rival!=null?G.rival:99,s=RIV.spots[i];
   if(!s||!G.team.length||G.badges.length<s[3]||G.beaten.includes('rival'+i)){RIVN.x=RIVN.y=-9;RIVN.tr=null;return}
   RIVN.x=s[0];RIVN.y=s[1];RIVN.dir=s[2];RIVN.tr={id:'rival'+i,rival:1,name:'Rivale Jaro',team:rivalTeam(i),money:300+i*350,intro:RIVT[i][0],lose:RIVT[i][1]}}
 const npcAt=(x,y)=>NPCS.find(n=>n.x===x&&n.y===y);
-const walk=(x,y)=>'.;,fD=nagu'.includes(at(x,y))&&!npcAt(x,y)&&!legAt(x,y);
+const walk=(x,y)=>'.;,fD=nagu'.includes(at(x,y))&&!npcAt(x,y)&&!legAt(x,y)&&!itAt(x,y);
 const isGrass=ch=>ch===';'||ch==='g';
 
 /* ---------- Zeichnen: Welt (glatt, in voller Auflösung) ---------- */
@@ -812,7 +812,7 @@ function shore(c,x,y,gx,gy,wt,gb,t){
   let near=false;for(let j=-1;j<=1&&!near;j++)for(let i=-1;i<=1;i++)if(!wt(gx+i,gy+j)){near=true;break}if(!near)return;
   const key=gx+','+gy;let cv=SHC.get(key);
   if(!cv){const S=2,M=2,N=(32+2*M)*S;cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d');
-    const rg=RG(gx,gy),sand=!rg&&(gb==='n'||(gx>=79&&gy>=44));
+    const rg=RG(gx,gy),sand=!rg&&(gb==='n'||(ox_(gx)>=79&&oy_(gy)>=44));
     if(sand||rg){g.fillStyle=rg==='w'?'#eef4f8':rg==='m'?'#7a8a5a':'#f1dfae';g.fillRect(0,0,N,N)}else{grassPat();const p=g.createPattern(GPC,'repeat');g.setTransform(S,0,0,S,(M-gx*32)*S,(M-gy*32)*S);g.fillStyle=p;g.fillRect(gx*32-M,gy*32-M,36,36);g.setTransform(1,0,0,1,0,0)}
     const im=g.getImageData(0,0,N,N),d=im.data,L=[];for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++)L.push([i,j,wt(gx+i,gy+j)?0:1]);
     const E1=rg==='w'?[170,198,216]:rg==='m'?[84,74,48]:sand?[201,172,112]:[115,87,58],E2=rg==='w'?[205,224,236]:rg==='m'?[104,92,60]:sand?[217,191,134]:[141,108,69];
@@ -828,7 +828,7 @@ function shore(c,x,y,gx,gy,wt,gb,t){
   c.drawImage(cv,x-2,y-2,36,36)}
 function tile(ch,gx,gy,x,y,t){
   const c=ctx,hs=hash(gx,gy);
-  const gb=RG(gx,gy)||((gx>=40&&gx<78&&gy>31&&gy<62)?'a':(gx>=80&&gx<110&&gy>=45&&gy<57)?'n':null);
+  const gb=RG(gx,gy)||((q=>q[0]>=40&&q[0]<78&&q[1]>31&&q[1]<62?'a':q[0]>=80&&q[0]<110&&q[1]>=45&&q[1]<57?'n':null)([ox_(gx),oy_(gy)]));
   if(ch==='='){c.fillStyle='#4a9fe0';c.fillRect(x-.5,y-.5,33,33);c.fillStyle='rgba(0,30,60,.25)';c.fillRect(x,y+4,32,28);
     for(let i=0;i<4;i++){c.fillStyle=(i+gy)%2?'#b88a5c':'#a97b4f';rr(c,x+i*8+.3,y,7.4,32,1.5);c.fill();c.fillStyle='rgba(0,0,0,.18)';c.fillRect(x+i*8+5,y+4,1,24)}
     c.fillStyle='#7a5232';if(at(gx,gy-1)!=='='){rr(c,x-1,y-2,34,5,2);c.fill()}if(at(gx,gy+1)!=='='){rr(c,x-1,y+28,34,5,2);c.fill()}return}
@@ -1258,6 +1258,7 @@ function drawWorld(t){const dtw=Math.min(50,t-(lastW||t));lastW=t;
   for(const b of BLD)building(b,cx,cy,false);
   const ents=[...NPCS.map(n=>({y:n.y*TS,f:()=>{human(n.x*TS-cx,n.y*TS-cy,n.dir,0,false,n,t);if(n.alert&&t-n.alert<1000){const bx=n.x*TS-cx+16,by=n.y*TS-cy-22;c.fillStyle='#fff';rr(c,bx-8,by-14,16,18,5);c.fill();c.strokeStyle='#2b2216';c.lineWidth=1.5;c.stroke();c.fillStyle='#d0453a';c.fillRect(bx-1.5,by-11,3,8);c.fillRect(bx-1.5,by-1.5,3,3)}}})),{y:py,f:()=>{if(P.inside)return;if(P.bike)bikeDraw(px-cx,py-cy,P.dir,P.ph||0,!!P.mv,t);else{human(px-cx,py-cy,P.dir,P.ph||0,!!P.mv,PL,t);if(swing)drawPick(c,px-cx,py-cy,P.dir,t)}
     for(const[gx,gy]of[[P.x,P.y],P.mv?[P.mv.tx,P.mv.ty]:null].filter(Boolean))if(isGrass(at(gx,gy))){const ox=gx*TS-cx,oy=gy*TS-cy;c.save();c.beginPath();c.rect(ox-4,oy+14,40,20);c.clip();tallRows(c,gx,gy,ox,oy,t,1,3);c.restore()}}}];
+  for(const o of ITW)if(!(G.got||[]).includes(o.id)){const ix=o.x*TS-cx+16,iy=o.y*TS-cy+18;if(ix<-40||ix>vw+40||iy<-40||iy>vh+40)continue;ents.push({y:o.y*TS,f:()=>{const b=Math.sin(t/300+o.x)*1.5;c.fillStyle='rgba(0,0,0,.18)';ell(c,ix,iy+8,7,2.5);c.fill();c.lineWidth=1.6;c.strokeStyle='#2b2216';c.fillStyle='#fbf3dc';c.beginPath();c.arc(ix,iy+b,7,0,Math.PI*2);c.fill();c.stroke();c.fillStyle='#ffc94a';c.beginPath();c.arc(ix,iy+b,7,Math.PI,0);c.closePath();c.fill();c.stroke();c.fillStyle='#3fb59a';c.beginPath();c.arc(ix,iy+b,2.4,0,Math.PI*2);c.fill();c.stroke();const s=(Math.sin(t/220+o.y)+1)/2;c.fillStyle=`rgba(255,255,255,${s})`;c.fillRect(ix+4,iy+b-9,2,2)}})}
   if(G.champ)for(const L of LEGS)if(!(G.legs||[]).includes(L.sp)){const lx=L.x*TS-cx+16,ly=L.y*TS-cy;if(lx<-60||lx>vw+60||ly<-80||ly>vh+60)continue;ents.push({y:L.y*TS,f:()=>{const gl=c.createRadialGradient(lx,ly+20,4,lx,ly+20,46);gl.addColorStop(0,`rgba(255,240,180,${.35+.15*Math.sin(t/400)})`);gl.addColorStop(1,'rgba(255,240,180,0)');c.fillStyle=gl;c.fillRect(lx-50,ly-30,100,100);paint(c,L.sp,lx,ly+30,46,P.x<L.x?-1:1,t)}})}
   ents.sort((a,b)=>a.y-b.y).forEach(e=>e.f());
   if(fishing){const[dx,dy]=DIRS[P.dir],bx=(P.x+dx)*TS-cx+16,by=(P.y+dy)*TS-cy+16+(fishing.state==='bite'?Math.sin(t/40)*3:Math.sin(t/400)*1.5);c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=1;c.beginPath();c.moveTo(px-cx+16+dx*10,py-cy+4);c.quadraticCurveTo((px-cx+16+bx)/2,Math.min(py-cy,by)-14,bx,by);c.stroke();c.fillStyle='#e0482f';ell(c,bx,by-2,3.5,3.5);c.fill();c.fillStyle='#fff';ell(c,bx,by+1,3.5,2);c.fill();if(fishing.state==='bite'){c.strokeStyle='rgba(255,255,255,.7)';ell(c,bx,by+2,8+Math.sin(t/60)*3,3);c.stroke();const pu=1+Math.sin(t/70)*.12,bx0=px-cx+16,by0=py-cy-26;c.save();c.translate(bx0,by0);c.scale(pu,pu);c.fillStyle='#fff';rr(c,-13,-15,26,28,8);c.fill();c.strokeStyle='#d0453a';c.lineWidth=2.5;c.stroke();c.fillStyle='#d0453a';rr(c,-2.5,-10,5,14,2);c.fill();ell(c,0,8,2.8,2.8);c.fill();c.restore();
@@ -1593,6 +1594,7 @@ function interact(){
   if(n.heal){(async()=>{mode='dialog';for(const l of n.lines)await say(l);healAll();updHud();await say('Dein Team ist wieder voll geheilt!');hideDlg();mode='world';save()})();return}
   if(n.gate&&gateOk(n.gate)){talk(n.open);return}if(n.pens){pension();return}if(n.turm){if(!G.badges.length){talk(['Turmleiterin Kira: Der Kampfturm ist nur für Trainer mit mindestens einem Orden. Brakka in der Arena wartet!'])}else turm();return}if(n.farmGiver){gretaTalk();return}if(n.cookGiver){rosaTalk();return}if(n.smith){oleTalk();return}talk(n.lines);return}
   {const L=legAt(x,y);if(L){legend(L);return}}
+  {const o=itAt(x,y);if(o){(async()=>{mode='dialog';G.got=G.got||[];G.got.push(o.id);giveRw(o.it);updHud();save();await say(`✨ Du hast ${o.it[1]} × ${o.it[0]==='kugel'?'Glimmkugel':ITEMS[o.it[0]].n} gefunden!`);hideDlg();mode='world';await checkAch()})();return}}
   if(ch==='P'){talk(['Eine uralte Säule. Seltsame Zeichen sind eingeritzt.']);return}
   if(ch==='s'){talk([SIGNS[`${x},${y}`]||'Das Schild ist verwittert.']);return}
   if(ch==='v'){talk(['Brodelnde Lava! Viel zu heiß, um hindurchzulaufen.']);return}
@@ -1868,6 +1870,59 @@ function credits(){return new Promise(res=>{const v=cv.parentElement,el=document
     <p>Neu offen: die Ruinen der Urzeit mit drei legendären Glimmlingen</p><p>Arenaleiter wollen Revanche</p><h3>Danke fürs Spielen!</h3></div><button>Weiter</button>`;
   v.appendChild(el);const done=()=>{el.remove();res()};el.querySelector('button').onclick=done;setTimeout(()=>el.classList.add('end'),15000)})}
 const LEGS=[{sp:'sonnhorn',x:12,y:116},{sp:'tiefkron',x:28,y:121},{sp:'urgrund',x:46,y:116}];
+/* ---------- Welt strecken: längere Routen (Plan 2, Schritt 2) ---------- */
+const XI=[[34,8],[41,8],[50,14],[56,8],[81,8]],YI=[[35,10],[42,8],[64,6],[74,8],[89,6],[113,6]];
+const sF=L=>v=>v+L.reduce((s,[c,n])=>s+(c<v?n:0),0),sC=L=>v=>L.reduce((s,[c,n])=>s+(c===v?n:0),0),fx=sF(XI),fy=sF(YI),cx_=sC(XI),cy_=sC(YI);
+(function stretch(){const W0=MW,H0=MH,keep='HDpsPb';
+  const ins=(src,L,len)=>{const o=[],org=[];for(let i=0;i<len;i++){o.push(src(i));org.push([i,0]);const n=L.reduce((s,[c,k])=>s+(c===i?k:0),0);for(let j=1;j<=n;j++){o.push(src(i,i+1));org.push([i,j])}}return{o,org}};
+  const pathy=ch=>',D='.includes(ch),floor=(a,b)=>'an'.includes(a)?a:'an'.includes(b)?b:'.';
+  const mix=(a,b,j,n,run)=>{if(a===','||a==='='||b===','||b==='=')return pathy(a)&&pathy(b)?(a==='='&&b==='='?'=':','):null;if(a==='T'&&b==='T')return run>=6?'T':null;if(a===b&&(a===';'||a==='g'||a==='v')&&n>=6&&j>n*.3&&j<=n*.7)return null;if(a===b&&!keep.includes(a)&&!'rfk.'.includes(a))return a;return null};
+  const runT=(get,i,len)=>{let r=0;for(let k=i;k>=0&&get(k)==='T';k--)r++;for(let k=i+1;k<len&&get(k)==='T';k++)r++;return r};
+  const fresh=new Set();
+  // Spalten
+  let rows=map.map((r,y)=>{const res=[];for(let x=0;x<W0;x++){res.push(r[x]);const n=cx_(x),run=runT(k=>r[k],x,W0);for(let j=0;j<n;j++){const m=mix(r[x],r[x+1],j+1,n,run);if(m)res.push(m);else{res.push(floor(r[x],r[x+1]));fresh.add(y+','+(res.length-1))}}}return res});
+  const W1=rows[0].length,out=[],fr2=new Set();
+  for(let y=0;y<H0;y++){out.push(rows[y]);for(const k of fresh)if(+k.split(',')[0]===y)fr2.add((out.length-1)+','+k.split(',')[1]);const n=cy_(y);for(let j=0;j<n;j++){const a=rows[y],b=rows[y+1]||a,r=[];for(let x=0;x<W1;x++){const m=mix(a[x],b[x],j+1,n,runT(k=>(rows[k]||[])[x],y,H0));if(m)r.push(m);else{r.push(floor(a[x],b[x]));fr2.add(out.length+','+x)}}out.push(r)}}
+  map.length=0;for(const r of out)map.push(r);MW=W1;MH=out.length;
+  for(let x=0;x<W0;x++)for(let j=0;j<=cx_(x);j++)IX[fx(x)+j]=x;for(let y=0;y<H0;y++)for(let j=0;j<=cy_(y);j++)IY[fy(y)+j]=y;
+  RG=(x,y)=>RG0(ox_(x),oy_(y));
+  const R4=r=>{const x2=fx(r.x+r.w-1)+cx_(r.x+r.w-1),y2=fy(r.y+r.h-1)+cy_(r.y+r.h-1);r.x=fx(r.x);r.y=fy(r.y);r.w=x2-r.x+1;r.h=y2-r.y+1};
+  for(const a of AREAS){R4(a);if(a.lx!=null){a.lx=fx(a.lx);a.ly=fy(a.ly)}}
+  for(const b of BLD){b.x=fx(b.x);b.y=fy(b.y);b.door=fx(b.door)}
+  for(const n of NPCS){if(n.x>=0){n.x=fx(n.x);n.y=fy(n.y)}if(n.hx!=null){n.hx=fx(n.hx);n.hy=fy(n.hy)}if(n.gate&&n.gate.ax!=null){n.gate.ax=fx(n.gate.ax);n.gate.ay=fy(n.gate.ay)}}
+  for(const k in TOWNS){const h=TOWNS[k].heal;TOWNS[k].heal=[fx(h[0]),fy(h[1])]}
+  for(const s of RIV.spots){s[0]=fx(s[0]);s[1]=fy(s[1])}
+  for(const L of LEGS){L.x=fx(L.x);L.y=fy(L.y)}
+  const S2={};for(const k in SIGNS){const[x,y]=k.split(',').map(Number);S2[fx(x)+','+fy(y)]=SIGNS[k]}for(const k in SIGNS)delete SIGNS[k];Object.assign(SIGNS,S2);
+  // frische Streifen natürlich füllen
+  const busy=new Set([...NPCS.map(n=>n.x+','+n.y),...NPCS.filter(n=>n.gate).map(n=>n.gate.ax+','+n.gate.ay),...RIV.spots.map(s=>s[0]+','+s[1]),...LEGS.map(L=>L.x+','+L.y)]);
+  for(const k of fr2){const[y,x]=k.split(',').map(Number),f=map[y][x];let near=false;for(let j=-1;j<=1&&!near;j++)for(let i=-1;i<=1;i++){const c=(map[y+j]||[])[x+i];if(c&&',D=s'.includes(c)||busy.has((x+i)+','+(y+j))){near=true;break}}
+    {const X=ox_(x),Y=oy_(y);if(map[y][x]==='.'&&X>=40&&X<78&&Y>31&&Y<62)map[y][x]='a';else if(map[y][x]==='.'&&X>=80&&X<110&&Y>=45&&Y<57)map[y][x]='n'}const f2=map[y][x];
+    if(near)continue;const h=hash(x*3+7,y*5+11)%100,rg=RG(x,y);
+    if(f2==='a'){if(h<4)map[y][x]='k';else if(h>97)map[y][x]='r'}else if(f2==='n'){if(h>97)map[y][x]='r'}
+    else if(h<((areaAt(x,y)||{}).town?3:rg==='w'?14:rg==='m'?12:rg==='u'?6:11))map[y][x]='T';else if(rg==='u'&&h<11)map[y][x]='P';else if(h>97)map[y][x]='r';else if(h>94&&!rg)map[y][x]='f'}
+  for(const L of LEGS)for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)if('TPr'.includes(map[L.y+j][L.x+i]))map[L.y+j][L.x+i]='.';
+  FR=[...fr2].map(k=>k.split(',').map(Number)).map(([y,x])=>[x,y]);
+})();
+/* Neue Routentrainer und Fundstücke in den gestreckten Gebieten */
+const ITW=[];
+(function routeContent(){const isP=(x,y)=>',='.includes(at(x,y)),fl=(x,y)=>'.an'.includes(at(x,y)),occ=(x,y)=>NPCS.some(n=>Math.abs(n.x-x)+Math.abs(n.y-y)<7)||ITW.some(o=>o.x===x&&o.y===y);
+  const CL=[['Wanderer','Wanderin'],['Pfadfinder','Pfadfinderin'],['Käfersammler','Käfersammlerin'],['Bergsteiger','Bergsteigerin'],['Picknicker','Picknickerin'],['Ranger','Rangerin'],['Forscher','Forscherin'],['Jogger','Joggerin']],
+    FN=[['Timo','Lina'],['Max','Mila'],['Ben','Nora'],['Luis','Ella'],['Finn','Lea'],['Noah','Zoe'],['Jan','Pia'],['Tom','Ida'],['Paul','Ronja'],['Elias','Maja'],['Leo','Frida'],['Moritz','Greta']],
+    IN=['Halt! Auf dieser langen Route kommt keiner ohne Kampf vorbei!','Ich trainiere hier draussen jeden Tag. Zeig, was du kannst!','He, du da! Lass uns kämpfen!','Endlich jemand zum Kämpfen. Los geht\'s!','Mein Team ist bereit. Deins auch?'],
+    LO=['Oh! Du bist stark.','Gut gekämpft. Ich trainiere weiter.','Mist, verloren! Viel Glück auf deiner Reise.','Respekt! Die Route gehört dir.','Wow, du hast wirklich Talent.'],
+    SH=['#3a6fc0','#c2417a','#8a5a2b','#3e8a5a','#7b4fb0','#d0843a','#2f6fa8','#a8452e'],HR=['#2b1d14','#f0c15a','#5a3a22','#c76a2b','#e8e2d0','#3b2a1e'];
+  AREAS.forEach((a,ai)=>{if(a.town||!a.enc||!ENC[a.enc])return;const E=ENC[a.enc],lv=E.lv,inA=(x,y)=>x>=a.x&&x<a.x+a.w&&y>=a.y&&y<a.y+a.h;
+    const cand=FR.filter(([x,y])=>inA(x,y)&&fl(x,y)).sort((p,q)=>hash(p[0]*7+ai,p[1]*3)-hash(q[0]*7+ai,q[1]*3));
+    let nt=0;for(const[x,y]of cand){if(nt>=3)break;const d=Object.entries(DIRS).find(([k,[dx,dy]])=>isP(x+dx,y+dy));if(!d||occ(x,y))continue;
+      const h=hash(x,y),g=h%2,lvl=lv[0]+(h>>>3)%(lv[1]-lv[0]+2),pool=E.day.map(e=>e[0]).filter(s=>SP[s]&&!['zundel','plaetscha','knospel'].includes(s)),sz=2+((h>>>5)%2)+(lvl>30?1:0);
+      NPCS.push({x,y,dir:d[0],shirt:SH[h%SH.length],hair:HR[(h>>>4)%HR.length],...(g?{bun:1}:{}),...((h>>>7)%3===0?{cap:SH[(h>>>9)%SH.length]}:{}),tr:{id:`rt${ai}_${x}_${y}`,name:`${CL[(h>>>2)%CL.length][g]} ${FN[(h>>>6)%FN.length][g]}`,team:[...Array(sz)].map((_,i)=>[pool[(h>>>(i*3+1))%pool.length],Math.max(2,lvl-sz+1+i)]),money:lvl*28,intro:IN[(h>>>11)%IN.length],lose:LO[(h>>>13)%LO.length]}});nt++}
+    let ni=0;for(const[x,y]of cand.slice().reverse()){if(ni>=2)break;if([[0,1],[1,0],[0,-1],[-1,0],[1,1],[-1,-1],[1,-1],[-1,1]].some(([i,j])=>isP(x+i,y+j))||occ(x,y))continue;
+      const t=lv[0]<15?[['trank',2],['kugel',4],['s_beere',3]]:lv[0]<30?[['supertrank',2],['superkugel',3],['trank',4]]:[['hyperkugel',2],['supertrank',3],['superkugel',5]],it=t[hash(x,y)%t.length];
+      ITW.push({id:`it${ai}_${x}_${y}`,x,y,it});ni++}});
+})();
+const itAt=(x,y)=>G&&ITW.find(o=>o.x===x&&o.y===y&&!(G.got||[]).includes(o.id));
+
 const legAt=(x,y)=>G&&G.champ?LEGS.find(L=>L.x===x&&L.y===y&&!(G.legs||[]).includes(L.sp)):null;
 async function legend(L){mode='dialog';held.length=0;
   await say({sonnhorn:'Eine glühende Hitze geht von diesem Glimmling aus. Sein Horn leuchtet wie die Sonne.',tiefkron:'Das Wasser um diesen Glimmling schimmert tiefblau. Er öffnet langsam die Augen.',urgrund:'Der Boden bebt leise. Ein uralter Glimmling erhebt sich aus dem Stein.'}[L.sp]);
@@ -2368,7 +2423,7 @@ const scr=$('.screen');function frame(t){
     if(mode==='trans'){const k=Math.min(1,(t-transT)/600);ctx.fillStyle='#0b0f1a';for(let i=0;i<8;i++){const w=W*k;ctx.fillRect(i%2?W-w:0,i*VH/8,w,VH/8+1)}}}
   requestAnimationFrame(frame);
 }
-if(location.hash==='#dev')window.GW={HX,paint,paintV,SP,battle,mk,PX,PL,map,p:()=>P,g:()=>G,b:()=>B,night:v=>{window.__nt=v},LIGA,ZB};
+if(location.hash==='#dev')window.GW={HX,paint,paintV,SP,battle,mk,PX,PL,map,p:()=>P,g:()=>G,b:()=>B,night:v=>{window.__nt=v},LIGA,ZB,AREAS,NPCS,BLD,TOWNS,SIGNS,LEGS,RIV,at,walk,fx,fy,ITW};
 fresh();mode='boot';requestAnimationFrame(frame);(async()=>{await new Promise(r=>setTimeout(r,0));await cloudBoot();begin()})();
 /* ---------- Glimmpedia ---------- */
 const WK={q:'',ty:'',sort:'nr',zone:'',cmp:[],prev:null,lv:5};
