@@ -88,7 +88,7 @@ canvas#cv{width:100%;height:100%;display:block}
 .ri{flex:1;min-width:0}.ri b{font:600 18px Fredoka,sans-serif}.ri small{display:block;font-size:13px;color:#5c4d35}
 .lvl{font:600 15px Fredoka,sans-serif;color:#5c4d35}.lead{font-size:12px;font-weight:800;background:#2b2216;color:#fbf3dc;border-radius:99px;padding:1px 8px}
 .go{font:600 15px Fredoka,sans-serif;color:#8a6a2e;white-space:nowrap}
-.hint{font-size:14px;color:#5c4d35;margin:6px 0}.pmsg{background:#dff3d6;border-radius:8px;padding:6px 10px;font-weight:700}
+.hint{font-size:14px;color:#5c4d35;margin:6px 0}.pmsg{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%);z-index:60;width:max-content;max-width:min(84vw,440px);box-sizing:border-box;background:#fbf3dc;color:#2b2216;border:3px solid #2b2216;border-radius:14px;padding:12px 16px;font-weight:800;font-size:16px;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.45);pointer-events:none;animation:pmsg 3.6s ease forwards;margin:0}@keyframes pmsg{0%{opacity:0;transform:translate(-50%,-50%) scale(.9)}7%{opacity:1;transform:translate(-50%,-50%) scale(1)}85%{opacity:1}100%{opacity:0;visibility:hidden}}
 .dt{display:grid;grid-template-columns:160px minmax(0,1fr);gap:14px;align-items:start;margin-top:10px}
 .dt canvas{width:160px;height:130px;background:radial-gradient(#fff3c9,#f4e3b4 70%);border-radius:14px}
 .dt h3{font:600 24px/1.2 Fredoka,sans-serif;margin:0}.ds{margin:4px 0 8px;font-size:15px}
@@ -388,6 +388,9 @@ Object.assign(SP,{
 {const TM={glut:[1.2,.95],flut:[1.05,1.15],flor:[1,1.15],fels:[.75,.85],funk:[1.2,.9],frost:[1.05,1.05],schatten:[1.15,.9],licht:[1.15,1.05]};let i=0;for(const k in SP){const S=SP[k],m=TM[S.t];i++;if(S.sat==null)S.sat=Math.max(5,Math.round(S.atk*m[0])+(i*7%3)-1);if(S.sdf==null)S.sdf=Math.max(5,Math.round(S.def*m[1])+(i*5%3)-1)}}
 SP.kristallo.sat=17;SP.perlmuschel.sdf=20;SP.quallo.sdf=16;SP.tiefleucht.sat=21;SP.glutwyrm.sat=23;SP.funkenfuchs.sat=22;SP.nachtschwirr.sat=15;
 const STATN=[['hp','KP'],['atk','Angriff'],['def','Verteidigung'],['sat','Sp. Angriff'],['sdf','Sp. Verteidigung'],['spd','Tempo']];
+const TY2={flammrok:'fels',wogrin:'frost',dornvalt:'fels',felsgrom:'glut',wogenhai:'schatten',funkenfuchs:'glut',pilzbaron:'schatten',magmaros:'fels',panzerkrebs:'fels',moorquak:'flor',moorgeist:'flut',eiswolf:'schatten',gletscherbaer:'fels',polarfalke:'funk',nachtmahr:'funk',rabenfuerst:'funk',phantomkatz:'licht',strahlquall:'funk',aurorafalter:'frost',lumhirsch:'flor',blattgreif:'funk',eisenpanzer:'funk',kristallhirsch:'licht',gipfeladler:'frost',frostbrocken:'frost',tiefleucht:'licht',irrlicht:'schatten',glutwyrm:'schatten',aschwolf:'schatten',eiskrabbe:'flut',grabpilz:'flor',leuchtkaefer:'flor',moderhut:'schatten',nebelfalter:'flut',sonnhorn:'licht',tiefkron:'frost',urgrund:'schatten'};
+for(const k in TY2)if(SP[k])SP[k].t2=TY2[k];
+const tys=sp=>SP[sp].t2?[SP[sp].t,SP[sp].t2]:[SP[sp].t],hasT=(sp,t)=>!!t&&tys(sp).includes(t),effOn=(mt,sp)=>mt&&EFF[mt]?tys(sp).reduce((e,t)=>e*(EFF[mt][t]||1),1):1,effIn=(ft,sp)=>Math.max(...tys(ft).map(t=>effOn(t,sp)));
 const DEX=[];for(const k of Object.keys(SP)){let r=k;while(Object.keys(SP).find(x=>SP[x].evo&&SP[x].evo[1]===r))r=Object.keys(SP).find(x=>SP[x].evo&&SP[x].evo[1]===r);for(let c=r;c;c=SP[c].evo&&SP[c].evo[1])if(!DEX.includes(c))DEX.push(c)}
 const NAT=[['Ausgeglichen'],['Mutig','atk','spd'],['Kühn','def','atk'],['Mäßig','sat','atk'],['Sanft','sdf','def'],['Hastig','spd','def'],['Hart','atk','sat'],['Locker','def','sdf'],['Still','sat','spd'],['Forsch','spd','sat'],['Ruhig','sdf','atk'],['Froh','spd','sdf'],['Gelassen']];
 const natTxt=m=>{const N=NAT[m.nat||0];return N[1]?`${N[0]} (+${STGN[N[1]]}, −${STGN[N[2]]})`:`${N[0]} (keine Vorliebe)`};
@@ -1441,7 +1444,7 @@ const pcl=pc=>pc>=50?'hi':pc>=25?'mid':'lo';
 function updBox(m,el,me){
   const mh=maxhp(m);if(m.dh==null)m.dh=m.hp;m.dh+=Math.sign(m.hp-m.dh)*Math.min(Math.abs(m.hp-m.dh),Math.max(.3,mh*.015));
   const r=Math.max(0,m.dh/mh),key=[m.sp,m.lv,Math.round(r*200),m.xp,me||G.caught.includes(m.sp),B.tr?B.tr.i+'/'+B.tr.team.filter(x=>x.hp>0).length:-1,m.dxp==null?-1:Math.round(m.dxp),m.status||'',JSON.stringify(m.stg||0),m.shiny?1:0].join();if(el.dataset.k===key&&!el.hidden)return;el.dataset.k=key;el.hidden=false;
-  const T=TYPES[SP[m.sp].t],ty=el.querySelector('.ty');el.querySelector('b').textContent=nm(m)+(m.shiny?' ✨':'');ty.textContent=T.n;ty.style.setProperty('--c',T.c);el.querySelector('.lv').textContent='Lv '+m.lv;
+  const T=TYPES[SP[m.sp].t],ty=el.querySelector('.ty');el.querySelector('b').textContent=nm(m)+(m.shiny?' ✨':'');ty.textContent=tys(m.sp).map(t=>TYPES[t].n).join(' / ');ty.style.setProperty('--c',T.c);el.querySelector('.lv').textContent='Lv '+m.lv;
   {const sb=el.querySelector('.stt'),SA={atk:'Ang',def:'Ver',sat:'SpA',sdf:'SpV',spd:'Tem'};sb.innerHTML=(m.status?`<i style="background:${STS[m.status][2]}">${STS[m.status][1]}</i>`:'')+Object.entries(m.stg||{}).filter(([,v])=>v).map(([k,v])=>`<i class="${v>0?'su':'sd'}">${SA[k]} ${v>0?'▲':'▼'}${Math.abs(v)}</i>`).join('')}
   const bar=el.querySelector('.hpb i');bar.style.width=r*100+'%';bar.style.background=r>.5?'#4caf50':r>.2?'#f2b233':'#e0482f';
   if(!me){const o=el.querySelector('.own'),c=G.caught.includes(m.sp);o.className='own '+(c?'yes':'new');o.innerHTML=(B.rare?'<span class="rare">★ Selten</span> ':'')+(c?'Schon in deiner Sammlung':'Neu! Fehlt noch in deiner Sammlung');const ca=el.querySelector('.cat');if(B.tr){ca.innerHTML=`${esc(B.tr.name)}: <span class="tdots">${B.tr.team.map((x,ix)=>`<i class="${x.hp<=0?'out':ix===B.tr.i?'cur':''}"></i>`).join('')}</span> ${B.tr.team.filter(x=>x.hp>0).length} von ${B.tr.team.length} kampfbereit`}else{ca.innerHTML=['kugel','superkugel','hyperkugel'].map(k=>{const pc=Math.round(catchP(m,k)*100);return `<span class="pc ${pcl(pc)}" title="${ITEMS[k].n}"><i style="background:linear-gradient(${ITEMS[k].col} 50%,#fbf3dc 50%)"></i>${pc} %</span>`}).join('');ca.dataset.l=''}}
@@ -1926,12 +1929,12 @@ async function battle(foe,tr){
     if(!G.seen.includes(to))G.seen.push(to);if(!G.caught.includes(to))G.caught.push(to);await say(`Glückwunsch! ${SP[from].n} wurde zu ${SP[to].n}!`)}
   hideDlg();B=null;held.length=0;mode='world';updHud();save();return res;
 }
-function matchup(m,foe){const mt=SP[m.sp].t,ft=SP[foe.sp].t,atk=Math.max(1,...m.moves.map(id=>MOVES[id].t?(EFF[MOVES[id].t][ft]||1):1)),df=EFF[ft][mt]||1,f=nm(foe);
+function matchup(m,foe){const atk=Math.max(1,...m.moves.map(id=>effOn(MOVES[id].t,foe.sp))),df=effIn(foe.sp,m.sp),f=nm(foe);
   if(atk>1&&df<=1)return{e:'up',s:'▲ trifft sehr stark'};if(df>1&&atk<=1)return{e:'down',s:'▼ wird sehr stark getroffen'};
   if(atk>1&&df>1)return{e:'mid',s:'beide treffen sehr stark'};if(df<1)return{e:'up',s:'▲ hält gut aus'};return{e:'mid',s:'ausgeglichen'}}
-const swapOpt=(m,dis)=>{const x=matchup(m,B.foe),ft=SP[B.foe.sp].t,atk=Math.max(...m.moves.map(id=>MOVES[id].t?(EFF[MOVES[id].t][ft]||1):1)),df=EFF[ft][SP[m.sp].t]||1;
+const swapOpt=(m,dis)=>{const x=matchup(m,B.foe),atk=Math.max(...m.moves.map(id=>effOn(MOVES[id].t,B.foe.sp))),df=effIn(B.foe.sp,m.sp);
   const a=atk>1?['up','▲']:atk<1?['down','▼']:['mid','●'],d=df>1?['down','▼']:df<1?['up','▲']:['mid','●'];
-  return {l:`${nm(m)} Lv ${m.lv}`,e:dis?undefined:x.e,h:`${TYPES[SP[m.sp].t].n} ♥${m.hp}${dis?'':`  ⚔<b class="${a[0]}">${a[1]}</b> 🛡<b class="${d[0]}">${d[1]}</b>`}`,dis}};
+  return {l:`${nm(m)} Lv ${m.lv}`,e:dis?undefined:x.e,h:`${tys(m.sp).map(t=>TYPES[t].n).join('/')} ♥${m.hp}${dis?'':`  ⚔<b class="${a[0]}">${a[1]}</b> 🛡<b class="${d[0]}">${d[1]}</b>`}`,dis}};
 async function pickAction(){
   const me=B.me,i=await choose(`Was soll ${nm(me)} tun?`,[{l:'Kampf'},{l:'Team'},{l:'Beutel',sub:`${G.balls+G.bag.superkugel+G.bag.hyperkugel} Kugeln · ${G.bag.trank+G.bag.supertrank} Tränke`},{l:'Flucht'}]);
   if(i===0){const ms=me.moves.map(id=>{const M=MOVES[id],f=M.t?(EFF[M.t][SP[B.foe.sp].t]||1):1,e=f>1?'up':f<1?'down':'mid';return {l:M.n,e,h:`<b class="${e}">${f>1?'▲':f<1?'▼':'●'}</b> ${M.t?TYPES[M.t].n+' ✨':'Normal ✊'}  ${M.p?'⚔'+M.p:'✦ Status'}  ◎${M.a}%`}});const j=await choose('Welche Attacke?',[...ms,{l:'Zurück'}]);return j<ms.length?{k:'move',id:me.moves[j]}:null}
@@ -1952,7 +1955,7 @@ async function useItem(m,item){const before=m.hp;G.bag[item]--;m.hp=Math.min(max
 const stgM=n=>n>=0?(2+n)/2:2/(2-n);
 const est=(m,k)=>st(m,k)*stgM((m.stg&&m.stg[k])||0)*(k==='spd'&&m.status==='par'?.5:1);
 const who=x=>(B&&x===B.foe?(B.tr?'Gegnerisches ':'Wildes '):'')+nm(x);
-const immune=(m,s)=>(s==='brn'&&SP[m.sp].t==='glut')||(s==='par'&&SP[m.sp].t==='funk')||(s==='psn'&&SP[m.sp].t==='fels');
+const immune=(m,s)=>(s==='brn'&&hasT(m.sp,'glut'))||(s==='par'&&hasT(m.sp,'funk'))||(s==='psn'&&hasT(m.sp,'fels'));
 async function inflict(d,s,direct){
   if(d.status||immune(d,s)){if(direct)await say(`Bei ${who(d)} hat das keine Wirkung.`);return false}
   d.status=s;if(s==='slp')d.slp=rnd(2,4);if(d===B.foe){G.st=G.st||{};G.st.status=(G.st.status||0)+1}
@@ -1972,22 +1975,22 @@ async function attack(a,d,mv,mine){
     B.fx={k:M.t||'normal',w:mine?'foe':'me',t:performance.now()};await wait(420);
     if(M.st){await stage(d,M.st[0],M.st[1]);return}
     if(M.s)await inflict(d,M.s,true);return}
-  const eff=M.t?(EFF[M.t][SP[d.sp].t]||1):1,stab=(M.t===SP[a.sp].t?1.5:1)*(B.wx==='regen'?(M.t==='flut'?1.3:M.t==='glut'?.7:1):B.wx==='sonne'?(M.t==='glut'?1.3:M.t==='flut'?.7:1):B.wx==='gewitter'&&M.t==='funk'?1.3:1);
+  const eff=effOn(M.t,d.sp),stab=(hasT(a.sp,M.t)?1.5:1)*(B.wx==='regen'?(M.t==='flut'?1.3:M.t==='glut'?.7:1):B.wx==='sonne'?(M.t==='glut'?1.3:M.t==='flut'?.7:1):B.wx==='gewitter'&&M.t==='funk'?1.3:1);
   const phys=!M.t,burn=phys&&a.status==='brn'?.5:1,dmg=Math.max(1,Math.floor(((2*a.lv/5+2)*M.p*est(a,phys?'atk':'sat')/est(d,phys?'def':'sdf')/50+2)*stab*eff*burn*(.85+Math.random()*.15)));
   B.lunge={w:mine?'me':'foe',t:performance.now()};await wait(220);B.fx={k:M.t||'normal',w:mine?'foe':'me',t:performance.now()};await wait(380);
   const nw=performance.now();B.hit={w:mine?'foe':'me',t:nw};B.dmg={n:dmg,w:mine?'foe':'me',t:nw,eff};if(eff>1)B.shake=nw;d.hp=Math.max(0,d.hp-dmg);await wait(650);
-  if(eff>1)await say('Das ist sehr effektiv!');else if(eff<1)await say('Das ist nicht sehr effektiv …');
+  if(eff>2)await say('Das ist extrem effektiv!');else if(eff>1)await say('Das ist sehr effektiv!');else if(eff<1)await say('Das ist nicht sehr effektiv …');
   if(d.hp>0){if(M.s&&Math.random()*100<M.sc)await inflict(d,M.s,false);if(M.st&&Math.random()*100<M.stc)await stage(d,M.st[0],M.st[1])}
 }
 async function endTurn(){
   for(const m of[B.me,B.foe]){if(m.hp<=0)continue;const w=m===B.me?'me':'foe';
     const hurt=async(n,txt)=>{m.hp=Math.max(0,m.hp-n);const nw=performance.now();B.hit={w,t:nw};B.dmg={n,w,t:nw,eff:1};await wait(450);await say(txt)};
     if(m.status==='brn'||m.status==='psn')await hurt(Math.max(1,Math.floor(maxhp(m)/(m.status==='brn'?16:8))),`${who(m)} leidet unter ${m.status==='brn'?'der Verbrennung':'dem Gift'}.`);
-    if(m.hp>0&&B.field==='hagel'&&!['flut','fels','frost'].includes(SP[m.sp].t))await hurt(Math.max(1,Math.floor(maxhp(m)/16)),`${who(m)} wird vom Hagel getroffen.`)}
+    if(m.hp>0&&B.field==='hagel'&&!tys(m.sp).some(t=>['flut','fels','frost'].includes(t)))await hurt(Math.max(1,Math.floor(maxhp(m)/16)),`${who(m)} wird vom Hagel getroffen.`)}
   return await checkFaint()}
 function aiMove(a,d){const ok=a.moves.filter(id=>{const M=MOVES[id];if(M.p)return true;if(M.s)return !d.status&&!immune(d,M.s);if(M.me)return((a.stg||{})[M.me[0]]||0)<2;if(M.st)return((d.stg||{})[M.st[0]]||0)>-2;return true}),Lm=ok.length?ok:a.moves;
   if(!B.tr||Math.random()<.35)return pick(Lm);
-  const sc=id=>{const M=MOVES[id];if(!M.p)return 38;const e=M.t?(EFF[M.t][SP[d.sp].t]||1):1;return M.p*e*(M.t===SP[a.sp].t?1.5:1)*M.a/100};return Lm.reduce((b,x)=>sc(x)>sc(b)?x:b)}
+  const sc=id=>{const M=MOVES[id];if(!M.p)return 38;const e=effOn(M.t,d.sp);return M.p*e*(hasT(a.sp,M.t)?1.5:1)*M.a/100};return Lm.reduce((b,x)=>sc(x)>sc(b)?x:b)}
 async function checkFaint(){
   if(B.foe.hp<=0){B.foe.faint=performance.now();await wait(500);await say(`${B.tr?'Gegnerisches':'Wildes'} ${nm(B.foe)} wurde besiegt!`);if(!B.tr){const coins=6*B.foe.lv+rnd(2,9);G.money+=coins;updHud();await say(`Du erhältst ${coins} Glimmtaler.`)}await gainXp();
     if(!B.tr)await questStep('win');
@@ -2071,21 +2074,21 @@ function dexDetail(id){const S=SP[id],s=G.seen.includes(id),c=G.caught.includes(
   if(pre)extra.push(`<li><b>Durch Entwicklung</b><br>Entwickelt sich aus ${G.seen.includes(pre)?esc(SP[pre].n):'???'} ab Level ${SP[pre].evo[0]}.</li>`);
   const chainH=ch.length>1?`<h4>Entwicklung</h4><div class="chain">${ch.map((k,i)=>`${i?`<span class="arr">Lv ${SP[ch[i-1]].evo[0]} ›</span>`:''}<button class="cbtn${k===id?' on':''}" data-a="dex" data-id="${k}"><canvas width="160" height="128" data-sp="${k}"${G.seen.includes(k)?'':' data-sil="1"'}></canvas><b>${G.seen.includes(k)?esc(SP[k].n):'???'}</b></button>`).join('')}</div>`:'<p class="hint">Dieser Glimmling entwickelt sich nicht weiter.</p>';
   return `<button class="pbtn" data-a="dexback">‹ Zurück zum Glimmdex</button>
-  <div class="dt"><canvas width="320" height="260" data-sp="${id}"${s?'':' data-sil="1"'}></canvas><div><h3>${s?esc(S.n):'???'} ${s?tyB(S.t):''} ${S.rare?'<span class="rare">★ Selten</span>':''}</h3>
+  <div class="dt"><canvas width="320" height="260" data-sp="${id}"${s?'':' data-sil="1"'}></canvas><div><h3>${s?esc(S.n):'???'} ${s?tyBs(S):''} ${S.rare?'<span class="rare">★ Selten</span>':''}</h3>
   <p class="ds">${c?esc(S.d):s?'Gesehen, aber noch nicht gefangen. Fange es, um mehr zu erfahren.':'Noch unbekannt. Hier siehst du, wo du es finden kannst.'}</p>
   <p class="hint">${c?'In deiner Sammlung.':'Fehlt noch in deiner Sammlung.'}${(G.shinies||[]).includes(id)?' <span class="shn">✨ Schillernd gefangen!</span>':''}</p>${s?`<div class="shf"><canvas width="160" height="128" data-sp="${id}*"${(G.shinies||[]).includes(id)?'':' style="opacity:.55"'}></canvas><small>✨ So sieht die seltene schillernde Form aus.</small></div>`:''}${c?`<div class="bstat">${STATN.map(([k,l])=>`<span>${l}</span><span class="hp"><i style="width:${Math.min(100,S[k]/35*100)}%;background:${k==='hp'?'#4caf50':k==='spd'?'#f2b233':k==='sat'||k==='sdf'?'#9b5de5':'#e0582f'}"></i></span><b>${S[k]}</b>`).join('')}</div>`:''}</div></div>
   <h4>Wo und wann</h4><ul class="loc">${loc}${extra.join('')}${!loc&&!extra.length?'<li>Unbekannt.</li>':''}</ul>${chainH}`}
 
 let tab='team',sel=-1,dsel=null,starterRes=null,pmsg='';
 function portraits(){for(const cn of panel.querySelectorAll('canvas[data-sp]')){const c=cn.getContext('2d');c.clearRect(0,0,cn.width,cn.height);paint(c,cn.dataset.sp,cn.width/2,cn.height*.93,cn.height*.62,1,0);if(cn.dataset.sil){c.globalCompositeOperation='source-in';c.fillStyle='#3d4a40';c.fillRect(0,0,cn.width,cn.height);c.globalCompositeOperation='source-over'}}}
-const tyB=t=>t?`<span class="ty" style="--c:${TYPES[t].c}">${TYPES[t].n}</span>`:'<span class="ty" style="--c:#8a8070">Normal</span>';
+const tyBs=S=>tyB(S.t)+(S.t2?' '+tyB(S.t2):''),tyB=t=>t?`<span class="ty" style="--c:${TYPES[t].c}">${TYPES[t].n}</span>`:'<span class="ty" style="--c:#8a8070">Normal</span>';
 const hpCol=r=>r>.5?'#4caf50':r>.2?'#f2b233':'#e0482f';
 function monRow(m,i,box){const S=SP[m.sp],mh=maxhp(m),r=m.hp/mh;
-  return `<div class="row"><button class="rowb" ${box?'':`data-a="open" data-i="${i}"`} aria-label="${esc(S.n)} ansehen"><canvas width="128" height="104" data-sp="${spk(m)}"></canvas><span class="ri"><b>${esc(S.n)}${m.shiny?' <span class="shn">✨</span>':''}</b> ${tyB(S.t)} <span class="lvl">Lv ${m.lv}</span>${i===0&&!box?' <span class="lead">vorne</span>':''}${m.share&&!box?' <span class="lead" style="background:#3a8fd6">EP-Teiler</span>':''}<span class="hp"><i style="width:${r*100}%;background:${hpCol(r)}"></i></span><small>KP ${m.hp}/${mh}${m.hp<=0?' · erschöpft':''}</small></span>${box?'':'<span class="go">Details ›</span>'}</button>${box?`<button class="pbtn" data-a="take" data-i="${i}"${G.team.length>=6?' disabled':''}>Ins Team</button>`:''}</div>`}
+  return `<div class="row"><button class="rowb" ${box?'':`data-a="open" data-i="${i}"`} aria-label="${esc(S.n)} ansehen"><canvas width="128" height="104" data-sp="${spk(m)}"></canvas><span class="ri"><b>${esc(S.n)}${m.shiny?' <span class="shn">✨</span>':''}</b> ${tyBs(S)} <span class="lvl">Lv ${m.lv}</span>${i===0&&!box?' <span class="lead">vorne</span>':''}${m.share&&!box?' <span class="lead" style="background:#3a8fd6">EP-Teiler</span>':''}<span class="hp"><i style="width:${r*100}%;background:${hpCol(r)}"></i></span><small>KP ${m.hp}/${mh}${m.hp<=0?' · erschöpft':''}</small></span>${box?'':'<span class="go">Details ›</span>'}</button>${box?`<button class="pbtn" data-a="take" data-i="${i}"${G.team.length>=6?' disabled':''}>Ins Team</button>`:''}</div>`}
 function detail(i){const m=G.team[i],S=SP[m.sp],mh=maxhp(m),r=m.hp/mh,nx=S.learn.filter(([l,mv])=>l>m.lv&&!m.moves.includes(mv)).sort((a,b)=>a[0]-b[0])[0];
   const stat=(l,k)=>{const f=natM(m,k);return `<div class="st"><span>${l}${f>1?' <b class="up">▲</b>':f<1?' <b class="down">▼</b>':''}</span><b>${st(m,k)}</b></div>`};
   return `<div class="tnav"><button class="pbtn" data-a="back">‹ Team</button><span class="sp"></span>${G.team.length>1?`<button class="pbtn" data-a="mprev" aria-label="Vorheriger Glimmling">◀</button><b>${i+1} / ${G.team.length}</b><button class="pbtn" data-a="mnext" aria-label="Nächster Glimmling">▶</button>`:''}</div>${pmsg?`<p class="pmsg">${esc(pmsg)}</p>`:''}
-  <div class="dt"><canvas width="320" height="260" data-sp="${spk(m)}"></canvas><div><h3>${esc(S.n)}${m.shiny?' <span class="shn">✨ Schillernd</span>':''} ${tyB(S.t)} <span class="lvl">Lv ${m.lv}</span></h3><p class="ds">${esc(S.d)}</p><p class="hint">Wesen: <b>${esc(natTxt(m))}</b></p>
+  <div class="dt"><canvas width="320" height="260" data-sp="${spk(m)}"></canvas><div><h3>${esc(S.n)}${m.shiny?' <span class="shn">✨ Schillernd</span>':''} ${tyBs(S)} <span class="lvl">Lv ${m.lv}</span></h3><p class="ds">${esc(S.d)}</p><p class="hint">Wesen: <b>${esc(natTxt(m))}</b></p>
   <div class="bars"><span>KP</span><span class="hp"><i style="width:${r*100}%;background:${hpCol(r)}"></i></span><b>${m.hp}/${mh}</b><span>EP</span><span class="hp"><i style="width:${Math.min(1,m.xp/need(m.lv))*100}%;background:#3a8fd6"></i></span><b>${m.xp}/${need(m.lv)}</b></div>
   <div class="sts"><div class="st"><span>KP</span><b>${mh}</b></div>${STATN.slice(1).map(([k,l])=>stat(l,k)).join('')}</div>
   <div class="acts">${i?`<button class="pbtn" data-a="lead" data-i="${i}">Nach vorn</button>`:''}${G.team.length>1?`<button class="pbtn" data-a="box" data-i="${i}">In die Box</button>`:''}${G.bag.epteiler?(m.share?`<button class="pbtn" data-a="untake" data-i="${i}">EP-Teiler abnehmen</button>`:`<button class="pbtn" data-a="give" data-i="${i}">EP-Teiler geben</button>`):''}${Object.keys(ITEMS).filter(k=>ITEMS[k].heal&&(k==='trank'||k==='supertrank'||G.bag[k]>0)).map(k=>`<button class="pbtn" data-a="use" data-it="${k}" data-i="${i}"${!G.bag[k]||m.hp>=mh||m.hp<=0?' disabled':''}>${ITEMS[k].n} (${G.bag[k]||0})</button>`).join('')}</div></div></div>
@@ -2098,7 +2101,7 @@ ${xmsg?`<p class="pmsg">${esc(xmsg)}</p>`:''}<div class="acts" style="margin:6px
 <div class="acts" style="margin:6px 0"><button class="pbtn" data-a="import">${xarm?'Ja, jetzt laden. Der aktuelle Spielstand wird ersetzt.':'Spielstand laden'}</button></div>
 <h4>Neues Spiel</h4><p>Löscht deinen Spielstand und beginnt von vorn.</p><button class="pbtn" data-a="newgame">Neues Spiel beginnen</button></div>`}
 const TRADE={kristallo:'kristallhirsch',nachtschwirr:'moorgeist',staubi:'frostbrocken'};
-let fmsg='',ftc='',ffc='',tArm=-1,lb={};
+let dexTy='',fmsg='',ftc='',ffc='',tArm=-1,lb={};
 const ck=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36)};
 const enc=(p,o)=>{const j=btoa(unescape(encodeURIComponent(JSON.stringify(o))));return p+j+'.'+ck(j)};
 function dec(p,raw){try{raw=(raw||'').replace(/\s+/g,'');if(!raw.startsWith(p))return null;const [j,c]=raw.slice(p.length).split('.');if(ck(j)!==c)return null;return JSON.parse(decodeURIComponent(escape(atob(j))))}catch(x){return null}}
@@ -2197,9 +2200,9 @@ function renderPanel(){
   if(tab==='look')h+=lookHtml();
   if(tab==='name')h+=`<div class="namebox"><p>Wie heißt deine Figur?</p><canvas id="lk0" class="big" width="192" height="252"></canvas><input id="pname" maxlength="12" placeholder="Name" value="${esc(G.name||'')}" onkeydown="if(event.key==='Enter'){event.preventDefault();document.querySelector('[data-a=nameok]').click()}"><p class="hint" id="nmsg"></p><button class="pbtn big" data-a="nameok">Los geht's ›</button></div>`;
   if(tab==='box')h+=G.box.length?`<div class="rows">${G.box.map((m,i)=>monRow(m,i,true)).join('')}</div>`:'<p>Die Box ist leer. Wenn dein Team sechs Glimmlinge hat, landen neue Fänge hier.</p>';
-  if(tab==='dex')h+=dsel?dexDetail(dsel):`<button class="pbtn wkbtn" data-a="wiki">📚 Glimmpedia öffnen: alle Werte, Fundorte, Vergleich</button><p>Gefangen: ${G.caught.length} von ${DEX.length}. Gesehen: ${G.seen.length}. Tippe auf einen Glimmling für Details, Fundorte und Entwicklungen. Familien stehen nebeneinander.</p><div class="dex">${DEX.map(id=>{const s=G.seen.includes(id),c=G.caught.includes(id),S=SP[id],pre=preOf(id);
-    return `<button class="dexc${pre?' evo':''}" data-a="dex" data-id="${id}">${pre?`<span class="from">aus ${G.seen.includes(pre)?esc(SP[pre].n):'???'}</span>`:''}<canvas width="220" height="168" data-sp="${id}"${s?'':' data-sil="1"'}></canvas><b>${s?esc(S.n):'???'}</b>${S.rare?' <span class="rare">★</span>':''}<br>${s?`${tyB(S.t)} ${c?'gefangen':'gesehen'}`:'noch unbekannt'}${S.evo?`<small>entwickelt sich ab Lv ${S.evo[0]}</small>`:''}</button>`}).join('')}</div>`;
-  panel.innerHTML=h;portraits();pmsg='';if(tab==='map')drawMap($('#mapc'));if(tab==='look'||tab==='name')lookDraw();
+  if(tab==='dex')h+=dsel?dexDetail(dsel):`<button class="pbtn wkbtn" data-a="wiki">📚 Glimmpedia öffnen: alle Werte, Fundorte, Vergleich</button><p>Gefangen: ${G.caught.length} von ${DEX.length}. Gesehen: ${G.seen.length}. Tippe auf einen Glimmling für Details, Fundorte und Entwicklungen. Familien stehen nebeneinander.</p><div class="sw dty"><button class="tx" data-a="dexty" data-t="" aria-pressed="${!dexTy}">Alle</button>${Object.keys(TYPES).map(t=>`<button class="tx" data-a="dexty" data-t="${t}" aria-pressed="${dexTy===t}" style="border-color:${TYPES[t].c}">${TYPES[t].n}</button>`).join('')}</div><div class="dex">${DEX.filter(id=>!dexTy||G.seen.includes(id)&&hasT(id,dexTy)).map(id=>{const s=G.seen.includes(id),c=G.caught.includes(id),S=SP[id],pre=preOf(id);
+    return `<button class="dexc${pre?' evo':''}" data-a="dex" data-id="${id}">${pre?`<span class="from">aus ${G.seen.includes(pre)?esc(SP[pre].n):'???'}</span>`:''}<canvas width="220" height="168" data-sp="${id}"${s?'':' data-sil="1"'}></canvas><b>${s?esc(S.n):'???'}</b>${S.rare?' <span class="rare">★</span>':''}<br>${s?`${tyBs(S)} ${c?'gefangen':'gesehen'}`:'noch unbekannt'}${S.evo?`<small>entwickelt sich ab Lv ${S.evo[0]}</small>`:''}</button>`}).join('')}</div>`;
+  panel.innerHTML=h;portraits();pmsg='';fmsg='';xmsg='';amsg='';if(tab==='map')drawMap($('#mapc'));if(tab==='look'||tab==='name')lookDraw();
 }
 
 const MC={'.':'#7cc55f',';':'#4f9a3e','T':'#2f6d36',',':'#e6cf9b','D':'#e6cf9b','~':'#4a9fe0','=':'#b88a5c','r':'#8f8a80','f':'#a6d86a','s':'#d6a967','b':'#b5835a','p':'#7a5232','n':'#f1dfae','a':'#d9b27c','g':'#c9923a','v':'#e8501f','k':'#b08a5a'};
@@ -2242,6 +2245,7 @@ panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
   if(shopRes&&shopClick(b))return;
   if(b.dataset.a==='dex'){dsel=b.dataset.id;renderPanel();panel.scrollTop=0;return}
   if(b.dataset.a==='dexback'){dsel=null;renderPanel();return}
+  if(b.dataset.a==='dexty'){dexTy=b.dataset.t;const v=panel.scrollTop;renderPanel();panel.scrollTop=v;return}
   if(b.dataset.st){panel.hidden=true;const r=starterRes;starterRes=null;r&&r(b.dataset.st);return}
   if(b.dataset.tab){tab=b.dataset.tab;sel=-1;dsel=null;renderPanel();panel.scrollTop=0;return}
   const a=b.dataset.a,i=+b.dataset.i;
@@ -2302,7 +2306,7 @@ panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
   if(a==='mup'||a==='mdn'){const mv=G.team[i].moves,j=+b.dataset.j,k=a==='mup'?j-1:j+1;if(k>=0&&k<mv.length){[mv[j],mv[k]]=[mv[k],mv[j]];const st0=panel.scrollTop;renderPanel();panel.scrollTop=st0;save();const nb=panel.querySelector(`[data-a="${a}"][data-i="${i}"][data-j="${k}"]`);(nb&&!nb.disabled?nb:panel.querySelector(`[data-i="${i}"][data-j="${k}"]`))?.focus({preventScroll:true})}return}
   const st0=panel.scrollTop;renderPanel();panel.scrollTop=st0;save()});
 function pickStarter(){return new Promise(res=>{starterRes=res;panel.hidden=false;
-  panel.innerHTML=`<div class="ptop"><b style="font:600 20px Fredoka,sans-serif">Wähle deinen ersten Glimmling</b></div><div class="starters">${['zundel','plaetscha','knospel'].map(id=>{const S=SP[id];return `<button data-st="${id}"><canvas width="300" height="240" data-sp="${id}"></canvas><b>${S.n}</b><span class="ty" style="--c:${TYPES[S.t].c}">${TYPES[S.t].n}</span><br>${esc(S.d)}</button>`}).join('')}</div>`;
+  panel.innerHTML=`<div class="ptop"><b style="font:600 20px Fredoka,sans-serif">Wähle deinen ersten Glimmling</b></div><div class="starters">${['zundel','plaetscha','knospel'].map(id=>{const S=SP[id];return `<button data-st="${id}"><canvas width="300" height="240" data-sp="${id}"></canvas><b>${S.n}</b>${tyBs(S)}<br>${esc(S.d)}</button>`}).join('')}</div>`;
   portraits();const f=panel.querySelector('button');f&&f.focus({preventScroll:true})})}
 
 /* ---------- Start ---------- */
@@ -2376,6 +2380,7 @@ const WK={q:'',ty:'',sort:'nr',zone:'',cmp:[],prev:null,lv:5};
 const sv=(S,k,lv=WK.lv)=>k==='hp'?Math.floor(S.hp*(1+lv/7))+5:Math.floor(S[k]*(1+lv/8));
 const stMax=k=>Math.max(...Object.values(SP).map(S=>sv(S,k)));
 const stSum=S=>STATN.reduce((a,[k])=>a+sv(S,k),0);
+function tyRelS(id){const ks=Object.keys(TYPES),o=new Set();for(const t of tys(id))for(const x of ks)if(EFF[t][x]===2)o.add(x);return{off2:[...o],def2:ks.filter(x=>EFF[x]&&effOn(x,id)>1),defh:ks.filter(x=>EFF[x]&&effOn(x,id)<1)}}
 function tyRel(t){const ks=Object.keys(TYPES);return{off2:ks.filter(x=>EFF[t][x]===2),offh:ks.filter(x=>EFF[t][x]===.5),def2:ks.filter(x=>EFF[x]&&EFF[x][t]===2),defh:ks.filter(x=>EFF[x]&&EFF[x][t]===.5)}}
 const tyL=a=>a.length?a.map(tyB).join(' '):'<i>keine</i>';
 function wkWhere(id){const S=SP[id],w=where(id),li=Object.entries(w).map(([z,o])=>`<li><b>${ZN[z]}</b> · Lv ${o.lv[0]}–${o.lv[1]}<br><span>${o.day!=null?'☀️ tagsüber '+freq(o.day):'☀️ tagsüber nie'} · ${o.night!=null?'🌙 nachts '+freq(o.night):'🌙 nachts nie'}</span></li>`);
@@ -2387,7 +2392,7 @@ function wkZones(id){const z=Object.keys(where(id));if(['zundel','plaetscha','kn
 function wkStats(S,cmp){return `<div class="wst">${STATN.map(([k,l])=>{const v=sv(S,k),r=v/WK.mx[k];return `<span>${l}</span><b>${v}</b><i><u style="width:${r*100}%;background:${r>.8?'#3fa34d':r>.55?'#8cc152':r>.35?'#f2b233':'#e0782f'}"></u></i>`}).join('')}<span>Summe</span><b>${stSum(S)}</b><i></i></div>`}
 function wkCard(id){const S=SP[id],r=tyRel(S.t),ch=chain(id),nr=DEX.indexOf(id)+1,on=WK.cmp.includes(id);
   const lrn=S.learn.map(([l,m])=>{const M=MOVES[m];return `<tr><td>Lv ${l}</td><td>${esc(M.n)}</td><td>${tyB(M.t)}</td><td>${M.p||'–'}</td><td>${M.a}%</td></tr>`}).join('');
-  return `<article class="wc${on?' on':''}" id="wk-${id}"><div class="wch"><canvas width="200" height="150" data-sp="${id}"></canvas><div class="wcn"><small>#${String(nr).padStart(3,'0')}</small><h3>${esc(S.n)}${S.rare?' <span class="rare">★</span>':''}</h3>${tyB(S.t)}<p>${esc(S.d||'')}</p></div></div>
+  return `<article class="wc${on?' on':''}" id="wk-${id}"><div class="wch"><canvas width="200" height="150" data-sp="${id}"></canvas><div class="wcn"><small>#${String(nr).padStart(3,'0')}</small><h3>${esc(S.n)}${S.rare?' <span class="rare">★</span>':''}</h3>${tyBs(S)}<p>${esc(S.d||'')}</p></div></div>
   <button class="wcmp" data-cmp="${id}" aria-pressed="${on}">${on?'✓ Im Vergleich':'＋ Vergleichen'}</button>
   ${wkStats(S)}
   <div class="wty"><div><b>⚔️ Stark gegen</b> ${tyL(r.off2)}</div><div><b>🛡️ Schwach gegen</b> ${tyL(r.def2)}</div><div><b>💪 Widersteht</b> ${tyL(r.defh)}</div></div>
@@ -2395,16 +2400,16 @@ function wkCard(id){const S=SP[id],r=tyRel(S.t),ch=chain(id),nr=DEX.indexOf(id)+
   <details><summary>🧬 Entwicklung</summary><p>${ch.length>1?ch.map((k,i)=>`${i?` → <small>Lv ${SP[ch[i-1]].evo[0]}</small> → `:''}<a href="#wk-${k}" data-go="${k}">${esc(SP[k].n)}</a>`).join(''):'Entwickelt sich nicht.'}</p></details>
   <details><summary>✨ Attacken</summary><table class="wmv"><tr><th>Ab</th><th>Attacke</th><th>Typ</th><th>Stärke</th><th>Treffer</th></tr>${lrn}</table></details></article>`}
 function wkList(){let ids=DEX.slice();const q=WK.q.trim().toLowerCase();
-  if(q)ids=ids.filter(id=>SP[id].n.toLowerCase().includes(q));if(WK.ty)ids=ids.filter(id=>SP[id].t===WK.ty);if(WK.zone)ids=ids.filter(id=>wkZones(id).includes(WK.zone));
+  if(q)ids=ids.filter(id=>SP[id].n.toLowerCase().includes(q));if(WK.ty)ids=ids.filter(id=>hasT(id,WK.ty));if(WK.zone)ids=ids.filter(id=>wkZones(id).includes(WK.zone));
   if(WK.sort==='name')ids.sort((a,b)=>SP[a].n.localeCompare(SP[b].n));else if(WK.sort==='sum')ids.sort((a,b)=>stSum(SP[b])-stSum(SP[a]));else if(WK.sort!=='nr')ids.sort((a,b)=>sv(SP[b],WK.sort)-sv(SP[a],WK.sort));return ids}
 function wkCompare(){if(WK.cmp.length<1)return'';const L=WK.cmp.map(id=>SP[id]);const best=k=>Math.max(...L.map(S=>sv(S,k)));
   const row=(l,f)=>`<tr><th>${l}</th>${WK.cmp.map(f).join('')}</tr>`;
   return `<section class="wcmpbox"><h2>⚖️ Vergleich <small>(Level ${WK.lv})</small></h2><div class="wtw"><table class="wct"><tr><th></th>${WK.cmp.map(id=>`<th><canvas width="140" height="105" data-sp="${id}"></canvas><br>${esc(SP[id].n)}<br><button class="wx" data-cmp="${id}">✕ entfernen</button></th>`).join('')}</tr>
-  ${row('Typ',id=>`<td>${tyB(SP[id].t)}</td>`)}
+  ${row('Typ',id=>`<td>${tyBs(SP[id])}</td>`)}
   ${STATN.map(([k,l])=>row(l,id=>`<td class="${L.length>1&&sv(SP[id],k)===best(k)?'best':''}"><b>${sv(SP[id],k)}</b><i><u style="width:${sv(SP[id],k)/WK.mx[k]*100}%"></u></i></td>`)).join('')}
   ${row('Summe',id=>`<td class="${L.length>1&&stSum(SP[id])===Math.max(...L.map(stSum))?'best':''}"><b>${stSum(SP[id])}</b></td>`)}
-  ${row('Stark gegen',id=>`<td>${tyL(tyRel(SP[id].t).off2)}</td>`)}${row('Schwach gegen',id=>`<td>${tyL(tyRel(SP[id].t).def2)}</td>`)}${row('Widersteht',id=>`<td>${tyL(tyRel(SP[id].t).defh)}</td>`)}
-  ${L.length===2?row('Im Kampf',id=>{const o=WK.cmp.find(x=>x!==id),e=EFF[SP[id].t][SP[o].t]||1;return `<td>${TYPES[SP[id].t].n} gegen ${TYPES[SP[o].t].n}: <b>${e===2?'sehr effektiv (2×)':e===.5?'wenig effektiv (½×)':'normal (1×)'}</b></td>`}):''}
+  ${row('Stark gegen',id=>`<td>${tyL(tyRelS(id).off2)}</td>`)}${row('Schwach gegen',id=>`<td>${tyL(tyRelS(id).def2)}</td>`)}${row('Widersteht',id=>`<td>${tyL(tyRelS(id).defh)}</td>`)}
+  ${L.length===2?row('Im Kampf',id=>{const o=WK.cmp.find(x=>x!==id),e=effIn(id,o);return `<td>${TYPES[SP[id].t].n}${SP[id].t2?'/'+TYPES[SP[id].t2].n:''} gegen ${tys(o).map(t=>TYPES[t].n).join('/')}: <b>${e>=4?'extrem effektiv (4×)':e===2?'sehr effektiv (2×)':e===.5?'wenig effektiv (½×)':e<=.25?'kaum effektiv (¼×)':'normal (1×)'}</b></td>`}):''}
   </table></div></section>`}
 function wkTypeChart(){const ks=Object.keys(TYPES);return `<details class="wtc"><summary>🔥💧🌿🪨⚡ Typen-Tabelle: wer ist stark gegen wen?</summary><div class="wtw"><table><tr><th>Angriff ↓ / Ziel →</th>${ks.map(k=>`<th>${tyB(k)}</th>`).join('')}</tr>${ks.map(a=>`<tr><th>${tyB(a)}</th>${ks.map(d=>{const e=EFF[a][d]||1;return `<td class="e${String(e).replace('.','')}">${e===2?'2×':e===.5?'½×':'1×'}</td>`}).join('')}</tr>`).join('')}</table></div><p class="hint">Normale Attacken (ohne Typ) treffen alle gleich. Element-Attacken nutzen Sp. Angriff gegen Sp. Verteidigung, normale Attacken Angriff gegen Verteidigung.</p></details>`}
 function wkRender(keep){const el=$('#wiki'),y=el.scrollTop;WK.mx={};for(const[k]of STATN)WK.mx[k]=stMax(k);const ids=wkList();
