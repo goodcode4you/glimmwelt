@@ -29,3 +29,6 @@ create policy "eigene Zeile anlegen" on public.scores for insert to authenticate
 create policy "eigene Zeile ändern" on public.scores for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 grant select on public.scores to anon, authenticated;
 grant insert, update on public.scores to authenticated;
+
+-- Grösster Fang (Plan 2, Schritt 6). Kann jederzeit ausgeführt werden.
+alter table public.scores add column if not exists fish int not null default 0 check (fish between 0 and 1000);

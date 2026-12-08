@@ -158,7 +158,7 @@ h4{font:600 20px Fredoka,sans-serif;margin:16px 0 2px}
 .dock{position:absolute;right:8px;bottom:8px;display:flex;gap:6px;z-index:2}.dock button,.mapb{width:46px;height:50px;border-radius:14px;border:2px solid rgba(43,34,22,.85);background:rgba(251,243,220,.88);box-shadow:0 2px 0 rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;cursor:pointer;color:#2b2216}
 .dock button span,.mapb span{font-size:21px;line-height:1}.dock button i{font:800 9.5px Nunito,sans-serif;font-style:normal;margin-top:2px;letter-spacing:-.2px}.dock button[hidden]{display:none}.kug{width:21px;height:21px;display:block}.namebox{display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px}.namebox canvas{width:128px;height:168px}.namebox input,.nin{font:700 18px Nunito,sans-serif;padding:8px 12px;border:2px solid #2b2216;border-radius:10px;width:min(260px,100%);text-align:center}.nin{font-size:15px;padding:5px 10px;width:150px;text-align:left}.pbtn.big{font-size:18px;padding:10px 22px}.wkbtn{display:block;width:100%;margin:4px 0 10px;background:#ffd34d;font-weight:800}.lookw{display:grid;grid-template-columns:minmax(118px,36%) 1fr;gap:14px;align-items:start}.lookp{position:sticky;top:0;display:flex;flex-direction:column;align-items:center;gap:6px;background:#e9f3df;border:2px solid #cfe0bf;border-radius:12px;padding:10px 6px;margin:6px 0}.lookp canvas{width:64px;height:84px}.lookp.px canvas{image-rendering:pixelated}.lookp canvas.big{width:min(100%,176px);height:auto;aspect-ratio:64/84}.lookp div{display:flex;gap:6px}.lwalk{font:700 13px Nunito,sans-serif;display:flex;gap:4px;align-items:center}.lookopt h4:first-child{margin-top:6px}.sw{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.sw button{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #2b2216;cursor:pointer;padding:0}.sw button[aria-pressed=true]{box-shadow:0 0 0 3px #e0482f}.sw .tx{width:auto;border-radius:99px;padding:0 12px;background:#fff8e6;font:700 14px Nunito,sans-serif;height:34px;border:2px solid #e2cf9c;box-shadow:none}.sw .tx[aria-pressed=true]{background:#ffd34d;border-color:#2b2216}.dock button.on{background:#ffd34d}
 .mapb{position:absolute;top:8px;right:8px;width:46px;height:46px;z-index:2}.dock button:active,.mapb:active{transform:translateY(1px)}
-.fta{width:100%;box-sizing:border-box;font:12px monospace;border:2px solid #e2cf9c;border-radius:8px;padding:6px;margin-top:8px}.lbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.lbx{background:#fff8e6;border:2px solid #e2cf9c;border-radius:10px;padding:6px 8px}.lbx ol{margin:4px 0 0;padding-left:20px;font:600 13px Nunito,sans-serif}.lbx li span{display:inline-block;min-width:60%}.lbx li i{font-style:normal;color:#7a6a4a}.lbx li.me{color:#c0392b}
+.hrows{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px}.hrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#fff8e6;border:2px solid #e2cf9c;border-radius:10px;padding:6px 8px}.hrow b{flex:1 1 100%;font:700 15px Nunito,sans-serif}.fta{width:100%;box-sizing:border-box;font:12px monospace;border:2px solid #e2cf9c;border-radius:8px;padding:6px;margin-top:8px}.lbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.lbx{background:#fff8e6;border:2px solid #e2cf9c;border-radius:10px;padding:6px 8px}.lbx ol{margin:4px 0 0;padding-left:20px;font:600 13px Nunito,sans-serif}.lbx li span{display:inline-block;min-width:60%}.lbx li i{font-style:normal;color:#7a6a4a}.lbx li.me{color:#c0392b}
 .screen:not([data-m=world]) .dock,.screen:not([data-m=world]) .mapb{display:none}
 .qo{max-width:calc(100% - 130px)!important}
 .ptitle{font:600 21px Fredoka,sans-serif}.subt{display:flex;gap:6px;margin:0 0 10px}
@@ -470,6 +470,8 @@ const ACH=[
   ['woche','📅','Wochenheld','Schließe eine Wochenaufgabe ab.',g=>S_('wq')>=1,['money',1500]],
   ['tausch','🤝','Tauschpartner','Löse einen Tausch-Code von einem Freund ein.',g=>S_('trade')>=1,['look','shirt:#3fb59a']],
   ['freund','⚔️','Freundschaftsspiel','Gewinne einen Freundeskampf.',g=>S_('frdw')>=1,['hyperkugel',3]],
+  ['heim','🏠','Gemütlich','Stelle 5 Möbel in deinem Zuhause auf.',g=>g.haus&&Object.keys(g.haus.room).length>=5,['money',1500]],
+  ['angler','🎣','Rekordangler','Angle einen Glimmling, der mindestens 80 cm groß ist.',g=>g.fish&&g.fish.best&&g.fish.best.cm>=80,['hyperkugel',3]],
   ['ei','🥚','Brutpflege','Lass ein Ei aus der Pension in Blütenau schlüpfen.',g=>S_('hatch')>=1,['look','cap:#ffe6a0']],
   ['zirkel','🕶️','Schattenjäger','Besiege den Schattenzirkel in seinem Bau.',g=>zDone(3),['hyperkugel',10]],
   ['champ','👑','Champion','Besiege die Glimm-Liga.',g=>!!g.champ,['look','cap:#c9962a']],
@@ -1605,7 +1607,7 @@ function interact(){
   {const m=G.team[0];if(m&&!G.nofol&&!n&&FOL.x===x&&FOL.y===y&&m.hp>0){const a=m.aff||0;FOL.heart=performance.now();FOL.emo=m.hp<maxhp(m)/3?'💦':a>=160?'💖':a>=50?'❤️':'🎵';talk([m.hp<maxhp(m)/3?`${nm(m)} sieht erschöpft aus. Eine Pause in der Heilstation täte gut.`:a>=220?`${nm(m)} strahlt dich an. Ihr seid ein unzertrennliches Team!`:a>=160?`${nm(m)} kuschelt sich an dich. Es vertraut dir voll und ganz.`:a>=100?`${nm(m)} hüpft fröhlich um dich herum.`:a>=50?`${nm(m)} schaut dich neugierig an.`:`${nm(m)} beobachtet die Umgebung.`]);addAff(m,1);return}}
   if(n){n.dir={u:'d',d:'u',l:'r',r:'l'}[P.dir];if(n.tr&&!G.beaten.includes(n.tr.id)){trainerFight(n);return}if(n.rodGiver){(async()=>{mode='dialog';if(!G.rod){await say('Angler Jost: Du willst angeln lernen? Hier, nimm meine alte Angel!');G.rod=true;save();await say('Du hast eine Angel erhalten!');await jostHow()}else await jostTalk();hideDlg();mode='world'})();return}
   if(n.heal){(async()=>{mode='dialog';for(const l of n.lines)await say(l);healAll();updHud();await say('Dein Team ist wieder voll geheilt!');hideDlg();mode='world';save()})();return}
-  if(n.gate&&gateOk(n.gate)){talk(n.open);return}if(n.pens){pension();return}if(n.rast){(async()=>{mode='dialog';for(const l of n.lines)await say(l);healAll();updHud();G.rast=G.rast||[];const nw=!G.rast.includes(n.rast);if(nw)G.rast.push(n.rast);await say('🔥 Dein Team ruht sich am Feuer aus und ist wieder voll geheilt!');if(nw)await say('⛺ Dieser Rastplatz ist jetzt auf deiner Karte. Ab 6 Orden kannst du mit einem fliegenden Glimmling hierher fliegen.');const i=await choose('Möchtest du etwas kaufen?',[{l:'Laden ansehen'},{l:'Nein, danke'}]);hideDlg();if(!i){shopName='Rastplatz-Laden';shopId='rast';await shop()}save();hideDlg();mode='world'})();return}if(n.turm){if(!G.badges.length){talk(['Turmleiterin Kira: Der Kampfturm ist nur für Trainer mit mindestens einem Orden. Brakka in der Arena wartet!'])}else turm();return}if(n.farmGiver){gretaTalk();return}if(n.cookGiver){rosaTalk();return}if(n.smith){oleTalk();return}talk(n.lines);return}
+  if(n.gate&&gateOk(n.gate)){talk(n.open);return}if(n.pens){pension();return}if(n.angel){angelMeister();return}if(n.rast){(async()=>{mode='dialog';for(const l of n.lines)await say(l);healAll();updHud();G.rast=G.rast||[];const nw=!G.rast.includes(n.rast);if(nw)G.rast.push(n.rast);await say('🔥 Dein Team ruht sich am Feuer aus und ist wieder voll geheilt!');if(nw)await say('⛺ Dieser Rastplatz ist jetzt auf deiner Karte. Ab 6 Orden kannst du mit einem fliegenden Glimmling hierher fliegen.');const i=await choose('Möchtest du etwas kaufen?',[{l:'Laden ansehen'},{l:'Nein, danke'}]);hideDlg();if(!i){shopName='Rastplatz-Laden';shopId='rast';await shop()}save();hideDlg();mode='world'})();return}if(n.turm){if(!G.badges.length){talk(['Turmleiterin Kira: Der Kampfturm ist nur für Trainer mit mindestens einem Orden. Brakka in der Arena wartet!'])}else turm();return}if(n.farmGiver){gretaTalk();return}if(n.cookGiver){rosaTalk();return}if(n.smith){oleTalk();return}talk(n.lines);return}
   {const L=legAt(x,y);if(L){legend(L);return}}
   {const o=itAt(x,y);if(o){(async()=>{mode='dialog';G.got=G.got||[];G.got.push(o.id);giveRw(o.it);updHud();save();await say(`✨ Du hast ${o.it[1]} × ${o.it[0]==='kugel'?'Glimmkugel':ITEMS[o.it[0]].n} gefunden!`);hideDlg();mode='world';await checkAch()})();return}}
   if(ch==='P'){talk(['Eine uralte Säule. Seltsame Zeichen sind eingeritzt.']);return}
@@ -1739,6 +1741,15 @@ async function jostTalk(){const sk=G.skills.angeln;
       await say('Deine Stufe und was als Nächstes kommt, siehst du unten rechts unter ⭐ Skills.')}
     else if(i===2)await say(`Angler Jost: Meistens Flossi, Quabbel und Tropfi. Ganz selten die Perlmuschel, nachts öfter. ${sk.lv>=3?'Und du bist gut genug für den Funkaal!':'Den Funkaal kriegst du erst ab Angel-Stufe 3.'}`);
     else break}}
+async function angelMeister(){mode='dialog';held.length=0;const F=G.fish||{},sun=new Date().getDay()===0,d=dayIdx();
+  await say('Angelmeister Fred: Ahoi! Ich messe jeden Glimmling, der an deiner Angel anbeißt.');
+  await say(F.best?`Dein Rekord: ${SP[F.best.sp].n} mit ${F.best.cm} cm.${F.best.cm>=80?' Ein echter Brocken!':''}`:'Du hast noch nichts geangelt. Mit einer Angel und etwas Geduld klappt das!');
+  if(!sun){await say('Jeden Sonntag ist Angelwettbewerb. Dann zählt dein grösster Fang des Tages. Je grösser, desto besser der Preis!');hideDlg();mode='world';return}
+  if(F.won===d){await say('Deinen Preis für heute hast du schon. Komm nächsten Sonntag wieder!');hideDlg();mode='world';return}
+  if(!F.day||F.day.d!==d){await say('🎣 Heute ist Angelwettbewerb! Angle etwas und zeig mir dann deinen grössten Fang von heute.');hideDlg();mode='world';return}
+  const cm=F.day.cm,pr=cm>=80?[['hyperkugel',3],['money',2000]]:cm>=50?[['superkugel',5],['money',800]]:[['kugel',3],['money',200]];
+  await say(`🎣 Dein grösster Fang heute: ${SP[F.day.sp].n} mit ${cm} cm. ${cm>=80?'Unglaublich! Erster Platz!':cm>=50?'Sehr stark! Zweiter Platz!':'Gut gemacht! Dritter Platz!'}`);
+  for(const r of pr)giveRw(r);F.won=d;G.fish=F;updHud();save();await say(`Du erhältst ${pr.map(([k,n])=>k==='money'?n+' Glimmtaler':n+' × '+(k==='kugel'?'Glimmkugel':ITEMS[k].n)).join(' und ')}.`);hideDlg();mode='world';await checkAch()}
 async function fish(){
   mode='dialog';held.length=0;const t0=performance.now(),wt=1200+Math.random()*2600;fishing={t0,bite:t0+wt,state:'wait'};
   showDlg(`Du wirfst die Angel aus … Warte, bis „!“ erscheint, und drücke dann ${KN}.`);dlg.classList.remove('more');
@@ -1755,7 +1766,8 @@ async function fish(){
   hideDlg();if(sk.lv>=5&&Math.random()<.2){G.bag.superkugel++;updHud();await say('Am Haken hängt auch eine Superkugel! Du steckst sie ein.')}hideDlg();
   if(isFish){mode='world';save();return}
   const z=ENC[(areaAt(P.x,P.y)||{}).fish||'F'],tb=(isNight()?z.night:z.day).filter(([id])=>!SP[id].rod||sk.lv>=SP[id].rod).map(([id,w])=>[id,id==='perlmuschel'?w+sk.lv*2:w]),tot=tb.reduce((a,b)=>a+b[1],0);let r=Math.random()*tot,sp=tb[0][0];for(const[id,w]of tb){if((r-=w)<0){sp=id;break}}
-  const foe=wild(sp,Math.min(z.lv[1]+3,rnd(z.lv[0],z.lv[1])+Math.floor(sk.lv/3)));mode='trans';transT=performance.now();setTimeout(()=>battle(foe),650);save();
+  const foe=wild(sp,Math.min(z.lv[1]+3,rnd(z.lv[0],z.lv[1])+Math.floor(sk.lv/3)));{const S=SP[sp],r=Math.random();foe.cm=Math.max(8,Math.round(((S.hp||20)+(S.def||15))*(S.big?1.5:1)*(.55+r*r*.95)+sk.lv));G.fish=G.fish||{};const F=G.fish;if(!F.best||foe.cm>F.best.cm)F.best={sp,cm:foe.cm,new:1};const d=dayIdx();if(!F.day||F.day.d!==d||foe.cm>F.day.cm)F.day={d,sp,cm:foe.cm}}
+  mode='trans';transT=performance.now();setTimeout(()=>battle(foe),650);save();
 }
 function healAll(){for(const m of[...G.team,...G.box])m.hp=maxhp(m)}
 const GYMS={
@@ -1960,6 +1972,8 @@ const RAST=[];
     if(!c)return;map[c.ty][c.tx]='C';map[c.fy2][c.fx2]='F';const id='r'+wi;RAST.push({id,n:'Rastplatz '+an,x:c.x,y:c.y,sx:c.sx,sy:c.sy});
     NPCS.push({x:c.x,y:c.y,dir:c.d,shirt:'#b5651d',hair:['#5a3a22','#e8e2d0','#c76a2b'][wi%3],...(wi%2?{}:{bun:1}),rast:id,lines:[`${NM[wi]}: Willkommen am Rastplatz! Setz dich ans Feuer und ruh dich aus.`]})});
 })();
+(function angelmeister(){const a=AREAS.find(q=>q.town==='perlhafen');if(!a)return;const[hx,hy]=TOWNS.perlhafen.heal;let best=null;for(let y=a.y;y<a.y+a.h;y++)for(let x=a.x;x<a.x+a.w;x++){if(!'.n'.includes(at(x,y))||NPCS.some(n=>Math.abs(n.x-x)+Math.abs(n.y-y)<3))continue;const d=Object.entries(DIRS).find(([k,[dx,dy]])=>at(x+dx,y+dy)===',');if(!d)continue;const w=Object.values(DIRS).some(([dx,dy])=>at(x+dx*2,y+dy*2)==='~'||at(x+dx,y+dy)==='~');const sc=Math.abs(x-hx-10)+Math.abs(y-hy)-(w?6:0);if(!best||sc<best.sc)best={x,y,d:d[0],sc}}
+  if(best)NPCS.push({x:best.x,y:best.y,dir:best.d,shirt:'#1f4f7a',hair:'#e8e2d0',cap:'#f2b234',angel:1,lines:['Angelmeister Fred: Jeden Sonntag ist hier in Perlhafen Angelwettbewerb!']})})();
 const FLY=['gipfeladler','polarfalke','rabenfuerst','blattgreif','aurorafalter','schuhu','moewix','feuerfink','frostfink','kraehling','lichtfalter','nebelfalter','surrling','nachtschwirr','flatterblatt','strahlquall'];
 const AFFE={russling:'aschwolf',surrling:'gipfeladler',tropfi:'tiefleucht'};
 const affH=m=>{const a=m.aff||0,n=a>=220?5:a>=160?4:a>=100?3:a>=50?2:a>=15?1:0;return '❤️'.repeat(n)+'🤍'.repeat(5-n)};
@@ -1981,7 +1995,8 @@ async function door(){
   else if(SHOPN[b.id]){await shopVisit(SHOPN[b.id],b.id)}
   else if(b.id==='liga'||b.id==='zirkel'){const r=await(b.id==='liga'?liga():zirkelBau());if(r==='lose'){hideDlg();veil={on:false,t0:performance.now()};P.inside=false;mode='world';save();return}}
   else if(b.gym){const r=await arena(b.gym);if(r==='lose'){hideDlg();veil={on:false,t0:performance.now()};P.inside=false;mode='world';save();return}}
-  else{for(;;){const i=await choose('Zuhause. Was möchtest du tun?',[{l:'Bis zum Abend ruhen',sub:'20:30 Uhr'},{l:'Bis zum Morgen schlafen',sub:'07:00 Uhr'},{l:'Kochen',sub:canCook()?'🍳 Zutaten da':'Keine Zutaten'},{l:'Nichts'}]);
+  else{for(;;){const i=await choose('Zuhause. Was möchtest du tun?',[{l:'Bis zum Abend ruhen',sub:'20:30 Uhr'},{l:'Bis zum Morgen schlafen',sub:'07:00 Uhr'},{l:'Kochen',sub:canCook()?'🍳 Zutaten da':'Keine Zutaten'},{l:'🛋️ Einrichten',sub:'Möbel bauen und stellen'},{l:'Nichts'}]);
+    if(i===3){hideDlg();await new Promise(res=>{hausRes=res;mode='menu';tab='haus';sel=-1;panel.hidden=false;renderPanel()});mode='dialog';continue}
     if(i<2){G.min=i?420:1230;healAll();updHud();G.home='moosbach';await say(i?'Gut geschlafen! Ein neuer Morgen beginnt.':'Du döst bis zum Abend. Draußen wird es dunkel …');break}
     if(i===2){await kitchen('Küche');continue}break}}
   hideDlg();veil={on:false,t0:performance.now()};P.dir='d';await wait(200);P.inside=false;P.ph=0;P.exit=true;P.mv={tx:P.x,ty:P.y+1,t:0};mode='world';save();
@@ -2014,7 +2029,7 @@ async function battle(foe,tr){
   const me=G.team.find(m=>m.hp>0);mode='battle';
   const t=performance.now();const ar0=areaAt(P.x,P.y),an=ar0?ar0.n:'';B={bio:/Nebel|Moor/.test(an)?'moor':/Frost|Gipfel/.test(an)?'snow':/Glut/.test(an)?'steppe':/Wellen|Perl/.test(an)?'beach':/Flüster/.test(an)?'forest':'meadow',foe,me,tr,rare:!tr&&isRare(foe.sp,true),field:tr&&tr.field,wx:tr&&(tr.field||tr.gym)?null:(w=>['regen','sonne','gewitter'].includes(w)?w:null)(wxNow(P.x,P.y)),t0:t,foeT:t,meT:t,hit:null,ball:null,part:new Set([me])};
   if(!G.seen.includes(foe.sp))G.seen.push(foe.sp);
-  await wait(650);await say(tr?`${tr.name} schickt ${nm(foe)} (Lv ${foe.lv}) in den Kampf!`:`Ein wildes ${nm(foe)} (Lv ${foe.lv}) taucht auf!`);if(foe.shiny)await say(`✨ Unglaublich! Dieses ${nm(foe)} schillert in einer ganz anderen Farbe! So etwas sieht man fast nie.`);if(B.rare)await say(`Wow, ein seltener Glimmling: ${nm(foe)}! Den siehst du nicht oft. Gib dir besonders Mühe!`);await say(`Los, ${nm(me)}!`);
+  await wait(650);await say(tr?`${tr.name} schickt ${nm(foe)} (Lv ${foe.lv}) in den Kampf!`:`Ein wildes ${nm(foe)} (Lv ${foe.lv}) taucht auf!`);if(foe.cm){await say(`📏 Es ist ${foe.cm} cm groß!${G.fish&&G.fish.best&&G.fish.best.new&&G.fish.best.cm===foe.cm?' Neuer persönlicher Rekord!':''}`);if(G.fish&&G.fish.best)delete G.fish.best.new}if(foe.shiny)await say(`✨ Unglaublich! Dieses ${nm(foe)} schillert in einer ganz anderen Farbe! So etwas sieht man fast nie.`);if(B.rare)await say(`Wow, ein seltener Glimmling: ${nm(foe)}! Den siehst du nicht oft. Gib dir besonders Mühe!`);await say(`Los, ${nm(me)}!`);
   if(B.field==='nebel')await say('Dichter Nebel liegt über der Arena. Alle Attacken treffen schlechter.');if(B.field==='hagel')await say('Es hagelt! Nur Flut-, Frost- und Fels-Glimmlinge halten das ohne Schaden aus.');if(B.wx==='regen')await say('🌧️ Es regnet. Flut-Attacken werden stärker, Glut-Attacken schwächer.');if(B.wx==='sonne')await say('☀️ Die Sonne brennt. Glut-Attacken werden stärker, Flut-Attacken schwächer.');if(B.wx==='gewitter')await say('⛈️ Ein Gewitter tobt. Funk-Attacken werden stärker.');
   let res=null;
   while(!res){const a=await pickAction();if(a)res=await turn(a)}
@@ -2200,6 +2215,35 @@ ${xmsg?`<p class="pmsg">${esc(xmsg)}</p>`:''}<div class="acts" style="margin:6px
 <div class="acts" style="margin:6px 0"><button class="pbtn" data-a="import">${xarm?'Ja, jetzt laden. Der aktuelle Spielstand wird ersetzt.':'Spielstand laden'}</button></div>
 <h4>Neues Spiel</h4><p>Löscht deinen Spielstand und beginnt von vorn.</p><button class="pbtn" data-a="newgame">Neues Spiel beginnen</button></div>`}
 const TRADE={kristallo:'kristallhirsch',nachtschwirr:'moorgeist',staubi:'frostbrocken'};
+let hausRes=null,hSel=null;
+const FURN={bett:{n:'Bett',e:'🛏️',c:[['money',500]]},tisch:{n:'Tisch',e:'🪵',c:[['money',200],['kiesel',3]]},pflanze:{n:'Topfpflanze',e:'🪴',c:[['money',100],['kraut',2]]},teppich:{n:'Teppich',e:'🟥',c:[['money',300],['beere',3]]},regal:{n:'Bücherregal',e:'📚',c:[['money',300],['kiesel',4]]},lampe:{n:'Glimmlampe',e:'💡',c:[['kristall',2]]},kamin:{n:'Kamin',e:'🔥',c:[['kiesel',6],['erz',3]]},aquarium:{n:'Aquarium',e:'🐠',c:[['fisch',3],['kristall',2]]},statue:{n:'Glimmling-Statue',e:'🗿',c:[['money',1000],['erz',5],['kristall',1]]},sofa:{n:'Sofa',e:'🛋️',c:[['money',600],['beere',4]]}};
+const HW=8,HH=5,haus=()=>G.haus||(G.haus={inv:{},room:{},guest:null}),costTxt=c=>c.map(([k,n])=>k==='money'?`${n} T`:`${n} ${ITEMS[k].n}`).join(' + '),canPay=c=>c.every(([k,n])=>k==='money'?G.money>=n:(G.bag[k]||0)>=n);
+function hausHtml(){const H=haus(),pl=Object.keys(H.room).length,all=[...G.team,...G.box];
+  return `<div class="guide">${pmsg?`<p class="pmsg">${esc(pmsg)}</p>`:''}<p class="hint">${hSel?`Tippe ins Zimmer, um <b>${FURN[hSel].n}</b> aufzustellen.`:'Wähle ein Möbelstück und tippe dann ins Zimmer. Tippe auf ein Möbel im Zimmer, um es wegzuräumen.'} (${pl} aufgestellt)</p>
+<canvas id="hausc" width="${HW*64}" height="${HH*64+40}" style="width:100%;max-width:520px;display:block;margin:6px auto;border:3px solid #2b2216;border-radius:10px;touch-action:manipulation"></canvas>
+<h4>🛋️ Möbel</h4><div class="hrows">${Object.entries(FURN).map(([k,f])=>`<div class="hrow"><b>${f.e} ${f.n} <span class="lvl">${H.inv[k]||0}×</span></b><button class="pbtn" data-a="hsel" data-k="${k}"${(H.inv[k]||0)<1?' disabled':''} aria-pressed="${hSel===k}">${hSel===k?'Gewählt':'Stellen'}</button><button class="pbtn" data-a="hbuild" data-k="${k}"${canPay(f.c)?'':' disabled'}>Bauen: ${costTxt(f.c)}</button></div>`).join('')}</div>
+<h4>🐾 Gast</h4><p class="hint">Ein Glimmling darf bei dir wohnen und läuft durchs Zimmer.</p><div class="sw">${[...new Set(all.map(m=>m.sp))].map(sp=>`<button class="tx" data-a="hguest" data-k="${sp}" aria-pressed="${H.guest===sp}">${esc(SP[sp].n)}</button>`).join('')}<button class="tx" data-a="hguest" data-k="" aria-pressed="${!H.guest}">Niemand</button></div></div>`}
+function furnDraw(c,k,x,y,t){const s=64;c.save();c.translate(x,y);c.lineWidth=2;c.strokeStyle='#2b2216';const R=(a,b,w,h,col,r=4)=>{c.fillStyle=col;rr(c,a,b,w,h,r);c.fill();c.stroke()};
+  if(k==='bett'){R(6,4,52,56,'#8a5a34');R(10,8,44,16,'#fbf3dc');R(8,22,48,36,'#3a6fc0');c.strokeStyle='rgba(255,255,255,.4)';c.beginPath();c.moveTo(12,34);c.lineTo(52,34);c.stroke()}
+  else if(k==='tisch'){R(8,14,48,34,'#b07a45',8);c.fillStyle='#fbf3dc';c.beginPath();c.arc(32,31,7,0,7);c.fill();c.stroke()}
+  else if(k==='pflanze'){R(20,36,24,22,'#c0533a');for(const[a,b,r]of[[32,24,12],[22,28,9],[42,28,9],[32,14,8]]){c.fillStyle='#3f9e3a';c.beginPath();c.arc(a,b,r,0,7);c.fill();c.stroke()}}
+  else if(k==='teppich'){R(2,8,60,48,'#c2417a',10);c.strokeStyle='#ffd34d';c.lineWidth=3;rr(c,10,16,44,32,6);c.stroke()}
+  else if(k==='regal'){R(6,6,52,52,'#8a5a34');for(let i=0;i<3;i++){c.fillStyle='#6b4428';c.fillRect(10,14+i*15,44,3);for(let j=0;j<5;j++){c.fillStyle=['#e0582f','#2f7fd6','#3f9e3a','#ffd34d','#7b4fb0'][(i+j)%5];c.fillRect(12+j*8,6+i*15,6,8)}}}
+  else if(k==='lampe'){const g=c.createRadialGradient(32,26,2,32,26,30);g.addColorStop(0,`rgba(255,230,140,${.6+.2*Math.sin(t/400)})`);g.addColorStop(1,'rgba(255,230,140,0)');c.fillStyle=g;c.fillRect(0,0,64,64);R(26,40,12,18,'#6b4428');c.fillStyle='#9fe3ff';c.beginPath();c.moveTo(32,8);c.lineTo(44,26);c.lineTo(32,40);c.lineTo(20,26);c.closePath();c.fill();c.stroke()}
+  else if(k==='kamin'){R(4,6,56,52,'#8f8a80');R(14,24,36,32,'#2b2216',6);const f=Math.sin(t/90)*2;c.fillStyle='#ff8a2a';c.beginPath();c.moveTo(20,54);c.quadraticCurveTo(26,30+f,32,28);c.quadraticCurveTo(38,34-f,44,54);c.closePath();c.fill();c.fillStyle='#ffd34d';c.beginPath();c.moveTo(26,54);c.quadraticCurveTo(30,40,32,38+f);c.quadraticCurveTo(36,44,38,54);c.closePath();c.fill()}
+  else if(k==='aquarium'){R(6,12,52,42,'#7fd0ff');c.fillStyle='#e0a800';c.fillRect(8,46,48,6);const fx2=32+Math.sin(t/700)*14;c.fillStyle='#ff8a2a';c.beginPath();c.ellipse(fx2,30,6,4,0,0,7);c.fill();c.beginPath();c.moveTo(fx2-5,30);c.lineTo(fx2-10,26);c.lineTo(fx2-10,34);c.closePath();c.fill()}
+  else if(k==='statue'){R(16,44,32,14,'#8f8a80');c.save();c.filter='grayscale(1) brightness(1.15)';paint(c,(G.team[0]||{sp:'zundel'}).sp,32,46,38,1,0);c.restore()}
+  else if(k==='sofa'){R(4,14,56,40,'#3e8a5a',10);R(4,30,56,24,'#4fa36a',8);R(2,24,10,30,'#3e8a5a',5);R(52,24,10,30,'#3e8a5a',5)}
+  c.restore()}
+let hausRAF=0;function hausDraw(){cancelAnimationFrame(hausRAF);const step=t=>{const cv=$('#hausc');if(!cv||panel.hidden||tab!=='haus')return;const c=cv.getContext('2d'),H=haus();c.setTransform(1,0,0,1,0,0);
+  c.fillStyle='#e9d3a8';c.fillRect(0,0,cv.width,cv.height);c.fillStyle='#c9a26a';c.fillRect(0,0,cv.width,40);c.fillStyle='#b08850';for(let i=0;i<cv.width;i+=32)c.fillRect(i,0,2,40);
+  for(let y=0;y<HH;y++)for(let x=0;x<HW;x++){c.fillStyle=(x+y)%2?'#e2c896':'#ebd3a5';c.fillRect(x*64,40+y*64,64,64)}
+  for(const[k,f]of Object.entries(H.room)){const[x,y]=k.split(',').map(Number);furnDraw(c,f,x*64,40+y*64,t)}
+  if(H.guest&&SP[H.guest]){const gx=(Math.sin(t/2600)+1)/2*(cv.width-120)+60,gy=40+HH*64-50+Math.sin(t/900)*6;paint(c,H.guest,gx,gy,62,Math.cos(t/2600)>0?1:-1,t)}
+  if(hSel){c.strokeStyle='rgba(224,72,47,.6)';c.lineWidth=2;c.setLineDash([6,5]);for(let y=0;y<HH;y++)for(let x=0;x<HW;x++)if(!H.room[x+','+y])c.strokeRect(x*64+3,40+y*64+3,58,58);c.setLineDash([])}
+  hausRAF=requestAnimationFrame(step)};hausRAF=requestAnimationFrame(step)}
+panel.addEventListener('click',e=>{const cv=e.target.closest&&e.target.closest('#hausc');if(!cv)return;const r=cv.getBoundingClientRect(),s=cv.width/r.width,x=Math.floor((e.clientX-r.left)*s/64),y=Math.floor(((e.clientY-r.top)*s-40)/64);if(y<0||y>=HH||x<0||x>=HW)return;const H=haus(),k=x+','+y;
+  if(H.room[k]){const f=H.room[k];delete H.room[k];H.inv[f]=(H.inv[f]||0)+1;pmsg=`${FURN[f].n} weggeräumt.`}else if(hSel&&(H.inv[hSel]||0)>0){H.room[k]=hSel;H.inv[hSel]--;pmsg=`${FURN[hSel].n} aufgestellt!`;if(!H.inv[hSel])hSel=null}else return;save();const v=panel.scrollTop;renderPanel();panel.scrollTop=v;checkAch()});
 let dexTy='',fmsg='',ftc='',ffc='',tArm=-1,lb={};
 const ck=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36)};
 const enc=(p,o)=>{const j=btoa(unescape(encodeURIComponent(JSON.stringify(o))));return p+j+'.'+ck(j)};
@@ -2220,13 +2264,13 @@ function freundeHtml(){const all=[...G.team,...G.box];uid();
 function lbHtml(){if(!window.GW_SB)return '<p class="hint">Bestenlisten gibt es in der Web-Version (goodcode4you.github.io/glimmwelt), wenn du angemeldet bist.</p>';
   if(lb.err)return `<p class="hint">${esc(lb.err)}</p>`;if(!lb.d)return '<p class="hint">Lädt …</p>';
   const L=(t,k,u)=>`<div class="lbx"><b>${t}</b><ol>${(lb.d[k]||[]).map(r=>`<li${sbUser&&r.user_id===sbUser.id?' class="me"':''}><span>${esc(r.name||'?')}</span><i>${r[k]} ${u}</i></li>`).join('')||'<li><span>noch leer</span></li>'}</ol></div>`;
-  return `<div class="lbs">${L('🏯 Kampfturm diese Woche','turm_w','Siege')}${L('📖 Glimmdex','dex','Arten')}${L('🏯 Kampfturm Rekord','turm','Siege')}${L('🏅 Erfolge','ach','')}</div>${sbUser?'':'<p class="hint">Melde dich unter „Konto“ an, um selbst in den Listen zu stehen.</p>'}`}
+  return `<div class="lbs">${L('🏯 Kampfturm diese Woche','turm_w','Siege')}${L('📖 Glimmdex','dex','Arten')}${L('🏯 Kampfturm Rekord','turm','Siege')}${L('🏅 Erfolge','ach','')}${lb.d.fish?L('🎣 Grösster Fang','fish','cm'):''}</div>${sbUser?'':'<p class="hint">Melde dich unter „Konto“ an, um selbst in den Listen zu stehen.</p>'}`}
 async function lbLoad(){lb.t=performance.now();if(!window.GW_SB)return;const rr=()=>{if(tab==='freunde'&&!panel.hidden){const v=panel.scrollTop;renderPanel();panel.scrollTop=v}};
   try{if(!SB)await within(sbInit(),8000);if(!SB)throw 0;const wk=String(weekId());
-    if(sbUser){const T=G.turm||{};await SB.from('scores').upsert({user_id:sbUser.id,name:(G.name||'Spieler').slice(0,12),dex:G.caught.length,turm:T.rec||0,turm_w:T.w===weekId()?T.best||0:0,week:wk,ach:(G.ach||[]).length,updated_at:new Date().toISOString()})}
+    if(sbUser){const T=G.turm||{},row=({user_id:sbUser.id,name:(G.name||'Spieler').slice(0,12),dex:G.caught.length,turm:T.rec||0,turm_w:T.w===weekId()?T.best||0:0,week:wk,ach:(G.ach||[]).length,updated_at:new Date().toISOString()});const r1=await SB.from('scores').upsert({...row,fish:(G.fish&&G.fish.best&&G.fish.best.cm)||0});if(r1&&r1.error)await SB.from('scores').upsert(row)}
     const q=(k,w)=>{let r=SB.from('scores').select('user_id,name,'+k).order(k,{ascending:false}).limit(10);if(w)r=r.eq('week',wk);return r};
-    const R=await Promise.all([q('turm_w',1),q('dex'),q('turm'),q('ach')]);const e=R.find(x=>x.error);if(e)throw e.error;
-    lb.d={turm_w:R[0].data,dex:R[1].data,turm:R[2].data,ach:R[3].data};lb.err=''}
+    const R=await Promise.all([q('turm_w',1),q('dex'),q('turm'),q('ach'),q('fish')]);const e=R.slice(0,4).find(x=>x.error);if(e)throw e.error;
+    lb.d={turm_w:R[0].data,dex:R[1].data,turm:R[2].data,ach:R[3].data,fish:R[4].error?null:R[4].data};lb.err=''}
   catch(x){lb.err='Bestenlisten sind gerade nicht erreichbar.'}rr()}
 async function tradeIn(m,from,evo){mode='dialog';held.length=0;await say(`📦 ${from} schickt dir ${nm(m)} (Lv ${m.lv})${m.shiny?' ✨':''}!`);
   if(!G.seen.includes(m.sp))G.seen.push(m.sp);if(!G.caught.includes(m.sp))G.caught.push(m.sp);
@@ -2271,7 +2315,7 @@ let lookRAF=0,lookWalk=true;function lookDraw(){cancelAnimationFrame(lookRAF);co
   ['d','r','u'].forEach((d,i)=>{const cv=$('#lk'+i);if(!cv)return;const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);if(G&&G.pixel){g.imageSmoothingEnabled=false;g.drawImage(PX(PL,d,q),0,(3+bob)*cv.width/64,cv.width,cv.width*80/64)}else{const k=cv.height/46;g.setTransform(k,0,0,k,cv.width/2,cv.height-2.2*k+(walk?-Math.abs(Math.cos(p))*1.4*k:0));HX(g,PL,d,p,walk,now,0)}});lookRAF=requestAnimationFrame(step)};lookRAF=requestAnimationFrame(step)}
 function renderPanel(){
   const tb=(id,l)=>`<button class="pbtn" data-tab="${id}" aria-pressed="${tab===id}">${l}</button>`;
-  const TT={ach:'🏅 Erfolge',name:'✏️ Name',look:'👕 Figur',team:'🔆 Team',box:'🔆 Team',bag:'🎒 Beutel',dex:'📖 Glimmdex',map:'🗺️ Karte',skill:'⭐ Skills',help:'❓ Anleitung',konto:'⚙️ Konto',freunde:'🤝 Freunde'};
+  const TT={haus:'🏠 Zuhause',ach:'🏅 Erfolge',name:'✏️ Name',look:'👕 Figur',team:'🔆 Team',box:'🔆 Team',bag:'🎒 Beutel',dex:'📖 Glimmdex',map:'🗺️ Karte',skill:'⭐ Skills',help:'❓ Anleitung',konto:'⚙️ Konto',freunde:'🤝 Freunde'};
   let h=`<div class="ptop"><b class="ptitle">${TT[tab]}</b>${tab==='name'?'':`<button class="pbtn x" data-a="close">${setupRes?'Weiter ›':'Schließen'}</button>`}</div>${setupRes&&tab==='look'?'<p class="hint">Gestalte zuerst deine Figur. Du kannst sie später jederzeit unter „Figur“ ändern.</p>':''}`;
   if(tab==='team'||tab==='box')h+=`<div class="subt">${tb('team',`Team (${G.team.length}/6)`)}${tb('box',`Box (${G.box.length})`)}</div>`;
   if(tab==='dex'&&!dsel||tab==='ach')h+=`<div class="subt">${tb('dex',`Glimmdex (${G.caught.length}/${DEX.length})`)}${tb('ach',`Erfolge (${(G.ach||[]).length}/${ACH.length})`)}</div>`;
@@ -2297,13 +2341,14 @@ function renderPanel(){
     <h4>🐎 Kutsche</h4><p class="hint">Fahr kostenlos in jedes Dorf, das du schon besucht hast.</p><div class="trv">${Object.keys(TOWNS).filter(t=>vt.includes(t)).map(t=>`<button class="pbtn" data-a="travel" data-t="${t}"${here&&here.town===t?' disabled':''}>${TOWNS[t].n}</button>`).join('')}</div>`}
   if(tab==='help')h+='<button class="pbtn wkbtn" data-a="wiki">📚 Glimmpedia öffnen: alle Glimmlinge im Überblick</button>'+guideHtml();
   if(tab==='konto')h+=kontoHtml();
+  if(tab==='haus')h+=hausHtml();
   if(tab==='freunde'){h+=freundeHtml();if(!lb.t||performance.now()-lb.t>60000)lbLoad()}
   if(tab==='look')h+=lookHtml();
   if(tab==='name')h+=`<div class="namebox"><p>Wie heißt deine Figur?</p><canvas id="lk0" class="big" width="192" height="252"></canvas><input id="pname" maxlength="12" placeholder="Name" value="${esc(G.name||'')}" onkeydown="if(event.key==='Enter'){event.preventDefault();document.querySelector('[data-a=nameok]').click()}"><p class="hint" id="nmsg"></p><button class="pbtn big" data-a="nameok">Los geht's ›</button></div>`;
   if(tab==='box')h+=G.box.length?`<div class="rows">${G.box.map((m,i)=>monRow(m,i,true)).join('')}</div>`:'<p>Die Box ist leer. Wenn dein Team sechs Glimmlinge hat, landen neue Fänge hier.</p>';
   if(tab==='dex')h+=dsel?dexDetail(dsel):`<button class="pbtn wkbtn" data-a="wiki">📚 Glimmpedia öffnen: alle Werte, Fundorte, Vergleich</button><p>Gefangen: ${G.caught.length} von ${DEX.length}. Gesehen: ${G.seen.length}. Tippe auf einen Glimmling für Details, Fundorte und Entwicklungen. Familien stehen nebeneinander.</p><div class="sw dty"><button class="tx" data-a="dexty" data-t="" aria-pressed="${!dexTy}">Alle</button>${Object.keys(TYPES).map(t=>`<button class="tx" data-a="dexty" data-t="${t}" aria-pressed="${dexTy===t}" style="border-color:${TYPES[t].c}">${TYPES[t].n}</button>`).join('')}</div><div class="dex">${DEX.filter(id=>!dexTy||G.seen.includes(id)&&hasT(id,dexTy)).map(id=>{const s=G.seen.includes(id),c=G.caught.includes(id),S=SP[id],pre=preOf(id);
     return `<button class="dexc${pre?' evo':''}" data-a="dex" data-id="${id}">${pre?`<span class="from">aus ${G.seen.includes(pre)?esc(SP[pre].n):'???'}</span>`:''}<canvas width="220" height="168" data-sp="${id}"${s?'':' data-sil="1"'}></canvas><b>${s?esc(S.n):'???'}</b>${S.rare?' <span class="rare">★</span>':''}<br>${s?`${tyBs(S)} ${c?'gefangen':'gesehen'}`:'noch unbekannt'}${S.evo?`<small>entwickelt sich ab Lv ${S.evo[0]}</small>`:''}</button>`}).join('')}</div>`;
-  panel.innerHTML=h;portraits();pmsg='';fmsg='';xmsg='';amsg='';if(tab==='map')drawMap($('#mapc'));if(tab==='look'||tab==='name')lookDraw();
+  panel.innerHTML=h;portraits();pmsg='';fmsg='';xmsg='';amsg='';if(tab==='haus')hausDraw();if(tab==='map')drawMap($('#mapc'));if(tab==='look'||tab==='name')lookDraw();
 }
 
 const MC={'.':'#7cc55f',';':'#4f9a3e','T':'#2f6d36',',':'#e6cf9b','D':'#e6cf9b','~':'#4a9fe0','=':'#b88a5c','r':'#8f8a80','f':'#a6d86a','s':'#d6a967','b':'#b5835a','p':'#7a5232','n':'#f1dfae','a':'#d9b27c','g':'#c9923a','v':'#e8501f','k':'#b08a5a'};
@@ -2340,7 +2385,7 @@ function drawMap(cn){if(!cn)return;const dpr=Math.min(3,window.devicePixelRatio|
 let swX=null;panel.addEventListener('pointerdown',e=>{swX=tab==='team'&&sel>=0&&e.pointerType!=='mouse'?[e.clientX,e.clientY]:null});panel.addEventListener('pointerup',e=>{if(!swX)return;const dx=e.clientX-swX[0],dy=e.clientY-swX[1];swX=null;if(Math.abs(dx)>70&&Math.abs(dy)<50)teamStep(dx<0?1:-1)});
 function teamStep(d){const n=G.team.length;if(tab!=='team'||sel<0||n<2)return;sel=(sel+d+n)%n;renderPanel();panel.scrollTop=0}
 function openPanel(t){if(mode!=='world')return;mode='menu';held.length=0;tab=t||tab;sel=-1;panel.hidden=false;renderPanel()}
-function closePanel(){if(setupRes){const r=setupRes;setupRes=null;panel.hidden=true;r();return}panel.hidden=true;mode='world';save()}
+function closePanel(){if(hausRes){const r=hausRes;hausRes=null;panel.hidden=true;save();r();return}if(setupRes){const r=setupRes;setupRes=null;panel.hidden=true;r();return}panel.hidden=true;mode='world';save()}
 let setupRes=null;
 function setup(){return new Promise(res=>{mode='menu';held.length=0;tab='look';sel=-1;panel.hidden=false;setupRes=res;renderPanel()}).then(()=>new Promise(res=>{mode='menu';tab='name';panel.hidden=false;setupRes=res;renderPanel();setTimeout(()=>{const i=$('#pname');i&&i.focus()},50)})).then(()=>{G.look={...PL};save()})}
 panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -2395,6 +2440,9 @@ panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
   if(a==='gstyle'){G.pixel=b.dataset.v==='px';save();const v=panel.scrollTop;renderPanel();panel.scrollTop=v;return}
   if(a==='look'){PL[b.dataset.k]=b.dataset.v;G.look={...PL};save();const v=panel.scrollTop;renderPanel();panel.scrollTop=v;return}
   if(a==='travel'){travelTo(b.dataset.t);return}
+  if(a==='hsel'){hSel=hSel===b.dataset.k?null:b.dataset.k;const v=panel.scrollTop;renderPanel();panel.scrollTop=v;return}
+  if(a==='hbuild'){const f=FURN[b.dataset.k];if(!canPay(f.c))return;for(const[k,n]of f.c){if(k==='money')G.money-=n;else G.bag[k]-=n}const H=haus();H.inv[b.dataset.k]=(H.inv[b.dataset.k]||0)+1;hSel=b.dataset.k;updHud();save();pmsg=`${f.n} gebaut! Tippe ins Zimmer, um es aufzustellen.`;const v=panel.scrollTop;renderPanel();panel.scrollTop=v;return}
+  if(a==='hguest'){haus().guest=b.dataset.k||null;save();const v=panel.scrollTop;renderPanel();panel.scrollTop=v;return}
   if(a==='nofol'){G.nofol=!G.nofol;save();const v=panel.scrollTop;renderPanel();panel.scrollTop=v;return}
   if(a==='teamuse'){const k=b.dataset.it;if(G.bag[k]>0&&G.team.some(m=>m.hp>0&&m.hp<maxhp(m))){const n=teamHeal(k);pmsg=`${ITEMS[k].n}: Dein Team wurde um ${n} KP geheilt.`}else pmsg='Alle Glimmlinge haben volle KP. Erschöpfte heilt nur die Heilstation.'}
   if(a==='give'){for(const x of[...G.team,...G.box])delete x.share;G.team[i].share=true;pmsg=`${nm(G.team[i])} trägt jetzt den EP-Teiler.`}
