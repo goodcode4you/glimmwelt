@@ -291,6 +291,7 @@ const ITEMS={kugel:{n:'Glimmkugel',price:40,mult:1,col:'#ffc94a',d:'Zum Fangen w
   kiesel:{n:'Kiesel',sell:6,ore:1,d:'Aus dem Fels gehackt. Ole schmiedet daraus Kugeln.'},erz:{n:'Erz',sell:20,ore:1,d:'Glänzendes Erz. Ole schmiedet daraus Kugeln.'},kristall:{n:'Glimmkristall',sell:70,ore:1,d:'Ein leuchtender Kristall. Sehr wertvoll.'},
   s_beere:{n:'Beerensamen',price:10,seed:'beere',d:'Wächst in 3 Minuten zu Beeren.'},s_kraut:{n:'Kräutersamen',price:20,seed:'kraut',d:'Wächst in 6 Minuten. Ab Landwirtschaft-Stufe 2.'},s_glut:{n:'Glutschotensamen',price:35,seed:'glutschote',d:'Wächst in 10 Minuten. Ab Landwirtschaft-Stufe 3.'},
   velo:{n:'Velo',price:1500,once:1,d:'Damit fährst du doppelt so schnell. Auf- und absteigen mit dem 🚲-Symbol unten rechts oder Taste B.'},
+  safari:{n:'Safari-Kugel',mult:1.5,col:'#8bc34a',d:'Nur in der Safari-Zone.'},
   epteiler:{n:'EP-Teiler',price:600,once:1,d:'Gib ihn einem Glimmling im Team. Er bekommt nach jedem Sieg die Hälfte der EP, auch ohne zu kämpfen. Wer gekämpft hat, bekommt dafür nur die andere Hälfte.'}};
 const L=(...a)=>a.map(x=>x.split(':')).map(([l,m])=>[+l,m]);
 const SP={
@@ -415,7 +416,7 @@ const st=(m,k)=>Math.floor(SP[m.sp][k]*(1+m.lv/8)*natM(m,k));
 const need=lv=>lv*lv+8*lv;
 const nm=m=>SP[m.sp].n;
 const SHINY=1/300;function wild(sp,lv){const m=mk(sp,lv);if(Math.random()<SHINY*(wday()===5?3:1))m.shiny=1;return m}
-const WD=[{n:'Angelsonntag',i:'🎣',d:'Angelwettbewerb bei Angelmeister Fred in Perlhafen'},{n:'Markttag',i:'🛒',d:'Alles im Laden 20 % günstiger'},{n:'Schwarmtag',i:'🌿',d:'Mehr wilde Glimmlinge im hohen Gras'},{n:'Trainertreffen',i:'🤝',d:'Trainer zahlen 50 % mehr Taler'},{n:'Glückstag',i:'🍀',d:'Fangchance +20 %'},{n:'Funkeltag',i:'✨',d:'Schillernde Glimmlinge 3 × häufiger'},{n:'EP-Tag',i:'⭐',d:'+25 % Erfahrungspunkte'}];
+const WD=[{n:'Angelsonntag',i:'🎣',d:'Angelwettbewerb bei Angelmeister Fred in Perlhafen'},{n:'Markttag',i:'🛒',d:'Alles im Laden 20 % günstiger'},{n:'Käfertag',i:'🐞',d:'Mehr Käfer-Glimmlinge und mehr Begegnungen im Gras'},{n:'Trainertreffen',i:'🤝',d:'Trainer zahlen 50 % mehr Taler'},{n:'Glückstag',i:'🍀',d:'Fangchance +20 %'},{n:'Funkeltag',i:'✨',d:'Schillernde Glimmlinge 3 × häufiger'},{n:'EP-Tag',i:'⭐',d:'+25 % Erfahrungspunkte'}];
 const wday=()=>window.__wd!=null?window.__wd:new Date().getDay(),WDn=()=>WD[wday()],wdTxt=()=>{const w=WDn();return `${w.i} <b>${w.n}</b>: ${w.d}`};
 const PR=k=>Math.max(1,Math.round(ITEMS[k].price*(wday()===1?.8:1)));
 function mk(sp,lv){const m={sp,lv,xp:0,hp:0,nat:Math.floor(Math.random()*NAT.length),moves:SP[sp].learn.filter(([l])=>l<=lv).map(x=>x[1]).filter((v,i,a)=>a.indexOf(v)===i).slice(-4)};m.hp=maxhp(m);return m}
@@ -586,6 +587,7 @@ function updHud(){
   $('#dex').textContent=`Glimmdex ${G.caught.length}/${DEX.length}`;const db=$('#dBike');if(db){db.hidden=!G.bag.velo;db.classList.toggle('on',!!P.bike)}
   const L=G.qd?G.qd.list:[],nd=L.filter(q=>q.done).length,o=L.find(q=>!q.done),w=G.wq;
   $('#quest').innerHTML=wdTxt()+'<br>'+(L.length?`<b>Tagesaufgaben ${nd}/${L.length}</b>${G.streak?` · 🔥 Serie ${G.streak}`:''}: `+L.map(q=>q.done?`✓ ${QK[q.k].s(q)}`:`${QK[q.k].l(q)} (${q.have}/${q.need})`).join(' · ')+(w?` <br><b>Woche:</b> ${w.done?'✓ geschafft':`${WQK[w.k].l(w)} (${w.have}/${w.need}) · ${rwTxt(WQK[w.k].rw)}`}`:''):'');
+  if(G.saf){$('#qo').innerHTML=`<b>🦒 Safari</b> ${G.saf.balls} Kugeln · ${G.saf.steps} Schritte`;return}
   $('#qo').innerHTML=L.length?(o?`<b>Aufgabe ${nd}/${L.length}</b> ${o.have}/${o.need} ${QK[o.k].s(o)}`:`<b>✓ Alle Aufgaben erledigt</b>${G.streak?` 🔥${G.streak}`:''}`):'';
 }
 
@@ -1464,9 +1466,12 @@ function updBox(m,el,me){
 }
 const ibFoe=$('#ibFoe'),ibMe=$('#ibMe');
 function ballAt(c,x,y,r,rot,col='#ffc94a'){c.save();c.translate(x,y);c.rotate(rot);c.lineWidth=3;c.strokeStyle='#2b2216';c.fillStyle='#fbf3dc';ell(c,0,0,r,r);c.fill();c.fillStyle=col;c.beginPath();c.arc(0,0,r,Math.PI,0);c.fill();ell(c,0,0,r,r);c.stroke();c.beginPath();c.moveTo(-r,0);c.lineTo(r,0);c.stroke();c.fillStyle='#3fb59a';ell(c,0,0,r*.32,r*.32);c.fill();c.stroke();c.restore()}
+const DSF=[[405,204,98],[548,178,92]],DSM=[[108,332,120],[236,300,108]];
+const bpos=w=>{if(!B.dbl)return w==='foe'?[470,194]:[170,316];const i=w==='foe'?B.foes.indexOf(B.foe):B.mine.indexOf(B.me);return (w==='foe'?DSF:DSM)[Math.max(0,i)]};
+function miniHp(c,m,x,y){const r=Math.max(0,m.hp/maxhp(m));c.fillStyle='rgba(20,24,40,.72)';rr(c,x-36,y-15,72,20,6);c.fill();c.fillStyle='#fff';c.font='700 9px Nunito,sans-serif';c.textAlign='center';c.fillText(`${nm(m).slice(0,11)} ${m.lv}`,x,y-6);c.fillStyle='#3a3f52';c.fillRect(x-30,y-2,60,4);c.fillStyle=hpCol(r);c.fillRect(x-30,y-2,60*r,4);c.textAlign='left'}
 function drawFx(c,t){
   const f=B.fx;if(!f||f.w==='none')return;const k=(t-f.t)/650;if(k>1){B.fx=null;return}
-  const[x,y]=f.w==='foe'?[470,140]:[170,240],a=1-k;c.save();
+  const[x,y]=(([p,q])=>[p,q+(f.w==='foe'?-54:-76)])(bpos(f.w)),a=1-k;c.save();
   if(f.k==='heal'){for(let i=0;i<14;i++){const p=(i*0.37+k)%1,px=x+Math.sin(i*2.1)*55,py=y+60-p*120;c.globalAlpha=Math.sin(p*Math.PI);c.fillStyle='#8ff0a8';c.fillRect(px-2,py-7,4,14);c.fillRect(px-7,py-2,14,4)}}
   else if(f.k==='glut'){for(let i=0;i<16;i++){const ang=i/16*Math.PI*2,r=20+k*60,px=x+Math.cos(ang)*r,py=y+Math.sin(ang)*r*.7-k*30;c.globalAlpha=a;const g=c.createRadialGradient(px,py,1,px,py,14);g.addColorStop(0,'#fff2a0');g.addColorStop(.4,'#ff9a2e');g.addColorStop(1,'rgba(230,60,20,0)');c.fillStyle=g;ell(c,px,py,14,18);c.fill()}}
   else if(f.k==='flut'){for(let i=0;i<18;i++){const ang=-Math.PI/2+(i/18-.5)*2.6,sp=60+(i%4)*15,px=x+Math.cos(ang)*sp*k*1.4,py=y+20+Math.sin(ang)*sp*k*1.4+k*k*90;c.globalAlpha=a;c.fillStyle=i%2?'#7cc8ff':'#d8f2ff';c.beginPath();c.moveTo(px,py-8);c.quadraticCurveTo(px+6,py+2,px,py+5);c.quadraticCurveTo(px-6,py+2,px,py-8);c.fill()}}
@@ -1480,7 +1485,7 @@ function drawFx(c,t){
   else{c.globalAlpha=a;c.strokeStyle='#fff';c.lineWidth=5;c.lineCap='round';for(let i=0;i<8;i++){const ang=i/8*Math.PI*2,r1=15+k*25,r2=35+k*45;c.beginPath();c.moveTo(x+Math.cos(ang)*r1,y+Math.sin(ang)*r1);c.lineTo(x+Math.cos(ang)*r2,y+Math.sin(ang)*r2);c.stroke()}}
   c.restore();c.setTransform(K,0,0,K,0,BOY);
 }
-function drawDmg(c,t){const d=B.dmg;if(!d)return;const k=(t-d.t)/900;if(k>1){B.dmg=null;return}const[x,y]=d.w==='foe'?[470,110]:[170,200];
+function drawDmg(c,t){const d=B.dmg;if(!d)return;const k=(t-d.t)/900;if(k>1){B.dmg=null;return}const[x,y]=(([p,q])=>[p,q+(d.w==='foe'?-84:-116)])(bpos(d.w));
   c.save();c.globalAlpha=Math.min(1,(1-k)*2);c.font='800 34px Nunito,sans-serif';c.textAlign='center';c.lineWidth=6;c.strokeStyle='#2b2216';c.fillStyle=d.eff>1?'#ffd24a':d.eff<1?'#cfd6e0':'#fff';const yy=y-k*40;c.strokeText('-'+d.n,x,yy);c.fillText('-'+d.n,x,yy);c.restore()}
 const BIO={moor:['#6f7f52','#dfe6d6','#8a9a6a','#55663f','#7a8a5a','#7f8f5c','#5f6f45'],snow:['#e6eef4','#f4f9ff','#f0f6fa','#b8cad8','#dce8f0','#eef4f8','#c8d8e4'],meadow:['#7cbf5c','#eaf6d6','#a6d885','#86c27a','#9fd18c','#8fd06a','#6fb24f'],forest:['#4f9a4a','#dcefd0','#7fbf68','#3f8a4a','#6aae62','#79b85a','#5a9a42'],steppe:['#d9a868','#fbe9c8','#ecc88e','#c9955a','#e3bd84','#e8c48a','#c99a5c'],beach:['#e6cf9b','#e8f6ff','#f3e2b5','#7fc4e8','#f1dfae','#f6e6bb','#d9c08a']};
 const BGC={k:''};
@@ -1577,12 +1582,14 @@ function drawBattle(t){
   const blink=w=>B.hit&&B.hit.w===w&&t-B.hit.t<480&&Math.floor((t-B.hit.t)/70)%2;
   const fa=m=>m.faint?Math.min(1,(t-m.faint)/450):0;
   const inBall=B.ball&&t-B.ball.t>=520;
+  if(B.dbl){B.foes.forEach((f,i)=>{if(!f)return;const[x,y,s]=DSF[i],X=x+(1-e((t-(f.enT||B.foeT||B.t0))/700))*320-(f===B.foe?lg('foe'):0);if(fa(f)>=1||(f===B.foe&&blink('foe')))return;c.globalAlpha=1-fa(f);paint(c,spk(f),X,y+fa(f)*30,s,-1,t+i*700);c.globalAlpha=1;if(!f.faint)miniHp(c,f,X,y-s-14)});
+    B.mine.forEach((m,i)=>{if(!m)return;const[x,y,s]=DSM[i],X=x-(1-e((t-(m.enT||B.meT))/600))*320+(m===B.me?lg('me'):0);if(fa(m)>=1||(m===B.me&&blink('me')))return;c.globalAlpha=1-fa(m);paint(c,spk(m),X,y+fa(m)*30,s,1,t+500+i*700);c.globalAlpha=1;if(!m.faint)miniHp(c,m,X,y-s-10)})}else{
   if(!inBall&&!blink('foe')&&fa(B.foe)<1){c.globalAlpha=1-fa(B.foe);paint(c,spk(B.foe),ex,194+fa(B.foe)*30,118,-1,t);c.globalAlpha=1}
-  if(!blink('me')&&fa(B.me)<1){c.globalAlpha=1-fa(B.me);paint(c,spk(B.me),mx,316+fa(B.me)*30,150,1,t+500);c.globalAlpha=1}
+  if(!B.safari&&!blink('me')&&fa(B.me)<1){c.globalAlpha=1-fa(B.me);paint(c,spk(B.me),mx,316+fa(B.me)*30,150,1,t+500);c.globalAlpha=1}}
   if(B.ball){const k=(t-B.ball.t)/520;if(k<1){const bx=150+(470-150)*k,by=300+(170-300)*k-Math.sin(k*Math.PI)*120;ballAt(c,bx,by,14,k*12,B.ball.col)}else{const wb=B.ball.wob&&t-B.ball.wob<420?Math.sin((t-B.ball.wob)/420*Math.PI*3)*.5:0;ballAt(c,470,178,14,wb,B.ball.col);if(t-B.ball.t<760){c.fillStyle=`rgba(255,240,170,${1-(t-B.ball.t-520)/240})`;ell(c,470,170,60,60);c.fill()}}}
   if((B.rare||B.foe.shiny&&t-B.t0<6000)&&!B.ball&&!B.foe.faint){for(let i=0;i<7;i++){const a=t/900+i*0.9,r=70+Math.sin(t/400+i)*12,sx=ex+Math.cos(a)*r,sy=150+Math.sin(a)*r*.7,k=(Math.sin(t/180+i*2)+1)/2;c.fillStyle=`rgba(255,220,90,${.4+k*.6})`;c.beginPath();for(let q=0;q<8;q++){const rr2=q%2?2:7*k+3,aa=q*Math.PI/4;c.lineTo(sx+Math.cos(aa)*rr2,sy+Math.sin(aa)*rr2)}c.closePath();c.fill()}}
   battleFX(c,t,bio,nt,B.field||B.wx,1);drawFx(c,t);drawDmg(c,t);c.setTransform(K,0,0,K,0,BOY);
-  updBox(B.foe,ibFoe,false);updBox(B.me,ibMe,true);
+  updBox(B.foe,ibFoe,false);if(B.safari)ibMe.hidden=true;else updBox(B.me,ibMe,true);
   if(t-B.t0<300){c.fillStyle=`rgba(0,0,0,${1-(t-B.t0)/300})`;c.fillRect(0,0,W,H)}
 }
 
@@ -1609,7 +1616,7 @@ function interact(){
   {const m=G.team[0];if(m&&!G.nofol&&!n&&FOL.x===x&&FOL.y===y&&m.hp>0){const a=m.aff||0;FOL.heart=performance.now();FOL.emo=m.hp<maxhp(m)/3?'💦':a>=160?'💖':a>=50?'❤️':'🎵';talk([m.hp<maxhp(m)/3?`${nm(m)} sieht erschöpft aus. Eine Pause in der Heilstation täte gut.`:a>=220?`${nm(m)} strahlt dich an. Ihr seid ein unzertrennliches Team!`:a>=160?`${nm(m)} kuschelt sich an dich. Es vertraut dir voll und ganz.`:a>=100?`${nm(m)} hüpft fröhlich um dich herum.`:a>=50?`${nm(m)} schaut dich neugierig an.`:`${nm(m)} beobachtet die Umgebung.`]);addAff(m,1);return}}
   if(n){n.dir={u:'d',d:'u',l:'r',r:'l'}[P.dir];if(n.tr&&!G.beaten.includes(n.tr.id)){trainerFight(n);return}if(sqHook(n))return;if(n.rodGiver){(async()=>{mode='dialog';if(!G.rod){await say('Angler Jost: Du willst angeln lernen? Hier, nimm meine alte Angel!');G.rod=true;save();await say('Du hast eine Angel erhalten!');await jostHow()}else await jostTalk();hideDlg();mode='world'})();return}
   if(n.heal){(async()=>{mode='dialog';for(const l of n.lines)await say(l);healAll();updHud();await say('Dein Team ist wieder voll geheilt!');hideDlg();mode='world';save()})();return}
-  if(n.gate&&gateOk(n.gate)){talk(n.open);return}if(n.pens){pension();return}if(n.angel){angelMeister();return}if(n.rast){(async()=>{mode='dialog';for(const l of n.lines)await say(l);healAll();updHud();G.rast=G.rast||[];const nw=!G.rast.includes(n.rast);if(nw)G.rast.push(n.rast);await say('🔥 Dein Team ruht sich am Feuer aus und ist wieder voll geheilt!');if(nw)await say('⛺ Dieser Rastplatz ist jetzt auf deiner Karte. Ab 6 Orden kannst du mit einem fliegenden Glimmling hierher fliegen.');const i=await choose('Möchtest du etwas kaufen?',[{l:'Laden ansehen'},{l:'Nein, danke'}]);hideDlg();if(!i){shopName='Rastplatz-Laden';shopId='rast';await shop()}save();hideDlg();mode='world'})();return}if(n.turm){if(!G.badges.length){talk(['Turmleiterin Kira: Der Kampfturm ist nur für Trainer mit mindestens einem Orden. Brakka in der Arena wartet!'])}else turm();return}if(n.farmGiver){gretaTalk();return}if(n.cookGiver){rosaTalk();return}if(n.smith){oleTalk();return}talk(n.lines);return}
+  if(n.gate&&gateOk(n.gate)){talk(n.open);return}if(n.pens){pension();return}if(n.angel){angelMeister();return}if(n.safari){safariGate();return}if(n.safExit){(async()=>{mode='dialog';held.length=0;const i=await choose('Safari-Wärter Uli: Möchtest du die Safari-Zone verlassen?',[{l:'Ja, zurück'},{l:'Weiter suchen'}]);if(!i)await endSafari();else{hideDlg();mode='world'}})();return}if(n.twinOf&&!G.beaten.includes(n.twinOf.tr.id)){trainerFight(n.twinOf);return}if(n.rast){(async()=>{mode='dialog';for(const l of n.lines)await say(l);healAll();updHud();G.rast=G.rast||[];const nw=!G.rast.includes(n.rast);if(nw)G.rast.push(n.rast);await say('🔥 Dein Team ruht sich am Feuer aus und ist wieder voll geheilt!');if(nw)await say('⛺ Dieser Rastplatz ist jetzt auf deiner Karte. Ab 6 Orden kannst du mit einem fliegenden Glimmling hierher fliegen.');const i=await choose('Möchtest du etwas kaufen?',[{l:'Laden ansehen'},{l:'Nein, danke'}]);hideDlg();if(!i){shopName='Rastplatz-Laden';shopId='rast';await shop()}save();hideDlg();mode='world'})();return}if(n.turm){if(!G.badges.length){talk(['Turmleiterin Kira: Der Kampfturm ist nur für Trainer mit mindestens einem Orden. Brakka in der Arena wartet!'])}else turm();return}if(n.farmGiver){gretaTalk();return}if(n.cookGiver){rosaTalk();return}if(n.smith){oleTalk();return}talk(n.lines||(n.tr?[`${n.tr.name}: ${n.tr.lose}`]:['…']));return}
   {const L=legAt(x,y);if(L){legend(L);return}}
   {const o=itAt(x,y);if(o&&o.sq){(async()=>{mode='dialog';G.got=G.got||[];G.got.push(o.id);G.sq[o.sq]='f';save();await say(SQ.find(q=>q.id===o.sq).found);await say('Bring es schnell zurück!');hideDlg();mode='world'})();return}if(o){(async()=>{mode='dialog';G.got=G.got||[];G.got.push(o.id);giveRw(o.it);updHud();save();await say(`✨ Du hast ${o.it[1]} × ${o.it[0]==='kugel'?'Glimmkugel':ITEMS[o.it[0]].n} gefunden!`);hideDlg();mode='world';await checkAch()})();return}}
   if(ch==='P'){talk(['Eine uralte Säule. Seltsame Zeichen sind eingeritzt.']);return}
@@ -1636,6 +1643,7 @@ function arrive(){
   if(P.surf&&at(P.x,P.y)!=='~')P.surf=false;
   if(G.steps%25===0)addAff(G.team[0],1);
   G.steps++;if(G.steps%12===0)save();
+  if(G.saf){if(P.y<SAFY){G.saf=null;updHud()}else{G.saf.steps--;updHud();if(G.saf.steps<=0){endSafari('📢 Ding-dong! Deine Schritte sind aufgebraucht. Die Safari ist vorbei!');return}}}
   if(G.eggs&&G.eggs.length){for(const e of G.eggs)e.steps--;const h=G.eggs.find(e=>e.steps<=0);if(h){hatch(h);return}}
   const ch=at(P.x,P.y);
   if(ch==='D'){door();return}
@@ -1643,7 +1651,7 @@ function arrive(){
   const ar=areaAt(P.x,P.y);if(ar)enterArea(ar);
   const hid=spot&&spot.x===P.x&&spot.y===P.y;if(hid)spot=null;
   if(isGrass(ch)&&ar&&ar.enc&&(hid||Math.random()<(wday()===2?.15:.1))){
-    const z=ENC[ar.enc],wx=wxNow(P.x,P.y),wf=id=>{const t=SP[id].t;return wx==='regen'&&t==='flut'||wx==='sonne'&&t==='glut'||wx==='gewitter'&&t==='funk'?2:1},tb=(isNight()?z.night:z.day).map(([id,w])=>[id,w*wf(id)]),tot=tb.reduce((a,b)=>a+b[1],0);let r=Math.random()*tot,sp=tb[0][0];
+    const z=ENC[ar.enc],wx=wxNow(P.x,P.y),wf=id=>{const t=SP[id].t;if(wday()===2&&id.includes('kaefer'))return 4;return wx==='regen'&&t==='flut'||wx==='sonne'&&t==='glut'||wx==='gewitter'&&t==='funk'?2:1},tb=(isNight()?z.night:z.day).map(([id,w])=>[id,w*wf(id)]),tot=tb.reduce((a,b)=>a+b[1],0);let r=Math.random()*tot,sp=tb[0][0];
     for(const[id,wt]of tb){if((r-=wt)<0){sp=id;break}}
     mode='trans';transT=performance.now();const foe=wild(sp,rnd(...z.lv));setTimeout(()=>battle(foe),650);
   }
@@ -1890,7 +1898,7 @@ async function liga(){
   await say(G.champ?'Die Glimm-Liga. Als Champion kannst du die Liga jederzeit erneut herausfordern.':'Die Glimm-Liga! Vier Top-Trainer und der Champion warten. Wer alle fünf besiegt, wird Champion von Glimmwelt.');
   const i=await choose('Liga herausfordern?',[{l:'Herausfordern',sub:'5 Kämpfe, zwischendurch heilt dein Team zur Hälfte'},{l:'Später'}]);if(i)return;
   for(const[k,t]of LIGA.entries()){if(k){for(const m of G.team)if(m.hp>0)m.hp=Math.min(maxhp(m),m.hp+Math.ceil(maxhp(m)/2));await say('Die Liga-Pflegerin versorgt dein Team ein wenig. Weiter geht es!')}
-    await say(`${t.name} kämpft mit ${t.ty}. ${t.name.split(' ').pop()}: ${t.intro}`);hideDlg();const tr={...t,gym:1,team:t.team.map(([sp,lv])=>mk(sp,lv)),i:0};
+    await say(`${t.name} kämpft mit ${t.ty}. ${t.name.split(' ').pop()}: ${t.intro}`);hideDlg();const tr={...t,gym:1,team:t.team.map(([sp,lv])=>mk(sp,lv)),i:0,dbl:!!G.champ&&(k===1||k===3)&&t.team.length>=2};if(tr.dbl)await say('⚔️ Im Rückkampf tritt dieser Gegner im Doppelkampf an!');
     mode='trans';transT=performance.now();await wait(650);const r=await battle(tr.team[0],tr);mode='dialog';held.length=0;if(r!=='win')return 'lose'}
   const first=!G.champ;G.champ=(G.champ||0)+1;G.hof=G.hof||[];G.hof.push({d:Date.now(),team:G.team.map(m=>({sp:m.sp,lv:m.lv,sh:m.shiny?1:0}))});
   if(first){G.bag.hyperkugel=(G.bag.hyperkugel||0)+20}
@@ -2013,6 +2021,26 @@ function sqHook(n){
     else if(sqOk(q)){if(q.t==='bring'){G.bag[q.k]-=q.n;await say(`Du gibst ${q.n} × ${ITEMS[q.k].n} ab.`)}if(q.t==='find')await say(`Du gibst ${q.obj==='Schal'?'den Schal':q.obj==='Kompass'?'den Kompass':'die Gießkanne'} zurück.`);await say(q.done);await sqGrant(q)}
     else await say(`${q.ask} ${sqHint(q)}${sqProg(q)}.`.replace(/\.\.$/,'.'));
     hideDlg();mode='world'})();return true}
+const SAFY=MH,SAFIN=[124,177];
+(function safariZone(){const H2=MH+30,x0=100,x1=148,y0=SAFY+3,y1=H2-4;for(let y=MH;y<H2;y++)map.push(Array(MW).fill('T'));
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const h=hash(x*3+7,y*5+1);map[y][x]=h%41===0?'T':h%29===0?'f':'.'}
+  for(let gy=0;gy<3;gy++)for(let gx=0;gx<4;gx++){const h=hash(gx+90,gy+77),px=x0+2+gx*12+(h%3),py=y0+2+gy*8+((h>>>3)%2),w=7+(h>>>5)%3,hh=4+(h>>>7)%2;for(let y=py;y<py+hh&&y<y1;y++)for(let x=px;x<px+w&&x<x1;x++)map[y][x]=';'}
+  for(let y=-3;y<=3;y++)for(let x=-5;x<=5;x++)if(x*x/25+y*y/9<=1)map[y0+12+y][x1-7+x]='~';
+  for(let y=y0;y<=y1;y++)map[y][124]=',';for(let x=x0+2;x<=x1-14;x++)map[y0+10][x]=',';
+  MH=H2;const RGs=RG;RG=(x,y)=>y>=SAFY?null:RGs(x,y);
+  AREAS.push({n:'Safari-Zone',x:x0,y:y0,w:x1-x0+1,h:y1-y0+1,enc:'S'});
+  ENC.S={lv:[24,34],day:[['lumoreh',10],['flatterblatt',12],['rostkaefer',12],['funzel',10],['glimmi',9],['lichtfalter',9],['eisbaerchen',7],['kristallo',5],['sandling',10],['staubi',6],['leuchtkaefer',10]],night:[['dunkelkatz',13],['schattling',12],['kraehling',12],['irrlicht',7],['nachtschwirr',12],['schuhu',12],['glimmi',9],['lumoreh',8],['leuchtkaefer',10]]};
+  map[y0][123]='.';NPCS.push({x:123,y:y0,dir:'d',shirt:'#6b8e23',hair:'#5a3a22',cap:'#c9a227',safExit:1,lines:['Safari-Wärter Uli: Viel Glück bei der Suche!']});
+  const a=AREAS.find(q=>q.n==='Siegesdorf');if(a){let best=null;for(let y=a.y;y<a.y+a.h;y++)for(let x=a.x;x<a.x+a.w;x++){if(at(x,y)!=='.'||NPCS.some(n=>Math.abs(n.x-x)+Math.abs(n.y-y)<4))continue;if(at(x,y+1)!==',')continue;const sc=Math.abs(x-128);if(!best||sc<best.sc)best={x,y,sc}}
+    if(best)NPCS.push({x:best.x,y:best.y,dir:'d',shirt:'#6b8e23',hair:'#e8e2d0',cap:'#c9a227',safari:1,lines:['Safari-Wärter Rudi']})}})();
+(function doppelTrainer(){const isP=(x,y)=>',='.includes(at(x,y)),fl=(x,y)=>'.an'.includes(at(x,y)),free=(x,y)=>fl(x,y)&&!NPCS.some(n=>Math.abs(n.x-x)+Math.abs(n.y-y)<5)&&!ITW.some(o=>Math.abs(o.x-x)+Math.abs(o.y-y)<2);
+  const W=['Steinpfad','Flüsterwald','Glutsteppe','Wellenstrand','Nebelmoor','Frostgipfel','Siegesstraße'],NM=[['Zwillinge Mia & Mo','Mia','Mo'],['Geschwister Lou & Lia','Lou','Lia'],['Das Duo Tim & Tom','Tim','Tom'],['Freundinnen Ada & Eva','Ada','Eva'],['Ranger-Paar Kai & Kim','Kai','Kim'],['Bergteam Ole & Ute','Ole','Ute'],['Profi-Paar Rex & Ria','Rex','Ria']];
+  W.forEach((an,wi)=>{const a=AREAS.find(q=>q.n===an&&!q.town&&q.enc);if(!a||!ENC[a.enc])return;const E=ENC[a.enc],lv=E.lv;
+    const c=FR.filter(([x,y])=>x>=a.x+2&&x<a.x+a.w-2&&y>=a.y+2&&y<a.y+a.h-2).sort((p,q)=>hash(p[0]+wi*17,p[1]+5)-hash(q[0]+wi*17,q[1]+5));
+    for(const[x,y]of c){const d=Object.entries(DIRS).find(([k,[dx,dy]])=>isP(x+dx,y+dy));if(!d)continue;const[dx,dy]=d[1],x2=x+dy,y2=y+dx;if(!free(x,y)||!free(x2,y2)||isP(x2,y2))continue;
+      const h=hash(x,y),pool=E.day.map(e=>e[0]).filter(s=>SP[s]&&!['zundel','plaetscha','knospel'].includes(s)),lvl=lv[1];
+      const main={x,y,dir:d[0],shirt:['#c2417a','#3a6fc0'][wi%2],hair:'#5a3a22',tr:{id:`dt${wi}_${x}_${y}`,dbl:1,name:NM[wi][0],team:[0,1,2,3].map(i=>[pool[((h>>>(i*5+1))+i)%pool.length],Math.max(2,lvl-2+(i>>1))]),money:lvl*45,intro:'Wir kämpfen nur zu zweit! Bereit für einen Doppelkampf?',lose:'Wow, du hast uns beide geschlagen!'}};
+      NPCS.push(main);NPCS.push({x:x2,y:y2,dir:d[0],shirt:['#c2417a','#3a6fc0'][wi%2],hair:'#5a3a22',...(wi%2?{}:{bun:1}),twinOf:main,lines:[`${NM[wi][2]}: ${NM[wi][1]} und ich sind ein unschlagbares Team. Fast unschlagbar.`]});return}})})();
 const FLY=['gipfeladler','polarfalke','rabenfuerst','blattgreif','aurorafalter','schuhu','moewix','feuerfink','frostfink','kraehling','lichtfalter','nebelfalter','surrling','nachtschwirr','flatterblatt','strahlquall'];
 const AFFE={russling:'aschwolf',surrling:'gipfeladler',tropfi:'tiefleucht'};
 const affH=m=>{const a=m.aff||0,n=a>=220?5:a>=160?4:a>=100?3:a>=50?2:a>=15?1:0;return '❤️'.repeat(n)+'🤍'.repeat(5-n)};
@@ -2066,20 +2094,22 @@ function updateWorld(dt){
 /* ---------- Kampf-Ablauf ---------- */
 async function battle(foe,tr){
   const me=G.team.find(m=>m.hp>0);mode='battle';
-  const t=performance.now();const ar0=areaAt(P.x,P.y),an=ar0?ar0.n:'';B={bio:/Nebel|Moor/.test(an)?'moor':/Frost|Gipfel/.test(an)?'snow':/Glut/.test(an)?'steppe':/Wellen|Perl/.test(an)?'beach':/Flüster/.test(an)?'forest':'meadow',foe,me,tr,rare:!tr&&isRare(foe.sp,true),field:tr&&tr.field,wx:tr&&(tr.field||tr.gym)?null:(w=>['regen','sonne','gewitter'].includes(w)?w:null)(wxNow(P.x,P.y)),t0:t,foeT:t,meT:t,hit:null,ball:null,part:new Set([me])};
+  const t=performance.now();const ar0=areaAt(P.x,P.y),an=ar0?ar0.n:'';B={bio:/Nebel|Moor/.test(an)?'moor':/Frost|Gipfel/.test(an)?'snow':/Glut/.test(an)?'steppe':/Wellen|Perl/.test(an)?'beach':/Flüster/.test(an)?'forest':'meadow',foe,me,tr,rare:!tr&&isRare(foe.sp,true),field:tr&&tr.field,wx:tr&&(tr.field||tr.gym)?null:(w=>['regen','sonne','gewitter'].includes(w)?w:null)(wxNow(P.x,P.y)),t0:t,foeT:t,meT:t,hit:null,ball:null,part:new Set([me]),safari:!tr&&!!G.saf&&P.y>=SAFY};
+  if(tr&&tr.dbl){const al=G.team.filter(m=>m.hp>0);B.dbl=true;B.mine=al.slice(0,2);B.foes=tr.team.slice(0,2);tr.i=B.foes.length-1;for(const m of B.mine)B.part.add(m);for(const f of B.foes)if(!G.seen.includes(f.sp))G.seen.push(f.sp)}
   if(!G.seen.includes(foe.sp))G.seen.push(foe.sp);
-  await wait(650);await say(tr?`${tr.name} schickt ${nm(foe)} (Lv ${foe.lv}) in den Kampf!`:`Ein wildes ${nm(foe)} (Lv ${foe.lv}) taucht auf!`);if(foe.cm){await say(`📏 Es ist ${foe.cm} cm groß!${G.fish&&G.fish.best&&G.fish.best.new&&G.fish.best.cm===foe.cm?' Neuer persönlicher Rekord!':''}`);if(G.fish&&G.fish.best)delete G.fish.best.new}if(foe.shiny)await say(`✨ Unglaublich! Dieses ${nm(foe)} schillert in einer ganz anderen Farbe! So etwas sieht man fast nie.`);if(B.rare)await say(`Wow, ein seltener Glimmling: ${nm(foe)}! Den siehst du nicht oft. Gib dir besonders Mühe!`);await say(`Los, ${nm(me)}!`);
+  await wait(650);await say(tr?`${tr.name} schickt ${B.dbl?B.foes.map(f=>`${nm(f)} (Lv ${f.lv})`).join(' und '):`${nm(foe)} (Lv ${foe.lv})`} in den Kampf!${B.dbl?' ⚔️ Doppelkampf!':''}`:`Ein wildes ${nm(foe)} (Lv ${foe.lv}) taucht auf!`);if(foe.cm){await say(`📏 Es ist ${foe.cm} cm groß!${G.fish&&G.fish.best&&G.fish.best.new&&G.fish.best.cm===foe.cm?' Neuer persönlicher Rekord!':''}`);if(G.fish&&G.fish.best)delete G.fish.best.new}if(foe.shiny)await say(`✨ Unglaublich! Dieses ${nm(foe)} schillert in einer ganz anderen Farbe! So etwas sieht man fast nie.`);if(B.rare)await say(`Wow, ein seltener Glimmling: ${nm(foe)}! Den siehst du nicht oft. Gib dir besonders Mühe!`);if(B.safari)await say(`🦒 Safari-Kampf: Hier kämpfst du nicht. Wirf Köder, Steine und Safari-Kugeln!`);else await say(`Los, ${B.dbl?B.mine.map(m=>nm(m)).join(' und '):nm(me)}!`);
   if(B.field==='nebel')await say('Dichter Nebel liegt über der Arena. Alle Attacken treffen schlechter.');if(B.field==='hagel')await say('Es hagelt! Nur Flut-, Frost- und Fels-Glimmlinge halten das ohne Schaden aus.');if(B.wx==='regen')await say('🌧️ Es regnet. Flut-Attacken werden stärker, Glut-Attacken schwächer.');if(B.wx==='sonne')await say('☀️ Die Sonne brennt. Glut-Attacken werden stärker, Flut-Attacken schwächer.');if(B.wx==='gewitter')await say('⛈️ Ein Gewitter tobt. Funk-Attacken werden stärker.');
   let res=null;
-  while(!res){const a=await pickAction();if(a)res=await turn(a)}
+  while(!res){if(B.safari)res=await safariTurn(await safariPick());else if(B.dbl){const acts=await pickD();if(acts.length)res=await turnD(acts)}else{const a=await pickAction();if(a)res=await turn(a)}}
+  const safEnd=B.safari&&G.saf&&G.saf.balls<=0;
   if(res==='win')for(const m of B.part)if(G.team.includes(m))addAff(m,m.hp>0?3:0);for(const m of G.team)if(m.faint)addAff(m,-3);
-  for(const m of G.team){delete m.faint;delete m.stg;delete m.status;delete m.slp}
+  for(const m of G.team){delete m.faint;delete m.stg;delete m.status;delete m.slp;delete m.fdone;delete m.enT}
   if(res==='win'&&tr){await say(`${tr.name}: ${tr.lose}`);{const tm=Math.round(tr.money*(wday()===3&&!tr.frd?1.5:1));G.money+=tm;updHud();if(tm)await say(`Du erhältst ${tm} Glimmtaler.${tm>tr.money?' 🤝 Trainertreffen-Bonus!':''}`)}if(tr.frd){G.st=G.st||{};G.st.frdw=(G.st.frdw||0)+1}await questStep('tr');if(!G.beaten.includes(tr.id))G.beaten.push(tr.id);if(tr.rival){G.rival=(G.rival||0)+1;applyRival()}if(tr.prize){G.bag[tr.prize[0]]=(G.bag[tr.prize[0]]||0)+tr.prize[1];await say(`Du findest ${tr.prize[1]} × ${ITEMS[tr.prize[0]].n}.`)}if(tr.post)await say(tr.post);applyGates()}
   if(res==='lose'&&tr&&tr.turm){await say('Deine Serie im Kampfturm ist vorbei.')}else if(res==='lose'&&tr&&tr.frd){await say('Knapp verloren! Fordere das Team einfach nochmal heraus.')}else if(res==='lose'){await say('Du hast keine kampfbereiten Glimmlinge mehr …');const tw=TOWNS[G.home]||TOWNS.moosbach;await say(`Du eilst zurück zur Heilstation von ${tw.n}.`);healAll();[P.x,P.y]=tw.heal;P.dir='d';P.mv=null}
   for(const m of G.team)if(m.evo){const from=m.sp,to=typeof m.evo==='string'?m.evo:SP[m.sp].evo[1];delete m.evo;B={evo:m,from,to,t0:performance.now()};
     await say(`Nanu? ${SP[from].n} entwickelt sich!`);await wait(2400);const r=m.hp/maxhp(m);m.sp=to;m.hp=Math.max(1,Math.round(maxhp(m)*r));B.evoDone=true;G.st=G.st||{};G.st.evo=(G.st.evo||0)+1;
     if(!G.seen.includes(to))G.seen.push(to);if(!G.caught.includes(to))G.caught.push(to);await say(`Glückwunsch! ${SP[from].n} wurde zu ${SP[to].n}!`)}
-  hideDlg();B=null;held.length=0;mode='world';updHud();save();return res;
+  hideDlg();B=null;held.length=0;mode='world';updHud();save();if(safEnd)await endSafari('📢 Du hast keine Safari-Kugeln mehr. Die Safari ist vorbei!');return res;
 }
 function matchup(m,foe){const atk=Math.max(1,...m.moves.map(id=>effOn(MOVES[id].t,foe.sp))),df=effIn(foe.sp,m.sp),f=nm(foe);
   if(atk>1&&df<=1)return{e:'up',s:'▲ trifft sehr stark'};if(df>1&&atk<=1)return{e:'down',s:'▼ wird sehr stark getroffen'};
@@ -2090,7 +2120,7 @@ const swapOpt=(m,dis)=>{const x=matchup(m,B.foe),atk=Math.max(...m.moves.map(id=
 async function pickAction(){
   const me=B.me,i=await choose(`Was soll ${nm(me)} tun?`,[{l:'Kampf'},{l:'Team'},{l:'Beutel',sub:`${G.balls+G.bag.superkugel+G.bag.hyperkugel} Kugeln · ${G.bag.trank+G.bag.supertrank} Tränke`},{l:'Flucht'}]);
   if(i===0){const ms=me.moves.map(id=>{const M=MOVES[id],f=M.t?(EFF[M.t][SP[B.foe.sp].t]||1):1,e=f>1?'up':f<1?'down':'mid';return {l:M.n,e,h:`<b class="${e}">${f>1?'▲':f<1?'▼':'●'}</b> ${M.t?TYPES[M.t].n+' ✨':'Normal ✊'}  ${M.p?'⚔'+M.p:'✦ Status'}  ◎${M.a}%`}});const j=await choose('Welche Attacke?',[...ms,{l:'Zurück'}]);return j<ms.length?{k:'move',id:me.moves[j]}:null}
-  if(i===1){const o=G.team.map(m=>swapOpt(m,m===me||m.hp<=0));const j=await choose('Wen einwechseln?',[...o,{l:'Zurück'}]);return j<o.length?{k:'swap',m:G.team[j]}:null}
+  if(i===1){const o=G.team.map(m=>swapOpt(m,m===me||m.hp<=0||!!(B.dbl&&B.mine.includes(m))));const j=await choose('Wen einwechseln?',[...o,{l:'Zurück'}]);return j<o.length?{k:'swap',m:G.team[j]}:null}
   if(i===2){const bc=k=>k==='kugel'?G.balls:G.bag[k],BK=['kugel','superkugel','hyperkugel'];
     const it=[...BK.map(k=>({l:ITEMS[k].n,e:B.tr?undefined:{hi:'up',mid:'warn',lo:'down'}[pcl(Math.round(catchP(B.foe,k)*100))],sub:B.tr?'Nicht bei Trainern':`${Math.round(catchP(B.foe,k)*100)} % · ${bc(k)}×`,dis:!bc(k)||!!B.tr})),{l:'Heilen',sub:`${healKeys().reduce((a,k)=>a+G.bag[k],0)} Tränke & Essen`,dis:!healKeys().length},{l:'Zurück'}];
     const j=await choose('Was möchtest du benutzen?',it);if(j<3)return {k:'ball',ball:BK[j]};if(j===4)return null;
@@ -2115,11 +2145,11 @@ async function inflict(d,s,direct){
 async function stage(m,k,n){m.stg=m.stg||{};const cur=m.stg[k]||0,nv=Math.max(-6,Math.min(6,cur+n));
   if(nv===cur){await say(`${who(m)}: ${STGN[k]} kann nicht weiter ${n>0?'steigen':'sinken'}.`);return}
   m.stg[k]=nv;B.fx={k:n>0?'up':'down',w:m===B.me?'me':'foe',t:performance.now()};await wait(420);await say(`${who(m)}: ${STGN[k]} ${n>1?'steigt stark':n>0?'steigt':n<-1?'sinkt stark':'sinkt'}!`)}
-async function attack(a,d,mv,mine){
+async function attack(a,d,mv,mine,again,mul){
   const M=MOVES[mv];
-  if(a.status==='slp'){if(--a.slp<=0){a.status=null;delete a.slp;await say(`${who(a)} ist aufgewacht!`)}else{await say(`${who(a)} schläft tief und fest …`);return}}
-  if(a.status==='par'&&Math.random()<.25){await say(`${who(a)} ist paralysiert und kann sich nicht bewegen!`);return}
-  await say(`${who(a)} setzt ${M.n} ein!`);
+  if(!again){if(a.status==='slp'){if(--a.slp<=0){a.status=null;delete a.slp;await say(`${who(a)} ist aufgewacht!`)}else{await say(`${who(a)} schläft tief und fest …`);return false}}
+  if(a.status==='par'&&Math.random()<.25){await say(`${who(a)} ist paralysiert und kann sich nicht bewegen!`);return false}
+  await say(`${who(a)} setzt ${M.n} ein!${mul?' Es trifft beide Gegner!':''}`)}else await say(`${M.n} trifft auch ${who(d)}!`);
   const acc=M.a*(B.field==='nebel'?.85:1);
   if(Math.random()*100>acc){await say(B.field==='nebel'?'Daneben! Im dichten Nebel sieht man kaum etwas.':'Daneben!');return}
   if(!M.p){B.lunge={w:mine?'me':'foe',t:performance.now()};await wait(260);
@@ -2128,18 +2158,69 @@ async function attack(a,d,mv,mine){
     if(M.st){await stage(d,M.st[0],M.st[1]);return}
     if(M.s)await inflict(d,M.s,true);return}
   const eff=effOn(M.t,d.sp),stab=(hasT(a.sp,M.t)?1.5:1)*(B.wx==='regen'?(M.t==='flut'?1.3:M.t==='glut'?.7:1):B.wx==='sonne'?(M.t==='glut'?1.3:M.t==='flut'?.7:1):B.wx==='gewitter'&&M.t==='funk'?1.3:1);
-  const phys=!M.t,burn=phys&&a.status==='brn'?.5:1,dmg=Math.max(1,Math.floor(((2*a.lv/5+2)*M.p*est(a,phys?'atk':'sat')/est(d,phys?'def':'sdf')/50+2)*stab*eff*burn*(.85+Math.random()*.15)));
+  const phys=!M.t,burn=phys&&a.status==='brn'?.5:1,dmg=Math.max(1,Math.floor(((2*a.lv/5+2)*M.p*est(a,phys?'atk':'sat')/est(d,phys?'def':'sdf')/50+2)*stab*eff*burn*(mul||1)*(.85+Math.random()*.15)));
   B.lunge={w:mine?'me':'foe',t:performance.now()};await wait(220);B.fx={k:M.t||'normal',w:mine?'foe':'me',t:performance.now()};await wait(380);
   const nw=performance.now();B.hit={w:mine?'foe':'me',t:nw};B.dmg={n:dmg,w:mine?'foe':'me',t:nw,eff};if(eff>1)B.shake=nw;const hold=!mine&&d.hp>1&&dmg>=d.hp&&(d.aff||0)>=200&&Math.random()<.15;d.hp=hold?1:Math.max(0,d.hp-dmg);await wait(650);if(hold)await say(`${nm(d)} hält durch, um dich nicht zu enttäuschen! ❤️`);
   if(eff>2)await say('Das ist extrem effektiv!');else if(eff>1)await say('Das ist sehr effektiv!');else if(eff<1)await say('Das ist nicht sehr effektiv …');
   if(d.hp>0){if(M.s&&Math.random()*100<M.sc)await inflict(d,M.s,false);if(M.st&&Math.random()*100<M.stc)await stage(d,M.st[0],M.st[1])}
 }
 async function endTurn(){
-  for(const m of[B.me,B.foe]){if(m.hp<=0)continue;const w=m===B.me?'me':'foe';
+  for(const m of(B.dbl?[...B.mine,...B.foes].filter(Boolean):[B.me,B.foe])){if(m.hp<=0)continue;const w=(B.dbl?B.mine.includes(m):m===B.me)?'me':'foe';if(B.dbl){if(w==='me')B.me=m;else B.foe=m}
     const hurt=async(n,txt)=>{m.hp=Math.max(0,m.hp-n);const nw=performance.now();B.hit={w,t:nw};B.dmg={n,w,t:nw,eff:1};await wait(450);await say(txt)};
     if(m.status==='brn'||m.status==='psn')await hurt(Math.max(1,Math.floor(maxhp(m)/(m.status==='brn'?16:8))),`${who(m)} leidet unter ${m.status==='brn'?'der Verbrennung':'dem Gift'}.`);
     if(m.hp>0&&B.field==='hagel'&&!tys(m.sp).some(t=>['flut','fels','frost'].includes(t)))await hurt(Math.max(1,Math.floor(maxhp(m)/16)),`${who(m)} wird vom Hagel getroffen.`)}
-  return await checkFaint()}
+  return B.dbl?await faintD():await checkFaint()}
+/* Doppelkämpfe (Plan 2, Schritt 8) */
+const SPREAD=new Set(['glutwelle','flammenmeer','flutwelle','blattsturm','bergsturz','erdbeben','eissturm','finsternis']);
+async function pickD(){const acts=[];
+  for(let s=0;s<B.mine.length;s++){const m=B.mine[s];if(!m||m.hp<=0)continue;B.me=m;
+    for(;;){const a=await pickAction();if(!a)continue;
+      if(a.k==='run'){await say('Vor einem Trainerkampf kannst du nicht weglaufen!');continue}
+      if(a.k==='move'){const M=MOVES[a.id],fs=B.foes.filter(f=>f&&f.hp>0);if(!M.me&&!(M.p&&SPREAD.has(a.id))&&fs.length>1){const j=await choose(`Welches Ziel für ${M.n}?`,[...fs.map(f=>{const e=effOn(M.t,f.sp);return{l:nm(f),e:M.p?(e>1?'up':e<1?'down':'mid'):undefined,sub:`Lv ${f.lv} · KP ${f.hp}/${maxhp(f)}`}}),{l:'Zurück'}]);if(j>=fs.length)continue;a.tg=fs[j]}else a.tg=fs[0]}
+      a.m0=m;acts.push(a);break}}
+  return acts}
+async function turnD(acts){
+  for(const a of acts){const m=a.m0;B.me=m;
+    if(a.k==='swap'){const s=B.mine.indexOf(m);await say(`${nm(m)}, komm zurück!`);delete m.stg;B.mine[s]=a.m;a.m.dh=a.m.hp;a.m.enT=performance.now();B.part.add(a.m);B.me=a.m;await say(`Los, ${nm(a.m)}!`)}
+    else if(a.k==='teamheal'){const n=teamHeal(a.item);B.fx={k:'heal',w:'me',t:performance.now()};await say(`${ITEMS[a.item].n}: Dein Team wird um ${n} KP geheilt.`)}
+    else if(a.k==='heal'){const n=await useItem(a.m,a.item);B.fx={k:'heal',w:B.mine.includes(a.m)?'me':'none',t:performance.now()};if(B.mine.includes(a.m))B.me=a.m;await say(`${nm(a.m)} wird um ${n} KP geheilt.`)}}
+  const L=[];for(const a of acts)if(a.k==='move')L.push({x:a.m0,mv:a.id,tg:a.tg,mine:true});
+  for(const f of B.foes)if(f&&f.hp>0){const tgs=B.mine.filter(m=>m&&m.hp>0);if(!tgs.length)break;const tg=pick(tgs);L.push({x:f,mv:aiMove(f,tg),tg,mine:false})}
+  for(const o of L)o.s=est(o.x,'spd')*(.9+Math.random()*.2);L.sort((p,q)=>q.s-p.s);
+  for(const o of L){const side=o.mine?B.mine:B.foes;if(o.x.hp<=0||!side.includes(o.x))continue;const opp=(o.mine?B.foes:B.mine).filter(m=>m&&m.hp>0);if(!opp.length)break;
+    const M=MOVES[o.mv],set=(x,d)=>{if(o.mine){B.me=x;B.foe=d}else{B.foe=x;B.me=d}};
+    if(M.p&&SPREAD.has(o.mv)&&opp.length>1){set(o.x,opp[0]);const ok=await attack(o.x,opp[0],o.mv,o.mine,false,.75);if(ok!==false&&opp[1].hp>0&&o.x.hp>0){set(o.x,opp[1]);await attack(o.x,opp[1],o.mv,o.mine,true,.75)}}
+    else{const d=o.tg&&opp.includes(o.tg)?o.tg:pick(opp);set(o.x,d);await attack(o.x,d,o.mv,o.mine)}
+    const r=await faintD();if(r)return r}
+  return await endTurn()}
+async function faintD(){
+  for(let s=0;s<B.foes.length;s++){const f=B.foes[s];if(!f||f.hp>0||f.fdone)continue;f.fdone=1;f.faint=performance.now();B.foe=f;await wait(500);await say(`Gegnerisches ${nm(f)} wurde besiegt!`);await gainXp();
+    if(B.tr.i<B.tr.team.length-1){B.tr.i++;const n=B.tr.team[B.tr.i];B.foes[s]=n;n.dh=n.hp;n.enT=performance.now();B.foe=n;if(!G.seen.includes(n.sp))G.seen.push(n.sp);await say(`${B.tr.name} schickt ${nm(n)} (Lv ${n.lv}) in den Kampf!`)}else B.foes[s]=null}
+  if(!B.foes.some(f=>f&&f.hp>0))return 'win';
+  for(let s=0;s<B.mine.length;s++){const m=B.mine[s];if(!m||m.hp>0||m.fdone)continue;m.fdone=1;m.faint=performance.now();B.me=m;await wait(500);await say(`${nm(m)} ist erschöpft!`);
+    const alive=G.team.filter(x=>x.hp>0&&!B.mine.includes(x));
+    if(alive.length){const j=await choose('Wen schickst du in den Kampf?',alive.map(x=>swapOpt(x,false)));const n=alive[j];B.mine[s]=n;n.dh=n.hp;n.enT=performance.now();B.me=n;B.part.add(n);await say(`Los, ${nm(n)}!`)}else B.mine[s]=null}
+  if(!B.mine.some(m=>m&&m.hp>0))return 'lose';
+  B.foe=B.foes.find(f=>f&&f.hp>0);B.me=B.mine.find(m=>m&&m.hp>0);return null}
+/* Safari-Zone (Plan 2, Schritt 8) */
+async function safariPick(){const pc=Math.round(catchP(B.foe,'safari')*100);
+  return await choose(`Was tust du? ${B.eat?'🍓 Es frisst.':B.ang?'💢 Es ist wütend.':''}`,[{l:'Safari-Kugel',e:{hi:'up',mid:'warn',lo:'down'}[pcl(pc)],sub:`${pc} % · ${G.saf.balls}×`},{l:'Köder',sub:'Flieht seltener, schwerer zu fangen'},{l:'Stein',sub:'Leichter zu fangen, flieht eher'},{l:'Weglaufen'}])}
+async function safariTurn(i){const f=B.foe;
+  if(i===3){await say('Du schleichst dich leise davon.');return 'run'}
+  if(i===0){G.saf.balls--;updHud();if(await throwBall('safari'))return 'caught';if(G.saf.balls<=0){await say('Du hast keine Safari-Kugeln mehr!');return 'run'}}
+  if(i===1){B.eat=rnd(2,5);B.ang=0;B.fx={k:'heal',w:'foe',t:performance.now()};await say(`Du wirfst einen Köder. ${nm(f)} frisst genüsslich!`)}
+  if(i===2){B.ang=rnd(2,5);B.eat=0;B.lunge={w:'me',t:performance.now()};await wait(220);B.hit={w:'foe',t:performance.now()};await wait(300);await say(`Du wirfst einen Stein! ${nm(f)} wird wütend!`)}
+  const p=(isRare(f.sp)?.18:.1)*(B.eat?.4:1)*(B.ang?1.8:1);if(B.eat)B.eat--;if(B.ang)B.ang--;
+  if(Math.random()<p){f.faint=performance.now();await wait(300);await say(`${nm(f)} ist geflohen!`);return 'run'}
+  return null}
+async function safariGate(){mode='dialog';held.length=0;
+  await say('Safari-Wärter Rudi: Willkommen an der Safari-Zone! Hier leben seltene Glimmlinge. Kämpfen ist verboten: Du fängst sie mit Ködern, Steinen und Safari-Kugeln.');
+  const i=await choose('Safari betreten?',[{l:'Eintreten',sub:'500 Taler · 30 Safari-Kugeln · 600 Schritte',dis:G.money<500},{l:'Nein, danke'}]);
+  if(i){await say('Komm jederzeit wieder!');hideDlg();mode='world';return}
+  G.money-=500;G.saf={balls:30,steps:600,back:[P.x,P.y]};G.st=G.st||{};G.st.safari=(G.st.safari||0)+1;updHud();
+  veil={on:true,t0:performance.now()};await wait(350);[P.x,P.y]=SAFIN;P.dir='d';P.mv=null;P.surf=false;FOL.x=null;veil={on:false,t0:performance.now()};
+  await say('Viel Glück! Wenn deine Schritte oder Kugeln aufgebraucht sind, bringe ich dich zurück. Am Eingang kannst du die Safari auch früher verlassen.');hideDlg();mode='world';save()}
+async function endSafari(txt){if(!G.saf)return;mode='dialog';held.length=0;if(txt)await say(txt);veil={on:true,t0:performance.now()};await wait(350);[P.x,P.y]=G.saf.back;P.dir='d';P.mv=null;P.surf=false;FOL.x=null;G.saf=null;updHud();veil={on:false,t0:performance.now()};await say('Safari-Wärter Rudi: Willkommen zurück! Hoffentlich hattest du Glück.');hideDlg();mode='world';save()}
 function aiMove(a,d){const ok=a.moves.filter(id=>{const M=MOVES[id];if(M.p)return true;if(M.s)return !d.status&&!immune(d,M.s);if(M.me)return((a.stg||{})[M.me[0]]||0)<2;if(M.st)return((d.stg||{})[M.st[0]]||0)>-2;return true}),Lm=ok.length?ok:a.moves;
   if(!B.tr||Math.random()<.35)return pick(Lm);
   const sc=id=>{const M=MOVES[id];if(!M.p)return 38;const e=effOn(M.t,d.sp);return M.p*e*(hasT(a.sp,M.t)?1.5:1)*M.a/100};return Lm.reduce((b,x)=>sc(x)>sc(b)?x:b)}
@@ -2182,7 +2263,7 @@ async function turn0(a){
     return null}
   await attack(foe,B.me,aiMove(foe,B.me),false);return await checkFaint();
 }
-const catchP=(m,k='kugel')=>Math.min(.97,(wday()===4?1.2:1)*SP[m.sp].rate*(1.3-m.hp/maxhp(m))*ITEMS[k].mult*(m.status==='slp'||m.status==='par'?1.5:m.status?1.2:1));
+const catchP=(m,k='kugel')=>Math.min(.97,(wday()===4?1.2:1)*(B&&B.safari?(B.ang?2:1)*(B.eat?.6:1):1)*SP[m.sp].rate*(1.3-m.hp/maxhp(m))*ITEMS[k].mult*(m.status==='slp'||m.status==='par'?1.5:m.status?1.2:1));
 async function throwBall(kind='kugel'){
   const S=SP[B.foe.sp],p=catchP(B.foe,kind),ok=Math.random()<p,sh=ok?3:Math.floor(Math.random()*3);
   B.ball={t:performance.now(),col:ITEMS[kind].col};dlgT.textContent=`Du wirfst eine ${ITEMS[kind].n}!`;dlg.hidden=false;await wait(900);
@@ -2333,7 +2414,7 @@ function guideHtml(){const T=(t)=>`<span class="ty" style="--c:${TYPES[t].c}">${
 <h4>Statuseffekte und Wertestufen</h4><ul><li>Manche Attacken verursachen einen Statuseffekt: <b>Verbrannt</b> (verliert jede Runde etwas KP, Körper-Attacken sind schwächer), <b>Vergiftet</b> (verliert jede Runde KP), <b>Paralysiert</b> (langsamer, kann manchmal nicht angreifen) und <b>Schläft</b> (kann 1 bis 3 Runden nicht angreifen). Statuseffekte enden nach dem Kampf.</li><li>Glut-Glimmlinge verbrennen nicht, Funk-Glimmlinge werden nicht paralysiert und Fels-Glimmlinge nicht vergiftet.</li><li>Status-Attacken (✦) wie Knurren, Härten oder Fokus senken Werte des Gegners oder steigern eigene, bis zu 6 Stufen. Die Stufen gelten bis zum Auswechseln oder Kampfende.</li><li>Schlafende und paralysierte Glimmlinge lassen sich leichter fangen.</li><li>Jeder Glimmling hat ein <b>Wesen</b>: Es steigert einen Wert um 10 % und senkt einen anderen um 10 %. Du siehst es in den Details unter „Team“ (▲ und ▼ bei den Werten).</li></ul>
 <h4>Typen</h4><ul><li>${T('glut')} schlägt ${T('flor')}, ${T('flor')} schlägt ${T('flut')}, ${T('flut')} schlägt ${T('glut')}.</li><li>${T('funk')} trifft ${T('flut')} hart. ${T('fels')} hält ${T('glut')} und ${T('funk')} gut aus, ist aber schwach gegen ${T('flut')} und ${T('flor')}.</li></ul>
 <h4>Doppeltypen</h4><ul><li>Viele entwickelte Glimmlinge haben zwei Typen, zum Beispiel ${T('frost')} und ${T('fels')}. Die Wirkung multipliziert sich: Eine Attacke kann 4× oder nur ¼× wirken.</li></ul>
-<h4>Wochentage und Nebenquests</h4><ul>${WD.map((w,i)=>`<li>${w.i} <b>${['So','Mo','Di','Mi','Do','Fr','Sa'][i]} · ${w.n}</b>: ${w.d}</li>`).join('')}<li>📜 Leute mit gelbem <b>!</b> brauchen deine Hilfe. Ein grünes <b>?</b> heißt: Du kannst die Quest abgeben. Deine Nebenquests stehen im Team-Menü.</li><li>🌙 Nachts leuchten Augen im hohen Gras, und es tauchen andere Glimmlinge auf.</li></ul><h4>Unterwegs</h4><ul><li>🪨 <b>Felsbrocken</b> zertrümmert ein ${T('fels')}-Glimmling ab 2 Orden.</li><li>🌿 <b>Dornenranken</b> schneidet ein ${T('flor')}-Glimmling ab 3 Orden.</li><li>🌊 Ab 5 Orden reitest du mit einem ${T('flut')}-Glimmling ab Level 30 übers Wasser. Auf Inseln liegen Schätze.</li><li>🔦 In der dunklen Schattenschlucht leuchtet dir ein ${T('licht')}- oder ${T('funk')}-Glimmling den Weg.</li><li>✨ Auf den Routen liegen Fundstücke: einfach davorstellen und ${'A'} drücken.</li></ul>
+<h4>Doppelkämpfe und Safari</h4><ul><li>⚔️ Trainerpaare auf den Routen kämpfen <b>2 gegen 2</b>. Du wählst für beide Glimmlinge eine Attacke und das Ziel. Flächen-Attacken wie Erdbeben, Flutwelle oder Eissturm treffen beide Gegner.</li><li>🏆 Als Champion triffst du in der Liga-Revanche auf zwei Doppelkämpfe.</li><li>🦒 Safari-Wärter Rudi in Siegesdorf lässt dich für 500 Taler in die <b>Safari-Zone</b>. Dort fängst du seltene Glimmlinge mit Ködern, Steinen und Safari-Kugeln.</li></ul><h4>Wochentage und Nebenquests</h4><ul>${WD.map((w,i)=>`<li>${w.i} <b>${['So','Mo','Di','Mi','Do','Fr','Sa'][i]} · ${w.n}</b>: ${w.d}</li>`).join('')}<li>📜 Leute mit gelbem <b>!</b> brauchen deine Hilfe. Ein grünes <b>?</b> heißt: Du kannst die Quest abgeben. Deine Nebenquests stehen im Team-Menü.</li><li>🌙 Nachts leuchten Augen im hohen Gras, und es tauchen andere Glimmlinge auf.</li></ul><h4>Unterwegs</h4><ul><li>🪨 <b>Felsbrocken</b> zertrümmert ein ${T('fels')}-Glimmling ab 2 Orden.</li><li>🌿 <b>Dornenranken</b> schneidet ein ${T('flor')}-Glimmling ab 3 Orden.</li><li>🌊 Ab 5 Orden reitest du mit einem ${T('flut')}-Glimmling ab Level 30 übers Wasser. Auf Inseln liegen Schätze.</li><li>🔦 In der dunklen Schattenschlucht leuchtet dir ein ${T('licht')}- oder ${T('funk')}-Glimmling den Weg.</li><li>✨ Auf den Routen liegen Fundstücke: einfach davorstellen und ${'A'} drücken.</li></ul>
 <h4>Fangen</h4><ul><li>Schwäche einen wilden Glimmling erst, dann wirf eine Kugel. Die Prozentzahl zeigt die Fangchance: grün gut, gelb mittel, rot schlecht.</li><li>Superkugel und Hyperkugel fangen besser als die Glimmkugel.</li><li>Seltene Glimmlinge tragen ein goldenes ★ und funkeln.</li><li>✨ Ganz selten (etwa 1 von 300) begegnest du einem <b>schillernden</b> Glimmling in einer anderen Farbe. Im Glimmdex siehst du, wie die schillernde Form aussieht.</li><li>Unter „Dex“ › „Erfolge“ findest du über 30 Erfolge und Belohnungen für 25, 50, 75 und 100 % Glimmdex. Viele schalten neue Farben im Figuren-Menü frei.</li><li>Im Glimmdex siehst du, wo und wann jeder Glimmling vorkommt, auch die, die du noch nicht kennst.</li></ul>
 <h4>Skills</h4><ul><li>🎣 <b>Angeln</b>: Angler Jost am Glimmsee schenkt dir eine Angel. Stell dich ans Wasser, drück ${KN} und warte. Erscheint das rote „!“, drück sofort nochmal. Manchmal hängt ein Fisch zum Kochen dran.</li>
 <li>⛏ <b>Bergbau</b>: Steinmetz Ole in Felsbruck schenkt dir eine Spitzhacke. Hack Felsbrocken für Kiesel, Erz und Kristalle. Ole schmiedet daraus Kugeln, der Laden kauft sie.</li>
@@ -2391,7 +2472,7 @@ function renderPanel(){
 }
 
 const MC={'.':'#7cc55f',';':'#4f9a3e','T':'#2f6d36',',':'#e6cf9b','D':'#e6cf9b','~':'#4a9fe0','=':'#b88a5c','r':'#8f8a80','f':'#a6d86a','s':'#d6a967','b':'#b5835a','p':'#7a5232','n':'#f1dfae','a':'#d9b27c','g':'#c9923a','v':'#e8501f','k':'#b08a5a'};
-function travelTo(t){const R=t.startsWith('rast:')?RAST.find(r=>'rast:'+r.id===t):null,tw=R?{n:R.n,heal:[R.sx,R.sy]}:TOWNS[t];if(!tw)return;const fm=canFly();closePanel();mode='dialog';(async()=>{veil={on:true,t0:performance.now()};await wait(350);[P.x,P.y]=tw.heal;P.dir='d';P.mv=null;P.surf=false;FOL.x=null;held.length=0;await say(fm?`🕊️ ${nm(fm)} fliegt dich nach ${tw.n}.`:`🐎 Die Kutsche bringt dich nach ${tw.n}.`);hideDlg();veil={on:false,t0:performance.now()};mode='world';enterArea(areaAt(P.x,P.y),true);save()})()}
+function travelTo(t){if(G.saf){G.saf=null;updHud()}const R=t.startsWith('rast:')?RAST.find(r=>'rast:'+r.id===t):null,tw=R?{n:R.n,heal:[R.sx,R.sy]}:TOWNS[t];if(!tw)return;const fm=canFly();closePanel();mode='dialog';(async()=>{veil={on:true,t0:performance.now()};await wait(350);[P.x,P.y]=tw.heal;P.dir='d';P.mv=null;P.surf=false;FOL.x=null;held.length=0;await say(fm?`🕊️ ${nm(fm)} fliegt dich nach ${tw.n}.`:`🐎 Die Kutsche bringt dich nach ${tw.n}.`);hideDlg();veil={on:false,t0:performance.now()};mode='world';enterArea(areaAt(P.x,P.y),true);save()})()}
 panel.addEventListener('click',e=>{const cn=e.target.closest&&e.target.closest('#mapc');if(!cn||!cn._hits)return;const r=cn.getBoundingClientRect(),sx=cn.width/r.width,x=(e.clientX-r.left)*sx,y=(e.clientY-r.top)*sx,pad=8*sx;
   let h=cn._hits.find(q=>x>=q.x-pad&&x<=q.x+q.w+pad&&y>=q.y-pad&&y<=q.y+q.h+pad);
   if(!h){const tx=x/cn._k,ty=y/cn._k,a=AREAS.find(a=>a.town&&tx>=a.x&&tx<a.x+a.w&&ty>=a.y&&ty<a.y+a.h);if(a)h=cn._hits.find(q=>q.t===a.town)||{t:a.town,no:1}}
