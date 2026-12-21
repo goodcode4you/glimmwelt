@@ -1,0 +1,1375 @@
+[
+ {
+  "id": "zundel",
+  "name": "Zundel",
+  "typ": "glut",
+  "typ2": null,
+  "farbe": "#ff8a3d",
+  "farbe2": "#ffe0a3",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "ears=point",
+   "tail=1"
+  ],
+  "entwickelt_zu": "flammrok",
+  "beschreibung": "Die Flamme auf seinem Kopf lodert heller, wenn es sich freut."
+ },
+ {
+  "id": "flammrok",
+  "name": "Flammrok",
+  "typ": "glut",
+  "typ2": "fels",
+  "farbe": "#d9452b",
+  "farbe2": "#ffc178",
+  "gross": true,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "ears=point",
+   "tail=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Sein Brüllen lässt Funken über die Wiesen tanzen."
+ },
+ {
+  "id": "plaetscha",
+  "name": "Plätscha",
+  "typ": "flut",
+  "typ2": null,
+  "farbe": "#5ab4f0",
+  "farbe2": "#dff4ff",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "tail=1"
+  ],
+  "entwickelt_zu": "wogrin",
+  "beschreibung": "Hüpft am liebsten durch Pfützen und spritzt alle nass."
+ },
+ {
+  "id": "wogrin",
+  "name": "Wogrin",
+  "typ": "flut",
+  "typ2": "frost",
+  "farbe": "#2f74c9",
+  "farbe2": "#cfeaff",
+  "gross": true,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "tail=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Kann mit seiner Rückenflosse kleine Wellen lenken."
+ },
+ {
+  "id": "knospel",
+  "name": "Knospel",
+  "typ": "flor",
+  "typ2": null,
+  "farbe": "#7cc95a",
+  "farbe2": "#effad3",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "ears=round"
+  ],
+  "entwickelt_zu": "dornvalt",
+  "beschreibung": "Schläft gern in der Sonne und wächst dabei ein bisschen."
+ },
+ {
+  "id": "dornvalt",
+  "name": "Dornvalt",
+  "typ": "flor",
+  "typ2": "fels",
+  "farbe": "#3f9a4a",
+  "farbe2": "#e3f5c4",
+  "gross": true,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "ears=round"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Hütet alte Wälder. Auf seinem Kopf blüht eine Blume."
+ },
+ {
+  "id": "moosel",
+  "name": "Moosel",
+  "typ": "flor",
+  "typ2": null,
+  "farbe": "#6aa86f",
+  "farbe2": "#dcefc6",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "ears=round"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Ein weiches Mooskissen mit Augen. Sehr verschmust."
+ },
+ {
+  "id": "quabbel",
+  "name": "Quabbel",
+  "typ": "flut",
+  "typ2": null,
+  "farbe": "#73cdc4",
+  "farbe2": "#e4fbf6",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [],
+  "entwickelt_zu": null,
+  "beschreibung": "Wabbelt am Ufer herum und gluckst dabei fröhlich."
+ },
+ {
+  "id": "kieselkopf",
+  "name": "Kieselkopf",
+  "typ": "fels",
+  "typ2": null,
+  "farbe": "#a0968a",
+  "farbe2": "#dcd4c6",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [],
+  "entwickelt_zu": "felsgrom",
+  "beschreibung": "Stur wie ein Stein. Sammelt glänzende Kiesel."
+ },
+ {
+  "id": "zappix",
+  "name": "Zappix",
+  "typ": "funk",
+  "typ2": null,
+  "farbe": "#f5d142",
+  "farbe2": "#fff4c4",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "ears=point",
+   "tail=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Flitzt so schnell, dass es kleine Funken hinterlässt."
+ },
+ {
+  "id": "russling",
+  "name": "Rußling",
+  "typ": "glut",
+  "typ2": null,
+  "farbe": "#5b4a4a",
+  "farbe2": "#ff9a6b",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "ears=point",
+   "tail=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Wohnt in alten Kaminen. Riecht leicht nach Lagerfeuer."
+ },
+ {
+  "id": "nachtschwirr",
+  "name": "Nachtschwirr",
+  "typ": "schatten",
+  "typ2": null,
+  "farbe": "#4a50a8",
+  "farbe2": "#ffe66b",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": true,
+  "merkmale": [
+   "wings=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Leuchtet nur in der Nacht. Tagsüber sieht man es nie."
+ },
+ {
+  "id": "sprossi",
+  "name": "Sprossi",
+  "typ": "flor",
+  "typ2": null,
+  "farbe": "#a6d65a",
+  "farbe2": "#f4fbd8",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [],
+  "entwickelt_zu": null,
+  "beschreibung": "Ein frecher Keimling, der gern auf Felsen in der Sonne sitzt."
+ },
+ {
+  "id": "tropfi",
+  "name": "Tropfi",
+  "typ": "flut",
+  "typ2": null,
+  "farbe": "#4fc3e8",
+  "farbe2": "#e6f8ff",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [],
+  "entwickelt_zu": null,
+  "beschreibung": "Sieht aus wie ein Wassertropfen und platscht bei jedem Schritt."
+ },
+ {
+  "id": "surrling",
+  "name": "Surrling",
+  "typ": "funk",
+  "typ2": null,
+  "farbe": "#5fbf8f",
+  "farbe2": "#fff27a",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "wings=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Surrt tagsüber über das hohe Gras. Seine Flügel knistern."
+ },
+ {
+  "id": "aschwolf",
+  "name": "Aschwolf",
+  "typ": "glut",
+  "typ2": "schatten",
+  "farbe": "#7d8696",
+  "farbe2": "#ffb36b",
+  "gross": true,
+  "selten": true,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "ears=point",
+   "tail=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Streift nachts durch die Hügel. Seine Augen glimmen wie Kohle."
+ },
+ {
+  "id": "kristallo",
+  "name": "Kristallo",
+  "typ": "fels",
+  "typ2": null,
+  "farbe": "#b9a8d8",
+  "farbe2": "#efe8ff",
+  "gross": false,
+  "selten": true,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "spike=#9fe3ff"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Auf seinem Rücken wachsen leuchtende Kristalle. Sehr selten."
+ },
+ {
+  "id": "felsgrom",
+  "name": "Felsgrom",
+  "typ": "fels",
+  "typ2": "glut",
+  "farbe": "#857a6c",
+  "farbe2": "#d5cbbb",
+  "gross": true,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "spike=#b39a6e"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Wenn Felsgrom stampft, wackelt der ganze Berg."
+ },
+ {
+  "id": "flossi",
+  "name": "Flossi",
+  "typ": "flut",
+  "typ2": null,
+  "farbe": "#f28c5a",
+  "farbe2": "#ffe9d6",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "fish=1"
+  ],
+  "entwickelt_zu": "wogenhai",
+  "beschreibung": "Ein munterer Fisch, der gern nach Angelhaken schnappt."
+ },
+ {
+  "id": "wogenhai",
+  "name": "Wogenhai",
+  "typ": "flut",
+  "typ2": "schatten",
+  "farbe": "#3d6fa8",
+  "farbe2": "#dbeaf7",
+  "gross": true,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "fish=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Pflügt durch die Wellen. Fischer sprechen nur leise über ihn."
+ },
+ {
+  "id": "perlmuschel",
+  "name": "Perlmuschel",
+  "typ": "flut",
+  "typ2": null,
+  "farbe": "#f3c6d8",
+  "farbe2": "#fff8fb",
+  "gross": false,
+  "selten": true,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "shell=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Trägt eine leuchtende Perle in ihrer Schale. Beißt nur selten an."
+ },
+ {
+  "id": "funkaal",
+  "name": "Funkaal",
+  "typ": "funk",
+  "typ2": null,
+  "farbe": "#e9cf3c",
+  "farbe2": "#fffbe0",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "fish=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Ein Aal, der unter Wasser knistert. Beißt nur bei geübten Anglern an."
+ },
+ {
+  "id": "funzel",
+  "name": "Funzel",
+  "typ": "funk",
+  "typ2": null,
+  "farbe": "#f2b43a",
+  "farbe2": "#fff2c0",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "ears=point",
+   "tail=1"
+  ],
+  "entwickelt_zu": "funkenfuchs",
+  "beschreibung": "Ein kleiner Fuchs, dessen Schwanzspitze wie eine Laterne leuchtet."
+ },
+ {
+  "id": "funkenfuchs",
+  "name": "Funkenfuchs",
+  "typ": "funk",
+  "typ2": "glut",
+  "farbe": "#e8801f",
+  "farbe2": "#fff0c8",
+  "gross": true,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "ears=point",
+   "tail=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Jagt in Gewitternächten über die Felder. Sein Fell sprüht Funken."
+ },
+ {
+  "id": "glimmkaefer",
+  "name": "Glimmkäfer",
+  "typ": "glut",
+  "typ2": null,
+  "farbe": "#c8462e",
+  "farbe2": "#ffd27a",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "wings=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Sein Panzer glüht abends wie ein Stück Kohle."
+ },
+ {
+  "id": "pilzel",
+  "name": "Pilzel",
+  "typ": "flor",
+  "typ2": null,
+  "farbe": "#d9bf94",
+  "farbe2": "#fff4de",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "cap=#d94a3a"
+  ],
+  "entwickelt_zu": "pilzbaron",
+  "beschreibung": "Versteckt sich unter Laub. Sein Hut leuchtet nach Regen."
+ },
+ {
+  "id": "pilzbaron",
+  "name": "Pilzbaron",
+  "typ": "flor",
+  "typ2": "schatten",
+  "farbe": "#c9a878",
+  "farbe2": "#fff0d4",
+  "gross": true,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "cap=#b3302a"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Der König des Flüsterwalds. Wo er steht, sprießen Pilze."
+ },
+ {
+  "id": "schuhu",
+  "name": "Schuhu",
+  "typ": "funk",
+  "typ2": null,
+  "farbe": "#8a6a4a",
+  "farbe2": "#f3e2c0",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": true,
+  "merkmale": [
+   "wings=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Eine Eule mit Augen wie Laternen. Fliegt nur nachts."
+ },
+ {
+  "id": "borkel",
+  "name": "Borkel",
+  "typ": "fels",
+  "typ2": null,
+  "farbe": "#8a6a48",
+  "farbe2": "#e8d8b8",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "shell=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Ein Käfer mit einem Panzer aus steinharter Rinde."
+ },
+ {
+  "id": "rankling",
+  "name": "Rankling",
+  "typ": "flor",
+  "typ2": null,
+  "farbe": "#5aa860",
+  "farbe2": "#e6f7c8",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "ears=round",
+   "tail=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Schwingt sich mit seinem Rankenschwanz von Ast zu Ast."
+ },
+ {
+  "id": "brutzel",
+  "name": "Brutzel",
+  "typ": "glut",
+  "typ2": null,
+  "farbe": "#f06a3a",
+  "farbe2": "#ffe1b0",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "ears=point",
+   "tail=1"
+  ],
+  "entwickelt_zu": "magmaros",
+  "beschreibung": "Es brutzelt fröhlich vor sich hin und wärmt sich an heißen Steinen."
+ },
+ {
+  "id": "magmaros",
+  "name": "Magmaros",
+  "typ": "glut",
+  "typ2": "fels",
+  "farbe": "#c43a22",
+  "farbe2": "#ffc46b",
+  "gross": true,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "ears=point",
+   "tail=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Galoppiert über die Glutsteppe. Seine Mähne ist aus Feuer."
+ },
+ {
+  "id": "glutschneck",
+  "name": "Glutschneck",
+  "typ": "glut",
+  "typ2": null,
+  "farbe": "#b8503a",
+  "farbe2": "#ffd08a",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "shell=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Hinterlässt eine Spur aus glühendem Schleim."
+ },
+ {
+  "id": "staubi",
+  "name": "Staubi",
+  "typ": "fels",
+  "typ2": null,
+  "farbe": "#c9a978",
+  "farbe2": "#f3e6c8",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "ears=round"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Gräbt sich blitzschnell in den Sand und wirbelt Staub auf."
+ },
+ {
+  "id": "feuerfink",
+  "name": "Feuerfink",
+  "typ": "glut",
+  "typ2": null,
+  "farbe": "#e8503a",
+  "farbe2": "#ffd86b",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "wings=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Ein kleiner Vogel, der Funken aus den Flügeln schüttelt."
+ },
+ {
+  "id": "glutwyrm",
+  "name": "Glutwyrm",
+  "typ": "glut",
+  "typ2": "schatten",
+  "farbe": "#7a2a2a",
+  "farbe2": "#ffb03a",
+  "gross": true,
+  "selten": true,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "wings=1",
+   "tail=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Ein kleiner Drache, der nur in heißen Nächten auftaucht."
+ },
+ {
+  "id": "krabbel",
+  "name": "Krabbel",
+  "typ": "flut",
+  "typ2": null,
+  "farbe": "#e8705a",
+  "farbe2": "#ffe2d6",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "shell=1"
+  ],
+  "entwickelt_zu": "panzerkrebs",
+  "beschreibung": "Läuft immer seitwärts und kneift alles, was glänzt."
+ },
+ {
+  "id": "panzerkrebs",
+  "name": "Panzerkrebs",
+  "typ": "flut",
+  "typ2": "fels",
+  "farbe": "#c4402e",
+  "farbe2": "#ffd2c4",
+  "gross": true,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "shell=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Seine Scheren können Felsen knacken."
+ },
+ {
+  "id": "moewix",
+  "name": "Möwix",
+  "typ": "flut",
+  "typ2": null,
+  "farbe": "#dfe9f0",
+  "farbe2": "#ffc94a",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "wings=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Kreischt über dem Strand und klaut gern Pausenbrote."
+ },
+ {
+  "id": "sandling",
+  "name": "Sandling",
+  "typ": "fels",
+  "typ2": null,
+  "farbe": "#e6cf9b",
+  "farbe2": "#fff6dc",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "ears=round"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Baut Sandburgen und wohnt dann darin."
+ },
+ {
+  "id": "quallo",
+  "name": "Quallo",
+  "typ": "funk",
+  "typ2": null,
+  "farbe": "#c79ae8",
+  "farbe2": "#f6e8ff",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "tent=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Schwebt im Meer und leuchtet bei Gewitter."
+ },
+ {
+  "id": "tiefleucht",
+  "name": "Tiefleucht",
+  "typ": "flut",
+  "typ2": "licht",
+  "farbe": "#1f3d6e",
+  "farbe2": "#9fe3ff",
+  "gross": true,
+  "selten": true,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "fish=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Lebt tief im Meer. Nur die besten Angler haben es je gesehen."
+ },
+ {
+  "id": "irrlicht",
+  "name": "Irrlicht",
+  "typ": "funk",
+  "typ2": "schatten",
+  "farbe": "#8fe3ff",
+  "farbe2": "#f4fdff",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "tent=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Ein schwebendes Licht im Nebel. Wer ihm folgt, verirrt sich."
+ },
+ {
+  "id": "quaksel",
+  "name": "Quaksel",
+  "typ": "flut",
+  "typ2": null,
+  "farbe": "#5f9c8a",
+  "farbe2": "#e3f2d8",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [],
+  "entwickelt_zu": "moorquak",
+  "beschreibung": "Sitzt im Schlamm und quakt den ganzen Tag. Riecht nach Moor."
+ },
+ {
+  "id": "moorquak",
+  "name": "Moorquak",
+  "typ": "flut",
+  "typ2": "flor",
+  "farbe": "#3f7a66",
+  "farbe2": "#d8ecc8",
+  "gross": true,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [],
+  "entwickelt_zu": null,
+  "beschreibung": "Der König des Nebelmoors. Sein Quaken hört man kilometerweit."
+ },
+ {
+  "id": "nebelfalter",
+  "name": "Nebelfalter",
+  "typ": "funk",
+  "typ2": "flut",
+  "farbe": "#b7a6e0",
+  "farbe2": "#fff6c8",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "wings=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Seine Flügel streuen glitzernden Staub, der müde macht."
+ },
+ {
+  "id": "moderhut",
+  "name": "Moderhut",
+  "typ": "flor",
+  "typ2": "schatten",
+  "farbe": "#a89a7a",
+  "farbe2": "#f0ead8",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "cap=#6a4a8a"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Ein Pilz mit lila Hut. Seine Sporen sind giftig."
+ },
+ {
+  "id": "moorgeist",
+  "name": "Moorgeist",
+  "typ": "schatten",
+  "typ2": "flut",
+  "farbe": "#5a5a9a",
+  "farbe2": "#c8f0ff",
+  "gross": true,
+  "selten": true,
+  "legendaer": false,
+  "nacht": true,
+  "merkmale": [
+   "tent=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Erscheint nur nachts im dichten Nebel. Kaum jemand hat ihn je gefangen."
+ },
+ {
+  "id": "frostling",
+  "name": "Frostling",
+  "typ": "frost",
+  "typ2": null,
+  "farbe": "#cfe8f6",
+  "farbe2": "#ffffff",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "ears=point",
+   "tail=1"
+  ],
+  "entwickelt_zu": "eiswolf",
+  "beschreibung": "Ein kleiner Fuchs mit Fell aus Raureif. Liebt Schneeballschlachten."
+ },
+ {
+  "id": "eiswolf",
+  "name": "Eiswolf",
+  "typ": "frost",
+  "typ2": "schatten",
+  "farbe": "#8fb8d8",
+  "farbe2": "#f4fbff",
+  "gross": true,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "ears=point",
+   "tail=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Heult in klaren Winternächten. Sein Atem gefriert alles."
+ },
+ {
+  "id": "floeckchen",
+  "name": "Flöckchen",
+  "typ": "frost",
+  "typ2": null,
+  "farbe": "#eef6ff",
+  "farbe2": "#bfe2ff",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [],
+  "entwickelt_zu": null,
+  "beschreibung": "Eine flauschige Schneeflocke. Schmilzt nie, nicht mal im Sommer."
+ },
+ {
+  "id": "frostbrocken",
+  "name": "Frostbrocken",
+  "typ": "fels",
+  "typ2": "frost",
+  "farbe": "#b8c8d8",
+  "farbe2": "#eaf2fa",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "spike=#bfe8ff"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Ein Felsbrocken, über den ein ewiger Gletscher gewachsen ist."
+ },
+ {
+  "id": "gipfeladler",
+  "name": "Gipfeladler",
+  "typ": "funk",
+  "typ2": "frost",
+  "farbe": "#6a7fa8",
+  "farbe2": "#ffe27a",
+  "gross": true,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "wings=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Kreist über den höchsten Gipfeln. Bei Gewitter leuchten seine Federn."
+ },
+ {
+  "id": "kristallhirsch",
+  "name": "Kristallhirsch",
+  "typ": "fels",
+  "typ2": "licht",
+  "farbe": "#b9d4f0",
+  "farbe2": "#ffffff",
+  "gross": true,
+  "selten": true,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "spike=#9fe3ff",
+   "ears=point",
+   "tail=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Sein Geweih ist aus reinem Kristall. Zeigt sich nur ganz oben am Gipfel."
+ },
+ {
+  "id": "eisbaerchen",
+  "name": "Eisbärchen",
+  "typ": "frost",
+  "typ2": null,
+  "farbe": "#e8f4fb",
+  "farbe2": "#9fd4ee",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "ears=round"
+  ],
+  "entwickelt_zu": "gletscherbaer",
+  "beschreibung": "Kuschelig, aber eiskalt. Rollt sich am liebsten im Neuschnee."
+ },
+ {
+  "id": "gletscherbaer",
+  "name": "Gletscherbär",
+  "typ": "frost",
+  "typ2": "fels",
+  "farbe": "#d4ecf8",
+  "farbe2": "#7fc0e8",
+  "gross": true,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "ears=round"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Stark wie ein Gletscher. Ein Brüllen von ihm lässt Eiszapfen von den Felsen fallen."
+ },
+ {
+  "id": "frostfink",
+  "name": "Frostfink",
+  "typ": "frost",
+  "typ2": null,
+  "farbe": "#8fd0f0",
+  "farbe2": "#ffffff",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "wings=1"
+  ],
+  "entwickelt_zu": "polarfalke",
+  "beschreibung": "Pfeift so hoch, dass die Luft um ihn herum gefriert."
+ },
+ {
+  "id": "polarfalke",
+  "name": "Polarfalke",
+  "typ": "frost",
+  "typ2": "funk",
+  "farbe": "#dcefff",
+  "farbe2": "#5fb4e8",
+  "gross": true,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "wings=1",
+   "tail=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Jagt im Schneesturm. Seine Federn glitzern wie Raureif."
+ },
+ {
+  "id": "eiskrabbe",
+  "name": "Eiskrabbe",
+  "typ": "frost",
+  "typ2": "flut",
+  "farbe": "#9fd8f0",
+  "farbe2": "#ffffff",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "form=crab"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Lebt unter dem Eis des Eissees. Ihre Scheren sind kälter als Schnee."
+ },
+ {
+  "id": "schattling",
+  "name": "Schattling",
+  "typ": "schatten",
+  "typ2": null,
+  "farbe": "#4a3f66",
+  "farbe2": "#b9a6ff",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": true,
+  "merkmale": [
+   "form=blob"
+  ],
+  "entwickelt_zu": "nachtmahr",
+  "beschreibung": "Versteckt sich in jedem Schatten. Nachts wird er mutig."
+ },
+ {
+  "id": "nachtmahr",
+  "name": "Nachtmahr",
+  "typ": "schatten",
+  "typ2": "funk",
+  "farbe": "#3a2f52",
+  "farbe2": "#c49aff",
+  "gross": true,
+  "selten": false,
+  "legendaer": false,
+  "nacht": true,
+  "merkmale": [
+   "ears=point",
+   "tail=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Galoppiert lautlos durch die Nacht. Wer ihn sieht, träumt seltsame Dinge."
+ },
+ {
+  "id": "kraehling",
+  "name": "Krähling",
+  "typ": "schatten",
+  "typ2": null,
+  "farbe": "#2f2f3f",
+  "farbe2": "#8a8aa8",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": true,
+  "merkmale": [
+   "wings=1"
+  ],
+  "entwickelt_zu": "rabenfuerst",
+  "beschreibung": "Sammelt glänzende Dinge. Am liebsten Glimmkugeln."
+ },
+ {
+  "id": "rabenfuerst",
+  "name": "Rabenfürst",
+  "typ": "schatten",
+  "typ2": "funk",
+  "farbe": "#26233a",
+  "farbe2": "#d0453a",
+  "gross": true,
+  "selten": false,
+  "legendaer": false,
+  "nacht": true,
+  "merkmale": [
+   "wings=1",
+   "tail=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Herrscht über alle Krähen. Sein Ruf hallt durch die Schlucht."
+ },
+ {
+  "id": "grabpilz",
+  "name": "Grabpilz",
+  "typ": "schatten",
+  "typ2": "flor",
+  "farbe": "#cfc6e0",
+  "farbe2": "#d8d0e8",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "cap=#5a3f7a"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Wächst an dunklen Orten. Seine Sporen leuchten violett."
+ },
+ {
+  "id": "dunkelkatz",
+  "name": "Dunkelkatz",
+  "typ": "schatten",
+  "typ2": null,
+  "farbe": "#3f3a4f",
+  "farbe2": "#ffd84a",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": true,
+  "merkmale": [
+   "ears=point",
+   "tail=1"
+  ],
+  "entwickelt_zu": "phantomkatz",
+  "beschreibung": "Nachts sieht man nur ihre gelben Augen."
+ },
+ {
+  "id": "phantomkatz",
+  "name": "Phantomkatz",
+  "typ": "schatten",
+  "typ2": "licht",
+  "farbe": "#2c2840",
+  "farbe2": "#9ff0ff",
+  "gross": true,
+  "selten": false,
+  "legendaer": false,
+  "nacht": true,
+  "merkmale": [
+   "ears=point",
+   "tail=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Schleicht durch Wände, sagen die Leute. Beweisen konnte es noch niemand."
+ },
+ {
+  "id": "glimmi",
+  "name": "Glimmi",
+  "typ": "licht",
+  "typ2": null,
+  "farbe": "#fff0a0",
+  "farbe2": "#ffffff",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "form=blob"
+  ],
+  "entwickelt_zu": "strahlquall",
+  "beschreibung": "Leuchtet sanft, wenn es sich freut. Also fast immer."
+ },
+ {
+  "id": "strahlquall",
+  "name": "Strahlquall",
+  "typ": "licht",
+  "typ2": "funk",
+  "farbe": "#ffe680",
+  "farbe2": "#fffbe0",
+  "gross": true,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "tent=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Schwebt über dem Boden und strahlt wie eine kleine Sonne."
+ },
+ {
+  "id": "lichtfalter",
+  "name": "Lichtfalter",
+  "typ": "licht",
+  "typ2": null,
+  "farbe": "#ffd0f0",
+  "farbe2": "#fff6a0",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "wings=1"
+  ],
+  "entwickelt_zu": "aurorafalter",
+  "beschreibung": "Seine Flügel streuen funkelnden Lichtstaub."
+ },
+ {
+  "id": "aurorafalter",
+  "name": "Aurorafalter",
+  "typ": "licht",
+  "typ2": "frost",
+  "farbe": "#b8a0ff",
+  "farbe2": "#7fffd4",
+  "gross": true,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "wings=1",
+   "tail=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Wenn er fliegt, leuchtet der Himmel in allen Farben."
+ },
+ {
+  "id": "leuchtkaefer",
+  "name": "Leuchtkäfer",
+  "typ": "licht",
+  "typ2": "flor",
+  "farbe": "#ffe066",
+  "farbe2": "#fffbe0",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "spike=#fff6a0",
+   "form=beetle"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Leuchtet in heißen Nächten über der Steppe."
+ },
+ {
+  "id": "lumoreh",
+  "name": "Lumoreh",
+  "typ": "licht",
+  "typ2": null,
+  "farbe": "#f5e6c8",
+  "farbe2": "#ffffff",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "ears=point",
+   "tail=1"
+  ],
+  "entwickelt_zu": "lumhirsch",
+  "beschreibung": "Hüpft lautlos durch das Gras. Sein Fell schimmert wie Morgenlicht."
+ },
+ {
+  "id": "lumhirsch",
+  "name": "Lumhirsch",
+  "typ": "licht",
+  "typ2": "flor",
+  "farbe": "#fff0d0",
+  "farbe2": "#ffd84a",
+  "gross": true,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "ears=point",
+   "tail=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Sein Geweih leuchtet in der Dämmerung. Ein gutes Zeichen, sagen die Alten."
+ },
+ {
+  "id": "flatterblatt",
+  "name": "Flatterblatt",
+  "typ": "flor",
+  "typ2": null,
+  "farbe": "#7cc85a",
+  "farbe2": "#e8ffd0",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "wings=1"
+  ],
+  "entwickelt_zu": "blattgreif",
+  "beschreibung": "Sieht aus wie ein Blatt im Wind. Bis es plötzlich zurückfliegt."
+ },
+ {
+  "id": "blattgreif",
+  "name": "Blattgreif",
+  "typ": "flor",
+  "typ2": "funk",
+  "farbe": "#3f8a3a",
+  "farbe2": "#ffd84a",
+  "gross": true,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "wings=1",
+   "tail=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Kreist über dem Flüsterwald und behält alles im Blick."
+ },
+ {
+  "id": "rostkaefer",
+  "name": "Rostkäfer",
+  "typ": "fels",
+  "typ2": null,
+  "farbe": "#a8643a",
+  "farbe2": "#e0b080",
+  "gross": false,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "shell=1"
+  ],
+  "entwickelt_zu": "eisenpanzer",
+  "beschreibung": "Frisst Erz und glänzt danach wie poliert."
+ },
+ {
+  "id": "eisenpanzer",
+  "name": "Eisenpanzer",
+  "typ": "fels",
+  "typ2": "funk",
+  "farbe": "#6a6e78",
+  "farbe2": "#c0c6d0",
+  "gross": true,
+  "selten": false,
+  "legendaer": false,
+  "nacht": false,
+  "merkmale": [
+   "spike=#9aa0aa",
+   "shell=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Sein Panzer ist härter als jeder Stahl."
+ },
+ {
+  "id": "sonnhorn",
+  "name": "Sonnhorn",
+  "typ": "glut",
+  "typ2": "licht",
+  "farbe": "#f2a03a",
+  "farbe2": "#fff0b0",
+  "gross": true,
+  "selten": true,
+  "legendaer": true,
+  "nacht": false,
+  "merkmale": [
+   "ears=point",
+   "tail=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Legendär. Man sagt, sein Horn habe einst die erste Glut der Welt entzündet."
+ },
+ {
+  "id": "tiefkron",
+  "name": "Tiefkron",
+  "typ": "flut",
+  "typ2": "frost",
+  "farbe": "#2a6fc0",
+  "farbe2": "#9fe8ff",
+  "gross": true,
+  "selten": true,
+  "legendaer": true,
+  "nacht": false,
+  "merkmale": [
+   "tail=1"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Legendär. Schläft tief unter den Ruinen und hütet die Quellen von Glimmwelt."
+ },
+ {
+  "id": "urgrund",
+  "name": "Urgrund",
+  "typ": "fels",
+  "typ2": "schatten",
+  "farbe": "#7a6a8a",
+  "farbe2": "#cdb8ff",
+  "gross": true,
+  "selten": true,
+  "legendaer": true,
+  "nacht": false,
+  "merkmale": [
+   "spike=#c48aff"
+  ],
+  "entwickelt_zu": null,
+  "beschreibung": "Legendär. So alt wie die Berge selbst. Auf seinem Rücken wächst uraltes Moos."
+ }
+]
