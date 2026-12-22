@@ -1233,8 +1233,8 @@ const HX=(()=>{
     else{p.moveTo(-10.6,hs==='bob'||hs==='lang'?-20:-23);p.ellipse(0,-27.3,10.6,9.2,0,Math.PI*1.04,Math.PI*1.96);p.lineTo(10.6,hs==='bob'||hs==='lang'?-20:-23)}
     const fr=FR[hs0]||FR[hs]||FR.kurz;if(hs==='spike'||hs==='locken'){for(const[a,b]of fr)p.lineTo(a,b)}else smooth(p,fr,false,false);p.closePath();
     if(hs==='locken'){for(let a=Math.PI*.95;a<=Math.PI*2.06;a+=.3)p.ellipse(Math.cos(a)*10.2,-27.4+Math.sin(a)*8.8,2.7,2.5,0,0,Math.PI*2);for(let x=-8;x<=8;x+=4)p.ellipse(x,-27.6,2.2,2,0,0,Math.PI*2)}
-    if(hs==='iro'){c.fillStyle=mixC(SKN,HC,.22);c.fill(p);
-      if(!cap){const m=poly([[-2.6,-27.6],[-3.4,-33],[-2.4,-37.4],[0,-40.6],[2.4,-37.4],[3.4,-33],[2.6,-27.6],[0,-29]]);pc(c,m,HC,1)}return}
+    if(hs==='iro'){
+      if(!cap){const m=poly([[-2.2,-31.8],[-3.3,-35.2],[-2.4,-38.6],[0,-41.6],[2.4,-38.6],[3.3,-35.2],[2.2,-31.8],[0,-32.8]]);pc(c,m,HC,1)}return}
     pc(c,p,HC,1.3,.8);
     if(hs0==='wuschel'&&!cap){for(const[x,y,r]of[[-5.4,-35.2,-.5],[0,-36.8,0],[5.4,-35.2,.5]]){const q=new Path2D();q.moveTo(x-2.4,y+2.6);q.quadraticCurveTo(x-1+r*3,y-2.8,x+r*4,y-3.4);q.quadraticCurveTo(x+1+r*2,y-.6,x+2.4,y+2.6);q.closePath();pc(c,q,HC,.8,.5)}}
     if(hs==='locken'){c.strokeStyle=shade(HC,-.35);c.lineWidth=.5;for(let x=-6;x<=6;x+=4){c.beginPath();c.arc(x,-31,1.6,.4,2.6);c.stroke()}}
@@ -1295,7 +1295,7 @@ const HX=(()=>{
     const p=new Path2D();if(hs==='spike'){const pts=[[-10.4,-20.4],[-12.6,-24],[-10.8,-26],[-12.6,-30.6],[-8.6,-32.6],[-8,-37.6],[-3.6,-35.6],[0,-39.8],[3.6,-35.6],[8,-37.6],[8.6,-32.6],[12.6,-30.6],[10.8,-26],[12.6,-24],[10.4,-20.4],[7.6,-18],[5,-20],[2.4,-17.6],[0,-19.8],[-2.4,-17.6],[-5,-20],[-7.6,-18]];p.moveTo(pts[0][0],pts[0][1]);for(const[a,b]of pts)p.lineTo(a,b);p.closePath()}
     else{p.moveTo(-10.6,bottom+2);p.ellipse(0,-27.2,10.6,9.4,0,Math.PI*.98,Math.PI*2.02);p.lineTo(10.6,bottom+2);p.quadraticCurveTo(10.2,bottom,8,bottom);p.lineTo(-8,bottom);p.quadraticCurveTo(-10.2,bottom,-10.6,bottom+2);p.closePath()}
     if(hs==='locken')for(let a=Math.PI*.9;a<=Math.PI*2.1;a+=.3)p.ellipse(Math.cos(a)*10.1,-26.6+Math.sin(a)*9,2.7,2.6,0,0,Math.PI*2);
-    if(hs==='iro'){c.fillStyle=mixC(SKN,HC,.22);c.fill(p);pc(c,poly([[-2.6,-20],[-3.4,-33],[-2.4,-37.4],[0,-40.6],[2.4,-37.4],[3.4,-33],[2.6,-20]]),HC,1);return}
+    if(hs==='iro'){pc(c,poly([[-2.6,-20],[-3.4,-33],[-2.4,-37.4],[0,-40.6],[2.4,-37.4],[3.4,-33],[2.6,-20]]),HC,1);return}
     pc(c,p,HC,1.3,.8);c.strokeStyle=shade(HC,-.3);c.lineWidth=.45;c.beginPath();for(const x of[-5,0,5]){c.moveTo(x*.8,-34);c.quadraticCurveTo(x*1.1,-27,x,bottom+1.5)}c.stroke();
     if(hs==='zoepfe'){braid(c,-6.4,-19,-7+Math.sin(K.ph)*.4,-12,HC);braid(c,6.4,-19,7-Math.sin(K.ph)*.4,-12,HC)}
     if(hs==='pferd'){flat(c,E(0,-26.4,1.4,.9),'#e8504a')}
@@ -1333,7 +1333,7 @@ const HX=(()=>{
     else{const pts=[[8,-27],[7.4,-32],[2,-35.8],[-4.6,-35.4],[-9.6,-30.6],[-10.6,-24],[-9.6,L],[-6.4,L-.2],[-3.4,hs==='bob'?-18.6:-21],[-1,-24.6],[1.4,-27],[5.2,-26.2]];if(hs==='bob')pts.splice(9,0,[1.6,-18.4],[2.6,-21.6]);smooth(hpath,pts)}
     if(hs==='locken')for(let a=Math.PI*.7;a<=Math.PI*2.05;a+=.32)hpath.ellipse(.2+Math.cos(a)*9.2,-26.4+Math.sin(a)*8.6,2.6,2.5,0,0,Math.PI*2);
     if(H0==='wuschel'&&!cap)for(const[x,y]of[[-6,-35],[-1,-37],[4,-35.4]]){const q=new Path2D();q.moveTo(x-2.2,y+2.6);q.quadraticCurveTo(x-2.6,y-2.4,x-4.2,y-3);q.quadraticCurveTo(x+.6,y-1.6,x+2.2,y+2.6);q.closePath();pc(c,q,HC,.8,.5)}
-    if(hs==='iro'){c.fillStyle=mixC(SKN,HC,.22);c.fill(hpath);if(!cap)pc(c,poly([[6.8,-30.6],[5.2,-35.6],[0,-39.6],[-6,-38.6],[-10,-34.6],[-11.4,-29],[-8.6,-29.6],[-5,-33.6],[0,-34.8],[4,-32.6]]),HC,1)}
+    if(hs==='iro'){if(!cap)pc(c,poly([[5.4,-32.6],[4.8,-37.2],[2.6,-36.4],[0.6,-41.4],[-1.8,-38.4],[-5,-41],[-6.2,-37.4],[-9.8,-38.2],[-9.4,-34.2],[-11.4,-31.4],[-9.6,-29.6],[-7.4,-32.6],[-3.6,-34.4],[.6,-34.9],[4,-33.6]]),HC,1)}
     else{pc(c,hpath,HC,1.3,.8);c.strokeStyle=shade(HC,-.3);c.lineWidth=.45;c.beginPath();c.moveTo(-1,-34.6);c.quadraticCurveTo(-6,-31,-6.6,-24.6);c.moveTo(3,-34);c.quadraticCurveTo(-1,-31,-2,-26.4);c.stroke();
       if(!cap){c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=.9;c.beginPath();c.ellipse(-.6,-29.4,6,4.6,0,Math.PI*1.1,Math.PI*1.55);c.stroke()}}
     c.restore();
