@@ -1764,7 +1764,7 @@ const TRP=new Set('aurelia boreas brakka brann frida fulgor ignaz linde maren ny
 function trPort(s){const m=/^(?:🏯 Kampf \d+: )?(?:Arenaleiter(?:in)?|Top-Trainer(?:in)?|Champion|Schattenzirkel-) ?([A-ZÄÖÜ][a-zäöü]+)/.exec(s);const k=m&&m[1].toLowerCase();return k&&TRP.has(k)?k:''}
 function showDlg(s){dlg.hidden=false;dlgT.textContent=s;const k=trPort(s);let im=$('#dlgP');if(k){if(!im){im=new Image();im.id='dlgP';im.alt='';dlg.prepend(im)}im.src='art/trainer/'+k+'.webp';im.hidden=false}else if(im)im.hidden=true}
 function hideDlg(){dlg.hidden=true;bm.hidden=true;dlg.classList.remove('menu','more')}
-function say(s){return new Promise(res=>{showDlg(s);dlg.classList.remove('menu');dlg.classList.add('more');const t0=performance.now();waitFn=()=>{if(performance.now()-t0<200)return;waitFn=null;dlg.classList.remove('more');res()}})}
+function say(s){return new Promise(res=>{showDlg(s);dlg.classList.remove('menu');dlg.classList.add('more');const t0=performance.now();waitFn=()=>{if(performance.now()-t0<200)return;SND.fx('weiter');waitFn=null;dlg.classList.remove('more');res()}})}
 $('.ctl').addEventListener('click',e=>{if(e.target.closest('button,input,textarea'))return;if(fishing&&fishing.res)confirmKey();else if(waitFn)waitFn()});
 function choose(s,opts){return new Promise(res=>{showDlg(s);dlg.classList.remove('more');dlg.classList.add('menu');waitFn=null;
   bm.innerHTML=opts.map((o,i)=>`<button data-i="${i}"${o.e?` data-e="${o.e}"`:''}${o.dis?' disabled':''}>${esc(o.l)}${o.sub?`<small${o.e?` class="e-${o.e}"`:''}>${esc(o.sub)}</small>`:''}${o.sub2?`<small>${esc(o.sub2)}</small>`:''}${o.h?`<small class="ln">${o.h}</small>`:''}</button>`).join('');bm.hidden=false;
@@ -1997,7 +1997,7 @@ async function arena(gk){const g=GYMS[gk];
   if(i)return;
   for(const t of left){await say(`${t.name}: ${t.intro}`);hideDlg();const tr={...t,gym:1,field:g.field,team:t.team.map(([sp,lv])=>mk(sp,lv)),i:0};
     mode='trans';transT=performance.now();await wait(650);const r=await battle(tr.team[0],tr);mode='dialog';held.length=0;if(r!=='win')return 'lose'}
-  G.badges.push(gk);G.bag[g.prize[0]]=(G.bag[g.prize[0]]||0)+g.prize[1];applyGates();updHud();save();
+  G.badges.push(gk);SND.fx('orden');G.bag[g.prize[0]]=(G.bag[g.prize[0]]||0)+g.prize[1];applyGates();updHud();save();
   await say(`Du erhältst den ${g.badge}! ${g.shine}`);await say(`Dazu gibt es ${g.prize[1]} × ${ITEMS[g.prize[0]].n}.`);
   await say(g.after);if(G.badges.length===4)await say('🏅 Vier Orden! Südlich von Blütenau öffnet Moorwächter Gero jetzt den Weg ins Nebelmoor. Dort warten vier weitere Arenen.');if(G.badges.length>=GYM_ORDER.length)await say('🏆 Glückwunsch! Du hast alle acht Orden von Glimmwelt gesammelt. Jetzt wartet die Glimm-Liga im Süden. Aber zuerst muss jemand den Schattenzirkel stoppen …');await checkAch()}
 const EGG_MS=8*60000,EGG_STEPS=250;
@@ -2226,7 +2226,7 @@ async function legend(L){mode='dialog';held.length=0;
   if([...G.team,...G.box].some(m=>m.sp===L.sp)){G.legs=G.legs||[];if(!G.legs.includes(L.sp))G.legs.push(L.sp);save()}}
 async function door(){
   const b=BLD.find(b=>b.door===P.x&&b.y+b.h-1===P.y);mode='dialog';held.length=0;veil={on:true,t0:performance.now()};P.inside=true;await wait(350);
-  if(HEALN[b.id]){const[tw,nn]=HEALN[b.id];G.home=tw;await say(`${nn}: Willkommen in der Heilstation von ${TOWNS[tw].n}!`);healAll();updHud();await say('Deine Glimmlinge sind wieder topfit!');if(canCook())await kitchen('Küche')}
+  if(HEALN[b.id]){const[tw,nn]=HEALN[b.id];G.home=tw;await say(`${nn}: Willkommen in der Heilstation von ${TOWNS[tw].n}!`);healAll();updHud();SND.fx('heil');await say('Deine Glimmlinge sind wieder topfit!');if(canCook())await kitchen('Küche')}
   else if(SHOPN[b.id]){await shopVisit(SHOPN[b.id],b.id)}
   else if(b.id==='liga'||b.id==='zirkel'){const r=await(b.id==='liga'?liga():zirkelBau());if(r==='lose'){hideDlg();veil={on:false,t0:performance.now()};P.inside=false;mode='world';save();return}}
   else if(b.gym){const r=await arena(b.gym);if(r==='lose'){hideDlg();veil={on:false,t0:performance.now()};P.inside=false;mode='world';save();return}}
@@ -2280,9 +2280,9 @@ async function battle(foe,tr){
   const safEnd=B.safari&&G.saf&&G.saf.balls<=0;
   if(res==='win')for(const m of B.part)if(G.team.includes(m))addAff(m,m.hp>0?3:0);for(const m of G.team)if(m.faint)addAff(m,-3);
   for(const m of G.team){delete m.faint;delete m.stg;delete m.status;delete m.slp;delete m.fdone;delete m.enT}
-  if(res==='win'&&tr){await say(`${tr.name}: ${tr.lose}`);{const tm=Math.round(tr.money*(wday()===3&&!tr.frd?1.5:1));G.money+=tm;updHud();if(tm)await say(`Du erhältst ${tm} Glimmtaler.${tm>tr.money?' 🤝 Trainertreffen-Bonus!':''}`)}if(tr.frd){G.st=G.st||{};G.st.frdw=(G.st.frdw||0)+1}await questStep('tr');if(!G.beaten.includes(tr.id))G.beaten.push(tr.id);if(tr.rival){G.rival=(G.rival||0)+1;applyRival()}if(tr.prize){G.bag[tr.prize[0]]=(G.bag[tr.prize[0]]||0)+tr.prize[1];await say(`Du findest ${tr.prize[1]} × ${ITEMS[tr.prize[0]].n}.`)}if(tr.post)await say(tr.post);applyGates()}
+  if(res==='win'&&tr){SND.fx('sieg');await say(`${tr.name}: ${tr.lose}`);{const tm=Math.round(tr.money*(wday()===3&&!tr.frd?1.5:1));G.money+=tm;updHud();if(tm)await say(`Du erhältst ${tm} Glimmtaler.${tm>tr.money?' 🤝 Trainertreffen-Bonus!':''}`)}if(tr.frd){G.st=G.st||{};G.st.frdw=(G.st.frdw||0)+1}await questStep('tr');if(!G.beaten.includes(tr.id))G.beaten.push(tr.id);if(tr.rival){G.rival=(G.rival||0)+1;applyRival()}if(tr.prize){G.bag[tr.prize[0]]=(G.bag[tr.prize[0]]||0)+tr.prize[1];await say(`Du findest ${tr.prize[1]} × ${ITEMS[tr.prize[0]].n}.`)}if(tr.post)await say(tr.post);applyGates()}
   if(res==='lose'&&tr&&tr.turm){await say('Deine Serie im Kampfturm ist vorbei.')}else if(res==='lose'&&tr&&tr.frd){await say('Knapp verloren! Fordere das Team einfach nochmal heraus.')}else if(res==='lose'){await say('Du hast keine kampfbereiten Glimmlinge mehr …');const tw=TOWNS[G.home]||TOWNS.moosbach;await say(`Du eilst zurück zur Heilstation von ${tw.n}.`);healAll();[P.x,P.y]=tw.heal;P.dir='d';P.mv=null}
-  for(const m of G.team)if(m.evo){const from=m.sp,to=typeof m.evo==='string'?m.evo:SP[m.sp].evo[1];delete m.evo;B={evo:m,from,to,t0:performance.now()};
+  for(const m of G.team)if(m.evo){const from=m.sp,to=typeof m.evo==='string'?m.evo:SP[m.sp].evo[1];delete m.evo;B={evo:m,from,to,t0:performance.now()};SND.fx('evo');
     await say(`Nanu? ${SP[from].n} entwickelt sich!`);await wait(2400);const r=m.hp/maxhp(m);m.sp=to;m.hp=Math.max(1,Math.round(maxhp(m)*r));B.evoDone=true;G.st=G.st||{};G.st.evo=(G.st.evo||0)+1;
     if(!G.seen.includes(to))G.seen.push(to);if(!G.caught.includes(to))G.caught.push(to);await say(`Glückwunsch! ${SP[from].n} wurde zu ${SP[to].n}!`)}
   hideDlg();B=null;held.length=0;mode='world';updHud();save();if(safEnd)await endSafari('📢 Du hast keine Safari-Kugeln mehr. Die Safari ist vorbei!');return res;
@@ -2336,13 +2336,13 @@ async function attack(a,d,mv,mine,again,mul){
   const eff=effOn(M.t,d.sp),stab=(hasT(a.sp,M.t)?1.5:1)*(B.wx==='regen'?(M.t==='flut'?1.3:M.t==='glut'?.7:1):B.wx==='sonne'?(M.t==='glut'?1.3:M.t==='flut'?.7:1):B.wx==='gewitter'&&M.t==='funk'?1.3:1);
   const phys=!M.t,burn=phys&&a.status==='brn'?.5:1,dmg=Math.max(1,Math.floor(((2*a.lv/5+2)*M.p*est(a,phys?'atk':'sat')/est(d,phys?'def':'sdf')/50+2)*stab*eff*burn*(mul||1)*(.85+Math.random()*.15)));
   B.lunge={w:mine?'me':'foe',t:performance.now()};await wait(220);B.fx={k:M.t||'normal',w:mine?'foe':'me',t:performance.now()};await wait(380);
-  const nw=performance.now();B.hit={w:mine?'foe':'me',t:nw};B.dmg={n:dmg,w:mine?'foe':'me',t:nw,eff};if(eff>1)B.shake=nw;const hold=!mine&&d.hp>1&&dmg>=d.hp&&(d.aff||0)>=200&&Math.random()<.15;d.hp=hold?1:Math.max(0,d.hp-dmg);await wait(650);if(hold)await say(`${nm(d)} hält durch, um dich nicht zu enttäuschen! ❤️`);
+  const nw=performance.now();SND.fx(eff>1?'stark':eff<1?'schwach':'treffer');B.hit={w:mine?'foe':'me',t:nw};B.dmg={n:dmg,w:mine?'foe':'me',t:nw,eff};if(eff>1)B.shake=nw;const hold=!mine&&d.hp>1&&dmg>=d.hp&&(d.aff||0)>=200&&Math.random()<.15;d.hp=hold?1:Math.max(0,d.hp-dmg);await wait(650);if(hold)await say(`${nm(d)} hält durch, um dich nicht zu enttäuschen! ❤️`);
   if(eff>2)await say('Das ist extrem effektiv!');else if(eff>1)await say('Das ist sehr effektiv!');else if(eff<1)await say('Das ist nicht sehr effektiv …');
   if(d.hp>0){if(M.s&&Math.random()*100<M.sc)await inflict(d,M.s,false);if(M.st&&Math.random()*100<M.stc)await stage(d,M.st[0],M.st[1])}
 }
 async function endTurn(){
   for(const m of(B.dbl?[...B.mine,...B.foes].filter(Boolean):[B.me,B.foe])){if(m.hp<=0)continue;const w=(B.dbl?B.mine.includes(m):m===B.me)?'me':'foe';if(B.dbl){if(w==='me')B.me=m;else B.foe=m}
-    const hurt=async(n,txt)=>{m.hp=Math.max(0,m.hp-n);const nw=performance.now();B.hit={w,t:nw};B.dmg={n,w,t:nw,eff:1};await wait(450);await say(txt)};
+    const hurt=async(n,txt)=>{m.hp=Math.max(0,m.hp-n);const nw=performance.now();SND.fx('schwach');B.hit={w,t:nw};B.dmg={n,w,t:nw,eff:1};await wait(450);await say(txt)};
     if(m.status==='brn'||m.status==='psn')await hurt(Math.max(1,Math.floor(maxhp(m)/(m.status==='brn'?16:8))),`${who(m)} leidet unter ${m.status==='brn'?'der Verbrennung':'dem Gift'}.`);
     if(m.hp>0&&B.field==='hagel'&&!tys(m.sp).some(t=>['flut','fels','frost'].includes(t)))await hurt(Math.max(1,Math.floor(maxhp(m)/16)),`${who(m)} wird vom Hagel getroffen.`)}
   return B.dbl?await faintD():await checkFaint()}
@@ -2370,10 +2370,10 @@ async function turnD(acts){
     const r=await faintD();if(r)return r}
   return await endTurn()}
 async function faintD(){
-  for(let s=0;s<B.foes.length;s++){const f=B.foes[s];if(!f||f.hp>0||f.fdone)continue;f.fdone=1;f.faint=performance.now();B.foe=f;await wait(500);await say(`Gegnerisches ${nm(f)} wurde besiegt!`);await gainXp();
+  for(let s=0;s<B.foes.length;s++){const f=B.foes[s];if(!f||f.hp>0||f.fdone)continue;f.fdone=1;f.faint=(SND.fx('ko'),performance.now());B.foe=f;await wait(500);await say(`Gegnerisches ${nm(f)} wurde besiegt!`);await gainXp();
     if(B.tr.i<B.tr.team.length-1){B.tr.i++;const n=B.tr.team[B.tr.i];B.foes[s]=n;n.dh=n.hp;n.enT=performance.now();B.foe=n;if(!G.seen.includes(n.sp))G.seen.push(n.sp);await say(`${B.tr.name} schickt ${nm(n)} (Lv ${n.lv}) in den Kampf!`)}else B.foes[s]=null}
   if(!B.foes.some(f=>f&&f.hp>0))return 'win';
-  for(let s=0;s<B.mine.length;s++){const m=B.mine[s];if(!m||m.hp>0||m.fdone)continue;m.fdone=1;m.faint=performance.now();B.me=m;await wait(500);await say(`${nm(m)} ist erschöpft!`);
+  for(let s=0;s<B.mine.length;s++){const m=B.mine[s];if(!m||m.hp>0||m.fdone)continue;m.fdone=1;m.faint=(SND.fx('ko'),performance.now());B.me=m;await wait(500);await say(`${nm(m)} ist erschöpft!`);
     const alive=G.team.filter(x=>x.hp>0&&!B.mine.includes(x));
     if(alive.length){const j=await choose('Wen schickst du in den Kampf?',alive.map(x=>swapOpt(x,false)));const n=alive[j];B.mine[s]=n;n.dh=n.hp;n.enT=performance.now();B.me=n;B.part.add(n);await say(`Los, ${nm(n)}!`)}else B.mine[s]=null}
   if(!B.mine.some(m=>m&&m.hp>0))return 'lose';
@@ -2387,7 +2387,7 @@ async function safariTurn(i){const f=B.foe;
   if(i===1){B.eat=rnd(2,5);B.ang=0;B.fx={k:'heal',w:'foe',t:performance.now()};await say(`Du wirfst einen Köder. ${nm(f)} frisst genüsslich!`)}
   if(i===2){B.ang=rnd(2,5);B.eat=0;B.lunge={w:'me',t:performance.now()};await wait(220);B.hit={w:'foe',t:performance.now()};await wait(300);await say(`Du wirfst einen Stein! ${nm(f)} wird wütend!`)}
   const p=(isRare(f.sp)?.18:.1)*(B.eat?.4:1)*(B.ang?1.8:1);if(B.eat)B.eat--;if(B.ang)B.ang--;
-  if(Math.random()<p){f.faint=performance.now();await wait(300);await say(`${nm(f)} ist geflohen!`);return 'run'}
+  if(Math.random()<p){f.faint=(SND.fx('ko'),performance.now());await wait(300);await say(`${nm(f)} ist geflohen!`);return 'run'}
   return null}
 async function safariGate(){mode='dialog';held.length=0;
   await say('Safari-Wärter Rudi: Willkommen an der Safari-Zone! Hier leben seltene Glimmlinge. Kämpfen ist verboten: Du fängst sie mit Ködern, Steinen und Safari-Kugeln.');
@@ -2401,11 +2401,11 @@ function aiMove(a,d){const ok=a.moves.filter(id=>{const M=MOVES[id];if(M.p)retur
   if(!B.tr||Math.random()<.35)return pick(Lm);
   const sc=id=>{const M=MOVES[id];if(!M.p)return 38;const e=effOn(M.t,d.sp);return M.p*e*(hasT(a.sp,M.t)?1.5:1)*M.a/100};return Lm.reduce((b,x)=>sc(x)>sc(b)?x:b)}
 async function checkFaint(){
-  if(B.foe.hp<=0){B.foe.faint=performance.now();await wait(500);await say(`${B.tr?'Gegnerisches':'Wildes'} ${nm(B.foe)} wurde besiegt!`);if(!B.tr){const coins=6*B.foe.lv+rnd(2,9);G.money+=coins;updHud();await say(`Du erhältst ${coins} Glimmtaler.`)}await gainXp();
+  if(B.foe.hp<=0){B.foe.faint=(SND.fx('ko'),performance.now());await wait(500);await say(`${B.tr?'Gegnerisches':'Wildes'} ${nm(B.foe)} wurde besiegt!`);if(!B.tr){const coins=6*B.foe.lv+rnd(2,9);G.money+=coins;updHud();await say(`Du erhältst ${coins} Glimmtaler.`)}await gainXp();
     if(!B.tr)await questStep('win');
     if(B.tr&&B.tr.i<B.tr.team.length-1){B.tr.i++;B.foe=B.tr.team[B.tr.i];B.foe.dh=B.foe.hp;B.foeT=performance.now();if(!G.seen.includes(B.foe.sp))G.seen.push(B.foe.sp);await say(`${B.tr.name} schickt ${nm(B.foe)} (Lv ${B.foe.lv}) in den Kampf!`);return null}
     return 'win'}
-  if(B.me.hp<=0){B.me.faint=performance.now();await wait(500);await say(`${nm(B.me)} ist erschöpft!`);const alive=G.team.filter(m=>m.hp>0);if(!alive.length)return 'lose';
+  if(B.me.hp<=0){B.me.faint=(SND.fx('ko'),performance.now());await wait(500);await say(`${nm(B.me)} ist erschöpft!`);const alive=G.team.filter(m=>m.hp>0);if(!alive.length)return 'lose';
     const j=await choose(`Wen schickst du in den Kampf?`,alive.map(m=>swapOpt(m,false)));B.me=alive[j];B.me.dh=B.me.hp;B.meT=performance.now();B.part.add(B.me);await say(`Los, ${nm(B.me)}!`)}
   return null;
 }
@@ -2413,7 +2413,7 @@ const holder=()=>G.bag.epteiler?G.team.find(m=>m.share):null;
 async function giveXp(m,xp,vis,tween){
   let rem=xp;
   for(;;){const add=Math.min(rem,need(m.lv)-m.xp);if(vis)await tween(m,m.xp,m.xp+add);m.xp+=add;rem-=add;if(m.xp<need(m.lv))break;
-    m.xp=0;m.dxp=0;m.lv++;m.hp=maxhp(m);await say(`${nm(m)} erreicht Level ${m.lv} und ist wieder voll geheilt!`);
+    m.xp=0;m.dxp=0;m.lv++;m.hp=maxhp(m);SND.fx('level');await say(`${nm(m)} erreicht Level ${m.lv} und ist wieder voll geheilt!`);
     for(const[l,mv]of SP[m.sp].learn)if(l===m.lv&&!m.moves.includes(mv)){if(m.moves.length<4){m.moves.push(mv);await say(`${nm(m)} lernt ${MOVES[mv].n}!`)}else{const o=m.moves.shift();m.moves.push(mv);await say(`${nm(m)} vergisst ${MOVES[o].n} und lernt ${MOVES[mv].n}!`)}}
     const ev=SP[m.sp].evo;if(ev&&m.lv>=ev[0])m.evo=true;if(AFFE[m.sp]&&(m.aff||0)>=220)m.evo=AFFE[m.sp];if(!rem)break}
   delete m.dxp}
@@ -2428,7 +2428,7 @@ async function turn(a){const r=await turn0(a);if(r||!B.foe||B.foe.hp<=0)return r
 async function turn0(a){
   const foe=B.foe;
   if(a.k==='run'&&B.tr){await say('Vor einem Trainerkampf kannst du nicht weglaufen!');return null}
-  if(a.k==='run'){if(Math.random()<.6+(est(B.me,'spd')-est(foe,'spd'))*.04){await say('Du bist sicher entkommen!');return 'run'}await say('Flucht misslungen!')}
+  if(a.k==='run'){if(Math.random()<.6+(est(B.me,'spd')-est(foe,'spd'))*.04){SND.fx('flucht');await say('Du bist sicher entkommen!');return 'run'}await say('Flucht misslungen!')}
   else if(a.k==='swap'){await say(`${nm(B.me)}, komm zurück!`);delete B.me.stg;B.me=a.m;B.me.dh=B.me.hp;B.meT=performance.now();B.part.add(a.m);await say(`Los, ${nm(a.m)}!`)}
   else if(a.k==='ball'){if(a.ball==='kugel')G.balls--;else G.bag[a.ball]--;updHud();if(await throwBall(a.ball))return 'caught'}
   else if(a.k==='teamheal'){const n=teamHeal(a.item);B.fx={k:'heal',w:'me',t:performance.now()};await say(`${ITEMS[a.item].n}: Dein Team wird um ${n} KP geheilt.`)}
@@ -2442,10 +2442,10 @@ async function turn0(a){
 const catchP=(m,k='kugel')=>Math.min(.97,(wday()===4?1.2:1)*(B&&B.safari?(B.ang?2:1)*(B.eat?.6:1):1)*SP[m.sp].rate*(1.3-m.hp/maxhp(m))*ITEMS[k].mult*(m.status==='slp'||m.status==='par'?1.5:m.status?1.2:1));
 async function throwBall(kind='kugel'){
   const S=SP[B.foe.sp],p=catchP(B.foe,kind),ok=Math.random()<p,sh=ok?3:Math.floor(Math.random()*3);
-  B.ball={t:performance.now(),col:ITEMS[kind].col};dlgT.textContent=`Du wirfst eine ${ITEMS[kind].n}!`;dlg.hidden=false;await wait(900);
-  for(let i=0;i<sh;i++){B.ball.wob=performance.now();await wait(700)}
+  B.ball={t:(SND.fx('wurf'),performance.now()),col:ITEMS[kind].col};dlgT.textContent=`Du wirfst eine ${ITEMS[kind].n}!`;dlg.hidden=false;await wait(900);
+  for(let i=0;i<sh;i++){B.ball.wob=(SND.fx('wackel'),performance.now());await wait(700)}
   if(!ok){B.ball=null;await say(['Oh nein! Es hat sich sofort befreit!','Fast! Es ist wieder herausgesprungen.','So knapp! Beinahe hätte es geklappt.'][sh]);return false}
-  await say(`Geschafft! ${S.n} wurde gefangen!`);const m=B.foe;delete m.dh;
+  SND.fx('fang');await say(`Geschafft! ${S.n} wurde gefangen!`);const m=B.foe;delete m.dh;
   if(!G.caught.includes(m.sp))G.caught.push(m.sp);if(m.shiny){G.shinies=G.shinies||[];if(!G.shinies.includes(m.sp))G.shinies.push(m.sp)}
   if(G.team.length<6)G.team.push(m);else{G.box.push(m);await say(`Dein Team ist voll. ${S.n} wurde in die Box geschickt.`)}
   await questStep('catch',S.t);
@@ -2505,7 +2505,7 @@ function detail(i){const m=G.team[i],S=SP[m.sp],mh=maxhp(m),r=m.hp/mh,nx=S.learn
   <h4>Attacken</h4><p class="hint">Mit den Pfeilen legst du die Reihenfolge fest. So stehen sie auch im Kampfmenü.</p>
   <ol class="mvl">${m.moves.map((x,j)=>{const M=MOVES[x];return `<li><div class="mi"><b>${M.n}</b> ${tyB(M.t)}<span class="mp"><span>Stärke <b>${M.p||'–'}</b></span><span class="pw"><i style="width:${Math.min(100,M.p)}%"></i></span><span>Treffer <b>${M.a} %</b></span><span>${!M.p?'✦ Status':M.t?'✨ Spezial':'✊ Körper'}</span></span><small>${esc(M.d)}${fxTxt(M)?` <b class="fxt">${fxTxt(M)}</b>`:''}</small></div><div class="mbs"><button class="mb" data-a="mup" data-i="${i}" data-j="${j}" aria-label="${M.n} nach oben"${j?'':' disabled'}>&#9650;</button><button class="mb" data-a="mdn" data-i="${i}" data-j="${j}" aria-label="${M.n} nach unten"${j<m.moves.length-1?'':' disabled'}>&#9660;</button></div></li>`}).join('')}</ol>
   ${nx?`<p class="hint">Nächste neue Attacke: <b>${MOVES[nx[1]].n}</b> ab Level ${nx[0]}.</p>`:''}${S.evo?`<p class="hint">Entwickelt sich ab Level ${S.evo[0]}.</p>`:''}`}
-function kontoHtml(){return `<div class="guide">${window.GW_SB?'':`<h4>Speicherstand</h4><p>${cdoc?'Dein Spielstand wird automatisch in deinem Konto gespeichert und auf allen Geräten geladen, auf denen du angemeldet bist.':'Dein Spielstand wird auf diesem Gerät gespeichert.'} Aktuell: <b>${esc($('#cloud').textContent||'wird geprüft')}</b></p>`}${window.GW_SB?acctHtml():''}<h4>Spielstand übertragen</h4><p>So nimmst du deinen Spielstand auf ein anderes Gerät oder in eine andere Version des Spiels mit: Hier auf „Spielstand kopieren“ tippen, den Text dorthin schicken (zum Beispiel per Nachricht an dich selbst), dort in das Feld einfügen und „Spielstand laden“ tippen.</p>
+function kontoHtml(){return `<div class="guide"><h4>🔊 Ton</h4><div class="chips"><button class="pbtn" data-a="snd" data-k="mus">🎵 Musik: ${SND.get().mus?'an':'aus'}</button> <button class="pbtn" data-a="snd" data-k="sfx">🔔 Geräusche: ${SND.get().sfx?'an':'aus'}</button></div>${window.GW_SB?'':`<h4>Speicherstand</h4><p>${cdoc?'Dein Spielstand wird automatisch in deinem Konto gespeichert und auf allen Geräten geladen, auf denen du angemeldet bist.':'Dein Spielstand wird auf diesem Gerät gespeichert.'} Aktuell: <b>${esc($('#cloud').textContent||'wird geprüft')}</b></p>`}${window.GW_SB?acctHtml():''}<h4>Spielstand übertragen</h4><p>So nimmst du deinen Spielstand auf ein anderes Gerät oder in eine andere Version des Spiels mit: Hier auf „Spielstand kopieren“ tippen, den Text dorthin schicken (zum Beispiel per Nachricht an dich selbst), dort in das Feld einfügen und „Spielstand laden“ tippen.</p>
 ${xmsg?`<p class="pmsg">${esc(xmsg)}</p>`:''}<div class="acts" style="margin:6px 0"><button class="pbtn" data-a="export">Spielstand kopieren</button></div>
 <textarea id="xfer" rows="3" style="width:100%;box-sizing:border-box;font:13px monospace;border:2px solid #e2cf9c;border-radius:8px;padding:6px" placeholder="Hier einen kopierten Spielstand einfügen …">${esc(xtext)}</textarea>
 <div class="acts" style="margin:6px 0"><button class="pbtn" data-a="import">${xarm?'Ja, jetzt laden. Der aktuelle Spielstand wird ersetzt.':'Spielstand laden'}</button></div>
@@ -2746,6 +2746,7 @@ panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
     const st0=panel.scrollTop;renderPanel();panel.scrollTop=st0;return}
   if(a==='wiki'){wikiOpen();return}
   if(a==='rename'){const v=($('#pname2').value||'').trim().replace(/[<>]/g,'');if(v){G.name=v.slice(0,12);save();pmsg='';}const y=panel.scrollTop;renderPanel();panel.scrollTop=y;return}
+  if(a==='snd'){const k=b.dataset.k;SND.set(k,!SND.get()[k]);SND.unlock();const v=panel.scrollTop;renderPanel();panel.scrollTop=v;return}
   if(a==='nameok'){const v=($('#pname').value||'').trim().replace(/[<>]/g,'');if(!v){$('#nmsg').textContent='Bitte gib einen Namen ein.';return}G.name=v.slice(0,12);return closePanel()}
   if(a==='mzoom'){MZ=b.dataset.id||null;const v=panel.scrollTop;renderPanel();panel.scrollTop=v;return}if(a==='mpick'){(G.mpick=G.mpick||{})[b.dataset.id]=b.dataset.v;save();const v=panel.scrollTop;renderPanel();panel.scrollTop=v;return}if(a==='gstyle'){G.pixel=b.dataset.v==='px';save();const v=panel.scrollTop;renderPanel();panel.scrollTop=v;return}
   if(a==='lpre'){if(b.dataset.i==='r'){const pk=a=>a[Math.floor(Math.random()*a.length)];for(const k of['hut','hs','hair','shirt','pants','shoes'])PL[k]=[].concat(pk(LOOKO[k]))[0];PL.cap=pk(LOOKO.cap)}else Object.assign(PL,LPRE[+b.dataset.i][1]);G.look={...PL};save();const v=panel.scrollTop;renderPanel();panel.scrollTop=v;return}
@@ -2788,6 +2789,72 @@ async function intro(){
 }
 function begin(){fresh();Object.assign(PL,PL0);curArea=null;if(load()){if(G.look)Object.assign(PL,G.look);if(!PL.cap){PL.cap='#2f7fd6';PL.hut='ohne'}P.bike=!!(G.bike&&G.bag.velo);applyGates();P.surf=at(P.x,P.y)==='~';if(P.surf)P.bike=false;ensureQuest();updHud();titleScreen('Weiterspielen').then(()=>{mode='world';const ar=areaAt(P.x,P.y);if(ar)setTimeout(()=>enterArea(ar,true),300)});if(cDirty)cloudFlush()}else{applyGates();ensureQuest();updHud();intro()}}
 
+/* ---------- Ton und Musik (eigene Kompositionen, WebAudio) ---------- */
+const SND=(()=>{let st={mus:1,sfx:1};try{Object.assign(st,JSON.parse(localStorage.getItem('glimmwelt-snd')||'{}'))}catch(e){}
+let ac=null,mg,sg,cur='',want='',tm=null,pos=0,nextT=0,trk=null,noiseBuf=null;
+const NN={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const hz=n=>{const m=/^([A-G])(#|b)?(\d)$/.exec(n);if(!m)return 0;const k=NN[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0)+(+m[3]+1)*12;return 440*Math.pow(2,(k-69)/12)};
+const P=s=>s.trim().split(/\s+/).map(t=>{const[a,b]=t.split(':');return[a,+(b||1)]});
+const TR={
+ welt:{bpm:112,w:'square',v:.5,
+  lead:P('E5:2 G5:2 C6:2 G5:2 A5:3 G5 E5:4 F5:2 A5:2 G5:2 E5:2 D5:6 -:2 E5:2 G5:2 C6:2 D6:2 E6:3 D6 C6:2 A5:2 G5:2 E5:2 F5:2 D5:2 C5:6 -:2 A5:2 C6:2 A5:2 F5:2 G5:3 F5 E5:4 D5:2 E5:2 F5:2 A5:2 G5:6 -:2 E5:2 G5:2 C6:2 B5:2 A5:2 G5:2 F5:2 E5:2 D5:2 E5:2 D5:2 B4:2 C5:6 -:2'),
+  bass:P('C3 G3 C3 G3 C3 G3 C3 G3 A2 E3 A2 E3 A2 E3 A2 E3 F2 C3 F2 C3 F2 C3 F2 C3 G2 D3 G2 D3 G2 D3 G2 D3 C3 G3 C3 G3 C3 G3 C3 G3 A2 E3 A2 E3 A2 E3 A2 E3 F2 C3 F2 C3 F2 C3 F2 C3 C3 G3 C3 G3 C3 G3 C3 G3 F2 C3 F2 C3 F2 C3 F2 C3 C3 G3 C3 G3 C3 G3 C3 G3 D3 A3 D3 A3 D3 A3 D3 A3 G2 D3 G2 D3 G2 D3 G2 D3 C3 G3 C3 G3 C3 G3 C3 G3 F2 C3 F2 C3 F2 C3 F2 C3 G2 D3 G2 D3 G2 D3 G2 D3 C3 G3 C3 G3 C3 G3 C3 G3'),
+  dr:'k-h-s-h-'},
+ nacht:{bpm:76,w:'triangle',v:.8,
+  lead:P('A4:3 C5 E5:4 D5:2 C5:2 B4:4 F4:3 A4 C5:4 B4:2 A4:2 G4:4 A4:3 C5 E5:4 G5:2 F5:2 E5:2 D5:2 C5:2 B4:2 A4:2 G#4:2 A4:6 -:2'),
+  bass:P('A2:4 E3:4 E2:4 B2:4 F2:4 C3:4 G2:4 D3:4 A2:4 E3:4 D3:4 A3:4 E2:4 B2:4 A2:4 E3:4'),
+  dr:''},
+ kampf:{bpm:152,w:'square',v:.5,
+  lead:P('A4 C5 E5 A5 G5:2 E5:2 F5 E5 D5 C5 D5:2 E5:2 A4 C5 E5 A5 B5:2 C6:2 B5 A5 G5 E5 A5:4 F5 A5 C6 F6 E6:2 C6:2 D6 C6 B5 A5 G5:2 E5:2 F5 E5 D5 C5 B4:2 G#4:2 A4:4 E5:4'),
+  bass:P('A2 A2 A3 A2 A2 A2 A3 A2 F2 F2 F3 F2 G2 G2 G3 G2 A2 A2 A3 A2 A2 A2 A3 A2 E2 E2 E3 E2 E2 E2 E3 E2 F2 F2 F3 F2 F2 F2 F3 F2 G2 G2 G3 G2 C3 C3 C4 C3 D3 D3 D4 D3 E2 E2 E3 E2 A2 A2 A3 A2 E2 E2 E3 E2'),
+  dr:'k-hsk-hs'},
+ arena:{bpm:160,w:'sawtooth',v:.32,
+  lead:P('D5 D5 A5:2 F5 G5 A5:2 C6 Bb5 A5 G5 F5:2 E5:2 D5 D5 A5:2 F5 G5 A5:2 D6:2 C6 Bb5 A5:4 Bb5 A5 G5 F5 G5:2 Bb5:2 A5 G5 F5 E5 F5:2 A5:2 G5 F5 E5 D5 E5:2 C#5:2 D5:4 A4:4'),
+  bass:P('D2 D3 D2 D3 D2 D3 D2 D3 Bb1 Bb2 Bb1 Bb2 C2 C3 C2 C3 D2 D3 D2 D3 D2 D3 D2 D3 F2 F3 F2 F3 A1 A2 A1 A2 G2 G3 G2 G3 G2 G3 G2 G3 F2 F3 F2 F3 C2 C3 C2 C3 Bb1 Bb2 Bb1 Bb2 A1 A2 A1 A2 D2 D3 D2 D3 A1 A2 A1 A2'),
+  dr:'k-hskkhs'},
+ titel:{bpm:100,w:'triangle',v:.9,
+  lead:P('G4 C5 E5 G5:5 E5:2 C6:4 B5:2 A5:2 G5:8 -:6 F5 G5 A5:5 G5:2 F5:4 E5:2 D5:2 E5:4 C5:8 -:3'),
+  bass:P('C3:4 G3:4 C3:4 E3:4 F2:4 C3:4 G2:4 B2:4 F2:4 A2:4 G2:4 B2:4 C3:4 G3:4 C3:8'),
+  dr:'k---s---'}
+};
+function init(){if(ac)return true;const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;ac=new A();const m=ac.createGain();m.gain.value=.55;m.connect(ac.destination);mg=ac.createGain();mg.gain.value=st.mus?.16:0;mg.connect(m);sg=ac.createGain();sg.gain.value=st.sfx?.4:0;sg.connect(m);
+ noiseBuf=ac.createBuffer(1,ac.sampleRate*.3,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return true}
+function tone(f,t,d,w,v,dst,f2){if(!f)return;const o=ac.createOscillator(),g=ac.createGain();o.type=w;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.setValueAtTime(v,t+Math.max(.02,d*.6));g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);g.connect(dst);o.start(t);o.stop(t+d+.02)}
+function noise(t,d,v,hp,dst){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noiseBuf;f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0005,t+d);s.connect(f);f.connect(g);g.connect(dst);s.start(t);s.stop(t+d+.02)}
+function drum(ch,t){if(ch==='k')tone(140,t,.14,'sine',.9,mg,45);else if(ch==='s')noise(t,.12,.35,1500,mg);else if(ch==='h')noise(t,.04,.12,7000,mg)}
+function prep(arr){const ev={};let s=0;for(const[n,l]of arr){if(n!=='-')ev[s]=[n,l];s+=l}return{ev,tot:s}}
+function seq(){if(!ac||!trk)return;const e8=60/trk.bpm/2;while(nextT<ac.currentTime+.35){
+  for(const [V,w,v] of [[trk.L,trk.w,.22*trk.v],[trk.Bs,'triangle',.32]]){const e=V.ev[pos%V.tot];if(e)tone(hz(e[0]),nextT,e[1]*e8*.92,w,v,mg)}
+  if(trk.dr)drum(trk.dr[pos%trk.dr.length],nextT);pos++;nextT+=e8}}
+function play(name){want=name;if(!ac||!st.mus){return}if(cur===name)return;cur=name;trk=TR[name]?{...TR[name],L:prep(TR[name].lead),Bs:prep(TR[name].bass)}:null;pos=0;nextT=ac.currentTime+.08;if(!tm)tm=setInterval(seq,90)}
+function stop(){cur='';trk=null}
+const FX={
+ klick:t=>tone(880,t,.05,'square',.15,sg),
+ weiter:t=>tone(660,t,.04,'triangle',.18,sg),
+ treffer:t=>{noise(t,.18,.5,600,sg);tone(220,t,.15,'square',.25,sg,80)},
+ stark:t=>{noise(t,.25,.6,400,sg);tone(330,t,.22,'sawtooth',.25,sg,60)},
+ schwach:t=>{noise(t,.12,.25,1200,sg);tone(180,t,.1,'triangle',.25,sg,120)},
+ ko:t=>tone(500,t,.6,'square',.22,sg,70),
+ wurf:t=>tone(300,t,.35,'triangle',.25,sg,900),
+ wackel:t=>{tone(260,t,.07,'square',.15,sg);tone(200,t+.09,.07,'square',.15,sg)},
+ fang:t=>[523,659,784,1047].forEach((f,i)=>tone(f,t+i*.09,.18,'square',.2,sg)),
+ flucht:t=>tone(700,t,.3,'triangle',.25,sg,200),
+ level:t=>[523,659,784,659,784,1047].forEach((f,i)=>tone(f,t+i*.08,.14,'square',.18,sg)),
+ heil:t=>[523,784,659,1047,784,1319].forEach((f,i)=>tone(f,t+i*.12,.22,'triangle',.3,sg)),
+ sieg:t=>[392,392,392,523,0,659,523,784].forEach((f,i)=>tone(f,t+i*.11,i===7?.5:.12,'square',.2,sg)),
+ evo:t=>{for(let i=0;i<16;i++)tone(300+i*60,t+i*.08,.1,'triangle',.22,sg)},
+ kauf:t=>{tone(988,t,.08,'square',.18,sg);tone(1319,t+.08,.2,'square',.18,sg)},
+ fehler:t=>tone(160,t,.2,'square',.2,sg),
+ orden:t=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,t+i*.13,i===6?.7:.16,'square',.22,sg))
+};
+function fx(n){if(!ac||!st.sfx||!FX[n])return;if(ac.state==='suspended')ac.resume();FX[n](ac.currentTime+.01)}
+function unlock(){if(!init())return;if(ac.state==='suspended')ac.resume();if(want&&cur!==want)play(want)}
+function set(k,v){st[k]=v?1:0;try{localStorage.setItem('glimmwelt-snd',JSON.stringify(st))}catch(e){}if(!ac)return;if(k==='mus'){mg.gain.value=v?.16:0;if(v){const w=want;cur='';play(w)}else stop()}if(k==='sfx')sg.gain.value=v?.4:0}
+for(const ev of ['pointerdown','keydown','touchstart'])addEventListener(ev,unlock,{passive:true});
+return{play,fx,set,get:()=>st,unlock}})();
+
+function musicTick(){const ti=$('#title');SND.play(ti&&!ti.hidden?'titel':B&&!B.evo&&(B.foe||B.foes)?(B.tr&&B.tr.gym?'arena':'kampf'):isNight()?'nacht':'welt')}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&!b.disabled)SND.fx(b.classList.contains('buy')?'kauf':'klick')},true);
 /* ---------- Eingabe ---------- */
 const DK={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',w:'u',s:'d',a:'l',d:'r',W:'u',S:'d',A:'l',D:'r'};
 function press(d){if(!bm.hidden){navBm(d);return}if(!held.includes(d))held.push(d)}
@@ -2828,7 +2895,7 @@ $('#bNew').addEventListener('click',async e=>{e.currentTarget.blur();if(mode!=='
 
 /* ---------- Spielschleife ---------- */
 let last=performance.now(),acc=0;
-const scr=$('.screen');function frame(t){
+const scr=$('.screen');function frame(t){musicTick();
   if(scr.dataset.m!==mode)scr.dataset.m=mode;
   const dt=Math.min(50,t-last);last=t;
   if(mode==='world'||mode==='battle'){acc+=dt;while(acc>=500){acc-=500;G.min=(G.min+1)%1440;if(G.min%5===0)updHud()}}
