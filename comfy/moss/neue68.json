@@ -1,0 +1,682 @@
+[
+ {
+  "id": "thronameis",
+  "name": "Thronameis",
+  "familie": "huegelkoenig",
+  "stufe": "Endstufe (gross, stärker als huegelkoenig)",
+  "typ": "bug + stone/rock",
+  "dex": "Herrscht über riesige Ameisenhügel. Ihr Panzer glänzt wie poliertes Gestein.",
+  "prompt": "majestic giant ant queen with stone-like armored carapace, small crown of rock crystals, brown and amber, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/huegelkoenig_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "waldtitan",
+  "name": "Waldtitan",
+  "familie": "rindenkoloss",
+  "stufe": "Endstufe (gross, stärker als rindenkoloss)",
+  "typ": "grass/plant + stone/rock",
+  "dex": "Ein uralter Baumriese. In seiner Rinde nisten kleine Vögel.",
+  "prompt": "huge gentle tree giant creature, thick bark body, mossy shoulders, leafy crown, tiny bird nest on shoulder, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/rindenkoloss_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "vulkanross",
+  "name": "Vulkanross",
+  "familie": "magmaros",
+  "stufe": "Endstufe (gross, stärker als magmaros)",
+  "typ": "fire + stone/rock",
+  "dex": "Seine Mähne ist flüssige Glut. Wo es galoppiert, bleiben warme Hufspuren.",
+  "prompt": "powerful horse creature with flowing lava mane and tail, dark volcanic rock armor plates, glowing hooves, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/magmaros_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "schattenkaetzchen",
+  "name": "Schattenkätzchen",
+  "familie": "dunkelkatz",
+  "stufe": "Baby-Vorstufe (klein, niedlicher als dunkelkatz)",
+  "typ": "shadow/dark",
+  "dex": "Ein winziges Kätzchen, das sich gern in dunklen Ecken versteckt.",
+  "prompt": "tiny fluffy dark purple kitten creature, big shiny eyes, wispy shadow tail tip, baby form, small and cute",
+  "stil": "gleicher MOSS-Stil wie art/moss/dunkelkatz_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "schneeknaeuel",
+  "name": "Schneeknäuel",
+  "familie": "eisbaerchen",
+  "stufe": "Baby-Vorstufe (klein, niedlicher als eisbaerchen)",
+  "typ": "ice",
+  "dex": "Rollt sich bei Kälte zu einer flauschigen Schneekugel zusammen.",
+  "prompt": "tiny round fluffy white polar bear cub curled like a snowball, small ears, rosy nose, baby form, small and cute",
+  "stil": "gleicher MOSS-Stil wie art/moss/eisbaerchen_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "eiskrebsli",
+  "name": "Eiskrebsli",
+  "familie": "eiskrabbe",
+  "stufe": "Baby-Vorstufe (klein, niedlicher als eiskrabbe)",
+  "typ": "ice",
+  "dex": "Ein kleiner Krebs mit Scheren aus klarem Eis.",
+  "prompt": "tiny crab creature with clear icy pincers, pale blue shell, frost sparkles, baby form, small and cute",
+  "stil": "gleicher MOSS-Stil wie art/moss/eiskrabbe_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "feuerkondor",
+  "name": "Feuerkondor",
+  "familie": "flammfalke",
+  "stufe": "Endstufe (gross, stärker als flammfalke)",
+  "typ": "fire + wind/air",
+  "dex": "Kreist hoch über der Glutsteppe. Seine Schwingen hinterlassen Funkenspuren.",
+  "prompt": "large majestic condor creature with fiery red and orange wings trailing sparks, golden beak, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/flammfalke_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "kronengreif",
+  "name": "Kronengreif",
+  "familie": "blattgreif",
+  "stufe": "Endstufe (gross, stärker als blattgreif)",
+  "typ": "grass/plant + wind/air",
+  "dex": "Wacht über alte Wälder. Seine Federn sind breite, grüne Blätter.",
+  "prompt": "majestic griffin-like creature with leaf feathers, green and gold, flower crown on head, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/blattgreif_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "mondsegler",
+  "name": "Mondsegler",
+  "familie": "nachtsegler",
+  "stufe": "Endstufe (gross, stärker als nachtsegler)",
+  "typ": "shadow/dark + wind/air",
+  "dex": "Gleitet lautlos durch mondhelle Nächte und folgt dem Sternenlicht.",
+  "prompt": "large elegant bat creature with deep blue wings dotted with star speckles, crescent moon mark on forehead, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/nachtsegler_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "reifchen",
+  "name": "Reifchen",
+  "familie": "floeckchen",
+  "stufe": "Baby-Vorstufe (klein, niedlicher als floeckchen)",
+  "typ": "ice",
+  "dex": "Ein winziger Eiskristall, der im Wind tanzt.",
+  "prompt": "tiny cute snowflake creature with a small smiling face, sparkling icy crystal arms, baby form, small and cute",
+  "stil": "gleicher MOSS-Stil wie art/moss/floeckchen_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "abgrundhai",
+  "name": "Abgrundhai",
+  "familie": "wogenhai",
+  "stufe": "Endstufe (gross, stärker als wogenhai)",
+  "typ": "water + shadow/dark",
+  "dex": "Jagt in den dunkelsten Tiefen des Meeres. Seine Flossen leuchten schwach.",
+  "prompt": "big deep sea shark creature, dark navy body with glowing cyan fin edges, friendly but fierce look, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/wogenhai_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "eiskueken",
+  "name": "Eisküken",
+  "familie": "frostfink",
+  "stufe": "Baby-Vorstufe (klein, niedlicher als frostfink)",
+  "typ": "ice",
+  "dex": "Ein flauschiges Küken, das schon im Schnee schlafen kann.",
+  "prompt": "tiny fluffy pale blue chick creature, round body, small icy crest feather, baby form, small and cute",
+  "stil": "gleicher MOSS-Stil wie art/moss/frostfink_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "frostwelpe",
+  "name": "Frostwelpe",
+  "familie": "frostling",
+  "stufe": "Baby-Vorstufe (klein, niedlicher als frostling)",
+  "typ": "ice",
+  "dex": "Ein verspielter Welpe mit eisblauem Fell. Er jault leise bei Vollmond.",
+  "prompt": "small playful wolf puppy creature, icy blue and white fur, big paws, baby form, small and cute",
+  "stil": "gleicher MOSS-Stil wie art/moss/frostling_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "funkwurm",
+  "name": "Funkwurm",
+  "familie": "funkaal",
+  "stufe": "Baby-Vorstufe (klein, niedlicher als funkaal)",
+  "typ": "electric",
+  "dex": "Ein kleiner Wurm, der im Wasser leise knistert.",
+  "prompt": "tiny eel-like worm creature, yellow and teal, small sparks around it, cute face, baby form, small and cute",
+  "stil": "gleicher MOSS-Stil wie art/moss/funkaal_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "donnerfuchs",
+  "name": "Donnerfuchs",
+  "familie": "funkenfuchs",
+  "stufe": "Endstufe (gross, stärker als funkenfuchs)",
+  "typ": "electric",
+  "dex": "Sein Schweif lädt sich bei Gewittern auf. Dann zucken Blitze über sein Fell.",
+  "prompt": "elegant large fox creature with yellow fur, lightning bolt shaped multiple tails crackling with electricity, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/funkenfuchs_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "kristallfuerst",
+  "name": "Kristallfürst",
+  "familie": "druskron",
+  "stufe": "Endstufe (gross, stärker als druskron)",
+  "typ": "stone/rock + light",
+  "dex": "Ein Wesen aus funkelnden Kristallen. Es bricht das Sonnenlicht in Regenbogen.",
+  "prompt": "regal creature made of large shining crystals, purple and white geode body, rainbow glints, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/druskron_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "sternquall",
+  "name": "Sternquall",
+  "familie": "strahlquall",
+  "stufe": "Endstufe (gross, stärker als strahlquall)",
+  "typ": "light + water",
+  "dex": "Schwebt nachts über dem Meer und leuchtet wie ein Stern.",
+  "prompt": "big glowing jellyfish creature shaped like a star, soft golden light, flowing tentacles, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/strahlquall_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "magmapanzer",
+  "name": "Magmapanzer",
+  "familie": "glutpanzer",
+  "stufe": "Endstufe (gross, stärker als glutpanzer)",
+  "typ": "fire + stone/rock",
+  "dex": "Ein gewaltiger Käfer mit einem Panzer aus erstarrter Lava.",
+  "prompt": "huge beetle creature with cracked cooled lava shell glowing orange in the cracks, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/glutpanzer_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "glockenbaum",
+  "name": "Glockenbaum",
+  "familie": "laeutblume",
+  "stufe": "Endstufe (gross, stärker als laeutblume)",
+  "typ": "light + grass/plant",
+  "dex": "Wenn der Wind weht, läuten seine Blüten eine sanfte Melodie.",
+  "prompt": "small cheerful tree creature with many glowing bell-shaped flowers, soft yellow light, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/laeutblume_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "lavaburg",
+  "name": "Lavaburg",
+  "familie": "lavahaus",
+  "stufe": "Endstufe (gross, stärker als lavahaus)",
+  "typ": "fire + stone/rock",
+  "dex": "Eine riesige Schnecke, deren Haus wie eine kleine Vulkanburg aussieht.",
+  "prompt": "giant snail creature with a shell shaped like a tiny volcano castle, lava glow, cute face, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/lavahaus_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "tiefgrom",
+  "name": "Tiefgrom",
+  "familie": "wuehlgrom",
+  "stufe": "Endstufe (gross, stärker als wuehlgrom)",
+  "typ": "stone/rock",
+  "dex": "Gräbt Tunnel tief unter die Berge und findet dabei Edelsteine.",
+  "prompt": "big mole-like rock creature with huge digging claws, gem studs on its back, brown and grey, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/wuehlgrom_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "sporling",
+  "name": "Sporling",
+  "familie": "grabpilz",
+  "stufe": "Baby-Vorstufe (klein, niedlicher als grabpilz)",
+  "typ": "shadow/dark",
+  "dex": "Ein kleiner Pilz, der nachts sanft schimmert.",
+  "prompt": "tiny cute mushroom creature with dark purple cap and glowing spots, baby form, small and cute",
+  "stil": "gleicher MOSS-Stil wie art/moss/grabpilz_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "honigkoenigin",
+  "name": "Honigkönigin",
+  "familie": "pollenhummel",
+  "stufe": "Endstufe (gross, stärker als pollenhummel)",
+  "typ": "bug + light",
+  "dex": "Die Königin der Hummeln. Ihr Honig soll Glimmlinge heilen.",
+  "prompt": "royal fluffy bumblebee queen creature, golden fur, honey droplet crown, shimmering wings, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/pollenhummel_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "funkelchen",
+  "name": "Funkelchen",
+  "familie": "irrlicht",
+  "stufe": "Baby-Vorstufe (klein, niedlicher als irrlicht)",
+  "typ": "electric",
+  "dex": "Ein winziges Licht, das neugierig um Laternen schwirrt.",
+  "prompt": "tiny floating spark wisp creature with a cute face, pale yellow glow, baby form, small and cute",
+  "stil": "gleicher MOSS-Stil wie art/moss/irrlicht_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "kaktuskoloss",
+  "name": "Kaktuskoloss",
+  "familie": "dornfels",
+  "stufe": "Endstufe (gross, stärker als dornfels)",
+  "typ": "grass/plant + stone/rock",
+  "dex": "Ein mächtiger Kaktus mit Felsenschultern. Einmal im Jahr blüht er prachtvoll.",
+  "prompt": "huge cactus golem creature with rock shoulders, big pink flower on top, spines, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/dornfels_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "berggrom",
+  "name": "Berggrom",
+  "familie": "felsgrom",
+  "stufe": "Endstufe (gross, stärker als felsgrom)",
+  "typ": "stone/rock",
+  "dex": "Sieht aus wie ein kleiner Berg. Auf seinem Rücken wachsen Tannen.",
+  "prompt": "huge rock creature that looks like a small mountain, tiny pine trees growing on its back, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/felsgrom_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "dornwald",
+  "name": "Dornwald",
+  "familie": "dornvalt",
+  "stufe": "Endstufe (gross, stärker als dornvalt)",
+  "typ": "grass/plant + stone/rock",
+  "dex": "Der Beschützer der Wälder. Seine Dornen schützen alle kleinen Glimmlinge.",
+  "prompt": "strong noble plant creature, leafy mane, thorny vine armor, stone paws, green and brown, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/dornvalt_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "kornhueter",
+  "name": "Kornhüter",
+  "familie": "halmhase",
+  "stufe": "Endstufe (gross, stärker als halmhase)",
+  "typ": "grass/plant + wind/air",
+  "dex": "Wacht über reife Felder. Seine Ohren wiegen sich wie Ähren im Wind.",
+  "prompt": "tall graceful hare creature with ears like golden wheat, green scarf of leaves, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/halmhase_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "schmiedebaer",
+  "name": "Schmiedebär",
+  "familie": "essenbaer",
+  "stufe": "Endstufe (gross, stärker als essenbaer)",
+  "typ": "fire + stone/rock",
+  "dex": "Ein starker Bär mit glühenden Pranken. Er formt Erz wie Teig.",
+  "prompt": "big strong bear creature with glowing ember paws, rocky shoulder plates, warm orange fur, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/essenbaer_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "festungskrebs",
+  "name": "Festungskrebs",
+  "familie": "panzerkrebs",
+  "stufe": "Endstufe (gross, stärker als panzerkrebs)",
+  "typ": "water + stone/rock",
+  "dex": "Sein Panzer ist hart wie eine Burgmauer. Er verteidigt die Küste.",
+  "prompt": "huge crab creature with a shell like a stone fortress, big pincers, blue and grey, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/panzerkrebs_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "rabenkaiser",
+  "name": "Rabenkaiser",
+  "familie": "rabenfuerst",
+  "stufe": "Endstufe (gross, stärker als rabenfuerst)",
+  "typ": "shadow/dark + wind/air",
+  "dex": "Der Herrscher aller Raben. Sein Ruf hallt über das Nebelmoor.",
+  "prompt": "majestic large raven creature, dark feathers with violet shine, feather crown, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/rabenfuerst_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "splitterli",
+  "name": "Splitterli",
+  "familie": "kristallo",
+  "stufe": "Baby-Vorstufe (klein, niedlicher als kristallo)",
+  "typ": "stone/rock",
+  "dex": "Ein kleiner Kristallsplitter mit grosser Neugier.",
+  "prompt": "tiny cute crystal shard creature, light blue, sparkling, small face, baby form, small and cute",
+  "stil": "gleicher MOSS-Stil wie art/moss/kristallo_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "kometkaefer",
+  "name": "Kometkäfer",
+  "familie": "sternkaefer",
+  "stufe": "Endstufe (gross, stärker als sternkaefer)",
+  "typ": "light + bug",
+  "dex": "Fliegt so schnell, dass es einen leuchtenden Schweif hinter sich herzieht.",
+  "prompt": "beetle creature with glowing comet tail of light, golden shell with star pattern, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/sternkaefer_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "himmelsfalter",
+  "name": "Himmelsfalter",
+  "familie": "aurorafalter",
+  "stufe": "Endstufe (gross, stärker als aurorafalter)",
+  "typ": "light + wind/air",
+  "dex": "Seine Flügel schimmern in allen Farben des Polarlichts.",
+  "prompt": "large butterfly creature with aurora colored wings, green pink and violet shimmer, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/aurorafalter_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "lumkitz",
+  "name": "Lumkitz",
+  "familie": "lumoreh",
+  "stufe": "Baby-Vorstufe (klein, niedlicher als lumoreh)",
+  "typ": "light",
+  "dex": "Ein kleines Rehkitz mit leuchtenden Punkten auf dem Rücken.",
+  "prompt": "tiny fawn creature with glowing spots on its back, soft cream and gold, baby form, small and cute",
+  "stil": "gleicher MOSS-Stil wie art/moss/lumoreh_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "moderknirps",
+  "name": "Moderknirps",
+  "familie": "moderhut",
+  "stufe": "Baby-Vorstufe (klein, niedlicher als moderhut)",
+  "typ": "grass/plant",
+  "dex": "Ein winziger Pilz, der sich gern unter Blättern versteckt.",
+  "prompt": "tiny mushroom creature with brown cap, hiding under a leaf, cute, baby form, small and cute",
+  "stil": "gleicher MOSS-Stil wie art/moss/moderhut_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "orkanmoewe",
+  "name": "Orkanmöwe",
+  "familie": "sturmmoewe",
+  "stufe": "Endstufe (gross, stärker als sturmmoewe)",
+  "typ": "water + wind/air",
+  "dex": "Fliegt mitten durch Stürme und lacht dabei laut.",
+  "prompt": "large seagull creature with storm cloud patterned wings, blue and white, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/sturmmoewe_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "moosberg",
+  "name": "Moosberg",
+  "familie": "mooswall",
+  "stufe": "Endstufe (gross, stärker als mooswall)",
+  "typ": "grass/plant + stone/rock",
+  "dex": "Ein wandelnder grüner Hügel. Auf seinem Rücken wächst eine kleine Wiese.",
+  "prompt": "huge gentle creature like a walking mossy hill, little meadow with flowers on its back, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/mooswall_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "schwirrli",
+  "name": "Schwirrli",
+  "familie": "nachtschwirr",
+  "stufe": "Baby-Vorstufe (klein, niedlicher als nachtschwirr)",
+  "typ": "shadow/dark",
+  "dex": "Ein kleines Nachtwesen, das um Mitternacht erwacht.",
+  "prompt": "tiny dark moth creature, round fluffy body, little violet wings, baby form, small and cute",
+  "stil": "gleicher MOSS-Stil wie art/moss/nachtschwirr_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "nebelraupe",
+  "name": "Nebelraupe",
+  "familie": "nebelfalter",
+  "stufe": "Baby-Vorstufe (klein, niedlicher als nebelfalter)",
+  "typ": "electric",
+  "dex": "Eine Raupe, die in feuchtem Nebel leise knistert.",
+  "prompt": "cute caterpillar creature, misty grey and violet, small sparks on its antennae, baby form, small and cute",
+  "stil": "gleicher MOSS-Stil wie art/moss/nebelfalter_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "perlkaiserin",
+  "name": "Perlkaiserin",
+  "familie": "perlmajest",
+  "stufe": "Endstufe (gross, stärker als perlmajest)",
+  "typ": "water + light",
+  "dex": "Sie trägt eine Krone aus Perlen und beruhigt das wilde Meer.",
+  "prompt": "elegant sea creature in a shell with a pearl crown, pink and white, glowing pearls, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/perlmajest_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "pilzfuerst",
+  "name": "Pilzfürst",
+  "familie": "pilzbaron",
+  "stufe": "Endstufe (gross, stärker als pilzbaron)",
+  "typ": "grass/plant + shadow/dark",
+  "dex": "Ein grosser Pilz mit einem Umhang aus Moos. Er herrscht über den Flüsterwald.",
+  "prompt": "big noble mushroom creature with a mossy cape, red cap with white spots, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/pilzbaron_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "wogoran",
+  "name": "Wogoran",
+  "familie": "wogrin",
+  "stufe": "Endstufe (gross, stärker als wogrin)",
+  "typ": "water",
+  "dex": "Seine Wellen schützen alle Wesen am Meer. Er schwimmt schneller als jedes Boot.",
+  "prompt": "strong elegant water creature, blue body with wave shaped fins and crest, powerful stance, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/wogrin_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "sturmblume",
+  "name": "Sturmblume",
+  "familie": "pusteblum",
+  "stufe": "Endstufe (gross, stärker als pusteblum)",
+  "typ": "wind/air + grass/plant",
+  "dex": "Wenn sie sich dreht, entsteht ein kleiner Wirbelwind voller Samen.",
+  "prompt": "tall dandelion flower creature spinning, seeds swirling around, green and white, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/pusteblum_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "quabbelkoloss",
+  "name": "Quabbelkoloss",
+  "familie": "quabbelon",
+  "stufe": "Endstufe (gross, stärker als quabbelon)",
+  "typ": "water",
+  "dex": "Ein riesiger Wackelpudding. Kinder springen gern darauf herum.",
+  "prompt": "enormous jelly blob creature, turquoise translucent, happy face, bubbles inside, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/quabbelon_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "quakli",
+  "name": "Quakli",
+  "familie": "quaksel",
+  "stufe": "Baby-Vorstufe (klein, niedlicher als quaksel)",
+  "typ": "water",
+  "dex": "Eine kleine Kaulquappe, die schon laut quaken möchte.",
+  "prompt": "tiny tadpole frog creature, green and yellow, big eyes, baby form, small and cute",
+  "stil": "gleicher MOSS-Stil wie art/moss/quaksel_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "sturmqualle",
+  "name": "Sturmqualle",
+  "familie": "gewitterqualle",
+  "stufe": "Endstufe (gross, stärker als gewitterqualle)",
+  "typ": "electric + water",
+  "dex": "Ruft Gewitter über das Meer und tanzt in den Blitzen.",
+  "prompt": "big jellyfish creature crackling with lightning, dark violet bell, yellow tentacles, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/gewitterqualle_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "rankenthron",
+  "name": "Rankenthron",
+  "familie": "lianor",
+  "stufe": "Endstufe (gross, stärker als lianor)",
+  "typ": "grass/plant",
+  "dex": "Ein mächtiges Rankenwesen, das wie ein lebender Thron aus Lianen aussieht.",
+  "prompt": "large vine creature forming a living throne shape, thick lianas, leaves and flowers, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/lianor_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "seidenfalter",
+  "name": "Seidenfalter",
+  "familie": "samtfalter",
+  "stufe": "Endstufe (gross, stärker als samtfalter)",
+  "typ": "bug + wind/air",
+  "dex": "Seine Flügel sind fein wie Seide und glitzern im Mondlicht.",
+  "prompt": "graceful moth creature with silky white and lilac wings, soft fur, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/samtfalter_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "polarrobb",
+  "name": "Polarrobb",
+  "familie": "robbonar",
+  "stufe": "Endstufe (gross, stärker als robbonar)",
+  "typ": "ice + water",
+  "dex": "Ein grosser Robbenkönig mit Stoßzähnen aus Eis.",
+  "prompt": "big walrus seal creature with ice tusks, white and blue, friendly, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/robbonar_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "stahlkoloss",
+  "name": "Stahlkoloss",
+  "familie": "eisenpanzer",
+  "stufe": "Endstufe (gross, stärker als eisenpanzer)",
+  "typ": "stone/rock + bug",
+  "dex": "Ein Käfer mit einem Panzer, härter als jedes Metall.",
+  "prompt": "huge beetle creature with shiny steel-like armor, rivets pattern, grey and bronze, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/eisenpanzer_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "vulkanwolf",
+  "name": "Vulkanwolf",
+  "familie": "aschwolf",
+  "stufe": "Endstufe (gross, stärker als aschwolf)",
+  "typ": "fire + shadow/dark",
+  "dex": "Ein Wolf aus Rauch und Glut. Sein Heulen lässt Funken aufsteigen.",
+  "prompt": "large wolf creature with smoky dark fur and glowing ember markings, fiery eyes, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/aschwolf_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "sandkorn",
+  "name": "Sandkorn",
+  "familie": "sandling",
+  "stufe": "Baby-Vorstufe (klein, niedlicher als sandling)",
+  "typ": "stone/rock",
+  "dex": "Ein winziges Sandwesen, das im Wind herumrollt.",
+  "prompt": "tiny round sand creature, beige, little pebbles, cute, baby form, small and cute",
+  "stil": "gleicher MOSS-Stil wie art/moss/sandling_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "schattenfuerst",
+  "name": "Schattenfürst",
+  "familie": "nachtmahr",
+  "stufe": "Endstufe (gross, stärker als nachtmahr)",
+  "typ": "shadow/dark",
+  "dex": "Ein Wesen aus tiefster Nacht. Es beschützt die Träume der Kinder.",
+  "prompt": "tall mysterious shadow creature with flowing dark cloak-like body, starry inside, kind eyes, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/nachtmahr_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "sternenuhu",
+  "name": "Sternenuhu",
+  "familie": "nachtuhu",
+  "stufe": "Endstufe (gross, stärker als nachtuhu)",
+  "typ": "shadow/dark + light",
+  "dex": "Seine Augen leuchten wie zwei Sterne. Er sieht selbst in tiefster Nacht.",
+  "prompt": "large owl creature, deep blue feathers with star sparkles, glowing golden eyes, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/nachtuhu_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "korallenross",
+  "name": "Korallenross",
+  "familie": "riffross",
+  "stufe": "Endstufe (gross, stärker als riffross)",
+  "typ": "water + light",
+  "dex": "Ein stolzes Seepferd mit einer Mähne aus bunten Korallen.",
+  "prompt": "large seahorse creature with colorful coral mane, pink orange and teal, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/riffross_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "sonnenkranich",
+  "name": "Sonnenkranich",
+  "familie": "strahlkranich",
+  "stufe": "Endstufe (gross, stärker als strahlkranich)",
+  "typ": "light + wind/air",
+  "dex": "Fliegt bei Sonnenaufgang und bringt das erste Licht über die Hügel.",
+  "prompt": "elegant crane creature with golden sunrise colored wings, white body, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/strahlkranich_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "kronenbaum",
+  "name": "Kronenbaum",
+  "familie": "sprosskrone",
+  "stufe": "Endstufe (gross, stärker als sprosskrone)",
+  "typ": "grass/plant",
+  "dex": "Ein stattlicher Baum mit einer prächtigen Blätterkrone.",
+  "prompt": "proud tree creature with big lush leafy crown, sturdy trunk legs, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/sprosskrone_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "staeubchen",
+  "name": "Stäubchen",
+  "familie": "staubi",
+  "stufe": "Baby-Vorstufe (klein, niedlicher als staubi)",
+  "typ": "stone/rock",
+  "dex": "Ein kleines Staubwölkchen mit einem Kiesel im Inneren.",
+  "prompt": "tiny dust cloud creature with a pebble core, grey brown, cute, baby form, small and cute",
+  "stil": "gleicher MOSS-Stil wie art/moss/staubi_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "surri",
+  "name": "Surri",
+  "familie": "surrling",
+  "stufe": "Baby-Vorstufe (klein, niedlicher als surrling)",
+  "typ": "electric",
+  "dex": "Ein winziges Insekt, das leise surrt und Funken sprüht.",
+  "prompt": "tiny buzzing insect creature with yellow body, small sparks, baby form, small and cute",
+  "stil": "gleicher MOSS-Stil wie art/moss/surrling_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "silberweber",
+  "name": "Silberweber",
+  "familie": "perlnetz",
+  "stufe": "Endstufe (gross, stärker als perlnetz)",
+  "typ": "bug + light",
+  "dex": "Webt Netze aus glänzenden Silberfäden, die im Mondlicht leuchten.",
+  "prompt": "elegant spider creature with silver body and glowing web threads, friendly face, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/perlnetz_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "tiefseekron",
+  "name": "Tiefseekron",
+  "familie": "tiefleucht",
+  "stufe": "Endstufe (gross, stärker als tiefleucht)",
+  "typ": "water + light",
+  "dex": "Leuchtet mit einer Krone aus Licht in den tiefsten Meeren.",
+  "prompt": "deep sea anglerfish-like creature with a glowing crown of lights, dark blue body, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/tiefleucht_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "orkanwolk",
+  "name": "Orkanwolk",
+  "familie": "gewitterwolk",
+  "stufe": "Endstufe (gross, stärker als gewitterwolk)",
+  "typ": "wind/air + electric",
+  "dex": "Eine riesige Sturmwolke, die Blitze und Regen bringt.",
+  "prompt": "big dark storm cloud creature with lightning, angry but cute face, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/gewitterwolk_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "flammendrache",
+  "name": "Flammendrache",
+  "familie": "glutwyrm",
+  "stufe": "Endstufe (gross, stärker als glutwyrm)",
+  "typ": "fire + wind/air",
+  "dex": "Ein mächtiger Drache mit Flügeln aus Feuer.",
+  "prompt": "majestic friendly dragon creature with wings of flame, red and gold scales, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/glutwyrm_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "tannenfuerst",
+  "name": "Tannenfürst",
+  "familie": "zapfenwache",
+  "stufe": "Endstufe (gross, stärker als zapfenwache)",
+  "typ": "ice + grass/plant",
+  "dex": "Ein Wächter aus verschneiten Tannen. Er hält den Frosthain sicher.",
+  "prompt": "large guardian creature made of snowy fir branches, pine cone armor, icicles, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/zapfenwache_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "voltarax",
+  "name": "Voltarax",
+  "familie": "zapprax",
+  "stufe": "Endstufe (gross, stärker als zapprax)",
+  "typ": "electric",
+  "dex": "Speichert so viel Strom, dass sein ganzer Körper leuchtet.",
+  "prompt": "energetic creature glowing with electricity, yellow and black, lightning patterns, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/zapprax_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "sturmgrille",
+  "name": "Sturmgrille",
+  "familie": "donnergrille",
+  "stufe": "Endstufe (gross, stärker als donnergrille)",
+  "typ": "electric + bug",
+  "dex": "Ihr Zirpen klingt wie Donnergrollen.",
+  "prompt": "big cricket creature with crackling lightning wings, green and yellow, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/donnergrille_*.webp, farblich zur Familie passend"
+ },
+ {
+  "id": "flammkaiser",
+  "name": "Flammkaiser",
+  "familie": "flammrok",
+  "stufe": "Endstufe (gross, stärker als flammrok)",
+  "typ": "fire + stone/rock",
+  "dex": "Der stolze Herrscher des Feuers. Seine Flammen wärmen alle Freunde.",
+  "prompt": "powerful fire creature with blazing mane, rocky armor plates, proud stance, orange and red, final evolution, bigger and more impressive than its previous form",
+  "stil": "gleicher MOSS-Stil wie art/moss/flammrok_*.webp, farblich zur Familie passend"
+ }
+]
