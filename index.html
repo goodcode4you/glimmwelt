@@ -1642,6 +1642,8 @@ function drawFx(c,t){
   else if(f.k==='frost'){for(let i=0;i<14;i++){const ang=i/14*Math.PI*2,r=10+k*70,px=x+Math.cos(ang)*r,py=y+Math.sin(ang)*r*.7;c.globalAlpha=a;c.save();c.translate(px,py);c.rotate(ang);c.fillStyle=i%2?'#e8f8ff':'#8fd8f8';c.beginPath();c.moveTo(10,0);c.lineTo(-4,-4);c.lineTo(-4,4);c.closePath();c.fill();c.restore()}c.globalAlpha=a*.5;c.fillStyle='#dff6ff';ell(c,x,y,40*(1-k)+10,30*(1-k)+8);c.fill()}
   else if(f.k==='schatten'){for(let i=0;i<4;i++){c.globalAlpha=a*(.5-i*.1);c.strokeStyle=i%2?'#6a4f9a':'#2b2238';c.lineWidth=8-i;c.beginPath();c.arc(x,y,(70-i*14)*(1-k)+10,k*6+i,k*6+i+4.2);c.stroke()}c.globalAlpha=a*.35;c.fillStyle='#1d1530';ell(c,x,y,55,40);c.fill()}
   else if(f.k==='licht'){c.globalAlpha=a;c.strokeStyle='#fff3b0';c.lineWidth=4;for(let i=0;i<12;i++){const ang=i/12*Math.PI*2+k,r1=8+k*20,r2=40+k*60;c.beginPath();c.moveTo(x+Math.cos(ang)*r1,y+Math.sin(ang)*r1);c.lineTo(x+Math.cos(ang)*r2,y+Math.sin(ang)*r2);c.stroke()}const g=c.createRadialGradient(x,y,2,x,y,70);g.addColorStop(0,'rgba(255,255,230,.9)');g.addColorStop(1,'rgba(255,230,120,0)');c.fillStyle=g;ell(c,x,y,70,60);c.fill()}
+  else if(f.k==='kaefer'){for(let i=0;i<18;i++){const ph=i*1.7,r=60*(1-k)+12,px=x+Math.cos(ph+k*9)*r+Math.sin(k*30+i)*6,py=y+Math.sin(ph+k*9)*r*.6;c.globalAlpha=Math.min(1,a*1.5);c.fillStyle=i%3?'#6b8f2a':'#c8e04a';ell(c,px,py,4,3);c.fill();c.fillStyle='rgba(255,255,255,.7)';ell(c,px-2,py-3,3,1.6);c.fill();ell(c,px+2,py-3,3,1.6);c.fill()}}
+  else if(f.k==='wind'){c.lineCap='round';for(let i=0;i<5;i++){const r=18+i*13,st=k*9+i*1.3;c.globalAlpha=a*(1-i*.12);c.strokeStyle=i%2?'#e8f6ff':'#a8d8f0';c.lineWidth=5-i*.6;c.beginPath();c.arc(x,y,r*(0.6+k*.8),st,st+2.4);c.stroke()}for(let i=0;i<6;i++){const px=x-70+((i*37+k*160)%140),py=y-30+i*12;c.globalAlpha=a*.8;c.fillStyle='#7fbf5a';c.save();c.translate(px,py);c.rotate(k*12+i);ell(c,0,0,6,2.5);c.fill();c.restore()}}
   else if(f.k==='up'||f.k==='down'){const up=f.k==='up';c.globalAlpha=Math.sin(k*Math.PI);c.fillStyle=up?'#ff9a3a':'#5a8ad6';c.strokeStyle='#fff';c.lineWidth=2;for(let i=0;i<6;i++){const px=x-50+i*20,py=y+(up?40-k*90:-40+k*90)+(i%2)*14;c.beginPath();if(up){c.moveTo(px,py-12);c.lineTo(px+9,py);c.lineTo(px+4,py);c.lineTo(px+4,py+10);c.lineTo(px-4,py+10);c.lineTo(px-4,py);c.lineTo(px-9,py)}else{c.moveTo(px,py+12);c.lineTo(px+9,py);c.lineTo(px+4,py);c.lineTo(px+4,py-10);c.lineTo(px-4,py-10);c.lineTo(px-4,py);c.lineTo(px-9,py)}c.closePath();c.fill();c.stroke()}}
   else{c.globalAlpha=a;c.strokeStyle='#fff';c.lineWidth=5;c.lineCap='round';for(let i=0;i<8;i++){const ang=i/8*Math.PI*2,r1=15+k*25,r2=35+k*45;c.beginPath();c.moveTo(x+Math.cos(ang)*r1,y+Math.sin(ang)*r1);c.lineTo(x+Math.cos(ang)*r2,y+Math.sin(ang)*r2);c.stroke()}}
   c.restore();c.setTransform(K,0,0,K,0,BOY);
@@ -1745,7 +1747,10 @@ function drawBattle(t){
   c.drawImage(bg,0,0,W,H);battleFX(c,t,bio,nt,B.field,0);
   if(B.shake&&t-B.shake<350){const s=(1-(t-B.shake)/350)*7;c.translate(Math.sin(t/18)*s,Math.cos(t/23)*s*.6)}
   if(B.evo){const k=(t-B.t0);c.fillStyle='rgba(10,12,30,.65)';c.fillRect(0,0,W,H);const glow=c.createRadialGradient(320,210,10,320,210,200);glow.addColorStop(0,'rgba(255,240,170,.9)');glow.addColorStop(1,'rgba(255,240,170,0)');c.fillStyle=glow;c.fillRect(0,0,W,H);
-    const per=Math.max(60,400-k/6),show=B.evoDone?B.to:(Math.floor(k/per)%2?B.to:B.from);paint(c,show,320,300,170,1,t);ibFoe.hidden=ibMe.hidden=true;return}
+    c.save();c.translate(320,230);c.rotate(k/2200);for(let i=0;i<16;i++){c.rotate(Math.PI/8);c.fillStyle=i%2?'rgba(255,245,200,.10)':'rgba(255,220,140,.07)';c.beginPath();c.moveTo(0,0);c.lineTo(-40,-420);c.lineTo(40,-420);c.closePath();c.fill()}c.restore();
+    for(let i=0;i<26;i++){const p=((k/2600)+i/26)%1,px=320+Math.sin(i*2.7+k/900)*(90+i%5*18),py=330-p*300;c.globalAlpha=Math.sin(p*Math.PI)*.9;c.fillStyle=i%3?'#fff6c0':'#ffd36a';const r=2+i%3;c.beginPath();c.moveTo(px,py-r*2);c.lineTo(px+r*.6,py-r*.6);c.lineTo(px+r*2,py);c.lineTo(px+r*.6,py+r*.6);c.lineTo(px,py+r*2);c.lineTo(px-r*.6,py+r*.6);c.lineTo(px-r*2,py);c.lineTo(px-r*.6,py-r*.6);c.closePath();c.fill()}c.globalAlpha=1;
+    const per=Math.max(60,400-k/6),show=B.evoDone?B.to:(Math.floor(k/per)%2?B.to:B.from);const sc=B.evoDone?170:170*(1+.04*Math.sin(k/per*Math.PI));paint(c,show,320,300,sc,1,t);
+    if(B.evoDone){if(!B.evoDT)B.evoDT=t;const f=1-(t-B.evoDT)/700;if(f>0){c.fillStyle=`rgba(255,255,255,${f})`;c.fillRect(0,0,W,H)}}ibFoe.hidden=ibMe.hidden=true;return}
   const e=k=>1-(1-Math.min(1,Math.max(0,k)))**3;
   const lg=w=>B.lunge&&B.lunge.w===w&&t-B.lunge.t<380?Math.sin((t-B.lunge.t)/380*Math.PI)*28:0;
   const ex=470+(1-e((t-(B.foeT||B.t0))/700))*320-lg('foe'),mx=170-(1-e((t-B.meT)/600))*320+lg('me');
@@ -1765,9 +1770,9 @@ function drawBattle(t){
 
 /* ---------- Dialoge und Auswahl ---------- */
 let waitFn=null;
-const TRP=new Set('aurelia boreas brakka brann frida fulgor ignaz linde maren nyra sylva undine vex volt'.split(' '));
-function trPort(s){const m=/^(?:🏯 Kampf \d+: )?(?:Arenaleiter(?:in)?|Top-Trainer(?:in)?|Champion|Schattenzirkel-) ?([A-ZÄÖÜ][a-zäöü]+)/.exec(s);const k=m&&m[1].toLowerCase();return k&&TRP.has(k)?k:''}
-function showDlg(s){dlg.hidden=false;dlgT.textContent=s;const k=trPort(s);let im=$('#dlgP');if(k){if(!im){im=new Image();im.id='dlgP';im.alt='';dlg.prepend(im)}im.src='art/trainer/'+k+'.webp';im.hidden=false}else if(im)im.hidden=true}
+const TRP=new Set('aurelia boreas brakka brann frida fulgor ignaz linde maren nyra sylva undine vex volt alba hanna jaro pia ole jost uli'.split(' '));
+function trPort(s){const m=/^(?:🏯 Kampf \d+: )?(?:Schattenzirkel-|[A-ZÄÖÜ][A-Za-zäöüß-]* )?([A-ZÄÖÜ][a-zäöü]+)(?=[:!,]| schickt| kämpft| fordert)/.exec(s);const k=m&&m[1].toLowerCase();return k&&TRP.has(k)?k:''}
+let DLGW='';function showDlg(s){dlg.hidden=false;dlgT.textContent=s;const k=trPort(s)||DLGW;let im=$('#dlgP');if(k){if(!im){im=new Image();im.id='dlgP';im.alt='';dlg.prepend(im)}im.src='art/trainer/'+k+'.webp';im.hidden=false}else if(im)im.hidden=true}
 function hideDlg(){dlg.hidden=true;bm.hidden=true;dlg.classList.remove('menu','more')}
 function say(s){return new Promise(res=>{showDlg(s);dlg.classList.remove('menu');dlg.classList.add('more');const t0=performance.now();waitFn=()=>{if(performance.now()-t0<200)return;SND.fx('weiter');waitFn=null;dlg.classList.remove('more');res()}})}
 $('.ctl').addEventListener('click',e=>{if(e.target.closest('button,input,textarea'))return;if(fishing&&fishing.res)confirmKey();else if(waitFn)waitFn()});
@@ -2288,7 +2293,7 @@ async function battle(foe,tr){
   if(res==='win'&&tr){SND.fx('sieg');await say(`${tr.name}: ${tr.lose}`);{const tm=Math.round(tr.money*(wday()===3&&!tr.frd?1.5:1));G.money+=tm;updHud();if(tm)await say(`Du erhältst ${tm} Glimmtaler.${tm>tr.money?' 🤝 Trainertreffen-Bonus!':''}`)}if(tr.frd){G.st=G.st||{};G.st.frdw=(G.st.frdw||0)+1}await questStep('tr');if(!G.beaten.includes(tr.id))G.beaten.push(tr.id);if(tr.rival){G.rival=(G.rival||0)+1;applyRival()}if(tr.prize){G.bag[tr.prize[0]]=(G.bag[tr.prize[0]]||0)+tr.prize[1];await say(`Du findest ${tr.prize[1]} × ${ITEMS[tr.prize[0]].n}.`)}if(tr.post)await say(tr.post);applyGates()}
   if(res==='lose'&&tr&&tr.turm){await say('Deine Serie im Kampfturm ist vorbei.')}else if(res==='lose'&&tr&&tr.frd){await say('Knapp verloren! Fordere das Team einfach nochmal heraus.')}else if(res==='lose'){await say('Du hast keine kampfbereiten Glimmlinge mehr …');const tw=TOWNS[G.home]||TOWNS.moosbach;await say(`Du eilst zurück zur Heilstation von ${tw.n}.`);healAll();[P.x,P.y]=tw.heal;P.dir='d';P.mv=null}
   for(const m of G.team)if(m.evo){const from=m.sp,to=typeof m.evo==='string'?m.evo:SP[m.sp].evo[1];delete m.evo;B={evo:m,from,to,t0:performance.now()};SND.fx('evo');
-    await say(`Nanu? ${SP[from].n} entwickelt sich!`);await wait(2400);const r=m.hp/maxhp(m);m.sp=to;m.hp=Math.max(1,Math.round(maxhp(m)*r));B.evoDone=true;G.st=G.st||{};G.st.evo=(G.st.evo||0)+1;
+    await say(`Nanu? ${SP[from].n} entwickelt sich!`);await wait(2400);const r=m.hp/maxhp(m);m.sp=to;m.hp=Math.max(1,Math.round(maxhp(m)*r));B.evoDone=true;SND.fx('fang');G.st=G.st||{};G.st.evo=(G.st.evo||0)+1;
     if(!G.seen.includes(to))G.seen.push(to);if(!G.caught.includes(to))G.caught.push(to);await say(`Glückwunsch! ${SP[from].n} wurde zu ${SP[to].n}!`)}
   hideDlg();B=null;held.length=0;mode='world';updHud();save();if(safEnd)await endSafari('📢 Du hast keine Safari-Kugeln mehr. Die Safari ist vorbei!');return res;
 }
@@ -2335,12 +2340,12 @@ async function attack(a,d,mv,mine,again,mul){
   if(Math.random()*100>acc){await say(B.field==='nebel'?'Daneben! Im dichten Nebel sieht man kaum etwas.':'Daneben!');return}
   if(!M.p){B.lunge={w:mine?'me':'foe',t:performance.now()};await wait(260);
     if(M.me){await stage(a,M.me[0],M.me[1]);return}
-    B.fx={k:M.t||'normal',w:mine?'foe':'me',t:performance.now()};await wait(420);
+    B.fx={k:(SND.fx('t_'+(M.t||'normal')),M.t||'normal'),w:mine?'foe':'me',t:performance.now()};await wait(420);
     if(M.st){await stage(d,M.st[0],M.st[1]);return}
     if(M.s)await inflict(d,M.s,true);return}
   const eff=effOn(M.t,d.sp),stab=(hasT(a.sp,M.t)?1.5:1)*(B.wx==='regen'?(M.t==='flut'?1.3:M.t==='glut'?.7:1):B.wx==='sonne'?(M.t==='glut'?1.3:M.t==='flut'?.7:1):B.wx==='gewitter'&&M.t==='funk'?1.3:1);
   const phys=!M.t,burn=phys&&a.status==='brn'?.5:1,dmg=Math.max(1,Math.floor(((2*a.lv/5+2)*M.p*est(a,phys?'atk':'sat')/est(d,phys?'def':'sdf')/50+2)*stab*eff*burn*(mul||1)*(.85+Math.random()*.15)));
-  B.lunge={w:mine?'me':'foe',t:performance.now()};await wait(220);B.fx={k:M.t||'normal',w:mine?'foe':'me',t:performance.now()};await wait(380);
+  B.lunge={w:mine?'me':'foe',t:performance.now()};await wait(220);B.fx={k:(SND.fx('t_'+(M.t||'normal')),M.t||'normal'),w:mine?'foe':'me',t:performance.now()};await wait(380);
   const nw=performance.now();SND.fx(eff>1?'stark':eff<1?'schwach':'treffer');B.hit={w:mine?'foe':'me',t:nw};B.dmg={n:dmg,w:mine?'foe':'me',t:nw,eff};if(eff>1)B.shake=nw;const hold=!mine&&d.hp>1&&dmg>=d.hp&&(d.aff||0)>=200&&Math.random()<.15;d.hp=hold?1:Math.max(0,d.hp-dmg);await wait(650);if(hold)await say(`${nm(d)} hält durch, um dich nicht zu enttäuschen! ❤️`);
   if(eff>2)await say('Das ist extrem effektiv!');else if(eff>1)await say('Das ist sehr effektiv!');else if(eff<1)await say('Das ist nicht sehr effektiv …');
   if(d.hp>0){if(M.s&&Math.random()*100<M.sc)await inflict(d,M.s,false);if(M.st&&Math.random()*100<M.stc)await stage(d,M.st[0],M.st[1])}
@@ -2575,7 +2580,7 @@ async function lbLoad(){lb.t=performance.now();if(!window.GW_SB)return;const rr=
   catch(x){lb.err='Bestenlisten sind gerade nicht erreichbar.'}rr()}
 async function tradeIn(m,from,evo){mode='dialog';held.length=0;await say(`📦 ${from} schickt dir ${nm(m)} (Lv ${m.lv})${m.shiny?' ✨':''}!`);
   if(!G.seen.includes(m.sp))G.seen.push(m.sp);if(!G.caught.includes(m.sp))G.caught.push(m.sp);
-  if(evo&&TRADE[m.sp]){const fr=m.sp,to=TRADE[fr];B={evo:m,from:fr,to,t0:performance.now()};await say(`Nanu? ${SP[fr].n} entwickelt sich durch den Tausch!`);await wait(2400);m.sp=to;m.hp=maxhp(m);B.evoDone=true;G.st.evo=(G.st.evo||0)+1;if(!G.seen.includes(to))G.seen.push(to);if(!G.caught.includes(to))G.caught.push(to);await say(`Glückwunsch! ${SP[fr].n} wurde zu ${SP[to].n}!`);B=null}
+  if(evo&&TRADE[m.sp]){const fr=m.sp,to=TRADE[fr];B={evo:m,from:fr,to,t0:performance.now()};await say(`Nanu? ${SP[fr].n} entwickelt sich durch den Tausch!`);await wait(2400);m.sp=to;m.hp=maxhp(m);B.evoDone=true;SND.fx('fang');G.st.evo=(G.st.evo||0)+1;if(!G.seen.includes(to))G.seen.push(to);if(!G.caught.includes(to))G.caught.push(to);await say(`Glückwunsch! ${SP[fr].n} wurde zu ${SP[to].n}!`);B=null}
   if(G.team.length<6)G.team.push(m);else{G.box.push(m);await say('Dein Team ist voll. Es wartet in deiner Box.')}updHud();save();hideDlg();mode='world';await checkAch()}
 async function friendFight(d){mode='dialog';held.length=0;const n=String(d.n||'Freund').slice(0,12);
   const team=d.t.map(monUnpack);await say(`⚔️ Freundeskampf gegen ${n}s Team (${team.map(m=>nm(m)+' Lv '+m.lv).join(', ')}). Dein Team wird vorher und nachher geheilt.`);
@@ -2782,15 +2787,15 @@ function titleScreen(lb){return new Promise(res=>{const t=$('#title');if(!t)retu
 async function intro(){
   await titleScreen();
   await setup();
-  mode='dialog';
+  mode='dialog';DLGW='alba';
   await say(`Hallo ${G.name}! Willkommen in Glimmwelt. Ich bin Forscherin Alba aus Moosbach.`);
   await say('Hier leben Glimmlinge: kleine Wesen, die mit Feuer, Wasser, Natur, Stein oder Blitz verbunden sind.');
   await say('Bevor du losziehst, brauchst du einen Begleiter. Wähle mit Bedacht!');
-  hideDlg();const sp=await pickStarter();
+  hideDlg();DLGW='';const sp=await pickStarter();DLGW='alba';
   G.team=[mk(sp,5)];G.starter=sp;G.rival=0;applyRival();G.seen.push(sp);G.caught.push(sp);updHud();
   await say(`${SP[sp].n} ist jetzt dein Partner! Hier hast du 5 Glimmkugeln.`);
   await say('Im hohen Gras nördlich des Dorfes warten wilde Glimmlinge. Die Heilstation mit dem blauen Dach hilft, wenn dein Team erschöpft ist.');
-  hideDlg();mode='world';save();
+  hideDlg();DLGW='';mode='world';save();
 }
 function begin(){fresh();Object.assign(PL,PL0);curArea=null;if(load()){if(G.look)Object.assign(PL,G.look);if(!PL.cap){PL.cap='#2f7fd6';PL.hut='ohne'}P.bike=!!(G.bike&&G.bag.velo);applyGates();P.surf=at(P.x,P.y)==='~';if(P.surf)P.bike=false;ensureQuest();updHud();titleScreen('Weiterspielen').then(()=>{mode='world';const ar=areaAt(P.x,P.y);if(ar)setTimeout(()=>enterArea(ar,true),300)});if(cDirty)cloudFlush()}else{applyGates();ensureQuest();updHud();intro()}}
 
@@ -2850,6 +2855,17 @@ const FX={
  evo:t=>{for(let i=0;i<16;i++)tone(300+i*60,t+i*.08,.1,'triangle',.22,sg)},
  kauf:t=>{tone(988,t,.08,'square',.18,sg);tone(1319,t+.08,.2,'square',.18,sg)},
  fehler:t=>tone(160,t,.2,'square',.2,sg),
+ t_glut:t=>{noise(t,.4,.35,300,sg);tone(180,t,.35,'sawtooth',.12,sg,90)},
+ t_flut:t=>{for(let i=0;i<4;i++)tone(500+i*120,t+i*.05,.12,'sine',.18,sg,250)},
+ t_flor:t=>{noise(t,.3,.2,3000,sg);tone(600,t,.25,'triangle',.12,sg,900)},
+ t_fels:t=>{tone(90,t,.25,'square',.25,sg,50);noise(t+.05,.2,.35,200,sg)},
+ t_funk:t=>{for(let i=0;i<5;i++)tone(1200-i*150,t+i*.035,.04,'square',.15,sg)},
+ t_frost:t=>{for(let i=0;i<5;i++)tone(1500+i*200,t+i*.06,.1,'sine',.12,sg)},
+ t_schatten:t=>tone(220,t,.4,'sawtooth',.14,sg,110),
+ t_licht:t=>[880,1109,1319].forEach((f,i)=>tone(f,t+i*.06,.25,'sine',.15,sg)),
+ t_kaefer:t=>{for(let i=0;i<8;i++)tone(320+(i%2)*40,t+i*.03,.04,'square',.1,sg)},
+ t_wind:t=>{noise(t,.45,.25,800,sg)},
+ t_normal:t=>noise(t,.08,.25,2000,sg),
  orden:t=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,t+i*.13,i===6?.7:.16,'square',.22,sg))
 };
 function fx(n){if(!ac||!st.sfx||!FX[n])return;if(ac.state==='suspended')ac.resume();FX[n](ac.currentTime+.01)}
