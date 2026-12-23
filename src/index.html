@@ -1642,13 +1642,15 @@ function drawDmg(c,t){const d=B.dmg;if(!d)return;const k=(t-d.t)/900;if(k>1){B.d
   c.save();c.globalAlpha=Math.min(1,(1-k)*2);c.font='800 34px Nunito,sans-serif';c.textAlign='center';c.lineWidth=6;c.strokeStyle='#2b2216';c.fillStyle=d.eff>1?'#ffd24a':d.eff<1?'#cfd6e0':'#fff';const yy=y-k*40;c.strokeText('-'+d.n,x,yy);c.fillText('-'+d.n,x,yy);c.restore()}
 const BIO={moor:['#6f7f52','#dfe6d6','#8a9a6a','#55663f','#7a8a5a','#7f8f5c','#5f6f45'],snow:['#e6eef4','#f4f9ff','#f0f6fa','#b8cad8','#dce8f0','#eef4f8','#c8d8e4'],meadow:['#7cbf5c','#eaf6d6','#a6d885','#86c27a','#9fd18c','#8fd06a','#6fb24f'],forest:['#4f9a4a','#dcefd0','#7fbf68','#3f8a4a','#6aae62','#79b85a','#5a9a42'],steppe:['#d9a868','#fbe9c8','#ecc88e','#c9955a','#e3bd84','#e8c48a','#c99a5c'],beach:['#e6cf9b','#e8f6ff','#f3e2b5','#7fc4e8','#f1dfae','#f6e6bb','#d9c08a']};
 const BGC={k:''};
+const TRK={brakka:'stein',linde:'natur',brann:'feuer',maren:'wasser',volt:'blitz',nyra:'nebel',frida:'eis',boreas:'gipfel',sylva:'natur',ignaz:'feuer',undine:'wasser',fulgor:'blitz',aurelia:'gipfel'};
+function kimgFor(tr,bio){if(tr&&tr.gym){const k=String(tr.name||'').split(/[ -]/).pop().toLowerCase();return TRK[k]||'gipfel'}if(fishB||P.surf){fishB=0;return 'meer'}const an=(areaAt(P.x,P.y)||{}).n||'';if(/Schattenschlucht|Höhle|Grotte|Mine|Stollen/.test(an))return 'hoehle';return bio}
 const KIMG={};function kampfImg(b){let im=KIMG[b];if(!im){im=KIMG[b]=new Image();im.src='art/welt/kampf_'+b+'.webp'}return im}
 setTimeout(()=>['meadow','forest','beach','steppe','moor','snow'].forEach(kampfImg),2500);
-function battleBG(bio,nt,gym){const kim=!gym&&kampfImg(BIO[bio]?bio:'meadow'),kok=kim&&kim.complete&&kim.naturalWidth>0;const key=bio+'|'+nt+'|'+gym+'|'+K+'|'+kok;if(BGC.k===key)return BGC.cv;
+function battleBG(bio,nt,gym){const kim=kampfImg(B&&B.kimg||(BIO[bio]?bio:'meadow')),kok=kim&&kim.complete&&kim.naturalWidth>0;const key=bio+'|'+nt+'|'+gym+'|'+K+'|'+kok+'|'+(B&&B.kimg);if(BGC.k===key)return BGC.cv;
   if(kok){const cv2=BGC.cv||document.createElement('canvas');cv2.width=Math.round(W*K);cv2.height=Math.round(H*K);const c=cv2.getContext('2d');c.setTransform(K,0,0,K,0,0);c.clearRect(0,0,W,H);c.drawImage(kim,0,0,W,H);
-    if(nt){c.fillStyle='rgba(14,20,62,.5)';c.fillRect(0,0,W,H);c.fillStyle='rgba(255,240,200,.08)';c.fillRect(0,0,W,140)}
+    if(nt&&!/^(stein|natur|feuer|wasser|blitz|nebel|eis|gipfel|hoehle)$/.test(B&&B.kimg)){c.fillStyle='rgba(14,20,62,.5)';c.fillRect(0,0,W,H);c.fillStyle='rgba(255,240,200,.08)';c.fillRect(0,0,W,140)}
     for(const[x,y,rx,ry]of[[470,198,118,22],[170,318,138,26]]){c.save();c.filter='blur(6px)';c.fillStyle='rgba(30,30,20,.28)';ell(c,x+6,y+ry*.5,rx,ry);c.fill();c.restore();c.save();c.filter='blur(2px)';c.fillStyle='rgba(255,250,230,.14)';ell(c,x-4,y-ry*.2,rx*.8,ry*.6);c.fill();c.restore()}
-    const KC={meadow:['#7cc4f0','#6fae3c'],forest:['#cfe6b0','#6aa83a'],beach:['#6cc0f2','#e8c48a'],steppe:['#f0a060','#c0603a'],moor:['#c8c0e0','#78a848'],snow:['#bcdcf2','#eef3f8']}[bio]||['#7cc4f0','#6fae3c'];
+    const KC={stein:['#5a4a3a','#b08a5a'],natur:['#cfe6b0','#7cb04a'],feuer:['#6a2a1a','#4a3028'],wasser:['#9ad8f0','#e8e4d8'],blitz:['#3a3020','#5a5040'],nebel:['#3a2a5a','#3a3048'],eis:['#bcdcf2','#d8eef8'],gipfel:['#f0e0b0','#e8dcc0'],hoehle:['#3a2a1a','#6a4a2a'],meer:['#6cc0f2','#e8d4a0'],meadow:['#7cc4f0','#6fae3c'],forest:['#cfe6b0','#6aa83a'],beach:['#6cc0f2','#e8c48a'],steppe:['#f0a060','#c0603a'],moor:['#c8c0e0','#78a848'],snow:['#bcdcf2','#eef3f8']}[B&&B.kimg||bio]||['#7cc4f0','#6fae3c'];
     BGC.k=key;BGC.cv=cv2;BGC.sky=nt?'#0b1236':KC[0];BGC.gnd=nt?'#16202c':KC[1];return cv2}
   const cv2=BGC.cv||document.createElement('canvas');cv2.width=Math.round(W*K);cv2.height=Math.round(H*K);const c=cv2.getContext('2d');c.setTransform(K,0,0,K,0,0);c.clearRect(0,0,W,H);
   const bp=BIO[bio]||BIO.meadow;let sd=({meadow:11,forest:23,steppe:37,beach:41,moor:53,snow:67}[bio]||7)*7919;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
@@ -1717,7 +1719,7 @@ function battleBG(bio,nt,gym){const kim=!gym&&kampfImg(BIO[bio]?bio:'meadow'),ko
   const vg=c.createRadialGradient(W/2,H*.55,H*.35,W/2,H*.55,W*.72);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,nt?'rgba(0,0,20,.45)':'rgba(30,20,0,.22)');c.fillStyle=vg;c.fillRect(0,0,W,H);
   BGC.k=key;BGC.cv=cv2;BGC.sky=nt?'#0b1236':(({snow:'#8fc4ea',moor:'#9fb3b8',steppe:'#7fc2ee',beach:'#5fb8f0'}[bio])||'#6fbcf0');BGC.gnd=nt?'#16202c':shade(bp[0],-.1);return cv2}
 function battleFX(c,t,bio,nt,field,front){
-  if(!front){if(!nt&&bio!=='moor'&&!(BGC.k&&BGC.k.endsWith('|true'))){for(let i=0;i<4;i++){const cx=((i*190+t*.012*(1+i*.3))%(W+240))-120,cy=36+i*26,s=.8+(i%3)*.2;c.fillStyle='rgba(200,215,235,.75)';ell(c,cx+4,cy+6,52*s,12*s);c.fill();c.fillStyle='rgba(255,255,255,.95)';ell(c,cx,cy,50*s,13*s);c.fill();ell(c,cx+28*s,cy-8*s,30*s,14*s);c.fill();ell(c,cx-24*s,cy-5*s,24*s,11*s);c.fill()}}return}
+  if(!front){if(!nt&&bio!=='moor'&&!(BGC.k&&BGC.k.includes('|true|'))){for(let i=0;i<4;i++){const cx=((i*190+t*.012*(1+i*.3))%(W+240))-120,cy=36+i*26,s=.8+(i%3)*.2;c.fillStyle='rgba(200,215,235,.75)';ell(c,cx+4,cy+6,52*s,12*s);c.fill();c.fillStyle='rgba(255,255,255,.95)';ell(c,cx,cy,50*s,13*s);c.fill();ell(c,cx+28*s,cy-8*s,30*s,14*s);c.fill();ell(c,cx-24*s,cy-5*s,24*s,11*s);c.fill()}}return}
   c.save();
   if(bio==='snow'||field==='hagel'){const hg=field==='hagel';for(let i=0;i<(hg?70:45);i++){const h=hash(i,91),sp=hg?.32:.05+(h%7)*.006,x=(h%W+Math.sin(t/900+i)*(hg?4:18)+t*(hg?.06:.01))%W,y=((h>>8)%H+t*sp)%H;c.fillStyle=hg?'rgba(235,245,255,.85)':'rgba(255,255,255,.85)';if(hg){c.fillRect(x,y,2,7)}else{ell(c,x,y,1.2+(h%3)*.6,1.2+(h%3)*.6);c.fill()}}}
   if(field==='regen'||field==='gewitter'){c.strokeStyle='rgba(200,220,255,.55)';c.lineWidth=1.3;c.beginPath();for(let i=0;i<90;i++){const h=hash(i,61),x=(h%(W+80))-40+((t*.12)%40),y=((h>>8)%H+t*.9)%(H+20)-10;c.moveTo(x,y);c.lineTo(x-5,y+14)}c.stroke();c.fillStyle='rgba(30,40,70,.12)';c.fillRect(0,0,W,H);
@@ -1901,7 +1903,7 @@ async function kitchen(title){const sk=G.skills.kochen;
     const j=await choose(`🍳 ${title} · ${Object.keys(IC).map(k=>IC[k]+(G.bag[k]||0)).join(' ')}`,[...o,{l:'Fertig'}]);if(j>=rs.length)return;
     const r=rs[j];for(const[k,n]of Object.entries(r.need))G.bag[k]-=n;const n=sk.lv>=3&&Math.random()<.25?2:1;G.bag[r.k]=(G.bag[r.k]||0)+n;
     await say(`Mmh, das duftet! Du kochst ${n>1?'2 × ':''}${ITEMS[r.k].n}.`);await skillUp('kochen',10);await questStep('cook');updHud();save()}}
-let fishing=null;
+let fishing=null,fishB=0;
 async function jostHow(){await say(`Angler Jost: Stell dich direkt ans Wasser, schau aufs Wasser und drück ${KN}. Dann wirfst du die Angel aus.`);
   await say('Jetzt heißt es warten. Nicht zu früh ziehen, sonst schwimmt der Fisch weg!');
   await say(`Sobald ein großes rotes „!“ über dir erscheint und die Pose wackelt, drückst du nochmal ${KN}. Dann hängt ein Glimmling am Haken und der Kampf beginnt.`)}
@@ -1929,7 +1931,7 @@ async function fish(){
     if(fishing.state==='wait'&&n>=fishing.bite){fishing.state='bite';dlgT.textContent=`! Angebissen! Jetzt ${KN} drücken!`;dlg.classList.add('bite');try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
     if(fishing.state==='bite'&&n>fishing.bite+biteWin(G.skills.angeln.lv)){fishing.state='done';r('late');return}
     requestAnimationFrame(tick)};tick()});
-  const f=fishing;fishing=null;dlg.classList.remove('bite');
+  const f=fishing;fishing=null;fishB=1;setTimeout(()=>fishB=0,9000);dlg.classList.remove('bite');
   if(res==='early'){await say(`Zu früh gezogen! Warte, bis „!“ erscheint und die Pose wackelt.`);hideDlg();mode='world';return}
   if(res==='late'){await say(`Zu spät … der Köder ist weg. Drück ${KN}, sobald „!“ erscheint.`);hideDlg();mode='world';return}
   const sk=G.skills.angeln;sk.xp+=10;let up=false;while(sk.xp>=skillNeed(sk.lv)){sk.xp-=skillNeed(sk.lv);sk.lv++;up=true}
@@ -2264,7 +2266,7 @@ function updateWorld(dt){
 /* ---------- Kampf-Ablauf ---------- */
 async function battle(foe,tr){
   const me=G.team.find(m=>m.hp>0);mode='battle';
-  const t=performance.now();const ar0=areaAt(P.x,P.y),an=ar0?ar0.n:'';B={bio:/Nebel|Moor/.test(an)?'moor':/Frost|Gipfel/.test(an)?'snow':/Glut/.test(an)?'steppe':/Wellen|Perl/.test(an)?'beach':/Flüster/.test(an)?'forest':'meadow',foe,me,tr,rare:!tr&&isRare(foe.sp,true),field:tr&&tr.field,wx:tr&&(tr.field||tr.gym)?null:(w=>['regen','sonne','gewitter'].includes(w)?w:null)(wxNow(P.x,P.y)),t0:t,foeT:t,meT:t,hit:null,ball:null,part:new Set([me]),safari:!tr&&!!G.saf&&P.y>=SAFY};
+  const t=performance.now();const ar0=areaAt(P.x,P.y),an=ar0?ar0.n:'';B={bio:/Nebel|Moor/.test(an)?'moor':/Frost|Gipfel/.test(an)?'snow':/Glut/.test(an)?'steppe':/Wellen|Perl/.test(an)?'beach':/Flüster/.test(an)?'forest':'meadow',foe,me,tr,rare:!tr&&isRare(foe.sp,true),field:tr&&tr.field,wx:tr&&(tr.field||tr.gym)?null:(w=>['regen','sonne','gewitter'].includes(w)?w:null)(wxNow(P.x,P.y)),t0:t,foeT:t,meT:t,hit:null,ball:null,part:new Set([me]),safari:!tr&&!!G.saf&&P.y>=SAFY};B.kimg=kimgFor(tr,B.bio);
   if(tr&&tr.dbl){const al=G.team.filter(m=>m.hp>0);B.dbl=true;B.mine=al.slice(0,2);B.foes=tr.team.slice(0,2);tr.i=B.foes.length-1;for(const m of B.mine)B.part.add(m);for(const f of B.foes)if(!G.seen.includes(f.sp))G.seen.push(f.sp)}
   if(!G.seen.includes(foe.sp))G.seen.push(foe.sp);
   await wait(650);await say(tr?`${tr.name} schickt ${B.dbl?B.foes.map(f=>`${nm(f)} (Lv ${f.lv})`).join(' und '):`${nm(foe)} (Lv ${foe.lv})`} in den Kampf!${B.dbl?' ⚔️ Doppelkampf!':''}`:`Ein wildes ${nm(foe)} (Lv ${foe.lv}) taucht auf!`);if(foe.cm){await say(`📏 Es ist ${foe.cm} cm groß!${G.fish&&G.fish.best&&G.fish.best.new&&G.fish.best.cm===foe.cm?' Neuer persönlicher Rekord!':''}`);if(G.fish&&G.fish.best)delete G.fish.best.new}if(foe.shiny)await say(`✨ Unglaublich! Dieses ${nm(foe)} schillert in einer ganz anderen Farbe! So etwas sieht man fast nie.`);if(B.rare)await say(`Wow, ein seltener Glimmling: ${nm(foe)}! Den siehst du nicht oft. Gib dir besonders Mühe!`);if(B.safari)await say(`🦒 Safari-Kampf: Hier kämpfst du nicht. Wirf Köder, Steine und Safari-Kugeln!`);else await say(`Los, ${B.dbl?B.mine.map(m=>nm(m)).join(' und '):nm(me)}!`);
