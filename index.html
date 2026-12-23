@@ -1007,7 +1007,7 @@ function tile(ch,gx,gy,x,y,t){
   else if(ch==='b'){c.fillStyle='rgba(0,0,0,.12)';c.fillRect(x,y+24,32,3);c.fillStyle='#b5835a';rr(c,x-1,y+11,34,4,2);c.fill();rr(c,x-1,y+19,34,4,2);c.fill();
     c.fillStyle='#9a6a43';for(const px of[5,22]){rr(c,x+px,y+7,5,19,[2.5,2.5,1,1]);c.fill()}}
 }
-const WART={home:'haus_wohnhaus',heal:'haus_heilstation',shop:'haus_laden',arena:'arena'},WDOOR={haus_wohnhaus:.5,haus_laden:.64,haus_heilstation:.5},WAR={flor:'natur',glut:'feuer',flut:'wasser',funk:'blitz',nebel:'nebel',frost:'eis',gipfel:'gipfel'},WIMG={};
+const WART={home:'haus_wohnhaus',heal:'haus_heilstation',shop:'haus_laden',arena:'arena',liga:'liga',zirkel:'zirkel'},WDOOR={haus_wohnhaus:.5,haus_laden:.64,haus_heilstation:.5},WAR={flor:'natur',glut:'feuer',flut:'wasser',funk:'blitz',nebel:'nebel',frost:'eis',gipfel:'gipfel'},WIMG={};
 function weltImg(n){let im=WIMG[n];if(!im){im=WIMG[n]=new Image();im.src='art/welt/'+n+'.webp'}return im}
 function bldMoss(b,cx,cy,lit){let wn=WART[b.id.replace(/\d+$/,'')];if(!wn)return false;if(wn==='arena')wn='arena_'+(WAR[b.gym]||'stein');const im=weltImg(wn);if(!im.complete||!im.naturalWidth)return false;
   const c=ctx,x=b.x*TS-cx,y=b.y*TS-cy,w=b.w*TS,h=b.h*TS,ar=im.naturalWidth/im.naturalHeight;let iw=w*1.1,ih=iw/ar;if(ih>h*1.18){ih=h*1.18;iw=ih*ar}
