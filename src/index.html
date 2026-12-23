@@ -62,7 +62,7 @@ canvas#cv{width:100%;height:100%;display:block}
 #bm button[data-e=up]{border-left:8px solid #2f9e46}#bm button[data-e=down]{border-left:8px solid #d0453a}
 #bm button:disabled{opacity:.4;cursor:default}
 #bm button:focus-visible,#bm button:focus{outline:3px solid var(--gold);outline-offset:1px;background:#ffeeb8}
-#title{position:absolute;inset:0;z-index:30;background:#9fd3f0 url(art/welt/titel.webp) 42% 100%/cover;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:min(5vh,28px);padding:6% 16px;text-align:center}#title h2{margin:0;font-size:clamp(40px,11vw,72px);color:#ffd84a;-webkit-text-stroke:2px #5a3410;text-shadow:0 4px 0 #5a3410,0 8px 18px rgba(0,0,0,.35);letter-spacing:1px}#title p{margin:6px 0 0;color:#fff;font-weight:700;text-shadow:0 2px 4px rgba(0,0,0,.6)}#title button{font:inherit;font-size:22px;font-weight:800;padding:14px 34px;border-radius:30px;border:3px solid #5a3410;background:#ffd84a;color:#4a2a08;box-shadow:0 5px 0 #5a3410;cursor:pointer;animation:tpul 1.6s ease-in-out infinite}@keyframes tpul{50%{transform:scale(1.06)}}
+#title{position:absolute;inset:0;z-index:30;background:#9fd3f0 url(art/welt/titel.webp) 42% 100%/cover;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:min(5vh,28px);padding:6% 16px;text-align:center}#title h2{margin:0;font-size:clamp(40px,11vw,72px);color:#ffd84a;-webkit-text-stroke:2px #5a3410;text-shadow:0 4px 0 #5a3410,0 8px 18px rgba(0,0,0,.35);letter-spacing:1px}#title p{margin:6px 0 0;color:#fff;font-weight:700;text-shadow:0 2px 4px rgba(0,0,0,.6)}#title .tsec{font-size:16px;padding:9px 20px;background:rgba(255,250,235,.92);box-shadow:0 3px 0 #5a3410;animation:none;margin-top:-10px}#title button{font:inherit;font-size:22px;font-weight:800;padding:14px 34px;border-radius:30px;border:3px solid #5a3410;background:#ffd84a;color:#4a2a08;box-shadow:0 5px 0 #5a3410;cursor:pointer;animation:tpul 1.6s ease-in-out infinite}@keyframes tpul{50%{transform:scale(1.06)}}
 #panel{position:absolute;inset:0;background:var(--paper);color:#2b2216;overflow:auto;padding:14px 16px}
 .ptop{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .ptop .pbtn[aria-pressed=true]{background:#2b2216;color:var(--paper)}
@@ -226,7 +226,7 @@ html.wkopen,html.wkopen body{overflow:hidden!important}
       </div>
       <div id="bm" hidden></div>
       </div>
-      <div id="panel" hidden></div><div id="title" hidden><div><h2>Glimmwelt</h2><p>Ein Abenteuer voller Glimmlinge</p></div><button id="tgo">Abenteuer starten</button></div>
+      <div id="panel" hidden></div><div id="title" hidden><div><h2>Glimmwelt</h2><p>Ein Abenteuer voller Glimmlinge</p></div><button id="tgo">Abenteuer starten</button><button id="tacc" class="tsec" hidden>🔑 Ich habe schon einen Spielstand</button></div>
     </div>
     <div class="under">
       <p id="quest">Tagesaufgabe wird geladen …</p>
@@ -2822,7 +2822,7 @@ panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
     try{const b=raw.replace(/^GW1:/,'').replace(/\s+/g,'');str=decodeURIComponent(escape(atob(b)));const o=JSON.parse(str);if(!o.G||!o.G.team||!o.G.team.length)throw 0}catch(x){str=null}
     if(!str){xarm=false;xmsg='Das sieht nicht nach einem gültigen Spielstand aus. Bitte den ganzen Text einfügen.'}
     else if(!xarm){xarm=true;xmsg=`Gefunden: ${summ(str).l}, ${summ(str).s}. Tippe nochmal, um ihn zu laden.`}
-    else{xarm=false;xmsg='';xtext='';closePanel();try{localStorage.setItem(KEY,str)}catch(x){}begin();save();hideDlg();mode='world';(async()=>{mode='dialog';await say('Spielstand geladen! Viel Spaß beim Weiterspielen.');hideDlg();mode='world'})();return}
+    else{xarm=false;xmsg='';xtext='';if(window.titleAbort)window.titleAbort();closePanel();try{localStorage.setItem(KEY,str)}catch(x){}begin();save();hideDlg();mode='world';(async()=>{mode='dialog';await say('Spielstand geladen! Viel Spaß beim Weiterspielen.');hideDlg();mode='world'})();return}
     const st0=panel.scrollTop;renderPanel();panel.scrollTop=st0;return}
   if(a==='wiki'){wikiOpen();return}
   if(a==='rename'){const v=($('#pname2').value||'').trim().replace(/[<>]/g,'');if(v){G.name=v.slice(0,12);save();pmsg='';}const y=panel.scrollTop;renderPanel();panel.scrollTop=y;return}
@@ -2853,7 +2853,7 @@ function pickStarter(){return new Promise(res=>{starterRes=res;panel.hidden=fals
   portraits();const f=panel.querySelector('button');f&&f.focus({preventScroll:true})})}
 
 /* ---------- Start ---------- */
-function titleScreen(lb){try{for(const m of [...(G.team||[]),...(G.box||[])])mossImg(m.sp)}catch(e){}return new Promise(res=>{const t=$('#title');if(!t)return res();mode='dialog';$('#tgo').textContent=lb||'Abenteuer starten';t.hidden=false;const go=()=>{t.hidden=true;removeEventListener('keydown',k);res()};const k=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};$('#tgo').onclick=go;addEventListener('keydown',k)})}
+function titleScreen(lb){try{for(const m of [...(G.team||[]),...(G.box||[])])mossImg(m.sp)}catch(e){}return new Promise(res=>{const t=$('#title');if(!t)return res();mode='dialog';$('#tgo').textContent=lb||'Abenteuer starten';t.hidden=false;const go=()=>{t.hidden=true;removeEventListener('keydown',k);res()};const k=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};$('#tgo').onclick=go;const ta=$('#tacc');if(ta){ta.hidden=!!lb;ta.onclick=()=>{t.hidden=true;removeEventListener('keydown',k);mode='menu';held.length=0;tab='konto';sel=-1;panel.hidden=false;setupRes=()=>{window.titleAbort=null;t.hidden=false;mode='dialog';addEventListener('keydown',k)};window.titleAbort=()=>{window.titleAbort=null;setupRes=null};renderPanel();setTimeout(()=>{const e=document.getElementById('konto')||document.getElementById('xfer');e&&e.scrollIntoView({block:'start'})},60)}}addEventListener('keydown',k)})}
 async function intro(){
   await titleScreen();
   await setup();
