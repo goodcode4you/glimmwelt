@@ -2767,7 +2767,7 @@ function pickStarter(){return new Promise(res=>{starterRes=res;panel.hidden=fals
   portraits();const f=panel.querySelector('button');f&&f.focus({preventScroll:true})})}
 
 /* ---------- Start ---------- */
-function titleScreen(){return new Promise(res=>{const t=$('#title');if(!t)return res();mode='dialog';t.hidden=false;const go=()=>{t.hidden=true;removeEventListener('keydown',k);res()};const k=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};$('#tgo').onclick=go;addEventListener('keydown',k)})}
+function titleScreen(lb){return new Promise(res=>{const t=$('#title');if(!t)return res();mode='dialog';$('#tgo').textContent=lb||'Abenteuer starten';t.hidden=false;const go=()=>{t.hidden=true;removeEventListener('keydown',k);res()};const k=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};$('#tgo').onclick=go;addEventListener('keydown',k)})}
 async function intro(){
   await titleScreen();
   await setup();
@@ -2781,7 +2781,7 @@ async function intro(){
   await say('Im hohen Gras nördlich des Dorfes warten wilde Glimmlinge. Die Heilstation mit dem blauen Dach hilft, wenn dein Team erschöpft ist.');
   hideDlg();mode='world';save();
 }
-function begin(){fresh();Object.assign(PL,PL0);curArea=null;if(load()){if(G.look)Object.assign(PL,G.look);if(!PL.cap){PL.cap='#2f7fd6';PL.hut='ohne'}P.bike=!!(G.bike&&G.bag.velo);applyGates();P.surf=at(P.x,P.y)==='~';if(P.surf)P.bike=false;ensureQuest();updHud();mode='world';const ar=areaAt(P.x,P.y);if(ar)setTimeout(()=>enterArea(ar,true),300);if(cDirty)cloudFlush()}else{applyGates();ensureQuest();updHud();intro()}}
+function begin(){fresh();Object.assign(PL,PL0);curArea=null;if(load()){if(G.look)Object.assign(PL,G.look);if(!PL.cap){PL.cap='#2f7fd6';PL.hut='ohne'}P.bike=!!(G.bike&&G.bag.velo);applyGates();P.surf=at(P.x,P.y)==='~';if(P.surf)P.bike=false;ensureQuest();updHud();titleScreen('Weiterspielen').then(()=>{mode='world';const ar=areaAt(P.x,P.y);if(ar)setTimeout(()=>enterArea(ar,true),300)});if(cDirty)cloudFlush()}else{applyGates();ensureQuest();updHud();intro()}}
 
 /* ---------- Eingabe ---------- */
 const DK={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',w:'u',s:'d',a:'l',d:'r',W:'u',S:'d',A:'l',D:'r'};
