@@ -64,6 +64,7 @@ canvas#cv{width:100%;height:100%;display:block}
 #bm button[data-e=up]{border-left:8px solid #2f9e46}#bm button[data-e=down]{border-left:8px solid #d0453a}
 #bm button:disabled{opacity:.4;cursor:default}
 #bm button:focus-visible,#bm button:focus{outline:3px solid var(--gold);outline-offset:1px;background:#ffeeb8}
+#title{position:absolute;inset:0;z-index:30;background:#9fd3f0 url(art/welt/titel.webp) 42% 100%/cover;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:min(5vh,28px);padding:6% 16px;text-align:center}#title h2{margin:0;font-size:clamp(40px,11vw,72px);color:#ffd84a;-webkit-text-stroke:2px #5a3410;text-shadow:0 4px 0 #5a3410,0 8px 18px rgba(0,0,0,.35);letter-spacing:1px}#title p{margin:6px 0 0;color:#fff;font-weight:700;text-shadow:0 2px 4px rgba(0,0,0,.6)}#title button{font:inherit;font-size:22px;font-weight:800;padding:14px 34px;border-radius:30px;border:3px solid #5a3410;background:#ffd84a;color:#4a2a08;box-shadow:0 5px 0 #5a3410;cursor:pointer;animation:tpul 1.6s ease-in-out infinite}@keyframes tpul{50%{transform:scale(1.06)}}
 #panel{position:absolute;inset:0;background:var(--paper);color:#2b2216;overflow:auto;padding:14px 16px}
 .ptop{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .ptop .pbtn[aria-pressed=true]{background:#2b2216;color:var(--paper)}
@@ -227,7 +228,7 @@ html.wkopen,html.wkopen body{overflow:hidden!important}
       </div>
       <div id="bm" hidden></div>
       </div>
-      <div id="panel" hidden></div>
+      <div id="panel" hidden></div><div id="title" hidden><div><h2>Glimmwelt</h2><p>Ein Abenteuer voller Glimmlinge</p></div><button id="tgo">Abenteuer starten</button></div>
     </div>
     <div class="under">
       <p id="quest">Tagesaufgabe wird geladen …</p>
@@ -2766,7 +2767,9 @@ function pickStarter(){return new Promise(res=>{starterRes=res;panel.hidden=fals
   portraits();const f=panel.querySelector('button');f&&f.focus({preventScroll:true})})}
 
 /* ---------- Start ---------- */
+function titleScreen(){return new Promise(res=>{const t=$('#title');if(!t)return res();mode='dialog';t.hidden=false;const go=()=>{t.hidden=true;removeEventListener('keydown',k);res()};const k=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};$('#tgo').onclick=go;addEventListener('keydown',k)})}
 async function intro(){
+  await titleScreen();
   await setup();
   mode='dialog';
   await say(`Hallo ${G.name}! Willkommen in Glimmwelt. Ich bin Forscherin Alba aus Moosbach.`);
