@@ -1559,8 +1559,9 @@ function drawWorld(t){const dtw=Math.min(50,t-(lastW||t));lastW=t;
   if(G.champ)for(const L of LEGS)if(!(G.legs||[]).includes(L.sp)){const lx=L.x*TS-cx+16,ly=L.y*TS-cy;if(lx<-60||lx>vw+60||ly<-80||ly>vh+60)continue;ents.push({y:L.y*TS,f:()=>{const gl=c.createRadialGradient(lx,ly+20,4,lx,ly+20,46);gl.addColorStop(0,`rgba(255,240,180,${.35+.15*Math.sin(t/400)})`);gl.addColorStop(1,'rgba(255,240,180,0)');c.fillStyle=gl;c.fillRect(lx-50,ly-30,100,100);paint(c,L.sp,lx,ly+30,46,P.x<L.x?-1:1,t)}})}
   const BEH=[[P.x,P.y],...(FOL.x!=null?[[Math.round(FOL.x),Math.round(FOL.y)]]:[]),...NPCS.filter(n=>n.x>=0).map(n=>[n.x,n.y])];
   // Bäume und Büsche mit in die Tiefen-Sortierung: wer oberhalb steht, verschwindet hinter der Krone
-  for(let j=y0;j<=y0+ny+1;j++)for(let i=x0-1;i<=x0+nx+1;i++){const ch=at(i,j);if(ch!=='T'&&ch!=='Y')continue;const ex=i*TS-cx,ey=j*TS-cy;
-    if(!BEH.some(([a,b])=>Math.abs(a-i)<=1&&j-b>=1&&j-b<=2))continue;
+  // Bäume nahe einer Person, und alles, was davor (weiter unten) steht, damit vordere Bäume vorne bleiben
+  const TSEL=new Set();for(let j=y0;j<=y0+ny+1;j++)for(let i=x0-1;i<=x0+nx+1;i++){const ch=at(i,j);if((ch==='T'||ch==='Y')&&(TSEL.has(i+','+j)||BEH.some(([a,b])=>Math.abs(a-i)<=1&&j-b>=1&&j-b<=2))){TSEL.add(i+','+j);for(let dj=1;dj<=2;dj++)for(let di=-1;di<=1;di++){const q=at(i+di,j+dj);if(q==='T'||q==='Y')TSEL.add((i+di)+','+(j+dj))}}}
+  for(let j=y0;j<=y0+ny+3;j++)for(let i=x0-2;i<=x0+nx+2;i++){const ch=at(i,j);if(!TSEL.has(i+','+j))continue;const ex=i*TS-cx,ey=j*TS-cy;
     ents.push({y:j*TS-.5,f:()=>{NOSH=1;try{const gb=gbOf(i,j),hs=hash(i,j);if(ch==='T')dekoT(i,j,ex,ey,hs,gb);else dDraw(hs%6===0?'d_busch_bl':'d_busch'+(hs%2+1),ex,ey,hs%6===0?38:30,1)}finally{NOSH=0}}})}
   ents.sort((a,b)=>a.y-b.y).forEach(e=>e.f());
   for(const n of NPCS){if(n.x<0)continue;const mk2=sqMark(n)||(n.pens?'🥚':null);if(!mk2)continue;const bx=n.x*TS-cx+16,by=n.y*TS-cy-30+Math.sin(t/300+n.x)*2;if(bx<-30||bx>vw+30||by<-40||by>vh+40)continue;c.fillStyle=mk2==='!'?'#ffd84a':mk2==='🥚'?'#fff3d6':'#7ee07a';rr(c,bx-(mk2==='🥚'?11:8),by-14,mk2==='🥚'?22:16,18,5);c.fill();c.strokeStyle='#2b2216';c.lineWidth=1.5;c.stroke();c.fillStyle='#2b2216';c.font='bold 14px Fredoka,sans-serif';c.textAlign='center';c.fillText(mk2,bx,by);c.textAlign='left'}
@@ -2250,7 +2251,9 @@ const sF=L=>v=>v+L.reduce((s,[c,n])=>s+(c<v?n:0),0),sC=L=>v=>L.reduce((s,[c,n])=
   addDeko();
   // Engstellen in Durchgängen: Bäume zwischen zwei Wegfeldern werden zu Weg
   {const W=q=>q===','||q==='D';let n=0;for(let y=1;y<MH-1;y++)for(let x=1;x<MW-1;x++)if(map[y][x]==='T'&&W(map[y][x-1])){let e=x;while(e<MW-1&&map[y][e]==='T'&&e-x<3)e++;if(e-x<=2&&W(map[y][e])){let ok=true;for(let i=x;i<e;i++)if(!(W(map[y-1][i])||W(map[y+1][i])))ok=false;if(ok){for(let i=x;i<e;i++)map[y][i]=',';n+=e-x}}}
-  for(let x=1;x<MW-1;x++)for(let y=1;y<MH-1;y++)if(map[y][x]==='T'&&W(map[y-1][x])){let e=y;while(e<MH-1&&map[e][x]==='T'&&e-y<3)e++;if(e-y<=2&&W(map[e][x])){let ok=true;for(let j=y;j<e;j++)if(!(W(map[j][x-1])||W(map[j][x+1])))ok=false;if(ok){for(let j=y;j<e;j++)map[j][x]=',';n+=e-y}}}window.__gap=n}
+  for(let x=1;x<MW-1;x++)for(let y=1;y<MH-1;y++)if(map[y][x]==='T'&&W(map[y-1][x])){let e=y;while(e<MH-1&&map[e][x]==='T'&&e-y<3)e++;if(e-y<=2&&W(map[e][x])){let ok=true;for(let j=y;j<e;j++)if(!(W(map[j][x-1])||W(map[j][x+1])))ok=false;if(ok){for(let j=y;j<e;j++)map[j][x]=',';n+=e-y}}}window.__gap=n;
+  // zwei einzelne Bäume direkt übereinander wirken wie ein Doppelbaum: den hinteren entfernen
+  let m=0;const T=(x,y)=>map[y]&&map[y][x]==='T';for(let y=1;y<MH-2;y++)for(let x=1;x<MW-1;x++)if(T(x,y)&&T(x,y+1)&&!T(x-1,y)&&!T(x+1,y)&&!T(x-1,y+1)&&!T(x+1,y+1)&&!T(x,y-1)&&!T(x,y+2)){map[y][x]='.';m++}window.__pair=m}
   for(const L of LEGS){L.x=fx(L.x);L.y=fy(L.y)}
   const S2={};for(const k in SIGNS){const[x,y]=k.split(',').map(Number);S2[fx(x)+','+fy(y)]=SIGNS[k]}for(const k in SIGNS)delete SIGNS[k];Object.assign(SIGNS,S2);
   // frische Streifen natürlich füllen
