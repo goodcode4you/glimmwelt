@@ -603,7 +603,7 @@ function mk(sp,lv){const m={sp,lv,xp:0,hp:0,nat:Math.floor(Math.random()*NAT.len
 const KEY='glimmwelt-v1';
 let G,P;
 function fresh(){G={mapv:2,team:[],box:[],balls:5,money:300,bag:{trank:3,supertrank:0,superkugel:0,hyperkugel:0},seen:[],caught:[],beaten:[],badges:[],rod:false,pick:false,skills:{angeln:{lv:1,xp:0},bergbau:{lv:1,xp:0},farm:{lv:1,xp:0},kochen:{lv:1,xp:0}},plots:{},mined:{},home:'moosbach',visited:['moosbach'],areas:[],min:480,quest:null,steps:0,rival:0,st:{},shinies:[],ach:[],dexr:[],unl:[]};P={x:7,y:23,dir:'d',mv:null,step:0}}
-function arenaOut(){try{if(P.y<OWH)return null;const A=arenaAt(P.x,P.y);if(!A)return null;const b=BLD.find(q=>q.gym===A.gk);return[b.door,b.y+b.h]}catch(e){return null}}
+function arenaOut(){try{if(P.y<OWH)return null;const A=arenaAt(P.x,P.y);if(!A)return null;const b=BLD.find(q=>q.gym===A.gk||q.id===A.gk);return[b.door,b.y+b.h]}catch(e){return null}}
 function snapStr(){const o=arenaOut();return JSON.stringify({G,P:{x:o?o[0]:P.x,y:o?o[1]:P.y,dir:P.dir}},(k,v)=>['dh','dxp','faint','evo','stg','status','slp'].includes(k)?undefined:v)}
 const S_=k=>(G.st&&G.st[k])||0,maxLv=g=>Math.max(0,...g.team.map(m=>m.lv),...g.box.map(m=>m.lv));
 const ACH=[
@@ -1798,7 +1798,7 @@ function drawDmg(c,t){const d=B.dmg;if(!d)return;const k=(t-d.t)/900;if(k>1){B.d
 const BIO={moor:['#6f7f52','#dfe6d6','#8a9a6a','#55663f','#7a8a5a','#7f8f5c','#5f6f45'],snow:['#e6eef4','#f4f9ff','#f0f6fa','#b8cad8','#dce8f0','#eef4f8','#c8d8e4'],meadow:['#7cbf5c','#eaf6d6','#a6d885','#86c27a','#9fd18c','#8fd06a','#6fb24f'],forest:['#4f9a4a','#dcefd0','#7fbf68','#3f8a4a','#6aae62','#79b85a','#5a9a42'],steppe:['#d9a868','#fbe9c8','#ecc88e','#c9955a','#e3bd84','#e8c48a','#c99a5c'],beach:['#e6cf9b','#e8f6ff','#f3e2b5','#7fc4e8','#f1dfae','#f6e6bb','#d9c08a']};
 const BGC={k:''};
 const TRK={brakka:'stein',linde:'natur',brann:'feuer',maren:'wasser',volt:'blitz',nyra:'nebel',frida:'eis',boreas:'gipfel',sylva:'natur',ignaz:'feuer',undine:'wasser',fulgor:'blitz',aurelia:'gipfel'};
-function kimgFor(tr,bio){if(tr&&tr.gym){if(tr.ark)return tr.ark;const k=String(tr.name||'').split(/[ -]/).pop().toLowerCase();return TRK[k]||'gipfel'}if(fishB||P.surf){fishB=0;return 'meer'}const an=(areaAt(P.x,P.y)||{}).n||'';if(/Schattenschlucht|Höhle|Grotte|Mine|Stollen/.test(an))return 'hoehle';return bio}
+function kimgFor(tr,bio){if(tr&&tr.ark)return tr.ark;if(tr&&tr.gym){const k=String(tr.name||'').split(/[ -]/).pop().toLowerCase();return TRK[k]||'gipfel'}if(fishB||P.surf){fishB=0;return 'meer'}const an=(areaAt(P.x,P.y)||{}).n||'';if(/Schattenschlucht|Höhle|Grotte|Mine|Stollen/.test(an))return 'hoehle';return bio}
 const KIMG={};function kampfImg(b){let im=KIMG[b];if(!im){im=KIMG[b]=new Image();im.src='art/welt/kampf_'+b+'.webp'}return im}
 setTimeout(()=>['meadow','forest','beach','steppe','moor','snow'].forEach(kampfImg),2500);
 function battleBG(bio,nt,gym){const kim=kampfImg(B&&B.kimg||(BIO[bio]?bio:'meadow')),kok=kim&&kim.complete&&kim.naturalWidth>0;const key=bio+'|'+nt+'|'+gym+'|'+K+'|'+kok+'|'+(B&&B.kimg);if(BGC.k===key)return BGC.cv;
@@ -1945,7 +1945,7 @@ function interact(){
   if(ch==='A'){talk(['Das Wasserbecken der Arena. Nimm lieber die Holzstege.']);return}
   if(ch==='Z'){talk(['Eine dichte Hecke aus dem Arenagarten.']);return}
   if(ch==='S'){talk(['Ein schwerer Steinblock der Arena.']);return}
-  if(ch==='K'){talk(['Ein Gitter aus Metall. Irgendwo gibt es bestimmt einen gelben Schalter.']);return}
+  if(ch==='K'){talk([P.y>=OWH&&arenaAt(x,y)&&arenaAt(x,y).el==='schatten'?'Ein summendes Energiegitter. Irgendwo gibt es bestimmt einen lila Schalter.':'Ein Gitter aus Metall. Irgendwo gibt es bestimmt einen gelben Schalter.']);return}
   if(ch==='W'||ch==='#')return;
   if(ch==='P'){talk([P.y>=OWH?'Eine schwere Säule der Arena.':'Eine uralte Säule. Seltsame Zeichen sind eingeritzt.']);return}
   if(ch==='s'){talk([SIGNS[`${x},${y}`]||'Das Schild ist verwittert.']);return}
@@ -2218,7 +2218,9 @@ async function zirkelBau(){
   const i=await choose('Willst du den Bau stürmen?',[{l:'Hinein!',sub:`${left.length} Kämpfe, keine Heilung dazwischen`},{l:'Später'}]);if(i)return;
   for(const t of left){await say(`${t.name}: ${t.intro}`);hideDlg();const tr={...t,team:t.team.map(([sp,lv])=>mk(sp,lv)),i:0};
     mode='trans';transT=performance.now();await wait(650);const r=await battle(tr.team[0],tr);mode='dialog';held.length=0;if(r!=='win')return 'lose'}
-  G.bag.hyperkugel=(G.bag.hyperkugel||0)+10;applyGates();updHud();save();
+  await zirkelWin()}
+async function zirkelWin(){
+  G.bag.hyperkugel=(G.bag.hyperkugel||0)+10;applyGates();updHud();save();SND.fx('orden');
   await say('🕶️ Der Schattenzirkel ist besiegt! Du findest 10 × Hyperkugel in Morvans Lager.');
   await say('Ligawächter Bertram öffnet jetzt die Siegesstraße. Am Ende wartet die Glimm-Liga!');await checkAch()}
 const LIGA=[{id:'liga1',name:'Top-Trainerin Sylva',ty:'Natur und Stein',team:[['dornvalt',52],['felsgrom',52],['pilzbaron',53],['kristallhirsch',53],['moderhut',54]],money:5000,intro:'Willkommen in der Glimm-Liga! Ich bin Sylva. Meine Glimmlinge sind tief verwurzelt wie uralte Bäume.',lose:'Du hast meinen Wald entwurzelt. Geh weiter!'},
@@ -2395,12 +2397,12 @@ const SAFY=MH,SAFIN=[124,177];
 /* ---------- Arenen als eigene, begehbare Räume ---------- */
 const ARZ={},AHELP={},OWH=MH;
 const AEL=gk=>TRK[GYMS[gk].leader.split(' ').pop().toLowerCase()]||'gipfel';
-const AFL={stein:['#c9b99c','#bba98a','#8a7660'],natur:['#a9cf86','#9cc277','#5f8a45'],feuer:['#9a6650','#8c5a45','#5a3426'],wasser:['#b6dcea','#a5cfe0','#5a8fa8'],blitz:['#ddd6ae','#cfc79c','#8a8256'],nebel:['#a7a9bc','#9a9cb0','#5e6078'],eis:['#e3f3fa','#d3eaf4','#7fa6bf'],gipfel:['#d4dae2','#c6cdd7','#7a8494']};
+const AFL={stein:['#c9b99c','#bba98a','#8a7660'],natur:['#a9cf86','#9cc277','#5f8a45'],feuer:['#9a6650','#8c5a45','#5a3426'],wasser:['#b6dcea','#a5cfe0','#5a8fa8'],blitz:['#ddd6ae','#cfc79c','#8a8256'],nebel:['#a7a9bc','#9a9cb0','#5e6078'],eis:['#e3f3fa','#d3eaf4','#7fa6bf'],schatten:['#4d4060','#463a58','#221a2e'],gipfel:['#d4dae2','#c6cdd7','#7a8494']};
 const AHN={fels:['','Arenahelfer Kurt','Arenahelferin Jana'],flor:['','Gärtnerin Rosi','Gärtner Paul'],glut:['','Feuerläufer Rico','Feuerläuferin Zoe'],flut:['','Taucherin Lea','Taucher Nico'],funk:['','Techniker Max','Technikerin Sara'],nebel:['','','Nebelseherin Ina'],frost:['','Eisläuferin Lou','Eisläuferin Kaja'],gipfel:['','','Bergführer Anton']};
 const baseOf=sp=>{let b=sp;for(let i=0;i<3;i++){const p=Object.keys(SP).find(k=>SP[k].evo&&SP[k].evo[1]===b);if(!p)break;b=p}return b};
 const nextOf=(sp,lv)=>{let s=sp;while(SP[s].evo&&SP[s].evo[0]<=lv&&SP[SP[s].evo[1]])s=SP[s].evo[1];return s};
 /* Aufbau: Start unten (E), drei Sperr-Reihen mit Lücke abwechselnd links/rechts, je ein Helfer in der Sperr-Reihe, Leitung oben */
-function buildArena(gk){const A=ARZ[gk],el=A.el,ice=el==='eis'||el==='gipfel',gate=el==='blitz'||el==='gipfel';
+function buildArena(gk){const A=ARZ[gk],el=A.el,ice=el==='eis'||el==='gipfel',gate=el==='blitz'||el==='gipfel'||el==='schatten';
   const ob=el==='natur'?'Z':el==='feuer'?'L':el==='wasser'?'A':'S',gp=el==='wasser'?'=':'O';
   const L=[];for(let y=0;y<18;y++){L.push(Array(17).fill(y<2||y===17?'W':'O'));L[y][0]=L[y][16]='W'}
   L[17][8]='E';
@@ -2411,9 +2413,10 @@ function buildArena(gk){const A=ARZ[gk],el=A.el,ice=el==='eis'||el==='gipfel',ga
   if(el==='feuer'){for(const[x,y]of[[5,14],[11,15],[6,10],[12,6],[4,6]])L[y][x]='L'}
   if(el==='wasser'){for(const[x,y]of[[5,14],[11,14],[6,10],[10,6]])L[y][x]='A'}
   if(el==='natur'){for(const[x,y]of[[4,15],[12,14],[5,10],[11,6],[3,2],[13,2]])L[y][x]='Z'}
+  if(el==='schatten'){for(const[x,y]of[[3,14],[13,14],[4,10],[12,10],[3,6],[13,6]])L[y][x]='S';L[2][2]=L[2][14]='S'}
   if(el==='stein'||el==='nebel'||el==='gipfel'){L[2][1]=L[2][15]='S';L[3][3]=L[3][13]='S'}
   for(let y=0;y<18;y++)for(let x=0;x<17;x++)map[A.y+y][A.x+x]=L[y][x]}
-(function arenaRooms(){const keys=GYM_ORDER,cols=4,GX=27,GY=28,H2=MH+2*GY+4;for(let y=MH;y<H2;y++)map.push(Array(MW).fill('#'));
+(function arenaRooms(){const keys=GYM_ORDER,cols=4,GX=27,GY=28,H2=MH+3*GY+4;for(let y=MH;y<H2;y++)map.push(Array(MW).fill('#'));
   keys.forEach((gk,i)=>{const g=GYMS[gk],x=6+(i%cols)*GX,y=OWH+5+Math.floor(i/cols)*GY;ARZ[gk]={gk,x,y,w:17,h:18,el:AEL(gk)};buildArena(gk);
     const el=ARZ[gk].el,col=AFL[el][2],ld=g.tr[g.tr.length-1],lvs=ld.team.map(t=>t[1]),lo=Math.min(...lvs);
     const pool=[...new Set(ld.team.map(t=>baseOf(t[0])))];
@@ -2423,6 +2426,10 @@ function buildArena(gk){const A=ARZ[gk],el=A.el,ice=el==='eis'||el==='gipfel',ga
     AHELP[gk]=hs.slice(0,3);const X=ARZ[gk].x,Y=ARZ[gk].y;
     AHELP[gk].forEach((t,k)=>NPCS.push({x:X+8,y:Y+[12,8,4][k],dir:'d',ar:gk,shirt:col,hair:['#5a3a22','#2b2216','#c98a3a'][k],cap:k===1?col:'',...(k===1?{bun:1}:{}),tr:t}));
     NPCS.push({x:X+8,y:Y+2,dir:'d',ar:gk,gymL:gk,shirt:col,hair:'#2b2216',cap:'',lines:[ld.name]})});
+  {const x=6,y=OWH+5+2*GY;ARZ.zirkel={gk:'zirkel',x,y,w:17,h:18,el:'schatten'};buildArena('zirkel');
+   AHELP.zirkel=ZB.slice(0,3).map(t=>({...t,ark:'hoehle'}));
+   AHELP.zirkel.forEach((t,k)=>NPCS.push({x:x+8,y:y+[12,8,4][k],dir:'d',ar:'zirkel',shirt:k===2?'#5b2a6e':'#2e2540',pants:'#1c1426',hair:k===2?'#9b4fc0':'#1c1426',cap:k===2?'':'#1c1426',tr:t}));
+   NPCS.push({x:x+8,y:y+2,dir:'d',ar:'zirkel',gymL:'zirkel',shirt:'#241a33',pants:'#141018',hair:'#d8d8e0',cap:'',lines:['Anführer Morvan']})}
   MH=H2})();
 function arenaAt(x,y){if(y<OWH)return null;for(const k in ARZ){const A=ARZ[k];if(x>=A.x&&x<A.x+A.w&&y>=A.y&&y<A.y+A.h)return A}return null}
 function arenaTile(c,ch,gx,gy,x,y){const A=arenaAt(gx,gy),F=AFL[A?A.el:'stein'],hs=hash(gx,gy);
@@ -2437,21 +2444,27 @@ function arenaTile(c,ch,gx,gy,x,y){const A=arenaAt(gx,gy),F=AFL[A?A.el:'stein'],
     c.fillStyle=lv?'#e8501f':'#4a9fe0';c.fillRect(x+i0,y+j0,i1-i0,j1-j0);c.fillStyle=lv?'#ffb03a':'rgba(255,255,255,.55)';
     if(lv){ell(c,x+8+hs%14,y+10+(hs>>3)%10,3,2);c.fill();ell(c,x+20-(hs>>5)%8,y+22-(hs>>7)%6,2,1.4);c.fill()}else{c.fillRect(x+6+hs%10,y+10+(hs>>3)%8,8,1.5);c.fillRect(x+14-(hs>>5)%8,y+21,9,1.5)}
     if(!same(0,-1)){c.fillStyle='rgba(0,0,0,.28)';c.fillRect(x+i0,y+j0,i1-i0,3)}return}
-  if(ch==='S'){c.fillStyle='rgba(0,0,0,.22)';ell(c,x+16,y+28,14,4);c.fill();c.fillStyle=F[2];rr(c,x+3,y+4,26,25,4);c.fill();c.fillStyle=F[1];rr(c,x+5,y+3,22,14,3);c.fill();c.fillStyle='rgba(255,255,255,.22)';c.fillRect(x+7,y+5,14,2);c.fillStyle='rgba(0,0,0,.18)';c.fillRect(x+8,y+20,16,1.5);if(A&&A.el==='nebel'){c.fillStyle='rgba(190,170,255,.7)';c.font='bold 9px sans-serif';c.textAlign='center';c.fillText('✦',x+16,y+14);c.textAlign='start'}return}
+  if(ch==='S'){c.fillStyle='rgba(0,0,0,.22)';ell(c,x+16,y+28,14,4);c.fill();c.fillStyle=F[2];rr(c,x+3,y+4,26,25,4);c.fill();c.fillStyle=F[1];rr(c,x+5,y+3,22,14,3);c.fill();c.fillStyle='rgba(255,255,255,.22)';c.fillRect(x+7,y+5,14,2);c.fillStyle='rgba(0,0,0,.18)';c.fillRect(x+8,y+20,16,1.5);if(A&&(A.el==='nebel'||A.el==='schatten')){c.fillStyle=A.el==='schatten'?'rgba(200,120,255,.9)':'rgba(190,170,255,.7)';c.font='bold 9px sans-serif';c.textAlign='center';c.fillText(A.el==='schatten'?'⚙':'✦',x+16,y+14);c.textAlign='start'}return}
   if(ch==='Z'){c.fillStyle='rgba(0,0,0,.2)';ell(c,x+16,y+29,15,4);c.fill();c.fillStyle='#3e7a35';rr(c,x+1,y+3,30,26,9);c.fill();c.fillStyle='#57a046';for(let k=0;k<5;k++){ell(c,x+6+((hs>>k)%5)*5,y+7+((hs>>(k+3))%4)*4,5,4);c.fill()}c.fillStyle='#7cc35e';ell(c,x+11,y+8,3,2);c.fill();if(hs%3===0){c.fillStyle='#f5a7c4';ell(c,x+20,y+15,2,2);c.fill();c.fillStyle='#fff1a8';ell(c,x+9,y+20,1.6,1.6);c.fill()}return}
   if(ch==='I'){c.fillStyle='rgba(210,240,255,.75)';c.fillRect(x-.5,y-.5,33,33);c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=1.4;c.beginPath();c.moveTo(x+5+hs%8,y+22);c.lineTo(x+13+hs%8,y+14);c.moveTo(x+16+hs%6,y+27);c.lineTo(x+22+hs%6,y+21);c.stroke()}
   if(ch==='E'){c.fillStyle='#8a5a3a';rr(c,x+3,y+6,26,20,4);c.fill();c.fillStyle='#b5835a';rr(c,x+6,y+9,20,14,3);c.fill();c.fillStyle='#fff3d6';c.font='bold 12px Fredoka,sans-serif';c.textAlign='center';c.fillText('▼',x+16,y+21);c.textAlign='start'}
-  if(ch==='Q'||ch==='J'){const on=ch==='J';c.fillStyle='rgba(0,0,0,.25)';ell(c,x+16,y+19,11,6);c.fill();c.fillStyle=on?'#7fd46a':'#e9c542';ell(c,x+16,y+16,10,6);c.fill();c.fillStyle=on?'#4f9e3f':'#b8902a';ell(c,x+16,y+16,5,3);c.fill();if(!on){c.fillStyle='#fff';c.font='bold 10px sans-serif';c.textAlign='center';c.fillText('⚡',x+16,y+13);c.textAlign='start'}}
+  if(ch==='Q'||ch==='J'){const on=ch==='J';c.fillStyle='rgba(0,0,0,.25)';ell(c,x+16,y+19,11,6);c.fill();c.fillStyle=on?'#7fd46a':A&&A.el==='schatten'?'#a35cf0':'#e9c542';ell(c,x+16,y+16,10,6);c.fill();c.fillStyle=on?'#4f9e3f':'#b8902a';ell(c,x+16,y+16,5,3);c.fill();if(!on){c.fillStyle='#fff';c.font='bold 10px sans-serif';c.textAlign='center';c.fillText('⚡',x+16,y+13);c.textAlign='start'}}
+  if(ch==='K'&&A&&A.el==='schatten'){c.fillStyle='rgba(160,90,255,.22)';c.fillRect(x,y+2,32,26);c.strokeStyle='#c58bff';c.lineWidth=2;c.beginPath();for(let k=0;k<4;k++){c.moveTo(x+4+k*8,y+2);c.lineTo(x+4+k*8+(k%2?3:-3),y+15);c.lineTo(x+4+k*8,y+28)}c.stroke();c.fillStyle='#3a2d4a';c.fillRect(x,y,32,3);c.fillRect(x,y+27,32,3);return}
   if(ch==='K'){c.fillStyle='rgba(0,0,0,.25)';c.fillRect(x+2,y+24,28,5);c.fillStyle='#5f6672';for(let k=0;k<4;k++)c.fillRect(x+3+k*8,y+2,4,26);c.fillStyle='#f2d14a';c.fillRect(x+1,y+8,30,3);c.fillRect(x+1,y+19,30,3);c.fillStyle='rgba(255,240,140,.7)';c.fillRect(x+1,y+8,30,1)}}
-async function enterGym(b){const gk=b.gym,A=ARZ[gk],g=GYMS[gk];mode='dialog';held.length=0;veil={on:true,t0:performance.now(),img:''};await wait(380);
+async function enterGym(b){const gk=b.gym||b.id,A=ARZ[gk],g=GYMS[gk]||{town:'',leader:'Morvan'};mode='dialog';held.length=0;veil={on:true,t0:performance.now(),img:''};await wait(380);
   buildArena(gk);P.x=A.x+8;P.y=A.y+16;P.dir='u';P.mv=null;if(P.bike){P.bike=false;G.bike=false}FOL.x=null;FOL.y=null;updHud();
   veil={on:false,t0:performance.now(),img:''};await wait(250);
-  if(!G.badges.includes(gk)){const left=AHELP[gk].filter(t=>!G.beaten.includes(t.id)).length,hint={eis:'Vorsicht, auf dem Eis rutschst du bis zum nächsten Hindernis!',gipfel:'Auf dem Eis rutschst du. Die gelben Schalter öffnen die Gitter.',blitz:'Tritt auf die gelben Schalter, dann öffnen sich die Gitter.',feuer:'Bleib auf den Wegen, die Lava ist heiß!',wasser:'Über die Holzstege kommst du ans andere Ufer.',nebel:'Im Nebel siehst du nur wenige Felder weit.',natur:'Such dir den Weg zwischen den Bäumen hindurch.',stein:'Such dir den Weg zwischen den Säulen hindurch.'}[A.el];
+  if(gk==='zirkel'){const left=AHELP.zirkel.filter(t=>!G.beaten.includes(t.id)).length;await say('🕶️ Der Schattenbau. Dunkle Maschinen summen. Hier will der Schattenzirkel die Energie der Legenden stehlen.');await say(left?`Morvan wartet ganz hinten. ${left===1?'Eine Wache steht':`${left} Wachen stehen`} dir noch im Weg. Die lila Schalter schalten die Energiegitter ab.`:'Der Weg zu Morvan ist frei. Er wartet ganz hinten.');hideDlg()}
+  else if(!G.badges.includes(gk)){const left=AHELP[gk].filter(t=>!G.beaten.includes(t.id)).length,hint={eis:'Vorsicht, auf dem Eis rutschst du bis zum nächsten Hindernis!',gipfel:'Auf dem Eis rutschst du. Die gelben Schalter öffnen die Gitter.',blitz:'Tritt auf die gelben Schalter, dann öffnen sich die Gitter.',feuer:'Bleib auf den Wegen, die Lava ist heiß!',wasser:'Über die Holzstege kommst du ans andere Ufer.',nebel:'Im Nebel siehst du nur wenige Felder weit.',natur:'Such dir den Weg zwischen den Bäumen hindurch.',stein:'Such dir den Weg zwischen den Säulen hindurch.'}[A.el];
     await say(`🏟️ Arena von ${g.town}. ${left?`Besiege ${left===1?'den letzten Helfer':`die ${left} Helfer`}, dann kämpft ${g.leader} gegen dich.`:`${g.leader} erwartet dich ganz oben.`} ${hint}`);hideDlg()}
   mode='world';save()}
-async function exitGym(A){const b=BLD.find(q=>q.gym===A.gk);mode='dialog';held.length=0;veil={on:true,t0:performance.now(),img:''};await wait(380);
+async function exitGym(A){const b=BLD.find(q=>q.gym===A.gk||q.id===A.gk);mode='dialog';held.length=0;veil={on:true,t0:performance.now(),img:''};await wait(380);
   P.x=b.door;P.y=b.y+b.h;P.dir='d';P.mv=null;FOL.x=null;FOL.y=null;veil={on:false,t0:performance.now(),img:''};await wait(200);mode='world';save()}
 async function gymLeader(n){const gk=n.gymL,g=GYMS[gk];mode='dialog';held.length=0;
+  if(gk==='zirkel'){if(zDone(3)){await say('Der Platz ist leer. Morvan ist verschwunden, nur seine kaputte Maschine brummt noch leise.');hideDlg();mode='world';return}
+    const left=AHELP.zirkel.filter(t=>!G.beaten.includes(t.id));if(left.length){await say(`Anführer Morvan: Du bist weit gekommen. Aber an meinen Wachen kommst du nicht vorbei! (Noch ${left.length})`);hideDlg();mode='world';return}
+    const mv=ZB[ZB.length-1];await say(`${mv.name}: ${mv.intro}`);hideDlg();const tr={...mv,ark:'hoehle',team:mv.team.map(([sp,lv])=>mk(sp,lv)),i:0};mode='trans';transT=performance.now();await wait(650);
+    const r=await battle(tr.team[0],tr);if(r!=='win')return;mode='dialog';held.length=0;await zirkelWin();hideDlg();mode='world';save();return}
   if(G.badges.includes(gk)){const r=await arena(gk);hideDlg();mode='world';if(r!=='lose')save();return}
   const left=AHELP[gk].filter(t=>!G.beaten.includes(t.id));
   if(left.length){await say(`${g.leader}: Willkommen! Erst wenn du alle ${AHELP[gk].length} Helfer dieser Arena besiegt hast, kämpfe ich gegen dich. Noch ${left.length} übrig.`);hideDlg();mode='world';return}
@@ -2459,7 +2472,7 @@ async function gymLeader(n){const gk=n.gymL,g=GYMS[gk];mode='dialog';held.length
   const tr={...ld,gym:1,field:g.field,ark:ARZ[gk].el,team:ld.team.map(([sp,lv])=>mk(sp,lv)),i:0};mode='trans';transT=performance.now();await wait(650);
   const r=await battle(tr.team[0],tr);if(r!=='win')return;mode='dialog';held.length=0;await gymWin(gk);hideDlg();mode='world';save()}
 function pressSwitch(x,y){const A=arenaAt(x,y);if(!A)return;map[y][x]='J';let r=y-1;for(;r>=A.y;r--){let any=false;for(let i=A.x;i<A.x+A.w;i++)if(map[r][i]==='K'){map[r][i]='O';any=true}if(any)break}SND.fx('level');
-  (async()=>{mode='dialog';held.length=0;await say('⚡ Klick! Irgendwo öffnet sich ein Gitter.');hideDlg();mode='world'})()}
+  (async()=>{mode='dialog';held.length=0;await say(A.el==='schatten'?'🔮 Bzzzt! Ein Energiegitter erlischt.':'⚡ Klick! Irgendwo öffnet sich ein Gitter.');hideDlg();mode='world'})()}
 function arenaFog(c,sx,sy,vw,vh){const g=c.createRadialGradient(sx,sy,TS*2,sx,sy,TS*4.4);g.addColorStop(0,'rgba(200,204,222,0)');g.addColorStop(1,'rgba(200,204,222,.96)');c.fillStyle=g;c.fillRect(0,0,vw,vh)}
 
 const FLY=['gipfeladler','polarfalke','rabenfuerst','blattgreif','aurorafalter','schuhu','moewix','feuerfink','frostfink','kraehling','lichtfalter','nebelfalter','surrling','nachtschwirr','flatterblatt','strahlquall'];
@@ -2481,6 +2494,7 @@ async function door(){
   const b=BLD.find(b=>b.door===P.x&&b.y+b.h-1===P.y);mode='dialog';held.length=0;veil={on:true,t0:performance.now(),img:HEALN[b.id]?'heilstation':SHOPN[b.id]?'laden':b.id==='home'?'haus':''};P.inside=true;await wait(350);
   if(HEALN[b.id]){const[tw,nn]=HEALN[b.id];G.home=tw;await say(`${nn}: Willkommen in der Heilstation von ${TOWNS[tw].n}!`);healAll();updHud();SND.fx('heil');await say('Deine Glimmlinge sind wieder topfit!');if(canCook())await kitchen('Küche')}
   else if(SHOPN[b.id]){await shopVisit(SHOPN[b.id],b.id)}
+  else if(b.id==='zirkel'&&G.badges.length>=8&&!zDone(3)){P.inside=false;await enterGym(b);return}
   else if(b.id==='liga'||b.id==='zirkel'){const r=await(b.id==='liga'?liga():zirkelBau());if(r==='lose'){hideDlg();veil={on:false,t0:performance.now(),img:veil&&veil.img};P.inside=false;mode='world';save();return}}
   else if(b.gym){P.inside=false;await enterGym(b);return}
   else{for(;;){const i=await choose('Zuhause. Was möchtest du tun?',[{l:'Bis zum Abend ruhen',sub:'20:30 Uhr'},{l:'Bis zum Morgen schlafen',sub:'07:00 Uhr'},{l:'Kochen',sub:canCook()?'🍳 Zutaten da':'Keine Zutaten'},{l:'🛋️ Einrichten',sub:'Möbel bauen und stellen'},{l:'Nichts'}]);
@@ -3184,7 +3198,7 @@ const scr=$('.screen');function frame(t){musicTick();
     if(mode==='trans'){const k=Math.min(1,(t-transT)/600);ctx.fillStyle='#0b0f1a';for(let i=0;i<8;i++){const w=W*k;ctx.fillRect(i%2?W-w:0,i*VH/8,w,VH/8+1)}}}
   requestAnimationFrame(frame);
 }
-if(location.hash==='#dev')window.GW={HX,paint,paintV,SP,ENC,ZN,MOVES,AFFE,TRADE,battle,mk,PX,PL,map,ARZ,AHELP,NPCS,gym:gk=>enterGym(BLD.find(q=>q.gym===gk)),lead:gk=>gymLeader(NPCS.find(n=>n.gymL===gk)),walk:(x,y)=>walk(x,y),p:()=>P,g:()=>G,b:()=>B,night:v=>{window.__nt=v},LIGA,ZB,AREAS,NPCS,BLD,TOWNS,SIGNS,LEGS,RIV,at,walk,fx,fy,ITW,RAST,need};
+if(location.hash==='#dev')window.GW={HX,paint,paintV,SP,ENC,ZN,MOVES,AFFE,TRADE,battle,mk,PX,PL,map,ARZ,AHELP,NPCS,gym:gk=>enterGym(BLD.find(q=>q.gym===gk||q.id===gk)),lead:gk=>gymLeader(NPCS.find(n=>n.gymL===gk)),walk:(x,y)=>walk(x,y),p:()=>P,g:()=>G,b:()=>B,night:v=>{window.__nt=v},LIGA,ZB,AREAS,NPCS,BLD,TOWNS,SIGNS,LEGS,RIV,at,walk,fx,fy,ITW,RAST,need};
 fresh();mode='boot';requestAnimationFrame(frame);(async()=>{await new Promise(r=>setTimeout(r,0));await cloudBoot();begin()})();
 /* ---------- Glimmpedia ---------- */
 const WK={q:'',ty:'',sort:'nr',zone:'',cmp:[],prev:null,lv:5};
