@@ -2258,7 +2258,13 @@ const sF=L=>v=>v+L.reduce((s,[c,n])=>s+(c<v?n:0),0),sC=L=>v=>L.reduce((s,[c,n])=
   {const W=q=>q===','||q==='D';let n=0;for(let y=1;y<MH-1;y++)for(let x=1;x<MW-1;x++)if(map[y][x]==='T'&&W(map[y][x-1])){let e=x;while(e<MW-1&&map[y][e]==='T'&&e-x<3)e++;if(e-x<=2&&W(map[y][e])){let ok=true;for(let i=x;i<e;i++)if(!(W(map[y-1][i])||W(map[y+1][i])))ok=false;if(ok){for(let i=x;i<e;i++)map[y][i]=',';n+=e-x}}}
   for(let x=1;x<MW-1;x++)for(let y=1;y<MH-1;y++)if(map[y][x]==='T'&&W(map[y-1][x])){let e=y;while(e<MH-1&&map[e][x]==='T'&&e-y<3)e++;if(e-y<=2&&W(map[e][x])){let ok=true;for(let j=y;j<e;j++)if(!(W(map[j][x-1])||W(map[j][x+1])))ok=false;if(ok){for(let j=y;j<e;j++)map[j][x]=',';n+=e-y}}}window.__gap=n;
   // zwei einzelne Bäume direkt übereinander wirken wie ein Doppelbaum: den hinteren entfernen
-  let m=0;const T=(x,y)=>map[y]&&map[y][x]==='T';for(let y=1;y<MH-2;y++)for(let x=1;x<MW-1;x++)if(T(x,y)&&T(x,y+1)&&!T(x-1,y)&&!T(x+1,y)&&!T(x-1,y+1)&&!T(x+1,y+1)&&!T(x,y-1)&&!T(x,y+2)){map[y][x]='.';m++}window.__pair=m}
+  let m=0;const T=(x,y)=>map[y]&&map[y][x]==='T';for(let y=1;y<MH-2;y++)for(let x=1;x<MW-1;x++)if(T(x,y)&&T(x,y+1)&&!T(x-1,y)&&!T(x+1,y)&&!T(x-1,y+1)&&!T(x+1,y+1)&&!T(x,y-1)&&!T(x,y+2)){map[y][x]='.';m++}window.__pair=m;
+  // niemand soll hinter einem Baum versteckt stehen: Baum direkt darunter weg, oder bei Baumreihen die Person ein Feld verschieben
+  let k=0;const free=(x,y)=>('.,'.includes(map[y]&&map[y][x])&&!NPCS.some(o=>o.x===x&&o.y===y)&&!BLD.some(b=>x>=b.x&&x<b.x+b.w&&y>=b.y&&y<b.y+b.h));
+  for(const n of NPCS){if(n.x<0||!n.dir)continue;const hid=(x,y)=>'TY'.includes(map[y+1]&&map[y+1][x]);if(!hid(n.x,n.y))continue;
+    if(!T(n.x-1,n.y+1)&&!T(n.x+1,n.y+1)){map[n.y+1][n.x]='.';k++;continue}
+    for(const[dx,dy]of[[-1,0],[1,0],[0,-1],[-2,0],[2,0]])if(free(n.x+dx,n.y+dy)&&!hid(n.x+dx,n.y+dy)){n.x+=dx;n.y+=dy;k++;break}}
+  window.__hid=k}
   for(const L of LEGS){L.x=fx(L.x);L.y=fy(L.y)}
   const S2={};for(const k in SIGNS){const[x,y]=k.split(',').map(Number);S2[fx(x)+','+fy(y)]=SIGNS[k]}for(const k in SIGNS)delete SIGNS[k];Object.assign(SIGNS,S2);
   // frische Streifen natürlich füllen
