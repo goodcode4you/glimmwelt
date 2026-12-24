@@ -191,6 +191,16 @@ html.wkopen,html.wkopen body{overflow:hidden!important}
 .mpk{display:flex;flex-direction:column;gap:4px}.mpr{display:flex;align-items:center;gap:6px}.mpr b{flex:1;font-size:13px}.mpb{width:72px;height:72px;padding:2px;border-radius:10px;border:2px solid transparent;background:#fff3}.mpb[aria-pressed=true]{border-color:#ffd84a;background:#ffd84a33}.mpb img{width:100%;height:100%;object-fit:contain}
 .mzo{position:fixed;inset:0;z-index:50;background:#14202cf2;display:flex;flex-direction:column;padding:10px;gap:8px;color:#fff}.mzh{display:flex;align-items:center;gap:6px}.mzh b{flex:1;text-align:center;font-size:18px}.mzg{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(44vw,300px),1fr));gap:8px;overflow:auto}.mzb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:14px;border:3px solid #ffffff33;background:#e9f3df;padding:6px;min-height:0}.mzb img{width:100%;flex:1;min-height:0;max-height:62vh;object-fit:contain}.mzb span{color:#234;font-weight:700}.mzb[aria-pressed=true]{border-color:#ffd84a;box-shadow:0 0 0 3px #ffd84a}.mzt{margin:0;text-align:center;font-size:13px;opacity:.85}
 @media (orientation:portrait){.mzg{grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr)}.mzb{flex-direction:row}.mzb img{height:100%;width:auto;max-width:75%}.mzb span{flex:1}}
+
+/* Handy: Kopfzeile einzeilig, Menüleiste passt immer, Schriftvergrösserung des Systems bricht das Layout nicht */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:700px){
+.bar{flex-wrap:nowrap;overflow:hidden;gap:4px;margin:0 0 5px;justify-content:center}.bar .name,#potions,#dex{display:none}
+.chip{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;padding:2px 7px}
+.dock{left:4px;right:4px;justify-content:flex-end;gap:3px}
+.dock button{flex:0 1 44px;width:auto;min-width:0;height:48px}
+.dock button i{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -244,7 +254,7 @@ const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 const W=640,H=448,TS=32;
 let K=1,Z=1,VH=448,FY=.5,BOY=0;
-function resize(){const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=Math.min(2.5,window.devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);K=cv.width/W;VH=W*r.height/r.width;const tall=VH>H+40;Z=r.width<560?(tall?1.7:2):1.3;FY=.5;const oy=Math.max(0,VH-H);BOY=oy*K;$('#ibFoe').style.top=(oy>120?1.5:(oy+.05*H)/VH*100)+'%';$('#ibMe').style.top=((oy+.46*H)/VH*100)+'%'}
+function resize(){const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);K=cv.width/W;VH=W*r.height/r.width;const tall=VH>H+40;Z=r.width<560?(tall?1.7:2):1.3;FY=.5;const oy=Math.max(0,VH-H);BOY=oy*K;$('#ibFoe').style.top=(oy>120?1.5:(oy+.05*H)/VH*100)+'%';$('#ibMe').style.top=((oy+.46*H)/VH*100)+'%'}
 const ro=new ResizeObserver(resize);ro.observe(cv);
 const dlg=$('#dlg'),dlgT=$('#dlgT'),bm=$('#bm'),panel=$('#panel');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
