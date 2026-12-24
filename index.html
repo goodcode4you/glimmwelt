@@ -1751,7 +1751,7 @@ function sunPass(c,cx,cy,vw,vh,t){const d=dark(),k=1-d/.55;if(k<=0)return;const 
   if(!rg){c.globalCompositeOperation='lighter';for(let i=0;i<3;i++){const a=.62,ox=((i*260+t*.004)%(vw+400))-200;const g=c.createLinearGradient(ox,0,ox+120,0);g.addColorStop(0,'rgba(255,240,190,0)');g.addColorStop(.5,'rgba(255,240,190,.045)');g.addColorStop(1,'rgba(255,240,190,0)');c.fillStyle=g;c.beginPath();c.moveTo(ox,-10);c.lineTo(ox+120,-10);c.lineTo(ox+120+vh*a,vh+10);c.lineTo(ox+vh*a,vh+10);c.closePath();c.fill()}}
   c.restore()}
 function vignette(c,vw,vh){const g=c.createRadialGradient(vw/2,vh/2,Math.min(vw,vh)*.45,vw/2,vh/2,Math.max(vw,vh)*.72);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(10,30,20,.28)');c.fillStyle=g;c.fillRect(0,0,vw,vh)}
-let lastW=0,veil=null;
+let lastW=0,veil=null,VEILNPC=0;
 function darkCave(c,x,y,vw,vh,t){const a=areaAt(P.x,P.y);if(!a||a.n!=='Schattenschlucht'||P.inside)return;const lit=hasTy('licht')||hasTy('funk'),r=lit?190:70,g=c.createRadialGradient(x,y,r*.35,x,y,r);g.addColorStop(0,'rgba(8,6,20,0)');g.addColorStop(1,`rgba(8,6,20,${lit?.55:.94})`);c.fillStyle=g;c.fillRect(0,0,vw,vh);if(!lit){c.fillStyle='rgba(8,6,20,.94)';}}
 
 /* ---------- Boden-Zwischenspeicher: ruhende Kacheln werden in 8x8-Stücken einmal gezeichnet ---------- */
@@ -1814,8 +1814,21 @@ function drawWorld(t){const dtw=Math.min(50,t-(lastW||t));lastW=t;
   const d=inA?0:dark();
   if(d>0){c.fillStyle=`rgba(16,22,70,${d})`;c.fillRect(0,0,vw,vh);if(d>.2)for(const b of BLD)building(b,cx,cy,true)}
   if(!inA)nightGlow(c,cx,cy,vw,vh,t);vignette(c,vw,vh);
-  if(veil){const k=Math.min(1,(t-veil.t0)/320),a=veil.on?k*.7:(1-k)*.7;const vi=veil.img&&weltImg('innen_'+veil.img);if(vi&&vi.complete&&vi.naturalWidth){const a2=veil.on?k:1-k;if(a2>0){c.globalAlpha=a2;const r=Math.max(vw/vi.naturalWidth,vh/vi.naturalHeight),iw=vi.naturalWidth*r,ih=vi.naturalHeight*r;c.drawImage(vi,(vw-iw)/2,(vh-ih)/2,iw,ih);c.globalAlpha=1}else if(!veil.on)veil=null}else if(a>0){c.fillStyle=`rgba(8,10,20,${a})`;c.fillRect(0,0,vw,vh)}else if(!veil.on)veil=null}
+  if(VEILNPC&&mode==='world'){VEILNPC=0;if(veil&&veil.on)veil={on:false,t0:t,img:veil.img}}
+  if(veil){const k=Math.min(1,(t-veil.t0)/320),a=veil.on?k*.7:(1-k)*.7;const vi=veil.img&&weltImg('innen_'+(INNV[veil.img]||veil.img));if(vi&&vi.complete&&vi.naturalWidth){const a2=veil.on?k:1-k;if(a2>0){c.globalAlpha=a2;const r=Math.max(vw/vi.naturalWidth,vh/vi.naturalHeight),iw=vi.naturalWidth*r,ih=vi.naturalHeight*r;c.drawImage(vi,(vw-iw)/2,(vh-ih)/2,iw,ih);c.globalAlpha=1;innenFx(c,veil.img,(vw-iw)/2,(vh-ih)/2,r,t,a2)}else if(!veil.on)veil=null}else if(a>0){c.fillStyle=`rgba(8,10,20,${a})`;c.fillRect(0,0,vw,vh)}else if(!veil.on)veil=null}
 }
+
+/* Innenräume: neue Bilder (ohne Kuscheltiere/Erdkarte) und warmes, lebendiges Licht */
+const INNV={haus:'haus2',labor:'labor2',pension:'pension2'};
+const INFX={haus:[[306,182,52,'f'],[811,283,62,'l']],pension:[[283,244,44,'f'],[155,88,30,'l'],[802,95,30,'l']],heilstation:[[380,58,46,'l'],[607,58,46,'l']],laden:[[375,47,36,'l'],[607,47,36,'l']],labor:[[735,95,120,'s']]};
+function innenFx(c,k,ox,oy,r,t,al){const L=INFX[k];if(!L)return;c.save();c.globalCompositeOperation='lighter';
+  for(const[x,y,R,ty]of L){const X=ox+x*r,Y=oy+y*r,rr=R*r;let f,col;
+    if(ty==='f'){f=.62+.2*Math.sin(t/83+x)+.12*Math.sin(t/31+y)+.08*Math.sin(t/17);col='255,140,50'}
+    else if(ty==='s'){f=.55+.1*Math.sin(t/1400);col='255,245,215'}
+    else{f=.85+.07*Math.sin(t/650+x)+.04*Math.sin(t/97+y);col='255,205,130'}
+    const g=c.createRadialGradient(X,Y,0,X,Y,rr);g.addColorStop(0,`rgba(${col},${.30*f*al})`);g.addColorStop(.45,`rgba(${col},${.12*f*al})`);g.addColorStop(1,`rgba(${col},0)`);c.fillStyle=g;c.fillRect(X-rr,Y-rr,rr*2,rr*2);
+    if(ty==='f'){for(let i=0;i<5;i++){const ph=((t/1300+i*.21+x*.01)%1),sx=X+Math.sin(t/400+i*2.3)*rr*.22,sy=Y-ph*rr*.9;c.fillStyle=`rgba(255,190,90,${(1-ph)*.55*al})`;c.beginPath();c.arc(sx,sy,Math.max(.8,1.3*r*(1-ph)),0,7);c.fill()}}}
+  c.restore()}
 
 /* ---------- Zeichnen: Glimmlinge ---------- */
 function crPath(c,P,k=1,nb){const n=P.length;if(!nb)c.beginPath();c.moveTo(P[0][0],P[0][1]);for(let i=0;i<n;i++){const p0=P[(i-1+n)%n],p1=P[i],p2=P[(i+1)%n],p3=P[(i+2)%n];c.bezierCurveTo(p1[0]+(p2[0]-p0[0])/6*k,p1[1]+(p2[1]-p0[1])/6*k,p2[0]-(p3[0]-p1[0])/6*k,p2[1]-(p3[1]-p1[1])/6*k,p2[0],p2[1])}c.closePath()}
@@ -2179,7 +2192,7 @@ async function talk(lines){mode='dialog';for(const l of lines)await say(l);hideD
 function interact(){
   const[dx,dy]=DIRS[P.dir],x=P.x+dx,y=P.y+dy,n=npcAt(x,y),ch=at(x,y);
   {const m=G.team[0];if(m&&!G.nofol&&!n&&FOL.x===x&&FOL.y===y&&m.hp>0){const a=m.aff||0;FOL.heart=performance.now();FOL.emo=m.hp<maxhp(m)/3?'💦':a>=160?'💖':a>=50?'❤️':'🎵';talk([m.hp<maxhp(m)/3?`${nm(m)} sieht erschöpft aus. Eine Pause in der Heilstation täte gut.`:a>=220?`${nm(m)} strahlt dich an. Ihr seid ein unzertrennliches Team!`:a>=160?`${nm(m)} kuschelt sich an dich. Es vertraut dir voll und ganz.`:a>=100?`${nm(m)} hüpft fröhlich um dich herum.`:a>=50?`${nm(m)} schaut dich neugierig an.`:`${nm(m)} beobachtet die Umgebung.`]);addAff(m,1);return}}
-  if(n){n.dir={u:'d',d:'u',l:'r',r:'l'}[P.dir];if(n.gymL){gymLeader(n);return}if(n.fest){festGift(n);return}if(n.tr&&!G.beaten.includes(n.tr.id)){trainerFight(n);return}if(sqHook(n))return;if(n.rodGiver){(async()=>{mode='dialog';if(!G.rod){await say('Angler Jost: Du willst angeln lernen? Hier, nimm meine alte Angel!');G.rod=true;save();await say('Du hast eine Angel erhalten!');await jostHow()}else await jostTalk();hideDlg();mode='world'})();return}
+  if(n){n.dir={u:'d',d:'u',l:'r',r:'l'}[P.dir];if((n.lines||[])[0]&&n.lines[0].startsWith('Forscherin Alba')&&!n.tr){veil={on:true,t0:performance.now(),img:'labor'};VEILNPC=1}if(n.gymL){gymLeader(n);return}if(n.fest){festGift(n);return}if(n.tr&&!G.beaten.includes(n.tr.id)){trainerFight(n);return}if(sqHook(n))return;if(n.rodGiver){(async()=>{mode='dialog';if(!G.rod){await say('Angler Jost: Du willst angeln lernen? Hier, nimm meine alte Angel!');G.rod=true;save();await say('Du hast eine Angel erhalten!');await jostHow()}else await jostTalk();hideDlg();mode='world'})();return}
   if(n.heal){(async()=>{mode='dialog';for(const l of n.lines)await say(l);healAll();updHud();await say('Dein Team ist wieder voll geheilt!');hideDlg();mode='world';save()})();return}
   if(n.gate&&gateOk(n.gate)){talk(n.open);return}if(n.hueter){hueterin(n);return}if(n.pens){pension();return}if(n.angel){angelMeister();return}if(n.safari){safariGate();return}if(n.safExit){(async()=>{mode='dialog';held.length=0;const i=await choose('Safari-Wärter Uli: Möchtest du die Safari-Zone verlassen?',[{l:'Ja, zurück'},{l:'Weiter suchen'}]);if(!i)await endSafari();else{hideDlg();mode='world'}})();return}if(n.twinOf&&!G.beaten.includes(n.twinOf.tr.id)){trainerFight(n.twinOf);return}if(n.rast){(async()=>{mode='dialog';for(const l of n.lines)await say(l);healAll();updHud();G.rast=G.rast||[];const nw=!G.rast.includes(n.rast);if(nw)G.rast.push(n.rast);await say('🔥 Dein Team ruht sich am Feuer aus und ist wieder voll geheilt!');if(nw)await say('⛺ Dieser Rastplatz ist jetzt auf deiner Karte. Ab 6 Orden kannst du mit einem fliegenden Glimmling hierher fliegen.');const i=await choose('Möchtest du etwas kaufen?',[{l:'Laden ansehen'},{l:'Nein, danke'}]);hideDlg();if(!i){shopName='Rastplatz-Laden';shopId='rast';await shop()}save();hideDlg();mode='world'})();return}if(n.turm){if(!G.badges.length){talk(['Turmleiterin Kira: Der Kampfturm ist nur für Trainer mit mindestens einem Orden. Brakka in der Arena wartet!'])}else turm();return}if(n.farmGiver){gretaTalk();return}if(n.cookGiver){rosaTalk();return}if(n.smith){oleTalk();return}talk(n.lines||(n.tr?[`${n.tr.name}: ${n.tr.lose}`]:['…']));return}
   {const L=legAt(x,y);if(L){legend(L);return}}
@@ -4223,7 +4236,7 @@ function titleScreen(lb){try{for(const m of [...(G.team||[]),...(G.box||[])])mos
 async function intro(){
   await titleScreen();
   await setup();
-  mode='dialog';DLGW='alba';
+  mode='dialog';DLGW='alba';veil={on:true,t0:performance.now(),img:'labor'};
   await say(`Hallo ${G.name}! Willkommen in Glimmwelt. Ich bin Forscherin Alba aus Moosbach.`);
   await say('Hier leben Glimmlinge: kleine Wesen, die mit Feuer, Wasser, Natur, Stein oder Blitz verbunden sind.');
   await say('Bevor du losziehst, brauchst du einen Begleiter. Wähle mit Bedacht!');
@@ -4231,7 +4244,7 @@ async function intro(){
   G.team=[mk(sp,5)];G.starter=sp;G.rival=0;applyRival();G.seen.push(sp);G.caught.push(sp);updHud();
   await say(`${SP[sp].n} ist jetzt dein Partner! Hier hast du 5 Glimmkugeln.`);
   await say('Im hohen Gras nördlich des Dorfes warten wilde Glimmlinge. Die Heilstation mit dem blauen Dach hilft, wenn dein Team erschöpft ist.');
-  hideDlg();DLGW='';mode='world';save();
+  hideDlg();DLGW='';veil={on:false,t0:performance.now(),img:'labor'};mode='world';save();
 }
 function begin(){fresh();Object.assign(PL,PL0);curArea=null;if(load()){if(G.look)Object.assign(PL,G.look);if(!PL.cap){PL.cap='#2f7fd6';PL.hut='ohne'}P.bike=!!(G.bike&&G.bag.velo);applyGates();P.surf=at(P.x,P.y)==='~';if(P.surf)P.bike=false;ensureQuest();updHud();titleScreen('Weiterspielen').then(()=>{mode='world';const ar=areaAt(P.x,P.y);if(ar)setTimeout(()=>enterArea(ar,true),300);if(FESTB&&(!G.fest||G.fest.day!==festKey()))setTimeout(()=>achToast('🎄 <b>Glimmnacht!</b> Fips wartet in Moosbach mit einem Geschenk.'),2200)});if(cDirty)cloudFlush()}else{applyGates();ensureQuest();updHud();intro()}}
 
@@ -4389,7 +4402,7 @@ const scr=$('.screen');function frame(t){musicTick();
     if(mode==='trans'){const k=Math.min(1,(t-transT)/600);ctx.fillStyle='#0b0f1a';for(let i=0;i<8;i++){const w=W*k;ctx.fillRect(i%2?W-w:0,i*VH/8,w,VH/8+1)}}}
   requestAnimationFrame(frame);
 }
-if(location.hash==='#dev')window.GW={bld:()=>BLD,areas:()=>AREAS,towns:()=>TOWNS,dkm:()=>DKM,HX,paint,paintV,SP,ENC,ZN,MOVES,AFFE,TRADE,battle,mk,PX,PL,map,ARZ,AHELP,NPCS,gym:gk=>enterGym(BLD.find(q=>q.gym===gk||q.id===gk)),lead:gk=>gymLeader(NPCS.find(n=>n.gymL===gk)),walk:(x,y)=>walk(x,y),p:()=>P,g:()=>G,b:()=>B,night:v=>{window.__nt=v},LIGA,ZB,AREAS,NPCS,BLD,TOWNS,SIGNS,LEGS,RIV,at,walk,fx,fy,ITW,RAST,need,hid:()=>hidList(),arrive:()=>arrive(),camps:()=>({C:CAMPC,O:CAMPO}),rbig:()=>RBIG,gb:(x,y)=>gbOf(x,y),lamps:()=>LAMPS};
+if(location.hash==='#dev')window.GW={bld:()=>BLD,areas:()=>AREAS,towns:()=>TOWNS,dkm:()=>DKM,HX,paint,paintV,SP,ENC,ZN,MOVES,AFFE,TRADE,battle,mk,PX,PL,map,ARZ,AHELP,NPCS,gym:gk=>enterGym(BLD.find(q=>q.gym===gk||q.id===gk)),lead:gk=>gymLeader(NPCS.find(n=>n.gymL===gk)),walk:(x,y)=>walk(x,y),p:()=>P,g:()=>G,b:()=>B,night:v=>{window.__nt=v},LIGA,ZB,AREAS,NPCS,BLD,TOWNS,SIGNS,LEGS,RIV,at,walk,fx,fy,ITW,RAST,need,hid:()=>hidList(),arrive:()=>arrive(),camps:()=>({C:CAMPC,O:CAMPO}),rbig:()=>RBIG,gb:(x,y)=>gbOf(x,y),lamps:()=>LAMPS,veil:(im,on=1)=>{veil={on:!!on,t0:performance.now()-400,img:im}}};
 fresh();mode='boot';requestAnimationFrame(frame);(async()=>{await new Promise(r=>setTimeout(r,0));await cloudBoot();begin()})();
 /* ---------- Glimmpedia ---------- */
 const WK={q:'',ty:'',sort:'nr',zone:'',cmp:[],prev:null,lv:5};
