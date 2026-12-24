@@ -53,6 +53,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system
 .hpt{text-align:right;font:700 clamp(13px,2vw,16px) Nunito,sans-serif}.xpb{height:4px;background:#d8c9a0;border-radius:2px;overflow:hidden}.xpb i{display:block;height:100%;background:#3a8fd6}
 canvas#cv{width:100%;height:100%;display:block}
 #dlgP{float:left;height:96px;width:auto;margin:-4px 12px 0 -8px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}#dlgP[hidden]{display:none}
+.dlgH{float:left;height:96px;width:74px;margin:-4px 12px 0 -8px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}.dlgH[hidden]{display:none}
 #dlg{position:absolute;left:8px;right:8px;bottom:8px;min-height:26%;background:var(--paper);color:var(--pink);border:3px solid #2b2216;border-radius:10px;padding:10px 18px 14px;font:700 clamp(15px,2.2vw,20px)/1.4 Nunito,sans-serif;box-shadow:inset 0 0 0 3px #e8d6a6;cursor:pointer}
 #dlg p{margin:0}
 #dlg.menu p{padding-right:min(57%,380px)}
@@ -128,7 +129,7 @@ h4{font:600 20px Fredoka,sans-serif;margin:16px 0 2px}
 .dpad button{padding:0;font-size:20px}
 .ab{display:flex;gap:12px;align-items:center}
 .ab .a{width:68px;height:68px;border-radius:50%;background:var(--gold);font-size:22px}
-@media(max-width:600px){#dlgP{height:64px;margin:0 8px 0 -6px}#dlg{position:static;border:0;border-top:3px solid #2b2216;border-radius:0;min-height:150px;box-shadow:none}#dlg.menu p{padding-right:0}#bm{position:static;width:auto;padding:0 8px 10px;background:var(--paper)}.ib{width:46%;padding:4px 8px 6px;border-width:2px}.ibh .ty{display:none}.mon{grid-template-columns:72px minmax(0,1fr)}.mon canvas{width:72px;height:60px}.acts{grid-column:1/-1;flex-direction:row}.starters{grid-template-columns:1fr}}
+@media(max-width:600px){#dlgP{height:64px;margin:0 8px 0 -6px}.dlgH{height:64px;width:49px;margin:0 8px 0 -6px}#dlg{position:static;border:0;border-top:3px solid #2b2216;border-radius:0;min-height:150px;box-shadow:none}#dlg.menu p{padding-right:0}#bm{position:static;width:auto;padding:0 8px 10px;background:var(--paper)}.ib{width:46%;padding:4px 8px 6px;border-width:2px}.ibh .ty{display:none}.mon{grid-template-columns:72px minmax(0,1fr)}.mon canvas{width:72px;height:60px}.acts{grid-column:1/-1;flex-direction:row}.starters{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){#dlg.more::after{animation:none}}
 .ctl{display:contents}
 .pad button{touch-action:none}
@@ -1032,7 +1033,7 @@ function gbOf(gx,gy){return RG(gx,gy)||((q=>q[0]>=40&&q[0]<78&&q[1]>31&&q[1]<62?
 /* Bäume und Büsche an Gebietsgrenzen nochmals ganz zeichnen, damit der Boden daneben sie nicht abschneidet */
 function tallAgain(ch,gx,gy,x,y){const gb=gbOf(gx,gy);if(gbOf(gx-1,gy)===gb&&gbOf(gx+1,gy)===gb&&gbOf(gx,gy-1)===gb)return;const hs=hash(gx,gy);NOSH=1;try{if(ch==='T')dekoT(gx,gy,x,y,hs,gb);else if(ch==='Y')dDraw(hs%6===0?'d_busch_bl':'d_busch'+(hs%2+1),x,y,hs%6===0?38:30,1)}finally{NOSH=0}}
 function tile(ch,gx,gy,x,y,t){
-  if('#WOIEQJKSLAZ'.includes(ch)){arenaTile(ctx,ch,gx,gy,x,y);return}
+  if('#WOIEQJKSLAZV'.includes(ch)){arenaTile(ctx,ch,gx,gy,x,y);return}
   if(ch==='q'){tile('.',gx,gy,x,y,t);glowShroom(ctx,gx,gy,x,y);return}
   const c=ctx,hs=hash(gx,gy);
   const gb=gbOf(gx,gy);
@@ -1918,8 +1919,10 @@ function drawBattle(t){
 /* ---------- Dialoge und Auswahl ---------- */
 let waitFn=null;
 const TRP=new Set('aurelia boreas brakka brann frida fulgor ignaz linde maren nyra sylva undine vex volt alba hanna jaro pia ole jost uli'.split(' '));
-function trPort(s){const m=/^(?:🏯 Kampf \d+: )?(?:Schattenzirkel-|[A-ZÄÖÜ][A-Za-zäöüß-]* )?([A-ZÄÖÜ][a-zäöü]+)(?=[:!,]| schickt| kämpft| fordert)/.exec(s);const k=m&&m[1].toLowerCase();return k&&TRP.has(k)?k:''}
-let DLGW='';function showDlg(s){dlg.hidden=false;dlgT.textContent=s;const k=trPort(s)||DLGW;let im=$('#dlgP');if(k){if(!im){im=new Image();im.id='dlgP';im.alt='';dlg.prepend(im)}im.src=k.startsWith('art/')?k:'art/trainer/'+k+'.webp';im.hidden=false}else if(im)im.hidden=true}
+function trPort(s){const m=/^(?:🏯 Kampf \d+: )?(?:Schattenzirkel-|[A-ZÄÖÜ][A-Za-zäöüß-]* )?([A-ZÄÖÜ][a-zäöü]+)(?=[:!,]| schickt| kämpft| fordert)/.exec(s);const k=m&&m[1].toLowerCase();return k&&(TRP.has(k)||HLPN.includes(k))?k:''}
+let DLGW='';function showDlg(s){dlg.hidden=false;dlgT.textContent=s;const k=trPort(s)||DLGW;let im=$('#dlgP'),hc=$('#dlgH');const hi=k?HLPN.indexOf(k):-1;if(hc)hc.hidden=hi<0;if(k&&hi<0){if(!im){im=new Image();im.id='dlgP';im.alt='';dlg.prepend(im)}im.src=k.startsWith('art/')?k:'art/trainer/'+k+'.webp';im.hidden=false}else if(im)im.hidden=true;
+  if(hi>=0){if(!hc){hc=document.createElement('canvas');hc.id='dlgH';hc.className='dlgH';hc.width=240;hc.height=312;dlg.prepend(hc)}hc.hidden=false;helperPort(hi,I=>{const x=hc.getContext('2d');x.clearRect(0,0,240,312);x.drawImage(I,(hi%6)*240,Math.floor(hi/6)*312,240,312,0,0,240,312)})}}
+let HPI=null;function helperPort(i,cb){if(!HPI){HPI=new Image();HPI.src='art/trainer/helfer.webp'}if(HPI.complete&&HPI.naturalWidth)cb(HPI);else HPI.addEventListener('load',()=>cb(HPI),{once:true})}
 function hideDlg(){dlg.hidden=true;bm.hidden=true;dlg.classList.remove('menu','more')}
 function say(s){return new Promise(res=>{showDlg(s);dlg.classList.remove('menu');dlg.classList.add('more');const t0=performance.now();waitFn=()=>{if(performance.now()-t0<200)return;SND.fx('weiter');waitFn=null;dlg.classList.remove('more');res()}})}
 $('.ctl').addEventListener('click',e=>{if(e.target.closest('button,input,textarea'))return;if(fishing&&fishing.res)confirmKey();else if(waitFn)waitFn()});
@@ -1947,6 +1950,7 @@ function interact(){
   if(ch==='A'){talk(['Das Wasserbecken der Arena. Nimm lieber die Holzstege.']);return}
   if(ch==='Z'){talk(['Eine dichte Hecke aus dem Arenagarten.']);return}
   if(ch==='S'){talk(['Ein schwerer Steinblock der Arena.']);return}
+  if(ch==='V'){talk(['Schön verziert! Das gehört zur Einrichtung der Arena.']);return}
   if(ch==='K'){talk([P.y>=OWH&&arenaAt(x,y)&&arenaAt(x,y).el==='schatten'?'Ein summendes Energiegitter. Irgendwo gibt es bestimmt einen lila Schalter.':'Ein Gitter aus Metall. Irgendwo gibt es bestimmt einen gelben Schalter.']);return}
   if(ch==='W'||ch==='#')return;
   if(ch==='P'){talk([P.y>=OWH?'Eine schwere Säule der Arena.':'Eine uralte Säule. Seltsame Zeichen sind eingeritzt.']);return}
@@ -2401,7 +2405,10 @@ const SAFY=MH,SAFIN=[124,177];
 const ARZ={},AHELP={},OWH=MH;
 const AEL=gk=>TRK[GYMS[gk].leader.split(' ').pop().toLowerCase()]||'gipfel';
 const AFL={stein:['#c9b99c','#bba98a','#8a7660'],natur:['#a9cf86','#9cc277','#5f8a45'],feuer:['#9a6650','#8c5a45','#5a3426'],wasser:['#b6dcea','#a5cfe0','#5a8fa8'],blitz:['#ddd6ae','#cfc79c','#8a8256'],nebel:['#a7a9bc','#9a9cb0','#5e6078'],eis:['#e3f3fa','#d3eaf4','#7fa6bf'],schatten:['#4d4060','#463a58','#221a2e'],gipfel:['#d4dae2','#c6cdd7','#7a8494']};
-const AHN={fels:['','Arenahelfer Kurt','Arenahelferin Jana'],flor:['','Gärtnerin Rosi','Gärtner Paul'],glut:['','Feuerläufer Rico','Feuerläuferin Zoe'],flut:['','Taucherin Lea','Taucher Nico'],funk:['','Techniker Max','Technikerin Sara'],nebel:['','','Nebelseherin Ina'],frost:['','Eisläuferin Lou','Eisläuferin Kaja'],gipfel:['','','Bergführer Anton']};
+const AHN={fels:['','Arenahelfer Bodo','Bergsteigerin Greta'],flor:['','Gärtnerin Ilka','Gärtnerin Rosa'],glut:['','Feuerläufer Asko','Schmied Ruben'],flut:['','Surfer Kai','Schwimmerin Perla'],funk:['','Tüftler Ampi','Mechanikerin Nico'],nebel:['','','Wahrsagerin Mira'],frost:['','Eisläuferin Liv','Schneewanderer Toivo'],gipfel:['','','Bergführer Ansgar']};
+const HLPN='tom bodo greta moritz ilka rosa nora asko ruben finn kai perla mila ampi nico kilian runa mira sven liv toivo jens edda ansgar'.split(' ');
+const AEI={stein:0,natur:1,feuer:2,wasser:3,blitz:4,nebel:5,eis:6,gipfel:7,schatten:5},ADK={stein:0,natur:1,feuer:2,wasser:3,blitz:4,nebel:5,eis:6,gipfel:7};
+const ARI={b:new Image(),d:new Image(),pat:[]};ARI.b.onload=()=>{for(let i=0;i<8;i++){const cv=document.createElement('canvas');cv.width=cv.height=256;cv.getContext('2d').drawImage(ARI.b,(i%4)*256,(i>>2)*256,256,256,0,0,256,256);ARI.pat[i]=ctx.createPattern(cv,'repeat')}};ARI.b.src='art/welt/arena_boden.webp';ARI.d.src='art/welt/arena_deko.webp';
 const baseOf=sp=>{let b=sp;for(let i=0;i<3;i++){const p=Object.keys(SP).find(k=>SP[k].evo&&SP[k].evo[1]===b);if(!p)break;b=p}return b};
 const nextOf=(sp,lv)=>{let s=sp;while(SP[s].evo&&SP[s].evo[0]<=lv&&SP[SP[s].evo[1]])s=SP[s].evo[1];return s};
 /* Aufbau: Start unten (E), drei Sperr-Reihen mit Lücke abwechselnd links/rechts, je ein Helfer in der Sperr-Reihe, Leitung oben */
@@ -2416,6 +2423,7 @@ function buildArena(gk){const A=ARZ[gk],el=A.el,ice=el==='eis'||el==='gipfel',ga
   if(el==='feuer'){for(const[x,y]of[[5,14],[11,15],[6,10],[12,6],[4,6]])L[y][x]='L'}
   if(el==='wasser'){for(const[x,y]of[[5,14],[11,14],[6,10],[10,6]])L[y][x]='A'}
   if(el==='natur'){for(const[x,y]of[[4,15],[12,14],[5,10],[11,6],[3,2],[13,2]])L[y][x]='Z'}
+  if(ADK[el]!=null)for(const[x,y]of[[5,2],[11,2],[2,16],[4,16]])L[y][x]='V';
   if(el==='schatten'){for(const[x,y]of[[3,14],[13,14],[4,10],[12,10],[3,6],[13,6]])L[y][x]='S';L[2][2]=L[2][14]='S'}
   if(el==='stein'||el==='nebel'||el==='gipfel'){L[2][1]=L[2][15]='S';L[3][3]=L[3][13]='S'}
   for(let y=0;y<18;y++)for(let x=0;x<17;x++)map[A.y+y][A.x+x]=L[y][x]}
@@ -2473,7 +2481,7 @@ const GWX=MW,GWW=62;
   ENC.G1={lv:[28,34],day:[['lichtfalter',12],['leuchtkaefer',12],['glimmi',10],['pilzel',12],['flatterblatt',10],['samtfalter',6],['lumoreh',8],['tauspinne',8]],night:[['irrlicht',12],['leuchtkaefer',14],['schattling',10],['nachtschwirr',12],['dunkelkatz',10],['pilzel',10],['glimmi',8]]};
   ENC.G2={lv:[32,38],day:[['lumoreh',12],['strahlquall',8],['lichtfalter',12],['pilzbaron',8],['samtfalter',10],['aurorafalter',4],['lumhirsch',4]],night:[['irrlicht',12],['phantomkatz',8],['moorgeist',6],['nachtmahr',3],['aurorafalter',6],['lumoreh',10],['grabpilz',10]]};
   // Brückenwärterin
-  NPCS.push({x:GWX-9,y:71,dir:'r',shirt:'#2f7fd6',hair:'#c98a3a',cap:'#1d5a9e',gate:{badge:'flut',ax:GWX-9,ay:70},lines:[`Brückenwärterin Ilka: Hinter dieser Brücke liegt der Glimmerwald (Level 28 bis 38). Erst mit dem ${GYMS.flut.badge} aus Perlhafen lasse ich dich hinüber.`],open:['Brückenwärterin Ilka: Viel Spaß im Glimmerwald! Das Dorf Lumenhain liegt gleich hinter der Brücke.']});
+  NPCS.push({x:GWX-9,y:71,dir:'r',shirt:'#2f7fd6',hair:'#c98a3a',cap:'#1d5a9e',gate:{badge:'flut',ax:GWX-9,ay:70},lines:[`Brückenwärterin Hedi: Hinter dieser Brücke liegt der Glimmerwald (Level 28 bis 38). Erst mit dem ${GYMS.flut.badge} aus Perlhafen lasse ich dich hinüber.`],open:['Brückenwärterin Hedi: Viel Spaß im Glimmerwald! Das Dorf Lumenhain liegt gleich hinter der Brücke.']});
   // Leute und Trainer
   NPCS.push({x:X0+11,y:69,dir:'d',shirt:'#6a4f9a',hair:'#e8e2d0',bun:1,lines:['Försterin Wanda: Willkommen in Lumenhain! Im Glimmerwald leuchten Pilze, Käfer und sogar manche Glimmlinge.','Auf der Mondlichtung im Osten zeigen sich nachts ganz besondere Glimmlinge.']});
   NPCS.push({x:X0+21,y:69,dir:'l',shirt:'#3e8a5a',hair:'#5a3a22',cap:'#e0a800',lines:['Pilzsammler Ben: Die blauen Leuchtpilze darf man nicht essen. Aber sie sehen toll aus, oder?']});
@@ -2498,13 +2506,14 @@ function arenaTile(c,ch,gx,gy,x,y){const A=arenaAt(gx,gy),F=AFL[A?A.el:'stein'],
   if(ch==='W'){const front=at(gx,gy+1)!=='W'&&at(gx,gy+1)!=='#';c.fillStyle=F[2];c.fillRect(x-.5,y-.5,33,33);
     if(front){c.fillStyle='rgba(0,0,0,.18)';for(let r=0;r<4;r++)for(let k=0;k<3;k++){const bx=x+((r%2)*6)+k*12-4;c.fillRect(bx,y+r*8+7,1.2,1.2)}c.fillStyle='rgba(255,255,255,.12)';c.fillRect(x,y,32,3);c.strokeStyle='rgba(0,0,0,.25)';c.lineWidth=1;c.beginPath();for(let r=1;r<4;r++){c.moveTo(x,y+r*8);c.lineTo(x+32,y+r*8)}for(let r=0;r<4;r++)for(let k=0;k<3;k++){const bx=x+((r%2)*6)+k*12;c.moveTo(bx,y+r*8);c.lineTo(bx,y+r*8+8)}c.stroke();c.fillStyle='rgba(0,0,0,.25)';c.fillRect(x,y+29,32,3)}
     else{c.fillStyle='rgba(255,255,255,.08)';c.fillRect(x+2,y+2,28,28)}return}
-  const fl=(gx+gy)%2?F[0]:F[1];c.fillStyle=fl;c.fillRect(x-.5,y-.5,33,33);c.strokeStyle='rgba(0,0,0,.08)';c.lineWidth=1;c.strokeRect(x+.5,y+.5,31,31);
+  const pt=A&&ARI.pat[AEI[A.el]];if(pt){pt.setTransform(new DOMMatrix([.5,0,0,.5,x-gx*TS,y-gy*TS]));c.fillStyle=pt;c.fillRect(x-.5,y-.5,33,33);if(A.el==='schatten'){c.fillStyle='rgba(25,12,45,.5)';c.fillRect(x-.5,y-.5,33,33)}}else{if(A)TMISS=1;const fl=(gx+gy)%2?F[0]:F[1];c.fillStyle=fl;c.fillRect(x-.5,y-.5,33,33);c.strokeStyle='rgba(0,0,0,.08)';c.lineWidth=1;c.strokeRect(x+.5,y+.5,31,31)}
   if(hs%7===0){c.fillStyle='rgba(0,0,0,.06)';ell(c,x+8+hs%16,y+10+(hs>>4)%14,3,1.6);c.fill()}
   const same=(dx,dy)=>at(gx+dx,gy+dy)===ch;
   if(ch==='L'||ch==='A'){const lv=ch==='L';c.fillStyle=lv?'#4a2418':'#3d6f8f';c.fillRect(x-.5,y-.5,33,33);const i0=same(-1,0)?0:4,i1=same(1,0)?32:28,j0=same(0,-1)?0:4,j1=same(0,1)?32:28;
     c.fillStyle=lv?'#e8501f':'#4a9fe0';c.fillRect(x+i0,y+j0,i1-i0,j1-j0);c.fillStyle=lv?'#ffb03a':'rgba(255,255,255,.55)';
     if(lv){ell(c,x+8+hs%14,y+10+(hs>>3)%10,3,2);c.fill();ell(c,x+20-(hs>>5)%8,y+22-(hs>>7)%6,2,1.4);c.fill()}else{c.fillRect(x+6+hs%10,y+10+(hs>>3)%8,8,1.5);c.fillRect(x+14-(hs>>5)%8,y+21,9,1.5)}
     if(!same(0,-1)){c.fillStyle='rgba(0,0,0,.28)';c.fillRect(x+i0,y+j0,i1-i0,3)}return}
+  if(ch==='V'){const im=ARI.d;if(!im.complete||!im.naturalWidth){TMISS=1;return}const k=ADK[A.el]*3+(hs%3),sx=(k%6)*128,sy=Math.floor(k/6)*128;c.fillStyle='rgba(0,0,0,.2)';ell(c,x+16,y+29,13,4);c.fill();c.drawImage(im,sx,sy,128,128,x-3,y-8,38,38);return}
   if(ch==='S'){c.fillStyle='rgba(0,0,0,.22)';ell(c,x+16,y+28,14,4);c.fill();c.fillStyle=F[2];rr(c,x+3,y+4,26,25,4);c.fill();c.fillStyle=F[1];rr(c,x+5,y+3,22,14,3);c.fill();c.fillStyle='rgba(255,255,255,.22)';c.fillRect(x+7,y+5,14,2);c.fillStyle='rgba(0,0,0,.18)';c.fillRect(x+8,y+20,16,1.5);if(A&&(A.el==='nebel'||A.el==='schatten')){c.fillStyle=A.el==='schatten'?'rgba(200,120,255,.9)':'rgba(190,170,255,.7)';c.font='bold 9px sans-serif';c.textAlign='center';c.fillText(A.el==='schatten'?'⚙':'✦',x+16,y+14);c.textAlign='start'}return}
   if(ch==='Z'){c.fillStyle='rgba(0,0,0,.2)';ell(c,x+16,y+29,15,4);c.fill();c.fillStyle='#3e7a35';rr(c,x+1,y+3,30,26,9);c.fill();c.fillStyle='#57a046';for(let k=0;k<5;k++){ell(c,x+6+((hs>>k)%5)*5,y+7+((hs>>(k+3))%4)*4,5,4);c.fill()}c.fillStyle='#7cc35e';ell(c,x+11,y+8,3,2);c.fill();if(hs%3===0){c.fillStyle='#f5a7c4';ell(c,x+20,y+15,2,2);c.fill();c.fillStyle='#fff1a8';ell(c,x+9,y+20,1.6,1.6);c.fill()}return}
   if(ch==='I'){c.fillStyle='rgba(210,240,255,.75)';c.fillRect(x-.5,y-.5,33,33);c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=1.4;c.beginPath();c.moveTo(x+5+hs%8,y+22);c.lineTo(x+13+hs%8,y+14);c.moveTo(x+16+hs%6,y+27);c.lineTo(x+22+hs%6,y+21);c.stroke()}
