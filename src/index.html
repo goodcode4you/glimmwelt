@@ -245,11 +245,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <div id="panel" hidden></div><div id="title" hidden><div><h2>Glimmwelt</h2><p>Ein Abenteuer voller Glimmlinge</p></div><button id="tgo">Abenteuer starten</button><button id="tacc" class="tsec" hidden>🔑 Ich habe schon einen Spielstand</button></div>
     </div>
     <div class="under">
-      <p id="quest">Tagesaufgabe wird geladen …</p>
-      <button id="bTeam">Team und Glimmdex</button>
-      <button id="bHelp">Anleitung</button>
+      <p id="quest" hidden>Tagesaufgabe wird geladen …</p>
+      <button id="bTeam" hidden>Team und Glimmdex</button>
+      <button id="bHelp" hidden>Anleitung</button>
+      <button id="bWiki">📚 Glimmpedia: alle Glimmlinge, Attacken und Fundorte</button>
       <span id="cloud" class="cloud"></span>
-      <button id="bNew">Neues Spiel</button>
+      <button id="bNew" hidden>Neues Spiel</button>
     </div>
   </section>
 </main>
@@ -3150,7 +3151,7 @@ $('#wiki').addEventListener('click',e=>{const b=e.target.closest('button,a[data-
   if(b.dataset.lv){WK.lv=+b.dataset.lv;return wkRender(true)}
   if(b.dataset.cmp){const id=b.dataset.cmp,i=WK.cmp.indexOf(id);if(i>=0)WK.cmp.splice(i,1);else{if(WK.cmp.length>=3)WK.cmp.shift();WK.cmp.push(id)}wkRender(true);if(i<0)$('#wiki .wcmpbox').scrollIntoView({behavior:'smooth',block:'start'});return}
   if(b.dataset.go){e.preventDefault();WK.q='';WK.ty='';WK.zone='';wkRender();const t=$('#wk-'+b.dataset.go);t&&t.scrollIntoView({behavior:'smooth',block:'start'})}});
-if(location.hash==='#wiki')setTimeout(()=>wikiOpen(true),0);
+if(location.hash==='#wiki')setTimeout(()=>wikiOpen(true),0);$('#bWiki').addEventListener('click',e=>{e.currentTarget.blur();wikiOpen()});
 }
 </script>
 </body>
