@@ -2677,13 +2677,20 @@ function updateWorld(dt){
   if(!spot&&Math.random()<dt/3500){const c=[];for(let j=P.y-4;j<=P.y+4;j++)for(let i=P.x-6;i<=P.x+6;i++)if(isGrass(at(i,j))&&(i!==P.x||j!==P.y))c.push([i,j]);if(c.length){const[x,y]=pick(c);spot={x,y,t0:now}}}
   if(spot&&now-spot.t0>7000)spot=null;
   if(spot&&Math.random()<dt/700)leaves.push({x:spot.x*TS+8+Math.random()*16,y:spot.y*TS+12,vx:(Math.random()-.5)*.04,vy:-.05,t0:now,r:Math.random()*6});
-  if(P.mv){P.ph=(P.ph||0)+dt/(P.bike?130:180)*Math.PI;P.mv.t+=dt/(P.bike?85:180);if(P.mv.t>=1){P.x=P.mv.tx;P.y=P.mv.ty;P.mv=null;P.was=true;arrive()}return}
+  if(P.mv){P.ph=(P.ph||0)+dt/(P.bike?130:180)*Math.PI;P.mv.t+=dt/(P.bike?85:180);if(P.mv.t>=1){
+      // Rest der Zeit in den nächsten Schritt mitnehmen: so stockt die Figur nicht bei jedem Feld kurz (vor allem auf dem Velo)
+      const rem=Math.min(.8,P.mv.t-1),tx=P.mv.tx,ty=P.mv.ty;P.x=tx;P.y=ty;P.mv=null;P.was=true;arrive();
+      if(mode==='world'&&P.x===tx&&P.y===ty&&!P.inside){if(P.mv)P.mv.t=Math.min(.95,P.mv.t+rem);else{const d=heldDir();if(d){P.dir=d;const[dx,dy]=DIRS[d];stepTo(dx,dy,rem)}}}}
+    return}
   const d=heldDir();if(!d){P.was=false;P.ph=0;return}
   if(d!==P.dir){P.dir=d;if(!P.was){P.turn=now;return}}
   if(now-(P.turn||0)<90)return;
   const[dx,dy]=DIRS[d];
-  if(P.surf?(at(P.x+dx,P.y+dy)==='~'&&!npcAt(P.x+dx,P.y+dy)&&!itAt(P.x+dx,P.y+dy))||walk(P.x+dx,P.y+dy):walk(P.x+dx,P.y+dy)){P.mv={tx:P.x+dx,ty:P.y+dy,t:0};if(FOL.x==null||Math.abs(FOL.x-P.x)+Math.abs(FOL.y-P.y)>1){FOL.x=P.x;FOL.y=P.y}FOL.from=[FOL.x,FOL.y];FOL.x=P.x;FOL.y=P.y;const n=performance.now();if(isGrass(at(P.x,P.y)))shake(P.x,P.y,n,1);if(isGrass(at(P.x+dx,P.y+dy)))shake(P.x+dx,P.y+dy,n,3)}else{P.was=false;P.ph=0}
+  if(!stepTo(dx,dy,0)){P.was=false;P.ph=0}
 }
+function stepTo(dx,dy,t0){
+  if(!(P.surf?(at(P.x+dx,P.y+dy)==='~'&&!npcAt(P.x+dx,P.y+dy)&&!itAt(P.x+dx,P.y+dy))||walk(P.x+dx,P.y+dy):walk(P.x+dx,P.y+dy)))return false;
+  P.mv={tx:P.x+dx,ty:P.y+dy,t:t0};if(FOL.x==null||Math.abs(FOL.x-P.x)+Math.abs(FOL.y-P.y)>1){FOL.x=P.x;FOL.y=P.y}FOL.from=[FOL.x,FOL.y];FOL.x=P.x;FOL.y=P.y;const n=performance.now();if(isGrass(at(P.x,P.y)))shake(P.x,P.y,n,1);if(isGrass(at(P.x+dx,P.y+dy)))shake(P.x+dx,P.y+dy,n,3);return true}
 
 /* ---------- Kampf-Ablauf ---------- */
 async function battle(foe,tr){
@@ -2889,7 +2896,7 @@ function shopClick(b){const a=b.dataset.a,k=b.dataset.k;if(!a)return false;
   if(a==='qm')shopQ[k]=Math.max(1,(shopQ[k]||1)-1);if(a==='qp')shopQ[k]=Math.min(mx,(shopQ[k]||1)+1);if(a==='qx')shopQ[k]=Math.max(1,mx);
   if(a==='buy'){const q=Math.min(shopQ[k]||1,mx);if(q>0){G.money-=q*PR(k);if(k==='kugel')G.balls+=q;else G.bag[k]=(G.bag[k]||0)+q;updHud();save();pmsg=k==='velo'?'Viel Spaß mit dem Velo! Steig mit dem 🚲-Symbol unten rechts auf.':it.once?`Danke! Gib den ${it.n} im Team einem Glimmling: Glimmling antippen, dann „EP-Teiler geben“.`:`Danke! Du hast ${q} × ${it.n} gekauft.`;shopQ[k]=1}}
   const st0=panel.scrollTop;panel.innerHTML=shopHtml();panel.scrollTop=st0;pmsg='';const nb=panel.querySelector(`[data-a="${a}"][data-k="${k}"]:not([disabled])`)||panel.querySelector(`[data-a="buy"][data-k="${k}"]`);nb&&nb.focus({preventScroll:true});return true}
-const ZN={R:'Siegesstraße und Schattenschlucht',U:'Ruinen der Urzeit',A:'Glimmpfad, hohes Gras im Westen',B:'Glimmpfad, hohes Gras im Osten',C:'Steinpfad, hohes Gras',D:'Felshang, hohes Gras',F:'Angeln am Glimmsee, am Fluss und an Teichen',E:'Felsbruck, hohes Gras rund um die Stadt',G:'Flüsterwald, hohes Gras',H:'Glutsteppe, trockenes Gras',I:'Wellenstrand, hohes Gras',S:'Angeln im Meer bei Perlhafen',N:'Nebelmoor und Moorwacht, hohes Gras',M:'Angeln im Nebelmoor',O:'Frostgipfel und Frosthain, verschneites Gras',P:'Gipfelpfad, verschneites Gras',Q:'Angeln am Eissee und im Frostgipfel'};
+const ZN={R:'Siegesstraße und Schattenschlucht',U:'Ruinen der Urzeit',A:'Glimmpfad, hohes Gras im Westen',B:'Glimmpfad, hohes Gras im Osten',C:'Steinpfad, hohes Gras',D:'Felshang, hohes Gras',F:'Angeln am Glimmsee, am Fluss und an Teichen',E:'Felsbruck, hohes Gras rund um die Stadt',G:'Flüsterwald, hohes Gras',H:'Glutsteppe, trockenes Gras',I:'Wellenstrand, hohes Gras',S:'Angeln im Meer bei Perlhafen',N:'Nebelmoor und Moorwacht, hohes Gras',M:'Angeln im Nebelmoor',O:'Frostgipfel und Frosthain, verschneites Gras',P:'Gipfelpfad, verschneites Gras',Q:'Angeln am Eissee und im Frostgipfel',G1:'Glimmerpfad im Glimmerwald, hohes Gras',G2:'Mondlichtung im Glimmerwald, hohes Gras'};
 const preOf=id=>Object.keys(SP).find(k=>SP[k].evo&&SP[k].evo[1]===id);
 function chain(id){let r=id;while(preOf(r))r=preOf(r);const c=[r];while(SP[c[c.length-1]].evo)c.push(SP[c[c.length-1]].evo[1]);return c}
 function where(id){const out={};for(const z in ENC)for(const tm of['day','night']){const tb=ENC[z][tm];if(!tb)continue;const tot=tb.reduce((a,b)=>a+b[1],0),e=tb.find(x=>x[0]===id);if(e){out[z]=out[z]||{lv:ENC[z].lv};out[z][tm]=e[1]/tot}}return out}
