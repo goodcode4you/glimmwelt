@@ -1592,7 +1592,8 @@ function ground(t,cx,cy,x0,y0,nx,ny){
 function drawWorld(t){const dtw=Math.min(50,t-(lastW||t));lastW=t;
   const c=ctx,vw=W/Z,vh=VH/Z;c.setTransform(K*Z,0,0,K*Z,0,0);
   const[px,py]=ppos();
-  const cx=Math.max(0,Math.min(MW*TS-vw,px+16-vw/2)),cy=Math.max(0,Math.min(MH*TS-vh,py+16-vh*FY));
+  let cx=Math.max(0,Math.min(MW*TS-vw,px+16-vw/2)),cy=Math.max(0,Math.min(MH*TS-vh,py+16-vh*FY));
+  if(P.y>=OWH){const A=arenaAt(P.x,P.y);if(A){const ax=A.x*TS,ay=A.y*TS,aw=A.w*TS,ah=A.h*TS;cx=aw<=vw?ax+aw/2-vw/2:Math.max(ax-16,Math.min(ax+aw+16-vw,px+16-vw/2));cy=ah<=vh?ay+ah/2-vh/2:Math.max(ay-16,Math.min(ay+ah+16-vh,py+16-vh*FY))}}
   const x0=Math.floor(cx/TS),y0=Math.floor(cy/TS),nx=Math.ceil(vw/TS)+1,ny=Math.ceil(vh/TS)+1;
   {const wp=waterPat(t);if(wp.setTransform)wp.setTransform(new DOMMatrix([1,0,0,1,-cx+Math.sin(t/4000)*10,-cy+t/220%256]))}
   c.save();c.translate(-cx,-cy);c.fillStyle=grassPat();c.fillRect(cx,cy,vw,vh);c.restore();
@@ -2530,6 +2531,9 @@ const GWX=MW,GWW=62;
    for(let y=y0;y<=y1;y++)for(let x=X0;x<X1;x++){if(map[y][x]!==',')continue;
     if(sp(x,y,1,0)===1&&sp(x,y-1,1,0)>=3&&sp(x,y+1,1,0)>=3)for(const d of[-1,1])if(tr(x+d,y)){map[y][x+d]='.';break}
     if(sp(x,y,0,1)===1&&sp(x-1,y,0,1)>=3&&sp(x+1,y,0,1)>=3)for(const d of[-1,1])if(tr(x,y+d)){map[y+d][x]='.';break}}}
+  SQ.push({id:'kaefer3',who:'Försterin Wanda:',nm:'Wandas Käfer-Forschung',t:'tyc',ty:'kaefer',n:4,ask:'Wanda: Im Glimmerwald krabbelt und schwirrt es überall. Fängst du vier verschiedene Käfer-Glimmlinge für meine Forschung?',done:'Wanda: Vier Käfer-Arten! Jetzt weiss ich endlich, wer nachts so leuchtet und summt. Danke!',rw:[['hyperkugel',4],['money',1500]]},
+    {id:'gecko',who:'Pilzsammler Ben:',nm:'Der leuchtende Gecko',t:'show',sp:'glimmgecko',ask:'Ben: Ich habe einen kleinen Gecko gesehen, der im Dunkeln leuchtet! Fängst du einen Glimmgecko und zeigst ihn mir?',done:'Ben: Ein Glimmgecko! Er leuchtet ja wirklich. Hier, diese Pilzmütze habe ich selbst genäht.',rw:[['look','cap:#5fc8ff']]});
+  for(const q of SQ.slice(-2)){const n=NPCS.find(n=>!n.tr&&n.lines&&String(n.lines[0]).startsWith(q.who));if(n)n.sq=q.id}
   const RGg=RG;RG=(x,y)=>x>=GWX&&y<SAFY?'l':RGg(x,y)})();
 /* neue Glimmlinge in die Gebiete setzen */
 {const P=(k,list,night)=>{const E=ENC[k];if(!E)return;for(const[id,w]of list){E.day.push([id,w]);if(night!==false)E.night.push([id,w])}};
