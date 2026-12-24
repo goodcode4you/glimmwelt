@@ -204,6 +204,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .dock button{flex:0 1 44px;width:auto;min-width:0;height:48px}
 .dock button i{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
+
+.ab .bb{width:52px;height:52px;border-radius:50%;padding:0;font-size:19px;background:#e8dcc0}.ab .bb[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -235,7 +237,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
           <button data-d="l" aria-label="Links">&#9664;</button><span></span><button data-d="r" aria-label="Rechts">&#9654;</button>
           <span></span><button data-d="d" aria-label="Runter">&#9660;</button><span></span>
         </div>
-        <div class="ab"><button class="a" id="bA">A</button></div>
+        <div class="ab"><button class="a" id="bA">A</button><button class="bb" id="bB" aria-label="Velo auf- und absteigen" hidden>B</button></div>
       </div>
       <div id="bm" hidden></div>
       </div>
@@ -315,7 +317,7 @@ const ITEMS={kugel:{n:'Glimmkugel',price:40,mult:1,col:'#ffc94a',d:'Zum Fangen w
   beere:{n:'Beere',sell:4,raw:1,d:'Vom Feld. Zutat zum Kochen.'},kraut:{n:'Kräuter',sell:8,raw:1,d:'Vom Feld. Zutat zum Kochen.'},glutschote:{n:'Glutschote',sell:14,raw:1,d:'Scharf! Vom Feld. Zutat zum Kochen.'},fisch:{n:'Fisch',sell:10,raw:1,d:'Beim Angeln gefangen. Zutat zum Kochen.'},
   kiesel:{n:'Kiesel',sell:6,ore:1,d:'Aus dem Stein gehackt. Ole schmiedet daraus Kugeln.'},erz:{n:'Erz',sell:20,ore:1,d:'Glänzendes Erz. Ole schmiedet daraus Kugeln.'},kristall:{n:'Glimmkristall',sell:70,ore:1,d:'Ein leuchtender Kristall. Sehr wertvoll.'},
   s_beere:{n:'Beerensamen',price:10,seed:'beere',d:'Wächst in 3 Minuten zu Beeren.'},s_kraut:{n:'Kräutersamen',price:20,seed:'kraut',d:'Wächst in 6 Minuten. Ab Landwirtschaft-Stufe 2.'},s_glut:{n:'Glutschotensamen',price:35,seed:'glutschote',d:'Wächst in 10 Minuten. Ab Landwirtschaft-Stufe 3.'},
-  velo:{n:'Velo',price:1500,once:1,d:'Damit fährst du doppelt so schnell. Auf- und absteigen mit dem 🚲-Symbol unten rechts oder Taste B.'},
+  velo:{n:'Velo',price:1500,once:1,d:'Damit fährst du doppelt so schnell. Auf- und absteigen mit dem 🚲-Symbol unten rechts oder Taste B (am Handy der B-Knopf neben A).'},
   safari:{n:'Safari-Kugel',mult:1.5,col:'#8bc34a',d:'Nur in der Safari-Zone.'},
   epteiler:{n:'EP-Teiler',price:600,once:1,d:'Gib ihn einem Glimmling im Team. Er bekommt nach jedem Sieg die Hälfte der EP, auch ohne zu kämpfen. Wer gekämpft hat, bekommt dafür nur die andere Hälfte.'}};
 const L=(...a)=>a.map(x=>x.split(':')).map(([l,m])=>[+l,m]);
@@ -753,7 +755,7 @@ function updHud(){
   const ph=hh<6?'Nacht':hh<10?'Morgen':hh<18?'Tag':hh<21?'Abend':'Nacht';
   {const w=P&&P.x!=null?wxNow(P.x,P.y):'klar';$('#clock').textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')} · ${ph}${WXI[w]?' '+WXI[w]:''}`;$('#clock').title=WXN[w]}
   $('#balls').textContent=`Kugeln ${G.balls+G.bag.superkugel+G.bag.hyperkugel}`;$('#money').textContent=`${G.money} Taler`;$('#potions').textContent=`Tränke ${G.bag.trank+G.bag.supertrank}`;
-  $('#dex').textContent=`Glimmdex ${G.caught.length}/${DEX.length}`;const db=$('#dBike');if(db){db.hidden=!G.bag.velo;db.classList.toggle('on',!!P.bike)}
+  $('#dex').textContent=`Glimmdex ${G.caught.length}/${DEX.length}`;const db=$('#dBike');if(db){db.hidden=!G.bag.velo;{const bb=document.getElementById('bB');if(bb)bb.hidden=!G.bag.velo};db.classList.toggle('on',!!P.bike)}
   const L=G.qd?G.qd.list:[],nd=L.filter(q=>q.done).length,o=L.find(q=>!q.done),w=G.wq;
   $('#quest').innerHTML=wdTxt()+'<br>'+(L.length?`<b>Tagesaufgaben ${nd}/${L.length}</b>${G.streak?` · 🔥 Serie ${G.streak}`:''}: `+L.map(q=>q.done?`✓ ${QK[q.k].s(q)}`:`${QK[q.k].l(q)} (${q.have}/${q.need})`).join(' · ')+(w?` <br><b>Woche:</b> ${w.done?'✓ geschafft':`${WQK[w.k].l(w)} (${w.have}/${w.need}) · ${rwTxt(WQK[w.k].rw)}`}`:''):'');
   if(G.saf){$('#qo').innerHTML=`<b>🦒 Safari</b> ${G.saf.balls} Kugeln · ${G.saf.steps} Schritte`;return}
@@ -2690,7 +2692,7 @@ function acctHtml(){return `<h4 id="konto">Konto und Synchronisierung</h4>${amsg
   <div class="acts" style="margin:4px 0"><button class="pbtn" data-a="sendcode">${aSent?'Link nochmal senden':'Anmelde-Link senden'}</button></div>
   ${aSent?'<p class="hint">Öffne jetzt die E-Mail und tippe auf „Sign in“. Das Spiel öffnet sich dann angemeldet und lädt deinen Spielstand.</p>':''}`)}
 function guideHtml(){const T=(t)=>`<span class="ty" style="--c:${TYPES[t].c}">${TYPES[t].n}</span>`;return `<div class="guide">
-<h4>Steuerung</h4><ul><li>Laufen: Pfeiltasten oder WASD. Am Handy das Steuerkreuz.</li><li>Zurück / Menü schließen: Esc oder Rücktaste.</li><li>Sprechen, Schilder lesen, bestätigen, angeln: Leertaste oder Enter. Am Handy der A-Knopf.</li><li>Unten rechts im Bild: 🐾 Team, 🎒 Beutel, 📖 Glimmdex, ⭐ Fähigkeiten, ❓ Anleitung und ⚙️ Konto. Oben rechts: 🗺️ Karte. Tasten: T für Team, M für Karte.</li><li>🚲 Mit dem Velo fährst du doppelt so schnell. Es gibt eins im Laden von Moosbach. Auf- und absteigen mit dem Velo-Symbol oder Taste B.</li></ul>
+<h4>Steuerung</h4><ul><li>Laufen: Pfeiltasten oder WASD. Am Handy das Steuerkreuz.</li><li>Zurück / Menü schließen: Esc oder Rücktaste.</li><li>Sprechen, Schilder lesen, bestätigen, angeln: Leertaste oder Enter. Am Handy der A-Knopf.</li><li>Unten rechts im Bild: 🐾 Team, 🎒 Beutel, 📖 Glimmdex, ⭐ Fähigkeiten, ❓ Anleitung und ⚙️ Konto. Oben rechts: 🗺️ Karte. Tasten: T für Team, M für Karte.</li><li>🚲 Mit dem Velo fährst du doppelt so schnell. Es gibt eins im Laden von Moosbach. Auf- und absteigen mit dem Velo-Symbol oder Taste B (am Handy der B-Knopf neben A).</li></ul>
 <h4>Kämpfe</h4><ul><li>Im hohen Gras begegnest du wilden Glimmlingen. Wo das Gras raschelt, wartet sicher einer.</li><li>Unter „Kampf“ wählst du eine Attacke. Grün ▲ wirkt sehr stark, Rot ▼ nur schwach, Grau ● normal. ⚔ ist die Stärke der Attacke, ◎ die Trefferchance in Prozent.</li><li>Jeder Glimmling hat sechs Werte: KP, Angriff, Verteidigung, Spezial-Angriff, Spezial-Verteidigung und Tempo. Normale Attacken (✊) nutzen Angriff und Verteidigung, Element-Attacken wie Wasser (✨) die Spezial-Werte. Tempo entscheidet, wer zuerst angreift. Alle Werte steigen mit jedem Level.</li><li>Beim Einwechseln zeigt ⚔, ob deine Attacken den Gegner stark treffen, und 🛡, ob dein Glimmling seine Angriffe gut aushält (▲) oder viel einsteckt (▼). ♥ sind die KP.</li><li>Nach einem Sieg gibt es Erfahrungspunkte (EP) und Glimmtaler. Beim Levelaufstieg wird ein Glimmling voll geheilt. Manche entwickeln sich ab einem bestimmten Level.</li><li>Den EP-Teiler gibt es im Laden. Gib ihn im Team einem Glimmling: Der bekommt nach jedem Sieg die Hälfte der EP, auch ohne zu kämpfen. Wer gekämpft hat, bekommt dafür nur die andere Hälfte.</li><li>Verlierst du, bringt man dich zur letzten Heilstation, in der du warst.</li></ul>
 <h4>Statuseffekte und Wertestufen</h4><ul><li>Manche Attacken verursachen einen Statuseffekt: <b>Verbrannt</b> (verliert jede Runde etwas KP, Körper-Attacken sind schwächer), <b>Vergiftet</b> (verliert jede Runde KP), <b>Paralysiert</b> (langsamer, kann manchmal nicht angreifen) und <b>Schläft</b> (kann 1 bis 3 Runden nicht angreifen). Statuseffekte enden nach dem Kampf.</li><li>Feuer-Glimmlinge verbrennen nicht, Blitz-Glimmlinge werden nicht paralysiert und Stein-Glimmlinge nicht vergiftet.</li><li>Status-Attacken (✦) wie Knurren, Härten oder Fokus senken Werte des Gegners oder steigern eigene, bis zu 6 Stufen. Die Stufen gelten bis zum Auswechseln oder Kampfende.</li><li>Schlafende und paralysierte Glimmlinge lassen sich leichter fangen.</li><li>Jeder Glimmling hat ein <b>Wesen</b>: Es steigert einen Wert um 10 % und senkt einen anderen um 10 %. Du siehst es in den Details unter „Team“ (▲ und ▼ bei den Werten).</li></ul>
 <h4>Typen</h4><ul><li>${T('glut')} schlägt ${T('flor')}, ${T('flor')} schlägt ${T('flut')}, ${T('flut')} schlägt ${T('glut')}.</li><li>${T('funk')} trifft ${T('flut')} hart. ${T('fels')} hält ${T('glut')} und ${T('funk')} gut aus, ist aber schwach gegen ${T('flut')} und ${T('flor')}.</li><li>${T('kaefer')} schlägt ${T('flor')} und ${T('schatten')}, fürchtet aber ${T('glut')}, ${T('fels')} und ${T('wind')}.</li><li>${T('wind')} schlägt ${T('kaefer')}, ${T('flor')} und ${T('glut')}, ist aber schwach gegen ${T('funk')}, ${T('frost')} und ${T('fels')}.</li><li>Die ganze Tabelle findest du in der 📚 Glimmpedia.</li></ul>
@@ -3003,7 +3005,7 @@ addEventListener('blur',()=>{held.length=0});
 for(const b of document.querySelectorAll('.dpad button')){const d=b.dataset.d;
   b.addEventListener('pointerdown',e=>{e.preventDefault();press(d)});
   for(const ev of['pointerup','pointerleave','pointercancel'])b.addEventListener(ev,()=>release(d))}
-$('#bA').addEventListener('pointerdown',e=>{e.preventDefault();confirmKey()});
+$('#bB').addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='world')toggleBike()});$('#bA').addEventListener('pointerdown',e=>{e.preventDefault();confirmKey()});
 for(const b of document.querySelectorAll('.dock button,.mapb'))b.addEventListener('click',e=>{e.preventDefault();e.currentTarget.blur();const t=b.dataset.p;if(t==='bike'){toggleBike();return}openPanel(t)});
 $('#bTeam').addEventListener('click',e=>{e.currentTarget.blur();openPanel('team')});
 $('#bHelp').addEventListener('click',e=>{e.currentTarget.blur();openPanel('help')});
