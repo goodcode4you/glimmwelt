@@ -209,6 +209,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 /* Installierte App: Höhe aus dem wirklich sichtbaren Bereich */
 @media (max-width:700px){.shell{height:var(--app-h,100dvh);padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}.ctl{overflow:hidden}}
+
+#wkz-ov{position:fixed;inset:0;z-index:200;background:rgba(15,25,18,.82);display:grid;place-items:center;cursor:zoom-out}.wkz-in{display:flex;flex-direction:column;align-items:center;gap:6px;background:radial-gradient(#fff3c9,#f4e3b4 70%);border:3px solid #2b2216;border-radius:20px;padding:14px 18px;color:#2b2216}.wkz-in b{font:600 26px Fredoka,sans-serif}.wkz-in small{color:#5c4d35}.wkz-nav{display:flex;gap:10px}
 </style>
 </head>
 <body>
@@ -3133,6 +3135,11 @@ function wkCompare(){if(WK.cmp.length<1)return'';const L=WK.cmp.map(id=>SP[id]);
   ${L.length===2?row('Im Kampf',id=>{const o=WK.cmp.find(x=>x!==id),e=effIn(id,o);return `<td>${TYPES[SP[id].t].n}${SP[id].t2?'/'+TYPES[SP[id].t2].n:''} gegen ${tys(o).map(t=>TYPES[t].n).join('/')}: <b>${e>=4?'extrem effektiv (4×)':e===2?'sehr effektiv (2×)':e===.5?'wenig effektiv (½×)':e<=.25?'kaum effektiv (¼×)':'normal (1×)'}</b></td>`}):''}
   </table></div></section>`}
 function wkTypeChart(){const ks=Object.keys(TYPES);return `<details class="wtc"><summary>🔥💧🌿🪨⚡ Typen-Tabelle: wer ist stark gegen wen?</summary><div class="wtw"><table><tr><th>Angriff ↓ / Ziel →</th>${ks.map(k=>`<th>${tyB(k)}</th>`).join('')}</tr>${ks.map(a=>`<tr><th>${tyB(a)}</th>${ks.map(d=>{const e=EFF[a][d]||1;return `<td class="e${String(e).replace('.','')}">${e===2?'2×':e===.5?'½×':'1×'}</td>`}).join('')}</tr>`).join('')}</table></div><p class="hint">Normale Attacken (ohne Typ) treffen alle gleich. Element-Attacken nutzen Sp. Angriff gegen Sp. Verteidigung, normale Attacken Angriff gegen Verteidigung.</p></details><details class="wtc"><summary>🥚 Pension und Eier: so bekommst du Eier</summary><ul style="margin:8px 0 4px 18px;line-height:1.5"><li>Pensionswirtin <b>Hanna</b> wohnt in <b>Blütenau</b>. Über ihrem Kopf schwebt ein 🥚.</li><li>Gib ihr <b>zwei Glimmlinge</b> aus deinem Team (keine Legendären).</li><li>Nach etwa <b>8 Minuten</b> echter Zeit liegt ein Ei bereit, auch wenn das Spiel geschlossen ist, danach alle 8 Minuten wieder. Du kannst bis zu <b>3 Eier</b> tragen.</li><li>Nach <b>250 Schritten</b> schlüpft die <b>erste Stufe</b> von einem der beiden Eltern auf Level 5. Beispiel: Aus Flammrok und Wogrin schlüpft Zundel oder Plätscha.</li><li>Das Junge kann schon <b>eine Attacke des anderen Elternteils</b>, erbt das <b>Wesen</b> von einem der beiden und ist mit etwas Glück <b>schillernd</b> ✨.</li></ul></details>`}
+/* Glimmling gross anzeigen: Klick aufs Bild */
+function wkZoom(sp){let o=document.getElementById('wkz-ov');if(!o){o=document.createElement('div');o.id='wkz-ov';document.body.appendChild(o);o.onclick=()=>o.remove();addEventListener('keydown',function k(e){if(e.key==='Escape'&&document.getElementById('wkz-ov')){e.stopPropagation();document.getElementById('wkz-ov').remove()}},true)}
+  const S=SP[sp],n=Math.min(innerWidth-40,innerHeight-140,560);o.innerHTML=`<div class="wkz-in"><canvas width="${n*2}" height="${n*2}" style="width:${n}px;height:${n}px"></canvas><b>${esc(S.n)}</b><span>${tys(sp).map(t=>TYPES[t]?`<span class="ty" style="--c:${TYPES[t].c}">${TYPES[t].n}</span>`:'').join(' ')}</span>${(()=>{const pre=Object.keys(SP).find(k=>SP[k].evo&&SP[k].evo[1]===sp),nx=SP[sp].evo&&SP[sp].evo[1];return pre||nx?`<div class="wkz-nav">${pre?`<button class="pbtn" data-z="${pre}">‹ ${esc(SP[pre].n)}</button>`:''}${nx&&SP[nx]?`<button class="pbtn" data-z="${nx}">${esc(SP[nx].n)} ›</button>`:''}</div>`:''})()}<small>Tippe irgendwo, um zu schliessen</small></div>`;
+  for(const bz of o.querySelectorAll('[data-z]'))bz.onclick=e=>{e.stopPropagation();wkZoom(bz.dataset.z)};
+  const cv2=o.querySelector('canvas'),c=cv2.getContext('2d'),dr=()=>{c.clearRect(0,0,cv2.width,cv2.height);paint(c,sp,cv2.width/2,cv2.height*.95,cv2.height*.82,1,0)};dr();setTimeout(dr,250);setTimeout(dr,900)}
 function wkRender(keep){const el=$('#wiki'),y=el.scrollTop;WK.mx={};for(const[k]of STATN)WK.mx[k]=stMax(k);const ids=wkList();
   el.innerHTML=`<div class="wk-in"><header class="wkh"><div><h1>📚 Glimmpedia</h1><p>Alle ${DEX.length} Glimmlinge mit Werten, Stärken, Schwächen und Fundorten.</p></div><button class="pbtn" data-wk="close">${WK.only?'Zum Spiel ›':'Schließen'}</button></header>
   ${wkTypeChart()}
@@ -3143,7 +3150,7 @@ function wkRender(keep){const el=$('#wiki'),y=el.scrollTop;WK.mx={};for(const[k]
   ${wkCompare()}
   <p class="hint">${ids.length} Glimmlinge gefunden. ${WK.cmp.length?'':'Tippe auf „＋ Vergleichen“, um bis zu 3 Glimmlinge nebeneinander zu sehen.'}</p>
   <div class="wgrid">${ids.map(wkCard).join('')}</div></div>`;
-  for(const cn of el.querySelectorAll('canvas[data-sp]')){const c=cn.getContext('2d');paint(c,cn.dataset.sp,cn.width/2,cn.height*.93,cn.height*.62,1,0)}
+  for(const cn of el.querySelectorAll('canvas[data-sp]')){const c=cn.getContext('2d');paint(c,cn.dataset.sp,cn.width/2,cn.height*.93,cn.height*.62,1,0);cn.style.cursor='zoom-in';cn.title='Grösser anzeigen';cn.onclick=()=>wkZoom(cn.dataset.sp)}
   if(keep)el.scrollTop=y;
   const q=$('#wkq');q.oninput=()=>{WK.q=q.value;const p=q.selectionStart;wkRender(true);const n=$('#wkq');n.focus();n.setSelectionRange(p,p)};
   const lv=$('#wklv');let lvq=0;lv.oninput=()=>{WK.lv=+lv.value;$('#wklvn').textContent=WK.lv;cancelAnimationFrame(lvq);lvq=requestAnimationFrame(()=>{wkRender(true);const n=$('#wklv');n.focus()})};
