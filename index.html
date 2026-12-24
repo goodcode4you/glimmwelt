@@ -755,7 +755,7 @@ async function questStep(k,t){G.st=G.st||{};G.st[k]=(G.st[k]||0)+1;if(!G.qd)retu
   updHud();if(msgs.length){save();for(const m of msgs)await say(m)}}
 const hour=()=>G.min/60;
 const WXI={klar:'',sonne:'☀️',regen:'🌧️',gewitter:'⛈️',nebel:'🌫️',schnee:'❄️'},WXN={sonne:'Sonnig',regen:'Regen',gewitter:'Gewitter',nebel:'Nebel',schnee:'Schnee',klar:'Klar'};
-function wxNow(x,y){const rg=RG(x,y);if(rg==='m')return 'nebel';if(rg==='w')return 'schnee';if(window.__wx)return window.__wx;const slot=Math.floor(Date.now()/9e5),reg=oy_(y)<30?1:oy_(y)<62?2:3,h=hash(slot,reg*7+1)%100;const w=h<45?'klar':h<65?'sonne':h<88?'regen':'gewitter';return w==='sonne'&&isNight()?'klar':w}
+function wxNow(x,y){const rg=RG(x,y);if(rg==='l')return isNight()?'klar':'sonne';if(rg==='m')return 'nebel';if(rg==='w')return 'schnee';if(window.__wx)return window.__wx;const slot=Math.floor(Date.now()/9e5),reg=oy_(y)<30?1:oy_(y)<62?2:3,h=hash(slot,reg*7+1)%100;const w=h<45?'klar':h<65?'sonne':h<88?'regen':'gewitter';return w==='sonne'&&isNight()?'klar':w}
 const isNight=()=>window.__nt!=null?window.__nt:hour()>=20||hour()<6;
 function dark(){const h=hour();if(h>=21||h<5)return .55;if(h>=19)return (h-19)/2*.55;if(h<7)return (7-h)/2*.55;return 0}
 function updHud(){
@@ -1015,7 +1015,8 @@ function shore(c,x,y,gx,gy,wt,gb,t){
   c.drawImage(cv,x-2,y-2,36,36)}
 const DIMG={};let TMISS=false;function dImg(n){let im=DIMG[n];if(!im){im=DIMG[n]=new Image();im.src='art/welt/'+n+'.webp'}if(im.complete&&im.naturalWidth)return im;TMISS=true;return null}
 let NOSH=0;function dDraw(n,x,y,H,sh){if(NOSH)sh=0;const im=dImg(n);if(!im)return false;const c=ctx,w=H*im.naturalWidth/im.naturalHeight;if(sh){c.fillStyle='rgba(0,0,0,.2)';ell(c,x+16,y+29,Math.min(15,w*.36),4);c.fill()}c.drawImage(im,x+16-w/2,y+31-H,w,H);return true}
-function dekoT(gx,gy,x,y,hs,gb){if(gb==='w')return dDraw('d_tanne_w',x,y,60,1);if(gb==='m')return hs%3!==0?dDraw('d_moor',x,y,54,1):dDraw('d_tanne',x,y,60,1);if(gb==='a')return hs%3===0?dDraw('d_kaktus',x,y,40,1):dDraw('d_kahl',x,y,44,1);if(gb==='n')return dDraw('d_palme',x,y,58,1);
+function dekoT(gx,gy,x,y,hs,gb){if(gb!=='l')return dekoT0(gx,gy,x,y,hs,gb);const c=ctx;c.save();c.filter='hue-rotate(48deg) saturate(1.25) brightness(1.03)';try{return dekoT0(gx,gy,x,y,hs,gb)}finally{c.restore()}}
+function dekoT0(gx,gy,x,y,hs,gb){if(gb==='w')return dDraw('d_tanne_w',x,y,60,1);if(gb==='m')return hs%3!==0?dDraw('d_moor',x,y,54,1):dDraw('d_tanne',x,y,60,1);if(gb==='a')return hs%3===0?dDraw('d_kaktus',x,y,40,1):dDraw('d_kahl',x,y,44,1);if(gb==='n')return dDraw('d_palme',x,y,58,1);
   // eine einzelne Tanne direkt hinter einem anderen Baum wirkt wie aus ihm gewachsen: dort lieber Laubbaum
   const solo=at(gx-1,gy)!=='T'&&at(gx+1,gy)!=='T'&&at(gx,gy+1)==='T';
   if(hs%3===0&&!solo&&gx>1&&gx<MW-2&&gy>1&&gy<MH-2)return dDraw('d_tanne',x,y,60,1);return dDraw(hs%5===0?'d_obst':'d_laub',x,y,54,1)}
@@ -1032,6 +1033,7 @@ function gbOf(gx,gy){return RG(gx,gy)||((q=>q[0]>=40&&q[0]<78&&q[1]>31&&q[1]<62?
 function tallAgain(ch,gx,gy,x,y){const gb=gbOf(gx,gy);if(gbOf(gx-1,gy)===gb&&gbOf(gx+1,gy)===gb&&gbOf(gx,gy-1)===gb)return;const hs=hash(gx,gy);NOSH=1;try{if(ch==='T')dekoT(gx,gy,x,y,hs,gb);else if(ch==='Y')dDraw(hs%6===0?'d_busch_bl':'d_busch'+(hs%2+1),x,y,hs%6===0?38:30,1)}finally{NOSH=0}}
 function tile(ch,gx,gy,x,y,t){
   if('#WOIEQJKSLAZ'.includes(ch)){arenaTile(ctx,ch,gx,gy,x,y);return}
+  if(ch==='q'){tile('.',gx,gy,x,y,t);glowShroom(ctx,gx,gy,x,y);return}
   const c=ctx,hs=hash(gx,gy);
   const gb=gbOf(gx,gy);
   if(ch==='='){c.fillStyle='#4a9fe0';c.fillRect(x-.5,y-.5,33,33);c.fillStyle='rgba(0,30,60,.25)';c.fillRect(x,y+4,32,28);
@@ -1559,7 +1561,7 @@ function drawWorld(t){const dtw=Math.min(50,t-(lastW||t));lastW=t;
   const x0=Math.floor(cx/TS),y0=Math.floor(cy/TS),nx=Math.ceil(vw/TS)+1,ny=Math.ceil(vh/TS)+1;
   {const wp=waterPat(t);if(wp.setTransform)wp.setTransform(new DOMMatrix([1,0,0,1,-cx+Math.sin(t/4000)*10,-cy+t/220%256]))}
   c.save();c.translate(-cx,-cy);c.fillStyle=grassPat();c.fillRect(cx,cy,vw,vh);c.restore();
-  ground(t,cx,cy,x0,y0,nx,ny);
+  ground(t,cx,cy,x0,y0,nx,ny);glimmerTint(c,cx,cy,vw,vh,t);
   for(const b of BLD)building(b,cx,cy,false);
   const ents=[...NPCS.filter(n=>{const ex=n.x*TS-cx,ey=n.y*TS-cy;return ex>-64&&ex<vw+64&&ey>-80&&ey<vh+64}).map(n=>({y:n.y*TS,f:()=>{human(n.x*TS-cx,n.y*TS-cy,n.dir,0,false,n,t);if(n.alert&&t-n.alert<1000){const bx=n.x*TS-cx+16,by=n.y*TS-cy-22;c.fillStyle='#fff';rr(c,bx-8,by-14,16,18,5);c.fill();c.strokeStyle='#2b2216';c.lineWidth=1.5;c.stroke();c.fillStyle='#d0453a';c.fillRect(bx-1.5,by-11,3,8);c.fillRect(bx-1.5,by-1.5,3,3)}}})),{y:py,f:()=>{if(P.inside)return;if(P.surf){const m=G.team.find(q=>hasT(q.sp,'flut'))||G.team[0],bb=Math.sin(t/350)*1.5;c.fillStyle='rgba(255,255,255,.35)';ell(c,px-cx+16,py-cy+30,22,5);c.fill();paint(c,m.sp,px-cx+16,py-cy+34+bb,40,P.dir==='l'?-1:1,t);human(px-cx,py-cy-12+bb,P.dir,0,false,PL,t);return}if(P.bike)bikeDraw(px-cx,py-cy,P.dir,P.ph||0,!!P.mv,t);else{human(px-cx,py-cy,P.dir,P.ph||0,!!P.mv,PL,t);if(swing)drawPick(c,px-cx,py-cy,P.dir,t)}
     for(const[gx,gy]of[[P.x,P.y],P.mv?[P.mv.tx,P.mv.ty]:null].filter(Boolean))if(isGrass(at(gx,gy))){const ox=gx*TS-cx,oy=gy*TS-cy;c.save();c.beginPath();c.rect(ox-4,oy+14,40,20);c.clip();tallRows(c,gx,gy,ox,oy,t,1,3);c.restore()}}}];
@@ -1577,7 +1579,7 @@ function drawWorld(t){const dtw=Math.min(50,t-(lastW||t));lastW=t;
   for(const n of NPCS){if(n.x<0)continue;const mk2=sqMark(n)||(n.pens?'🥚':null);if(!mk2)continue;const bx=n.x*TS-cx+16,by=n.y*TS-cy-30+Math.sin(t/300+n.x)*2;if(bx<-30||bx>vw+30||by<-40||by>vh+40)continue;c.fillStyle=mk2==='!'?'#ffd84a':mk2==='🥚'?'#fff3d6':'#7ee07a';rr(c,bx-(mk2==='🥚'?11:8),by-14,mk2==='🥚'?22:16,18,5);c.fill();c.strokeStyle='#2b2216';c.lineWidth=1.5;c.stroke();c.fillStyle='#2b2216';c.font='bold 14px Fredoka,sans-serif';c.textAlign='center';c.fillText(mk2,bx,by);c.textAlign='left'}
   if(fishing){const[dx,dy]=DIRS[P.dir],bx=(P.x+dx)*TS-cx+16,by=(P.y+dy)*TS-cy+16+(fishing.state==='bite'?Math.sin(t/40)*3:Math.sin(t/400)*1.5);c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=1;c.beginPath();c.moveTo(px-cx+16+dx*10,py-cy+4);c.quadraticCurveTo((px-cx+16+bx)/2,Math.min(py-cy,by)-14,bx,by);c.stroke();c.fillStyle='#e0482f';ell(c,bx,by-2,3.5,3.5);c.fill();c.fillStyle='#fff';ell(c,bx,by+1,3.5,2);c.fill();if(fishing.state==='bite'){c.strokeStyle='rgba(255,255,255,.7)';ell(c,bx,by+2,8+Math.sin(t/60)*3,3);c.stroke();const pu=1+Math.sin(t/70)*.12,bx0=px-cx+16,by0=py-cy-26;c.save();c.translate(bx0,by0);c.scale(pu,pu);c.fillStyle='#fff';rr(c,-13,-15,26,28,8);c.fill();c.strokeStyle='#d0453a';c.lineWidth=2.5;c.stroke();c.fillStyle='#d0453a';rr(c,-2.5,-10,5,14,2);c.fill();ell(c,0,8,2.8,2.8);c.fill();c.restore();
     for(let i=0;i<3;i++){const k=((t/500)+i/3)%1;c.strokeStyle=`rgba(255,255,255,${.8*(1-k)})`;c.lineWidth=2;ell(c,bx,by+2,6+k*18,2+k*6);c.stroke()}}}
-  drawLeaves(c,cx,cy,t);const inA=P.y>=OWH&&arenaAt(P.x,P.y);if(!inA){ambience(c,cx,cy,vw,vh,t,dtw);weather(c,cx,cy,vw,vh,t);sunPass(c,cx,cy,vw,vh,t);darkCave(c,px-cx+16,py-cy+16,vw,vh,t)}else if(inA.el==='nebel')arenaFog(c,px-cx+16,py-cy+16,vw,vh);
+  drawLeaves(c,cx,cy,t);glimmerMotes(c,cx,cy,vw,vh,t);const inA=P.y>=OWH&&arenaAt(P.x,P.y);if(!inA){ambience(c,cx,cy,vw,vh,t,dtw);weather(c,cx,cy,vw,vh,t);sunPass(c,cx,cy,vw,vh,t);darkCave(c,px-cx+16,py-cy+16,vw,vh,t)}else if(inA.el==='nebel')arenaFog(c,px-cx+16,py-cy+16,vw,vh);
   const d=inA?0:dark();
   if(d>0){c.fillStyle=`rgba(16,22,70,${d})`;c.fillRect(0,0,vw,vh);if(d>.2)for(const b of BLD)building(b,cx,cy,true)}
   if(!inA)nightGlow(c,cx,cy,vw,vh,t);vignette(c,vw,vh);
@@ -1951,6 +1953,7 @@ function interact(){
   if(ch==='s'){talk([SIGNS[`${x},${y}`]||'Das Schild ist verwittert.']);return}
   if(ch==='v'){talk(['Brodelnde Lava! Viel zu heiß, um hindurchzulaufen.']);return}
   if(ch==='k'){talk(['Ein vertrockneter Strauch.']);return}
+  if(ch==='q'){talk(['Leuchtpilze! Sie glimmen sanft blau. Essen sollte man sie lieber nicht.']);return}
   if(ch==='C'){talk(['Ein gemütliches Zelt. Hier übernachten Reisende.']);return}
   if(ch==='F'){talk(['Das Lagerfeuer knistert und wärmt.']);return}
   if(ch==='p'){farmPlot(x,y);return}
@@ -2431,6 +2434,64 @@ function buildArena(gk){const A=ARZ[gk],el=A.el,ice=el==='eis'||el==='gipfel',ga
    AHELP.zirkel.forEach((t,k)=>NPCS.push({x:x+8,y:y+[12,8,4][k],dir:'d',ar:'zirkel',shirt:k===2?'#5b2a6e':'#2e2540',pants:'#1c1426',hair:k===2?'#9b4fc0':'#1c1426',cap:k===2?'':'#1c1426',tr:t}));
    NPCS.push({x:x+8,y:y+2,dir:'d',ar:'zirkel',gymL:'zirkel',shirt:'#241a33',pants:'#141018',hair:'#d8d8e0',cap:'',lines:['Anführer Morvan']})}
   MH=H2})();
+/* ---------- Neue Region: Glimmerwald mit Lumenhain ---------- */
+const GWX=MW,GWW=62;
+(function glimmerwald(){const X0=GWX,X1=GWX+GWW,y0=34,y1=104;
+  for(let y=0;y<MH;y++){const r=map[y];for(let x=0;x<GWW+2;x++)r.push(y>=OWH?'#':'T')}
+  MW=X1+2;const set=(x,y,ch)=>{if(map[y]&&x>=X0&&x<X1)map[y][x]=ch},H=(x,y)=>hash(x*7+3,y*11+5);
+  // Grundfläche mit Waldrand
+  for(let y=y0;y<=y1;y++)for(let x=X0;x<X1;x++){const e=Math.min(x-X0,X1-1-x,y-y0,y1-y),h=H(x,y);map[y][x]=e<2?'T':(e<4&&h%3)?'T':h%11===0?'T':h%31===0?'f':h%89===0?'q':'.'}
+  // Baumgruppen
+  for(let k=0;k<48;k++){const h=hash(k+400,k*3+9),cx=X0+5+h%(GWW-10),cy=y0+5+(h>>7)%(y1-y0-10),r=1+(h>>13)%2;for(let j=-r;j<=r;j++)for(let i=-r-1;i<=r+1;i++)if(i*i/((r+1)*(r+1))+j*j/(r*r+.5)<=1)set(cx+i,cy+j,'T')}
+  // Gras-Felder
+  const grass=(x,y,w,h)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)set(x+i,y+j,';')};
+  grass(X0+6,40,9,5);grass(X0+20,38,8,4);grass(X0+34,41,10,5);grass(X0+48,38,7,6);grass(X0+8,50,7,4);grass(X0+40,50,9,4);
+  grass(X0+34,84,8,5);grass(X0+48,80,8,6);grass(X0+30,94,10,4);grass(X0+50,92,6,5);
+  // Teich und Leuchtpilze auf der Mondlichtung
+  for(let j=-3;j<=3;j++)for(let i=-5;i<=5;i++)if(i*i/25+j*j/9<=1)set(X0+52+i,79+j,'~');
+  for(const[i,j]of[[46,76],[58,77],[47,83],[57,84],[50,85],[54,74],[40,66],[49,66]])set(X0+i,j,'q');
+  // Dorf Lumenhain freiräumen
+  for(let y=61;y<=81;y++)for(let x=X0;x<X0+26;x++)map[y][x]=(x<X0+2)?'~':'.';
+  for(let y=58;y<=84;y++){map[y][X0]=map[y][X0+1]='~'}
+  // Wege
+  const path=(xa,ya,xb,yb)=>{for(let x=Math.min(xa,xb);x<=Math.max(xa,xb);x++)set(x,ya,',');for(let y=Math.min(ya,yb);y<=Math.max(ya,yb);y++)set(xb,y,',')};
+  path(X0+2,71,X0+56,71);path(X0+24,71,X0+24,38);path(X0+24,38,X0+56,38);path(X0+44,71,X0+44,96);path(X0+12,71,X0+12,47);
+  for(let x=X0;x<X0+2;x++)map[71][x]='=';
+  // Brücke von Perlhafen
+  for(let x=GWX-8;x<GWX;x++){if(map[71][x]==='~'||map[71][x]==='T')map[71][x]='='}
+  // Gebäude
+  const bld=(b)=>{BLD.push(b);for(let j=0;j<b.h;j++)for(let i=0;i<b.w;i++)map[b.y+j][b.x+i]='H';if(!b.deko)map[b.y+b.h-1][b.door]='D'};
+  bld({id:'heal9',x:X0+5,y:64,w:6,h:4,roof:'#3a8fa8',door:X0+7});bld({id:'shop9',x:X0+14,y:64,w:5,h:4,roof:'#d99a2b',door:X0+16});
+  bld({id:'hmoor9',x:X0+5,y:74,w:5,h:4,roof:'#6a4a2a',door:X0+7,deko:1});bld({id:'hmoor8',x:X0+15,y:74,w:5,h:4,roof:'#6a4a2a',door:X0+17,deko:1});
+  for(const b of BLD.slice(-4))if(!b.deko)for(let y=b.y+b.h;y<71;y++)map[y][b.door]=',';
+  TOWNS.lumenhain={n:'Lumenhain',heal:[X0+7,68]};HEALN.heal9=['lumenhain','Schwester Selma'];SHOPN.shop9='Händlerin Lumi';
+  map[70][X0+3]='s';SIGNS[`${X0+3},70`]='Lumenhain, das Dorf im Glimmerwald. Nachts leuchten hier die Pilze.';
+  map[37][X0+25]='s';SIGNS[`${X0+25},37`]='Glimmerpfad. Im hohen Gras glitzert es manchmal.';
+  map[86][X0+45]='s';SIGNS[`${X0+45},86`]='Mondlichtung. Hier zeigen sich besonders nachts seltene Glimmlinge.';
+  AREAS.unshift({n:'Lumenhain',x:X0+2,y:61,w:24,h:21,town:'lumenhain'});
+  AREAS.push({n:'Glimmerpfad',x:X0,y:y0,w:GWW,h:27,enc:'G1'},{n:'Mondlichtung',x:X0+26,y:61,w:GWW-26,h:y1-61+1,enc:'G2'},{n:'Glimmerpfad',x:X0,y:82,w:26,h:y1-81,enc:'G1'});
+  ENC.G1={lv:[28,34],day:[['lichtfalter',12],['leuchtkaefer',12],['glimmi',10],['pilzel',12],['flatterblatt',10],['samtfalter',6],['lumoreh',8],['tauspinne',8]],night:[['irrlicht',12],['leuchtkaefer',14],['schattling',10],['nachtschwirr',12],['dunkelkatz',10],['pilzel',10],['glimmi',8]]};
+  ENC.G2={lv:[32,38],day:[['lumoreh',12],['strahlquall',8],['lichtfalter',12],['pilzbaron',8],['samtfalter',10],['aurorafalter',4],['lumhirsch',4]],night:[['irrlicht',12],['phantomkatz',8],['moorgeist',6],['nachtmahr',3],['aurorafalter',6],['lumoreh',10],['grabpilz',10]]};
+  // Brückenwärterin
+  NPCS.push({x:GWX-9,y:71,dir:'r',shirt:'#2f7fd6',hair:'#c98a3a',cap:'#1d5a9e',gate:{badge:'flut',ax:GWX-9,ay:70},lines:[`Brückenwärterin Ilka: Hinter dieser Brücke liegt der Glimmerwald (Level 28 bis 38). Erst mit dem ${GYMS.flut.badge} aus Perlhafen lasse ich dich hinüber.`],open:['Brückenwärterin Ilka: Viel Spaß im Glimmerwald! Das Dorf Lumenhain liegt gleich hinter der Brücke.']});
+  // Leute und Trainer
+  NPCS.push({x:X0+11,y:69,dir:'d',shirt:'#6a4f9a',hair:'#e8e2d0',bun:1,lines:['Försterin Wanda: Willkommen in Lumenhain! Im Glimmerwald leuchten Pilze, Käfer und sogar manche Glimmlinge.','Auf der Mondlichtung im Osten zeigen sich nachts ganz besondere Glimmlinge.']});
+  NPCS.push({x:X0+21,y:69,dir:'l',shirt:'#3e8a5a',hair:'#5a3a22',cap:'#e0a800',lines:['Pilzsammler Ben: Die blauen Leuchtpilze darf man nicht essen. Aber sie sehen toll aus, oder?']});
+  const T=(x,y,dir,id,name,team,intro,lose,look)=>(map[y][x]='.',NPCS.push({x,y,dir,...look,tr:{id,name,team,money:team[team.length-1][1]*45,intro,lose}}));
+  T(X0+25,55,'l','gw1','Käferfan Lotta',[['leuchtkaefer',30],['samtfalter',31]],'Meine Käfer leuchten im Dunkeln. Und im Kampf auch!','Du hast mein Licht ausgeknipst!',{shirt:'#7d9a1e',hair:'#c76a2b',cap:'#4f6a12'});
+  T(X0+36,37,'d','gw2','Wanderer Jonas',[['lumoreh',31],['flatterblatt',31],['pilzbaron',32]],'Der Glimmerpfad ist mein Lieblingsweg. Kämpfen wir!','Gut gemacht! Pass auf dich auf im Wald.',{shirt:'#8a5a2b',hair:'#2b2216',cap:'#3e6a3a'});
+  T(X0+52,39,'u','gw3','Forscherin Nele',[['glimmi',32],['strahlquall',32],['lichtfalter',33]],'Ich erforsche, warum hier alles leuchtet. Hilfst du mir mit einem Kampf?','Faszinierend! Deine Glimmlinge strahlen richtig.',{shirt:'#e8e2d0',hair:'#f0c15a',bun:1});
+  T(X0+45,90,'l','gw4','Mondsucherin Ivy',[['irrlicht',34],['phantomkatz',35],['aurorafalter',36]],'Auf der Mondlichtung bin ich zu Hause. Zeig mir dein Können!','Der Mond scheint heute für dich.',{shirt:'#3a2d6a',hair:'#d8d8f0',bun:1});
+  {const WK='.;,fD=nagu',wk=(x,y)=>map[y]&&WK.includes(map[y][x]),tr=(x,y)=>map[y]&&'TY'.includes(map[y][x]),sp=(x,y,dx,dy)=>{if(!wk(x,y))return 0;let a=0,b=0;while(wk(x-dx*(a+1),y-dy*(a+1))&&a<6)a++;while(wk(x+dx*(b+1),y+dy*(b+1))&&b<6)b++;return a+b+1};
+   for(let y=y0;y<=y1;y++)for(let x=X0;x<X1;x++){if(map[y][x]!==',')continue;
+    if(sp(x,y,1,0)===1&&sp(x,y-1,1,0)>=3&&sp(x,y+1,1,0)>=3)for(const d of[-1,1])if(tr(x+d,y)){map[y][x+d]='.';break}
+    if(sp(x,y,0,1)===1&&sp(x-1,y,0,1)>=3&&sp(x+1,y,0,1)>=3)for(const d of[-1,1])if(tr(x,y+d)){map[y+d][x]='.';break}}}
+  const RGg=RG;RG=(x,y)=>x>=GWX&&y<SAFY?'l':RGg(x,y)})();
+function glimmerTint(c,cx,cy,vw,vh,t){const sx=GWX*TS-cx;if(sx>=vw||P.y>=OWH)return;const x0=Math.max(0,sx);c.fillStyle='rgba(80,50,190,.15)';c.fillRect(x0,0,vw-x0,vh)}
+function glimmerMotes(c,cx,cy,vw,vh,t){const sx=GWX*TS-cx;if(sx>=vw||P.y>=OWH)return;const n=dark()>.2?34:18;for(let i=0;i<n;i++){const h=hash(i,977),wx=GWX*TS+(h%(GWW*TS)),wy=34*TS+((h>>9)%(70*TS)),x=wx+Math.sin(t/1700+i)*30-cx,y=wy+Math.cos(t/2100+i*1.7)*24-cy;if(x<sx||x<-10||x>vw+10||y<-10||y>vh+10)continue;
+  const a=.45+.45*Math.sin(t/500+i*2.1);c.fillStyle=`rgba(${i%3?'170,230,255':'255,240,150'},${a*.35})`;ell(c,x,y,5,5);c.fill();c.fillStyle=`rgba(255,255,255,${a})`;ell(c,x,y,1.6,1.6);c.fill()}}
+function glowShroom(c,gx,gy,x,y){const hs=hash(gx,gy),g=c.createRadialGradient(x+16,y+20,2,x+16,y+20,16);g.addColorStop(0,'rgba(120,220,255,.45)');g.addColorStop(1,'rgba(120,220,255,0)');c.fillStyle=g;c.fillRect(x,y,32,32);
+  for(const[ox,oy,s]of[[10,22,1],[20,25,.8],[15,17,.6]].slice(0,2+hs%2)){c.fillStyle='#e8f4ff';c.fillRect(x+ox-1.2*s,y+oy-6*s,2.4*s,7*s);c.fillStyle=hs%2?'#5fc8ff':'#9a7bff';ell(c,x+ox,y+oy-6*s,6*s,3.6*s);c.fill();c.fillStyle='rgba(255,255,255,.75)';ell(c,x+ox-2*s,y+oy-7*s,1.4*s,1*s);c.fill()}}
 function arenaAt(x,y){if(y<OWH)return null;for(const k in ARZ){const A=ARZ[k];if(x>=A.x&&x<A.x+A.w&&y>=A.y&&y<A.y+A.h)return A}return null}
 function arenaTile(c,ch,gx,gy,x,y){const A=arenaAt(gx,gy),F=AFL[A?A.el:'stein'],hs=hash(gx,gy);
   if(ch==='#'){c.fillStyle='#17110d';c.fillRect(x-.5,y-.5,33,33);return}
