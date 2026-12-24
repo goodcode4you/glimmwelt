@@ -4,7 +4,7 @@
   "description": "Fange und trainiere Glimmlinge in einer kleinen Abenteuerwelt.",
   "start_url": "./",
   "scope": "./",
-  "display": "fullscreen",
+  "display": "standalone",
   "orientation": "portrait",
   "background_color": "#1b3223",
   "theme_color": "#1b3223",

@@ -203,9 +203,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 
 .ab .bb{width:52px;height:52px;border-radius:50%;padding:0;font-size:19px;background:#e8dcc0}.ab .bb[hidden]{display:none}
+
+/* Installierte App: Höhe aus dem wirklich sichtbaren Bereich */
+@media (max-width:700px){.shell{height:var(--app-h,100dvh);padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}.ctl{overflow:hidden}}
 </style>
 </head>
 <body>
+<script>{const f=()=>{const h=Math.round(window.visualViewport?Math.min(visualViewport.height,innerHeight):innerHeight);document.documentElement.style.setProperty('--app-h',h+'px')};f();addEventListener('resize',f);addEventListener('orientationchange',()=>setTimeout(f,300));window.visualViewport&&visualViewport.addEventListener('resize',f);document.addEventListener('visibilitychange',()=>setTimeout(f,200))}</script>
 <main class="wrap">
   <header class="top">
     <h1>Glimmwelt</h1>
