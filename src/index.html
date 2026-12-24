@@ -1194,6 +1194,11 @@ function snowAurora(c,vw,vh,t,d){if(P.inside||P.y>=OWH||RG(P.x,P.y)!=='w')return
     for(let b=0;b<3;b++){const im=aurStrip(['80,255,170','90,220,255','190,120,255'][b]),y0=vh*(.07+b*.075)/3,amp=(16+b*5)/3,st=2;
       for(let x=-st;x<W+st;x+=st){const X=x*3,y=y0+Math.sin(X/70+t/2600+b*1.7)*amp+Math.sin(X/29-t/1700+b)*amp*.3,f=.55+.45*Math.sin(X/17+t/500+b*2.1),hh=(70+30*Math.sin(X/41+t/1300+b))/3;g.globalAlpha=Math.max(0,.2*f);g.drawImage(im,x,y-hh*.42,st+.5,hh)}}g.globalAlpha=1;g.globalCompositeOperation='source-over'}
   c.globalAlpha=k;c.drawImage(AURV,0,0,W*3,H*3);c.globalAlpha=1}
+/* Laternen leuchten nachts warm, mit Lichtkreis am Boden */
+function lampGlow(c,cx,cy,vw,vh,t,d){if(P.inside||P.y>=OWH||!LAMPS.length)return;const k=Math.min(1,(d-.2)*2.2);if(k<=0)return;
+  for(const L of LAMPS){const ex=L.x*TS-cx+16,ey=L.y*TS-cy-2;if(ex<-60||ey<-60||ex>vw+60||ey>vh+80)continue;const fl=.92+.08*Math.sin(t/180+L.x*3.1);
+    let g=c.createRadialGradient(ex,L.y*TS-cy+30,0,ex,L.y*TS-cy+30,34);g.addColorStop(0,`rgba(255,200,110,${.32*k})`);g.addColorStop(1,'rgba(255,200,110,0)');c.fillStyle=g;c.fillRect(ex-34,L.y*TS-cy-4,68,68);
+    g=c.createRadialGradient(ex,ey,0,ex,ey,30);g.addColorStop(0,`rgba(255,244,210,${.85*k*fl})`);g.addColorStop(.2,`rgba(255,210,120,${.55*k*fl})`);g.addColorStop(1,'rgba(255,190,90,0)');c.fillStyle=g;c.fillRect(ex-30,ey-30,60,60)}}
 /* Irrlichter im Nebelmoor: freundliche, schwebende Lichtkugeln mit kleinem Schweif; bei Tag zart, nachts hell */
 function moorWisps(c,cx,cy,vw,vh,t,night){if(P.inside||P.y>=OWH)return;const d=dark(),k=night?Math.min(1,(d-.2)*2.2):1-Math.min(1,d*1.6);if(k<.05)return;const C=210,i0=Math.floor((cx-40)/C),i1=Math.floor((cx+vw+40)/C),j0=Math.floor((cy-40)/C),j1=Math.floor((cy+vh+40)/C);
   for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const h=hash(i*13+3,j*31+7);if(h%5<2)continue;const hx=i*C+(h>>>4)%C,hy=j*C+(h>>>12)%C;if(RG(Math.floor(hx/TS),Math.floor(hy/TS))!=='m')continue;
@@ -1724,7 +1729,7 @@ function nightGlow(c,cx,cy,vw,vh,t){
   for(const f of flies){const x=f.x-cx+Math.sin(t/1700+f.p)*30,y=f.y-cy+Math.cos(t/2100+f.p*1.3)*24;if(x<-20||y<-20||x>vw+20||y>vh+20)continue;
     const a=(.5+.5*Math.sin(t/400+f.p*2.7))*(d-.2)*1.6;const g=c.createRadialGradient(x,y,0,x,y,9);g.addColorStop(0,`rgba(230,255,140,${a})`);g.addColorStop(1,'rgba(230,255,140,0)');c.fillStyle=g;c.fillRect(x-9,y-9,18,18)}
   festGlow(c,cx,cy,vw,vh,t,d);
-  glimGlow(c,cx,cy,vw,vh,t,d);moorWisps(c,cx,cy,vw,vh,t,1);snowAurora(c,vw,vh,t,d);
+  glimGlow(c,cx,cy,vw,vh,t,d);moorWisps(c,cx,cy,vw,vh,t,1);lampGlow(c,cx,cy,vw,vh,t,d);snowAurora(c,vw,vh,t,d);
   if(CAMPO&&!P.inside)for(const o of CAMPO){if(o.k!=='kette')continue;const bx=o.x*TS-cx,by=o.y*TS-cy;if(bx<-80||by<-60||bx>vw+20||by>vh+60)continue;KETL.forEach(([lx,ly],i)=>{const a=(.5+.06*Math.sin(t/300+i*2))*Math.min(1,(d-.2)*2),g=c.createRadialGradient(bx+lx,by+ly,1,bx+lx,by+ly,16);g.addColorStop(0,`rgba(255,214,140,${a})`);g.addColorStop(1,'rgba(255,190,110,0)');c.fillStyle=g;c.fillRect(bx+lx-16,by+ly-16,32,32)})}
   if(CAMPC&&!P.inside)for(const C of CAMPC){const x=C[0]*TS-cx+16,y=C[1]*TS-cy+18;if(x<-110||y<-110||x>vw+110||y>vh+110)continue;const a=(.42+.07*Math.sin(t/110)+.04*Math.sin(t/47))*Math.min(1,(d-.2)*2),g=c.createRadialGradient(x,y,4,x,y,96);g.addColorStop(0,`rgba(255,170,80,${a})`);g.addColorStop(.4,`rgba(255,140,60,${a*.45})`);g.addColorStop(1,'rgba(255,140,60,0)');c.fillStyle=g;c.fillRect(x-96,y-96,192,192)}
   if(HUEN&&!P.inside){const x=HUEN.x*TS-cx+16,y=HUEN.y*TS-cy+12;if(x>-60&&y>-60&&x<vw+60&&y<vh+60){const a=(.3+.08*Math.sin(t/900))*Math.min(1,(d-.2)*2),g=c.createRadialGradient(x,y,0,x,y,48);g.addColorStop(0,`rgba(170,190,255,${a})`);g.addColorStop(.5,`rgba(140,160,255,${a*.4})`);g.addColorStop(1,'rgba(140,160,255,0)');c.fillStyle=g;c.fillRect(x-48,y-48,96,96)}}
@@ -3004,7 +3009,7 @@ async function hueterin(n){mode='dialog';held.length=0;n.dir=P.x>n.x?'r':P.x<n.x
 const GB3={"leuchtturm":[0,0,400,382],"hafenhaus":[400,0,400,370],"fischstand":[800,0,400,389],"berghuette":[1200,0,400,298],"glockenturm":[0,400,262,400],"kraeuterhuette":[400,400,400,352],"oasenhaus":[800,400,400,384],"marktzelt":[1200,400,400,265]},DK3={"palme":[0,0,138,188],"kaktus":[192,0,188,178],"topf":[384,0,177,188],"moorbaum":[576,0,180,188],"schilf":[768,0,171,188],"seerose":[0,192,188,112],"schneemann":[192,192,182,188],"tanne_schnee":[384,192,134,188],"pilzgruppe":[576,192,188,168],"boje":[768,192,157,188],"ruderboot":[0,384,188,111],"fass_hafen":[192,384,163,188],"netz":[384,384,159,188],"laterne_hafen":[576,384,78,188]},DKM={},DKB={};
 let GB3I=null;const GB3C={};
 function gb3Img(n){if(GB3C[n])return GB3C[n];if(!GB3I){GB3I=new Image();GB3I.onload=()=>{for(const k in GB3){const[x,y,w,h]=GB3[k],cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(GB3I,x,y,w,h,0,0,w,h);cv.naturalWidth=w;cv.naturalHeight=h;cv.complete=true;GB3C[k]=cv}};GB3I.src='art/welt/gebaeude3.webp'}return{complete:false,naturalWidth:0}}
-const DK3I=new Image();DK3I.src='art/welt/deko3.webp';
+const DK3I=new Image();DK3I.src='art/welt/deko3b.webp';DK3.laterne=DK3.laterne_hafen;const LAMPS=[];
 (function worldDeko(){
   const npcNear=(x,y,r)=>NPCS.some(n=>Math.abs(n.x-x)<=r&&Math.abs(n.y-y)<=r)||ITW.some(o=>Math.abs(o.x-x)<=r&&Math.abs(o.y-y)<=r)||BLD.some(b=>x>=b.x-r&&x<b.x+b.w+r&&y>=b.y-r&&y<b.y+b.h+r);
   const ground=ch=>'.na'.includes(ch);
@@ -3027,10 +3032,19 @@ const DK3I=new Image();DK3I.src='art/welt/deko3.webp';
   put('Frostgipfel','tanne_schnee',7);put('Frosthain','schneemann',2);put('Frostgipfel','schneemann',2);
   put('Glimmerpfad','pilzgruppe',6);put('Mondlichtung','pilzgruppe',5);put('Lumenhain','pilzgruppe',2);put('Mondlichtung','seerose',3,1);
   put('Glimmsee','seerose',4,1);put('Glimmsee','schilf',3,2);
+  /* Strassenlaternen in den Städten: am Wegrand, nicht vor Türen, Schildern oder Personen, mit Abstand zueinander */
+  const lamp=(a,n)=>{const C=[];for(let y=a.y;y<a.y+a.h;y++)for(let x=a.x;x<a.x+a.w;x++){if(!ground(at(x,y)))continue;if([[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>at(x+dx,y+dy)===','))C.push([x,y])}
+    C.sort((p,q)=>hash(p[0]*3+a.n.length,p[1]*7)-hash(q[0]*3+a.n.length,q[1]*7));let k=0;
+    for(const[x,y]of C){if(k>=n)break;let ok=true;for(let j=-1;j<=1&&ok;j++)for(let i=-1;i<=1;i++){const q=at(x+i,y+j);if(q==='D'||q==='M'||q==='s'||q==='='){ok=false;break}}if(!ok)continue;
+      if(NPCS.some(m=>Math.abs(m.x-x)<=2&&Math.abs(m.y-y)<=2)||ITW.some(o=>Math.abs(o.x-x)<=1&&Math.abs(o.y-y)<=1)||LAMPS.some(L=>Math.abs(L.x-x)+Math.abs(L.y-y)<8))continue;
+      let free=0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]])if('.;,fD=nagu'.includes(at(x+dx,y+dy))&&!NPCS.some(m=>m.x===x+dx&&m.y===y+dy))free++;if(free<3)continue;
+      DKB[x+','+y]=at(x,y);DKM[x+','+y]='laterne';map[y][x]='M';LAMPS.push({x,y});k++}};
+  for(const a of AREAS)if(a.town&&a.n!=='Perlhafen')lamp(a,3);
+  for(const k in DKM)if(DKM[k]==='laterne_hafen'){const[x,y]=k.split(',').map(Number);LAMPS.push({x,y})}
   for(let y=1;y<SAFY;y++)for(let x=1;x<GWX;x++){if(map[y][x]!=='.')continue;const nb=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>at(x+dx,y+dy));for(const g of 'na')if(nb.filter(q=>q===g).length>=3){map[y][x]=g;break}}
   window.__dk=Object.keys(DKM).length})();
-const DKH={palme:46,moorbaum:44,tanne_schnee:46,laterne_hafen:38,schilf:30,kaktus:30,topf:24,schneemann:34,pilzgruppe:28,boje:24,ruderboot:22,fass_hafen:28,netz:30,seerose:18};
-const DKT={palme:'Eine Palme. Oben hängen Kokosnüsse.',kaktus:'Ein runder Kaktus mit einer rosa Blüte. Nicht anfassen!',topf:'Ein großer Tontopf. Leider leer.',moorbaum:'Ein knorriger Moorbaum. Moos hängt von den Ästen.',schilf:'Dichtes Schilf. Es raschelt im Wind.',seerose:'Eine Seerose. Sie blüht ganz zartrosa.',schneemann:'Ein fröhlicher Schneemann mit roter Mütze!',tanne_schnee:'Eine verschneite Tanne.',pilzgruppe:'Große Leuchtpilze. Sie schimmern blau und lila.',boje:'Eine rot-weiße Boje. Sie schaukelt auf den Wellen.',ruderboot:'Ein kleines Ruderboot. Es gehört bestimmt einem Fischer.',fass_hafen:'Fässer und Kisten voller Fische und Waren.',netz:'Ein Fischernetz hängt zum Trocknen am Pfahl.',laterne_hafen:'Eine Hafenlaterne. Nachts leuchtet sie den Schiffen.'};
+const DKH={laterne:38,palme:46,moorbaum:44,tanne_schnee:46,laterne_hafen:38,schilf:30,kaktus:30,topf:24,schneemann:34,pilzgruppe:28,boje:24,ruderboot:22,fass_hafen:28,netz:30,seerose:18};
+const DKT={laterne:'Eine Straßenlaterne. Nachts leuchtet sie warm.',palme:'Eine Palme. Oben hängen Kokosnüsse.',kaktus:'Ein runder Kaktus mit einer rosa Blüte. Nicht anfassen!',topf:'Ein großer Tontopf. Leider leer.',moorbaum:'Ein knorriger Moorbaum. Moos hängt von den Ästen.',schilf:'Dichtes Schilf. Es raschelt im Wind.',seerose:'Eine Seerose. Sie blüht ganz zartrosa.',schneemann:'Ein fröhlicher Schneemann mit roter Mütze!',tanne_schnee:'Eine verschneite Tanne.',pilzgruppe:'Große Leuchtpilze. Sie schimmern blau und lila.',boje:'Eine rot-weiße Boje. Sie schaukelt auf den Wellen.',ruderboot:'Ein kleines Ruderboot. Es gehört bestimmt einem Fischer.',fass_hafen:'Fässer und Kisten voller Fische und Waren.',netz:'Ein Fischernetz hängt zum Trocknen am Pfahl.',laterne_hafen:'Eine Hafenlaterne. Nachts leuchtet sie den Schiffen.'};
 /* ---------- Winterfest „Glimmnacht“ (20. Dezember bis 6. Januar): Festbaum und Glimmwichtel Fips in Moosbach ---------- */
 DKH.festbaum=62;DKT.festbaum='Der Glimmnacht-Baum! Bunte Lichter funkeln, und ganz oben leuchtet ein goldener Stern.';
 let FESTB=null;
@@ -4369,7 +4383,7 @@ const scr=$('.screen');function frame(t){musicTick();
     if(mode==='trans'){const k=Math.min(1,(t-transT)/600);ctx.fillStyle='#0b0f1a';for(let i=0;i<8;i++){const w=W*k;ctx.fillRect(i%2?W-w:0,i*VH/8,w,VH/8+1)}}}
   requestAnimationFrame(frame);
 }
-if(location.hash==='#dev')window.GW={bld:()=>BLD,areas:()=>AREAS,towns:()=>TOWNS,dkm:()=>DKM,HX,paint,paintV,SP,ENC,ZN,MOVES,AFFE,TRADE,battle,mk,PX,PL,map,ARZ,AHELP,NPCS,gym:gk=>enterGym(BLD.find(q=>q.gym===gk||q.id===gk)),lead:gk=>gymLeader(NPCS.find(n=>n.gymL===gk)),walk:(x,y)=>walk(x,y),p:()=>P,g:()=>G,b:()=>B,night:v=>{window.__nt=v},LIGA,ZB,AREAS,NPCS,BLD,TOWNS,SIGNS,LEGS,RIV,at,walk,fx,fy,ITW,RAST,need,hid:()=>hidList(),arrive:()=>arrive(),camps:()=>({C:CAMPC,O:CAMPO}),rbig:()=>RBIG,gb:(x,y)=>gbOf(x,y)};
+if(location.hash==='#dev')window.GW={bld:()=>BLD,areas:()=>AREAS,towns:()=>TOWNS,dkm:()=>DKM,HX,paint,paintV,SP,ENC,ZN,MOVES,AFFE,TRADE,battle,mk,PX,PL,map,ARZ,AHELP,NPCS,gym:gk=>enterGym(BLD.find(q=>q.gym===gk||q.id===gk)),lead:gk=>gymLeader(NPCS.find(n=>n.gymL===gk)),walk:(x,y)=>walk(x,y),p:()=>P,g:()=>G,b:()=>B,night:v=>{window.__nt=v},LIGA,ZB,AREAS,NPCS,BLD,TOWNS,SIGNS,LEGS,RIV,at,walk,fx,fy,ITW,RAST,need,hid:()=>hidList(),arrive:()=>arrive(),camps:()=>({C:CAMPC,O:CAMPO}),rbig:()=>RBIG,gb:(x,y)=>gbOf(x,y),lamps:()=>LAMPS};
 fresh();mode='boot';requestAnimationFrame(frame);(async()=>{await new Promise(r=>setTimeout(r,0));await cloudBoot();begin()})();
 /* ---------- Glimmpedia ---------- */
 const WK={q:'',ty:'',sort:'nr',zone:'',cmp:[],prev:null,lv:5};
