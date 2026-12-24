@@ -1,5 +1,5 @@
-const C='glimmwelt-v114';
-const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./config.js'];
+const C='glimmwelt-v115';
+const FILES=['./','./index.html','./manifest.webmanifest','./icon-v2-192.png','./icon-v2-512.png','./icon-v2-maskable-192.png','./icon-v2-maskable-512.png','./apple-touch-icon-v2.png','./favicon-v2-48.png','./config.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==location.origin&&u.hostname!=='cdn.jsdelivr.net')return;if(u.pathname.includes('/musik/'))return;
