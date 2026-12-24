@@ -63,7 +63,11 @@ canvas#cv{width:100%;height:100%;display:block}
 #bm button[data-e=up]{border-left:8px solid #2f9e46}#bm button[data-e=down]{border-left:8px solid #d0453a}
 #bm button:disabled{opacity:.4;cursor:default}
 #bm button:focus-visible,#bm button:focus{outline:3px solid var(--gold);outline-offset:1px;background:#ffeeb8}
-#title{position:absolute;inset:0;z-index:30;background:#9fd3f0 url(art/welt/titel.webp) 42% 100%/cover;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:min(5vh,28px);padding:6% 16px;text-align:center}#title h2{margin:0;font-size:clamp(40px,11vw,72px);color:#ffd84a;-webkit-text-stroke:2px #5a3410;text-shadow:0 4px 0 #5a3410,0 8px 18px rgba(0,0,0,.35);letter-spacing:1px}#title p{margin:6px 0 0;color:#fff;font-weight:700;text-shadow:0 2px 4px rgba(0,0,0,.6)}#title .tsec{font-size:16px;padding:9px 20px;background:rgba(255,250,235,.92);box-shadow:0 3px 0 #5a3410;animation:none;margin-top:-10px}#title button{font:inherit;font-size:22px;font-weight:800;padding:14px 34px;border-radius:30px;border:3px solid #5a3410;background:#ffd84a;color:#4a2a08;box-shadow:0 5px 0 #5a3410;cursor:pointer;animation:tpul 1.6s ease-in-out infinite}@keyframes tpul{50%{transform:scale(1.06)}}
+#title{position:absolute;inset:0;z-index:30;background:#9fd3f0 url(art/welt/titel.webp) 42% 100%/cover;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:min(5vh,28px);padding:6% 16px;text-align:center}#title h2{margin:0;font-size:clamp(40px,11vw,72px);color:#ffd84a;-webkit-text-stroke:2px #5a3410;text-shadow:0 4px 0 #5a3410,0 8px 18px rgba(0,0,0,.35);letter-spacing:1px}#title p{margin:6px 0 0;color:#fff;font-weight:700;text-shadow:0 2px 4px rgba(0,0,0,.6)}
+#title.fest::before,#title.fest::after{content:'';position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2.2px 2.2px at 18px 26px,#fff 60%,transparent 70%),radial-gradient(1.6px 1.6px at 70px 90px,#fff 60%,transparent 70%),radial-gradient(2.6px 2.6px at 120px 40px,#fff 60%,transparent 70%),radial-gradient(1.8px 1.8px at 150px 130px,#fff 60%,transparent 70%),radial-gradient(2px 2px at 40px 150px,#fff 60%,transparent 70%);background-size:170px 170px;animation:tsnow 11s linear infinite;opacity:.85}
+#title.fest::after{background-size:110px 110px;animation-duration:7s;opacity:.6}
+@keyframes tsnow{to{background-position:34px 170px}}
+#title .tfest{font-size:19px;color:#fff6c8}#title .tsec{font-size:16px;padding:9px 20px;background:rgba(255,250,235,.92);box-shadow:0 3px 0 #5a3410;animation:none;margin-top:-10px}#title button{font:inherit;font-size:22px;font-weight:800;padding:14px 34px;border-radius:30px;border:3px solid #5a3410;background:#ffd84a;color:#4a2a08;box-shadow:0 5px 0 #5a3410;cursor:pointer;animation:tpul 1.6s ease-in-out infinite}@keyframes tpul{50%{transform:scale(1.06)}}
 #panel{position:absolute;inset:0;background:var(--paper);color:#2b2216;overflow:auto;padding:14px 16px}
 .ptop{display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:sticky;top:-14px;z-index:5;background:var(--paper);margin:-14px -16px 10px;padding:12px 16px 8px;box-shadow:0 6px 8px -8px rgba(43,34,22,.35)}.ptop .x{margin-left:auto}
 .ptop .pbtn[aria-pressed=true]{background:#2b2216;color:var(--paper)}
@@ -786,7 +790,7 @@ async function questStep(k,t){G.st=G.st||{};G.st[k]=(G.st[k]||0)+1;if(!G.qd)retu
   updHud();if(msgs.length){save();for(const m of msgs)await say(m)}}
 const hour=()=>G.min/60;
 const WXI={klar:'',sonne:'☀️',regen:'🌧️',gewitter:'⛈️',nebel:'🌫️',schnee:'❄️'},WXN={sonne:'Sonnig',regen:'Regen',gewitter:'Gewitter',nebel:'Nebel',schnee:'Schnee',klar:'Klar'};
-function wxNow(x,y){const rg=RG(x,y);if(rg==='l')return isNight()?'klar':'sonne';if(FEST()&&!rg){try{const a=areaAt(x,y);if(a&&a.town&&gbOf(x,y)!=='a')return 'schnee'}catch(e){}}if(rg==='m')return 'nebel';if(rg==='w')return 'schnee';if(window.__wx)return window.__wx;const slot=Math.floor(Date.now()/9e5),reg=oy_(y)<30?1:oy_(y)<62?2:3,h=hash(slot,reg*7+1)%100;const w=h<45?'klar':h<65?'sonne':h<88?'regen':'gewitter';return w==='sonne'&&isNight()?'klar':w}
+function wxNow(x,y){const rg=RG(x,y);if(rg==='l')return isNight()?'klar':'sonne';if(FEST()&&!rg){try{const a=areaAt(x,y);if(a&&a.town&&gbOf(x,y)!=='a')return 'schnee'}catch(e){}}if(rg==='m')return 'nebel';if(rg==='w')return 'schnee';if(window.__wx)return window.__wx;const slot=Math.floor(Date.now()/9e5),reg=oy_(y)<30?1:oy_(y)<62?2:3,h=hash(slot,reg*7+1)%100;let w=h<45?'klar':h<65?'sonne':h<88?'regen':'gewitter';if((w==='regen'||w==='gewitter')&&gbOf(x,y)==='a'&&h%5)w='sonne';return w==='sonne'&&isNight()?'klar':w}
 const isNight=()=>window.__nt!=null?window.__nt:hour()>=20||hour()<6;
 function dark(){const h=hour();if(h>=21||h<5)return .55;if(h>=19)return (h-19)/2*.55;if(h<7)return (7-h)/2*.55;return 0}
 function updHud(){
@@ -1053,7 +1057,7 @@ function dekoT0(gx,gy,x,y,hs,gb){if(gb==='w')return dDraw('d_tanne_w',x,y,60,1);
   if(hs%3===0&&!solo&&gx>1&&gx<MW-2&&gy>1&&gy<MH-2)return dDraw('d_tanne',x,y,60,1);return dDraw(hs%5===0?'d_obst':'d_laub',x,y,54,1)}
 const TXI={},TXP={};function tex(n,x,y,gx,gy){let im=TXI[n];if(!im){im=TXI[n]=new Image();im.src='art/boden/'+n+'.webp';im.onload=()=>{TXP[n]=ctx.createPattern(im,'repeat')}}const pt=TXP[n];if(!pt){TMISS=true;return false}pt.setTransform(new DOMMatrix([.5,0,0,.5,x-gx*32,y-gy*32]));ctx.fillStyle=pt;ctx.fillRect(x-.5,y-.5,33,33);return true}
 /* weicher Übergang: Gras greift vom Nachbarfeld ein Stück in Sand oder Schnee hinein */
-const UEB=new Image();
+const UEB=new Image();UEB.onload=()=>{try{CHC.clear()}catch(e){}};UEB.src='art/welt/ueberg.webp';
 function edgeBlend(c,gx,gy,x,y,gb){const g=(a,b)=>{const q=gbOf(a,b),ch=at(a,b);return q!==gb&&!q&&ch!=='~'&&ch!==','&&ch!=='D'};
   const L=g(gx-1,gy),R=g(gx+1,gy),U=g(gx,gy-1),D=g(gx,gy+1);if(!(L||R||U||D))return;if(UEB.complete&&UEB.naturalWidth){const S=.45,sw=32/S,H=UEB.naturalHeight,dh=H*S;
     const side=(rot,along)=>{const sx=((along*sw)%1024+1024)%1024;c.save();c.translate(x+16,y+16);c.rotate(rot);if(sx+sw<=1024)c.drawImage(UEB,sx,0,sw,H,-16,-16,32.6,dh);else{const w1=1024-sx;c.drawImage(UEB,sx,0,w1,H,-16,-16,w1*S,dh);c.drawImage(UEB,0,0,sw-w1,H,-16+w1*S,-16,(sw-w1)*S+.6,dh)}c.restore()};
@@ -1583,18 +1587,26 @@ function darkCave(c,x,y,vw,vh,t){const a=areaAt(P.x,P.y);if(!a||a.n!=='Schattens
 const CHS=8,CHC=new Map(),DYN=new Set('~vFpsbrf;gQJK'),TALL=new Set('TYPXM');
 const isDyn=(ch,gx,gy)=>DYN.has(ch);
 function chSig(ci,cj){let s='';for(let j=cj*CHS-1;j<=cj*CHS+CHS;j++){const r=map[j];for(let i=ci*CHS-1;i<=ci*CHS+CHS;i++)s+=(r&&r[i])||'T'}return s}
-function chunk(ci,cj,sc){const k=ci+','+cj,sig=chSig(ci,cj)+sc;let e=CHC.get(k);if(e&&e.sig===sig){e.u=performance.now();return e.cv}
+let CHB=0,PBT=0;
+function chunk(ci,cj,sc){const k=ci+','+cj,sig=chSig(ci,cj)+sc;let e=CHC.get(k);if(e&&e.sig===sig){e.u=performance.now();return e.cv}CHB++;
   const N=CHS*TS,cvs=e&&e.cv&&e.cv.width===Math.ceil(N*sc)?e.cv:document.createElement('canvas');cvs.width=cvs.height=Math.ceil(N*sc);const g=cvs.getContext('2d');
   g.setTransform(sc,0,0,sc,0,0);g.beginPath();g.rect(0,0,N,N);g.clip();const X0=ci*N,Y0=cj*N,old=ctx;ctx=g;TMISS=false;
   try{for(let j=cj*CHS-1;j<=cj*CHS+CHS;j++)for(let i=ci*CHS-1;i<=ci*CHS+CHS;i++){const ch=at(i,j);if(!isDyn(ch,i,j))tile(ch,i,j,i*TS-X0,j*TS-Y0,0)}
     for(let j=cj*CHS-1;j<=cj*CHS+CHS;j++)for(let i=ci*CHS-1;i<=ci*CHS+CHS;i++){const ch=at(i,j);if(ch==='T'||ch==='Y')tallAgain(ch,i,j,i*TS-X0,j*TS-Y0);else if(ch==='M'&&DKM[i+','+j]==='festbaum'&&DK3I.naturalWidth)festTree(g,i*TS-X0,j*TS-Y0,1)}}finally{ctx=old}
   if(!TMISS){CHC.set(k,{cv:cvs,sig,u:performance.now()});if(CHC.size>48){let o=null;for(const[kk,v]of CHC)if(!o||v.u<o[1].u)o=[kk,v];CHC.delete(o[0])}}else CHC.delete(k);
   return cvs}
+// Stücke rund um den sichtbaren Bereich vorab zeichnen, eines pro Bild und zuerst in Laufrichtung: so ruckelt es nicht, wenn neue Stücke ins Bild kommen
+function prebuild(x0,y0,nx,ny,sc){const now=performance.now();if(now<PBT)return;const ci0=Math.floor(x0/CHS)-1,ci1=Math.floor((x0+nx)/CHS)+1,cj0=Math.floor((y0-1)/CHS)-1,cj1=Math.floor((y0+ny)/CHS)+1,cmx=Math.ceil(MW/CHS),cmy=Math.ceil(MH/CHS);
+  const dx=P.mv?Math.sign(P.mv.tx-P.x):0,dy=P.mv?Math.sign(P.mv.ty-P.y):0,mx=(ci0+ci1)/2,my=(cj0+cj1)/2;let best=null;
+  for(let cj=cj0;cj<=cj1;cj++)for(let ci=ci0;ci<=ci1;ci++){if(ci>ci0&&ci<ci1&&cj>cj0&&cj<cj1)continue;if(ci<0||cj<0||ci>=cmx||cj>=cmy||CHC.has(ci+','+cj))continue;
+    const sc2=(dx&&Math.sign(ci-mx)===dx?-2:0)+(dy&&Math.sign(cj-my)===dy?-2:0)+Math.abs(ci-mx)*.01;if(!best||sc2<best.s)best={ci,cj,s:sc2}}
+  if(!best)return;chunk(best.ci,best.cj,sc);if(!CHC.has(best.ci+','+best.cj))PBT=now+600}
 function ground(t,cx,cy,x0,y0,nx,ny){
   // flaches Wasser und Lava unter die Stücke, alles andere Bewegte darüber (Reihe für Reihe wie vorher)
   for(let j=y0-1;j<=y0+ny;j++)for(let i=x0;i<=x0+nx;i++){const ch=at(i,j);if(ch==='~'||ch==='v')tile(ch,i,j,i*TS-cx,j*TS-cy,t)}
-  const m=ctx.getTransform(),sc=Math.round(Math.hypot(m.a,m.b)*4)/4,N=CHS*TS;
+  const m=ctx.getTransform(),sc=Math.round(Math.hypot(m.a,m.b)*4)/4,N=CHS*TS;CHB=0;
   for(let cj=Math.floor((y0-1)/CHS);cj<=Math.floor((y0+ny)/CHS);cj++)for(let ci=Math.floor(x0/CHS);ci<=Math.floor((x0+nx)/CHS);ci++)ctx.drawImage(chunk(ci,cj,sc),ci*N-cx,cj*N-cy,N,N);
+  if(!CHB)prebuild(x0,y0,nx,ny,sc);
   for(let j=y0-1;j<=y0+ny;j++){let any=false;for(let i=x0-1;i<=x0+nx+1;i++){const ch=at(i,j);if(ch!=='~'&&ch!=='v'&&isDyn(ch,i,j)){tile(ch,i,j,i*TS-cx,j*TS-cy,t);any=true}}
     // hohe Dinge der nächsten Reihe (Bäume, Büsche) ragen über bewegte Kacheln: nochmals darüber zeichnen
     if(any)for(let i=x0-1;i<=x0+nx+1;i++){const ch=at(i,j+1);if(TALL.has(ch)){const u=at(i,j),l=at(i-1,j),r=at(i+1,j),d=q=>q!=='~'&&q!=='v'&&isDyn(q);if(d(u)||d(l)||d(r))tile(ch,i,j+1,i*TS-cx,(j+1)*TS-cy,t)}}}}
@@ -2586,7 +2598,7 @@ const DKT={palme:'Eine Palme. Oben hängen Kokosnüsse.',kaktus:'Ein runder Kakt
 /* ---------- Winterfest „Glimmnacht“ (20. Dezember bis 6. Januar): Festbaum und Glimmwichtel Fips in Moosbach ---------- */
 DKH.festbaum=62;DKT.festbaum='Der Glimmnacht-Baum! Bunte Lichter funkeln, und ganz oben leuchtet ein goldener Stern.';
 let FESTB=null;
-(function glimmnacht(){if(!FEST())return;const a=AREAS.find(q=>q.n==='Moosbach');if(!a)return;
+(function glimmnacht(){if(!FEST())return;{const t=document.getElementById('title');if(t){t.classList.add('fest');const q=t.querySelector('p');if(q)q.insertAdjacentHTML('afterend','<p class="tfest">🎄 Frohe Glimmnacht! ❄️</p>')}}const a=AREAS.find(q=>q.n==='Moosbach');if(!a)return;
   const free=(x,y)=>at(x,y)==='.'&&!ITW.some(o=>o.x===x&&o.y===y)&&!NPCS.some(n=>Math.abs(n.x-x)<=2&&Math.abs(n.y-y)<=2);
   const ok=(x,y)=>free(x,y)&&free(x-1,y)&&[[0,1],[-1,1],[1,1],[1,0],[0,-1],[-1,-1],[1,-1],[-2,0]].every(([dx,dy])=>'.,f'.includes(at(x+dx,y+dy)));
   let best=null;for(let y=a.y+1;y<a.y+a.h-1;y++)for(let x=a.x+2;x<a.x+a.w-1;x++){if(!ok(x,y))continue;const d=Math.abs(x-25)+Math.abs(y-25);if(!best||d<best.d)best={x,y,d}}
@@ -2612,10 +2624,10 @@ async function festGift(n){mode='dialog';held.length=0;const d=new Date(),key=fe
   await say('Glimmwichtel Fips: Frohe Glimmnacht! Ich bin Fips, der Glimmwichtel. Zur Glimmnacht verteile ich Geschenke, und du bekommst jeden Tag eins!');
   G.fest.day=key;let first=false;
   if(G.fest.season!==season){G.fest.season=season;first=true;
-    if(!(G.unl||[]).includes('hut:zipfel')){grant(['look','hut:zipfel']);await say('🎁 Fips schenkt dir eine Zipfelmütze! Du kannst sie unter Figur → Kopfbedeckung aufsetzen.')}
-    G.eggs=G.eggs||[];if(G.eggs.length<3){const sp=pick(['hoppelfrost','schneeknaeuel','reifchen'].filter(k=>SP[k]));G.eggs.push({sp,steps:EGG_STEPS,nat:Math.floor(Math.random()*NAT.length)});DLGW='art/eier/'+SP[sp].t+'.webp';await say('🥚 Und hier ist ein Glimmnacht-Ei! Es fühlt sich ganz kühl an. Was wohl darin schläft? Lauf ein bisschen herum, dann schlüpft es.');DLGW=''}
+    if(!(G.unl||[]).includes('hut:zipfel')){grant(['look','hut:zipfel']);SND.fx('level');await say('🎁 Fips schenkt dir eine Zipfelmütze! Du kannst sie unter Figur → Kopfbedeckung aufsetzen.')}
+    G.eggs=G.eggs||[];if(G.eggs.length<3){const sp=pick(['hoppelfrost','schneeknaeuel','reifchen'].filter(k=>SP[k]));G.eggs.push({sp,steps:EGG_STEPS,nat:Math.floor(Math.random()*NAT.length)});SND.fx('level');DLGW='art/eier/'+SP[sp].t+'.webp';await say('🥚 Und hier ist ein Glimmnacht-Ei! Es fühlt sich ganz kühl an. Was wohl darin schläft? Lauf ein bisschen herum, dann schlüpft es.');DLGW=''}
     else{grant(['hyperkugel',3]);await say('🎁 Fips schenkt dir 3 Hyperkugeln! (Ein Ei hätte er auch, aber du trägst schon drei.)')}}
-  if(!first){const pool=[['superkugel',4,'4 Superkugeln'],['hyperkugel',2,'2 Hyperkugeln'],['supertrank',3,'3 Supertränke'],['goldbeere',2,'2 Goldbeeren'],['picknick',1,'einen Picknickkorb'],['kristall',2,'2 Glimmkristalle'],['money',1200,'1200 Taler']],r=pool[hash(d.getDate()*31+d.getMonth(),season)%pool.length];grant([r[0],r[1]]);await say(`🎁 Fips schenkt dir ${r[2]}!`)}
+  if(!first){const pool=[['superkugel',4,'4 Superkugeln'],['hyperkugel',2,'2 Hyperkugeln'],['supertrank',3,'3 Supertränke'],['goldbeere',2,'2 Goldbeeren'],['picknick',1,'einen Picknickkorb'],['kristall',2,'2 Glimmkristalle'],['money',1200,'1200 Taler']],r=pool[hash(d.getDate()*31+d.getMonth(),season)%pool.length];grant([r[0],r[1]]);SND.fx('level');await say(`🎁 Fips schenkt dir ${r[2]}!`)}
   await say('Fips: Schöne Feiertage! Bis morgen!');save();updHud();hideDlg();mode='world'}
 function dekoTile(c,gx,gy,x,y,t){const k=gx+','+gy,n=DKM[k],b=DKB[k]||'.';tile(b==='~'?'~':b,gx,gy,x,y,t);if(!n)return;if(!DK3I.complete||!DK3I.naturalWidth){TMISS=1;return}if(n==='festbaum'){festTree(c,x,y);return}
   const[sx,sy,w,h]=DK3[n],dh=DKH[n]||30,dw=dh*w/h,water=b==='~';if(!water){c.fillStyle='rgba(0,0,0,.2)';ell(c,x+16,y+29,Math.min(14,dw*.42),3.5);c.fill()}
