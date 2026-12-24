@@ -598,7 +598,8 @@ function mk(sp,lv){const m={sp,lv,xp:0,hp:0,nat:Math.floor(Math.random()*NAT.len
 const KEY='glimmwelt-v1';
 let G,P;
 function fresh(){G={mapv:2,team:[],box:[],balls:5,money:300,bag:{trank:3,supertrank:0,superkugel:0,hyperkugel:0},seen:[],caught:[],beaten:[],badges:[],rod:false,pick:false,skills:{angeln:{lv:1,xp:0},bergbau:{lv:1,xp:0},farm:{lv:1,xp:0},kochen:{lv:1,xp:0}},plots:{},mined:{},home:'moosbach',visited:['moosbach'],areas:[],min:480,quest:null,steps:0,rival:0,st:{},shinies:[],ach:[],dexr:[],unl:[]};P={x:7,y:23,dir:'d',mv:null,step:0}}
-function snapStr(){return JSON.stringify({G,P:{x:P.x,y:P.y,dir:P.dir}},(k,v)=>['dh','dxp','faint','evo','stg','status','slp'].includes(k)?undefined:v)}
+function arenaOut(){try{if(P.y<OWH)return null;const A=arenaAt(P.x,P.y);if(!A)return null;const b=BLD.find(q=>q.gym===A.gk);return[b.door,b.y+b.h]}catch(e){return null}}
+function snapStr(){const o=arenaOut();return JSON.stringify({G,P:{x:o?o[0]:P.x,y:o?o[1]:P.y,dir:P.dir}},(k,v)=>['dh','dxp','faint','evo','stg','status','slp'].includes(k)?undefined:v)}
 const S_=k=>(G.st&&G.st[k])||0,maxLv=g=>Math.max(0,...g.team.map(m=>m.lv),...g.box.map(m=>m.lv));
 const ACH=[
   ['fang1','🎯','Erster Fang','Fange deinen ersten wilden Glimmling.',g=>S_('catch')>=1,['kugel',5]],
@@ -951,7 +952,7 @@ function applyRival(){const i=G&&G.rival!=null?G.rival:99,s=RIV.spots[i];
   if(!s||!G.team.length||G.badges.length<s[3]||G.beaten.includes('rival'+i)){RIVN.x=RIVN.y=-9;RIVN.tr=null;return}
   RIVN.x=s[0];RIVN.y=s[1];RIVN.dir=s[2];RIVN.tr={id:'rival'+i,rival:1,name:'Rivale Jaro',team:rivalTeam(i),money:300+i*350,intro:RIVT[i][0],lose:RIVT[i][1]}}
 const npcAt=(x,y)=>NPCS.find(n=>n.x===x&&n.y===y);
-const walk=(x,y)=>'.;,fD=nagu'.includes(at(x,y))&&!npcAt(x,y)&&!legAt(x,y)&&!itAt(x,y);
+const walk=(x,y)=>'.;,fD=naguOIEQJ'.includes(at(x,y))&&!npcAt(x,y)&&!legAt(x,y)&&!itAt(x,y);
 const isGrass=ch=>ch===';'||ch==='g';
 
 /* ---------- Zeichnen: Welt (glatt, in voller Auflösung) ---------- */
@@ -1025,6 +1026,7 @@ function gbOf(gx,gy){return RG(gx,gy)||((q=>q[0]>=40&&q[0]<78&&q[1]>31&&q[1]<62?
 /* Bäume und Büsche an Gebietsgrenzen nochmals ganz zeichnen, damit der Boden daneben sie nicht abschneidet */
 function tallAgain(ch,gx,gy,x,y){const gb=gbOf(gx,gy);if(gbOf(gx-1,gy)===gb&&gbOf(gx+1,gy)===gb&&gbOf(gx,gy-1)===gb)return;const hs=hash(gx,gy);NOSH=1;try{if(ch==='T')dekoT(gx,gy,x,y,hs,gb);else if(ch==='Y')dDraw(hs%6===0?'d_busch_bl':'d_busch'+(hs%2+1),x,y,hs%6===0?38:30,1)}finally{NOSH=0}}
 function tile(ch,gx,gy,x,y,t){
+  if('#WOIEQJKSLAZ'.includes(ch)){arenaTile(ctx,ch,gx,gy,x,y);return}
   const c=ctx,hs=hash(gx,gy);
   const gb=gbOf(gx,gy);
   if(ch==='='){c.fillStyle='#4a9fe0';c.fillRect(x-.5,y-.5,33,33);c.fillStyle='rgba(0,30,60,.25)';c.fillRect(x,y+4,32,28);
@@ -1527,7 +1529,7 @@ let lastW=0,veil=null;
 function darkCave(c,x,y,vw,vh,t){const a=areaAt(P.x,P.y);if(!a||a.n!=='Schattenschlucht'||P.inside)return;const lit=hasTy('licht')||hasTy('funk'),r=lit?190:70,g=c.createRadialGradient(x,y,r*.35,x,y,r);g.addColorStop(0,'rgba(8,6,20,0)');g.addColorStop(1,`rgba(8,6,20,${lit?.55:.94})`);c.fillStyle=g;c.fillRect(0,0,vw,vh);if(!lit){c.fillStyle='rgba(8,6,20,.94)';}}
 
 /* ---------- Boden-Zwischenspeicher: ruhende Kacheln werden in 8x8-Stücken einmal gezeichnet ---------- */
-const CHS=8,CHC=new Map(),DYN=new Set('~vFpsbrf;g'),TALL=new Set('TYPX');
+const CHS=8,CHC=new Map(),DYN=new Set('~vFpsbrf;gQJK'),TALL=new Set('TYPX');
 const isDyn=(ch,gx,gy)=>DYN.has(ch);
 function chSig(ci,cj){let s='';for(let j=cj*CHS-1;j<=cj*CHS+CHS;j++){const r=map[j];for(let i=ci*CHS-1;i<=ci*CHS+CHS;i++)s+=(r&&r[i])||'T'}return s}
 function chunk(ci,cj,sc){const k=ci+','+cj,sig=chSig(ci,cj)+sc;let e=CHC.get(k);if(e&&e.sig===sig){e.u=performance.now();return e.cv}
@@ -1570,10 +1572,10 @@ function drawWorld(t){const dtw=Math.min(50,t-(lastW||t));lastW=t;
   for(const n of NPCS){if(n.x<0)continue;const mk2=sqMark(n)||(n.pens?'🥚':null);if(!mk2)continue;const bx=n.x*TS-cx+16,by=n.y*TS-cy-30+Math.sin(t/300+n.x)*2;if(bx<-30||bx>vw+30||by<-40||by>vh+40)continue;c.fillStyle=mk2==='!'?'#ffd84a':mk2==='🥚'?'#fff3d6':'#7ee07a';rr(c,bx-(mk2==='🥚'?11:8),by-14,mk2==='🥚'?22:16,18,5);c.fill();c.strokeStyle='#2b2216';c.lineWidth=1.5;c.stroke();c.fillStyle='#2b2216';c.font='bold 14px Fredoka,sans-serif';c.textAlign='center';c.fillText(mk2,bx,by);c.textAlign='left'}
   if(fishing){const[dx,dy]=DIRS[P.dir],bx=(P.x+dx)*TS-cx+16,by=(P.y+dy)*TS-cy+16+(fishing.state==='bite'?Math.sin(t/40)*3:Math.sin(t/400)*1.5);c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=1;c.beginPath();c.moveTo(px-cx+16+dx*10,py-cy+4);c.quadraticCurveTo((px-cx+16+bx)/2,Math.min(py-cy,by)-14,bx,by);c.stroke();c.fillStyle='#e0482f';ell(c,bx,by-2,3.5,3.5);c.fill();c.fillStyle='#fff';ell(c,bx,by+1,3.5,2);c.fill();if(fishing.state==='bite'){c.strokeStyle='rgba(255,255,255,.7)';ell(c,bx,by+2,8+Math.sin(t/60)*3,3);c.stroke();const pu=1+Math.sin(t/70)*.12,bx0=px-cx+16,by0=py-cy-26;c.save();c.translate(bx0,by0);c.scale(pu,pu);c.fillStyle='#fff';rr(c,-13,-15,26,28,8);c.fill();c.strokeStyle='#d0453a';c.lineWidth=2.5;c.stroke();c.fillStyle='#d0453a';rr(c,-2.5,-10,5,14,2);c.fill();ell(c,0,8,2.8,2.8);c.fill();c.restore();
     for(let i=0;i<3;i++){const k=((t/500)+i/3)%1;c.strokeStyle=`rgba(255,255,255,${.8*(1-k)})`;c.lineWidth=2;ell(c,bx,by+2,6+k*18,2+k*6);c.stroke()}}}
-  drawLeaves(c,cx,cy,t);ambience(c,cx,cy,vw,vh,t,dtw);weather(c,cx,cy,vw,vh,t);sunPass(c,cx,cy,vw,vh,t);darkCave(c,px-cx+16,py-cy+16,vw,vh,t);
-  const d=dark();
+  drawLeaves(c,cx,cy,t);const inA=P.y>=OWH&&arenaAt(P.x,P.y);if(!inA){ambience(c,cx,cy,vw,vh,t,dtw);weather(c,cx,cy,vw,vh,t);sunPass(c,cx,cy,vw,vh,t);darkCave(c,px-cx+16,py-cy+16,vw,vh,t)}else if(inA.el==='nebel')arenaFog(c,px-cx+16,py-cy+16,vw,vh);
+  const d=inA?0:dark();
   if(d>0){c.fillStyle=`rgba(16,22,70,${d})`;c.fillRect(0,0,vw,vh);if(d>.2)for(const b of BLD)building(b,cx,cy,true)}
-  nightGlow(c,cx,cy,vw,vh,t);vignette(c,vw,vh);
+  if(!inA)nightGlow(c,cx,cy,vw,vh,t);vignette(c,vw,vh);
   if(veil){const k=Math.min(1,(t-veil.t0)/320),a=veil.on?k*.7:(1-k)*.7;const vi=veil.img&&weltImg('innen_'+veil.img);if(vi&&vi.complete&&vi.naturalWidth){const a2=veil.on?k:1-k;if(a2>0){c.globalAlpha=a2;const r=Math.max(vw/vi.naturalWidth,vh/vi.naturalHeight),iw=vi.naturalWidth*r,ih=vi.naturalHeight*r;c.drawImage(vi,(vw-iw)/2,(vh-ih)/2,iw,ih);c.globalAlpha=1}else if(!veil.on)veil=null}else if(a>0){c.fillStyle=`rgba(8,10,20,${a})`;c.fillRect(0,0,vw,vh)}else if(!veil.on)veil=null}
 }
 
@@ -1791,7 +1793,7 @@ function drawDmg(c,t){const d=B.dmg;if(!d)return;const k=(t-d.t)/900;if(k>1){B.d
 const BIO={moor:['#6f7f52','#dfe6d6','#8a9a6a','#55663f','#7a8a5a','#7f8f5c','#5f6f45'],snow:['#e6eef4','#f4f9ff','#f0f6fa','#b8cad8','#dce8f0','#eef4f8','#c8d8e4'],meadow:['#7cbf5c','#eaf6d6','#a6d885','#86c27a','#9fd18c','#8fd06a','#6fb24f'],forest:['#4f9a4a','#dcefd0','#7fbf68','#3f8a4a','#6aae62','#79b85a','#5a9a42'],steppe:['#d9a868','#fbe9c8','#ecc88e','#c9955a','#e3bd84','#e8c48a','#c99a5c'],beach:['#e6cf9b','#e8f6ff','#f3e2b5','#7fc4e8','#f1dfae','#f6e6bb','#d9c08a']};
 const BGC={k:''};
 const TRK={brakka:'stein',linde:'natur',brann:'feuer',maren:'wasser',volt:'blitz',nyra:'nebel',frida:'eis',boreas:'gipfel',sylva:'natur',ignaz:'feuer',undine:'wasser',fulgor:'blitz',aurelia:'gipfel'};
-function kimgFor(tr,bio){if(tr&&tr.gym){const k=String(tr.name||'').split(/[ -]/).pop().toLowerCase();return TRK[k]||'gipfel'}if(fishB||P.surf){fishB=0;return 'meer'}const an=(areaAt(P.x,P.y)||{}).n||'';if(/Schattenschlucht|Höhle|Grotte|Mine|Stollen/.test(an))return 'hoehle';return bio}
+function kimgFor(tr,bio){if(tr&&tr.gym){if(tr.ark)return tr.ark;const k=String(tr.name||'').split(/[ -]/).pop().toLowerCase();return TRK[k]||'gipfel'}if(fishB||P.surf){fishB=0;return 'meer'}const an=(areaAt(P.x,P.y)||{}).n||'';if(/Schattenschlucht|Höhle|Grotte|Mine|Stollen/.test(an))return 'hoehle';return bio}
 const KIMG={};function kampfImg(b){let im=KIMG[b];if(!im){im=KIMG[b]=new Image();im.src='art/welt/kampf_'+b+'.webp'}return im}
 setTimeout(()=>['meadow','forest','beach','steppe','moor','snow'].forEach(kampfImg),2500);
 function battleBG(bio,nt,gym){const kim=kampfImg(B&&B.kimg||(BIO[bio]?bio:'meadow')),kok=kim&&kim.complete&&kim.naturalWidth>0;const key=bio+'|'+nt+'|'+gym+'|'+K+'|'+kok+'|'+(B&&B.kimg);if(BGC.k===key)return BGC.cv;
@@ -1929,12 +1931,18 @@ async function talk(lines){mode='dialog';for(const l of lines)await say(l);hideD
 function interact(){
   const[dx,dy]=DIRS[P.dir],x=P.x+dx,y=P.y+dy,n=npcAt(x,y),ch=at(x,y);
   {const m=G.team[0];if(m&&!G.nofol&&!n&&FOL.x===x&&FOL.y===y&&m.hp>0){const a=m.aff||0;FOL.heart=performance.now();FOL.emo=m.hp<maxhp(m)/3?'💦':a>=160?'💖':a>=50?'❤️':'🎵';talk([m.hp<maxhp(m)/3?`${nm(m)} sieht erschöpft aus. Eine Pause in der Heilstation täte gut.`:a>=220?`${nm(m)} strahlt dich an. Ihr seid ein unzertrennliches Team!`:a>=160?`${nm(m)} kuschelt sich an dich. Es vertraut dir voll und ganz.`:a>=100?`${nm(m)} hüpft fröhlich um dich herum.`:a>=50?`${nm(m)} schaut dich neugierig an.`:`${nm(m)} beobachtet die Umgebung.`]);addAff(m,1);return}}
-  if(n){n.dir={u:'d',d:'u',l:'r',r:'l'}[P.dir];if(n.tr&&!G.beaten.includes(n.tr.id)){trainerFight(n);return}if(sqHook(n))return;if(n.rodGiver){(async()=>{mode='dialog';if(!G.rod){await say('Angler Jost: Du willst angeln lernen? Hier, nimm meine alte Angel!');G.rod=true;save();await say('Du hast eine Angel erhalten!');await jostHow()}else await jostTalk();hideDlg();mode='world'})();return}
+  if(n){n.dir={u:'d',d:'u',l:'r',r:'l'}[P.dir];if(n.gymL){gymLeader(n);return}if(n.tr&&!G.beaten.includes(n.tr.id)){trainerFight(n);return}if(sqHook(n))return;if(n.rodGiver){(async()=>{mode='dialog';if(!G.rod){await say('Angler Jost: Du willst angeln lernen? Hier, nimm meine alte Angel!');G.rod=true;save();await say('Du hast eine Angel erhalten!');await jostHow()}else await jostTalk();hideDlg();mode='world'})();return}
   if(n.heal){(async()=>{mode='dialog';for(const l of n.lines)await say(l);healAll();updHud();await say('Dein Team ist wieder voll geheilt!');hideDlg();mode='world';save()})();return}
   if(n.gate&&gateOk(n.gate)){talk(n.open);return}if(n.pens){pension();return}if(n.angel){angelMeister();return}if(n.safari){safariGate();return}if(n.safExit){(async()=>{mode='dialog';held.length=0;const i=await choose('Safari-Wärter Uli: Möchtest du die Safari-Zone verlassen?',[{l:'Ja, zurück'},{l:'Weiter suchen'}]);if(!i)await endSafari();else{hideDlg();mode='world'}})();return}if(n.twinOf&&!G.beaten.includes(n.twinOf.tr.id)){trainerFight(n.twinOf);return}if(n.rast){(async()=>{mode='dialog';for(const l of n.lines)await say(l);healAll();updHud();G.rast=G.rast||[];const nw=!G.rast.includes(n.rast);if(nw)G.rast.push(n.rast);await say('🔥 Dein Team ruht sich am Feuer aus und ist wieder voll geheilt!');if(nw)await say('⛺ Dieser Rastplatz ist jetzt auf deiner Karte. Ab 6 Orden kannst du mit einem fliegenden Glimmling hierher fliegen.');const i=await choose('Möchtest du etwas kaufen?',[{l:'Laden ansehen'},{l:'Nein, danke'}]);hideDlg();if(!i){shopName='Rastplatz-Laden';shopId='rast';await shop()}save();hideDlg();mode='world'})();return}if(n.turm){if(!G.badges.length){talk(['Turmleiterin Kira: Der Kampfturm ist nur für Trainer mit mindestens einem Orden. Brakka in der Arena wartet!'])}else turm();return}if(n.farmGiver){gretaTalk();return}if(n.cookGiver){rosaTalk();return}if(n.smith){oleTalk();return}talk(n.lines||(n.tr?[`${n.tr.name}: ${n.tr.lose}`]:['…']));return}
   {const L=legAt(x,y);if(L){legend(L);return}}
   {const o=itAt(x,y);if(o&&o.sq){(async()=>{mode='dialog';G.got=G.got||[];G.got.push(o.id);G.sq[o.sq]='f';save();await say(SQ.find(q=>q.id===o.sq).found);await say('Bring es schnell zurück!');hideDlg();mode='world'})();return}if(o){(async()=>{mode='dialog';G.got=G.got||[];G.got.push(o.id);giveRw(o.it);updHud();save();await say(`✨ Du hast ${o.it[1]} × ${o.it[0]==='kugel'?'Glimmkugel':ITEMS[o.it[0]].n} gefunden!`);hideDlg();mode='world';await checkAch()})();return}}
-  if(ch==='P'){talk(['Eine uralte Säule. Seltsame Zeichen sind eingeritzt.']);return}
+  if(ch==='L'){talk(['Ein Becken voller Lava. Hier kommst du nicht durch!']);return}
+  if(ch==='A'){talk(['Das Wasserbecken der Arena. Nimm lieber die Holzstege.']);return}
+  if(ch==='Z'){talk(['Eine dichte Hecke aus dem Arenagarten.']);return}
+  if(ch==='S'){talk(['Ein schwerer Steinblock der Arena.']);return}
+  if(ch==='K'){talk(['Ein Gitter aus Metall. Irgendwo gibt es bestimmt einen gelben Schalter.']);return}
+  if(ch==='W'||ch==='#')return;
+  if(ch==='P'){talk([P.y>=OWH?'Eine schwere Säule der Arena.':'Eine uralte Säule. Seltsame Zeichen sind eingeritzt.']);return}
   if(ch==='s'){talk([SIGNS[`${x},${y}`]||'Das Schild ist verwittert.']);return}
   if(ch==='v'){talk(['Brodelnde Lava! Viel zu heiß, um hindurchzulaufen.']);return}
   if(ch==='k'){talk(['Ein vertrockneter Strauch.']);return}
@@ -1944,6 +1952,7 @@ function interact(){
   if(ch==='X'||ch==='Y'){const fe=ch==='X'?['fels',2,'Felsbrocken','zertrümmert den Felsbrocken','Ein riesiger Felsbrocken. Ein Stein-Glimmling könnte ihn zertrümmern, sobald du 2 Orden hast.']:['flor',3,'Ranken','schneidet die Dornenranken weg','Dichte Dornenranken. Ein Natur-Glimmling könnte sie wegschneiden, sobald du 3 Orden hast.'],m=G.team.find(q=>hasT(q.sp,fe[0])&&q.hp>0);
     (async()=>{mode='dialog';if(G.badges.length<fe[1]||!m){await say(fe[4]);hideDlg();mode='world';return}const i=await choose(`${fe[2]}: ${nm(m)} einsetzen?`,[{l:'Ja'},{l:'Nein'}]);if(i){hideDlg();mode='world';return}
       G.clr=G.clr||[];G.clr.push(x+','+y);applyObs();for(let k=0;k<6;k++)leaves.push({x:x*TS+16,y:y*TS+16,vx:(Math.random()-.5)*.12,vy:-.06-Math.random()*.05,t0:performance.now(),r:Math.random()*6});save();await say(`${nm(m)} ${fe[3]}! Der Weg ist frei.`);hideDlg();mode='world'})();return}
+  if(ch==='~'&&P.y>=OWH){talk(['Das Wasserbecken der Arena. Nimm lieber die Holzstege.']);return}
   if(ch==='~'){if(P.surf)return;const sf=canSurf();if(!sf&&!G.rod){talk([G.badges.length>=5?'Das Wasser glitzert. Mit einem Wasser-Glimmling ab Level 30 könntest du darüber reiten.':'Das Wasser glitzert. Mit einer Angel könntest du hier fischen. Angler Jost am Glimmsee hat bestimmt eine übrig.']);return}
     if(sf){(async()=>{mode='dialog';const i=await choose('Das Wasser ist ruhig.',[{l:`Mit ${nm(sf)} reiten`},...(G.rod?[{l:'Angeln'}]:[]),{l:'Nichts'}]);hideDlg();mode='world';if(i===0){P.bike=false;P.surf=true;P.mv={tx:x,ty:y,t:0}}else if(i===1&&G.rod)fish()})();return}
     fish();return}
@@ -1963,6 +1972,8 @@ function arrive(){
   const ch=at(P.x,P.y);
   if(ch==='D'){door();return}
   for(const n of NPCS){if(!n.tr||G.beaten.includes(n.tr.id))continue;const[dx,dy]=DIRS[n.dir];for(let k=1;k<=4;k++){const tx=n.x+dx*k,ty=n.y+dy*k;if(tx===P.x&&ty===P.y){trainerFight(n);return}if(!walk(tx,ty))break}}
+  if(P.y>=OWH){const A=arenaAt(P.x,P.y);if(A){if(ch==='E'){exitGym(A);return}if(ch==='Q')pressSwitch(P.x,P.y);
+    if(ch==='I'){const[dx,dy]=DIRS[P.dir];if(walk(P.x+dx,P.y+dy)){P.mv={tx:P.x+dx,ty:P.y+dy,t:0,slide:1};return}}}}
   const ar=areaAt(P.x,P.y);if(ar)enterArea(ar);
   const hid=spot&&spot.x===P.x&&spot.y===P.y;if(hid)spot=null;
   if(isGrass(ch)&&ar&&ar.enc&&(hid||Math.random()<(wday()===2?.15:.1))){
@@ -2145,6 +2156,8 @@ async function arena(gk){const g=GYMS[gk];
   if(i)return;
   for(const t of left){await say(`${t.name}: ${t.intro}`);hideDlg();const tr={...t,gym:1,field:g.field,team:t.team.map(([sp,lv])=>mk(sp,lv)),i:0};
     mode='trans';transT=performance.now();await wait(650);const r=await battle(tr.team[0],tr);mode='dialog';held.length=0;if(r!=='win')return 'lose'}
+  await gymWin(gk)}
+async function gymWin(gk){const g=GYMS[gk];
   G.badges.push(gk);SND.fx('orden');G.bag[g.prize[0]]=(G.bag[g.prize[0]]||0)+g.prize[1];applyGates();updHud();save();
   await say(`Du erhältst den ${g.badge}! ${g.shine}`);await say(`Dazu gibt es ${g.prize[1]} × ${ITEMS[g.prize[0]].n}.`);
   await say(g.after);if(G.badges.length===4)await say('🏅 Vier Orden! Südlich von Blütenau öffnet Moorwächter Gero jetzt den Weg ins Nebelmoor. Dort warten vier weitere Arenen.');if(G.badges.length>=GYM_ORDER.length)await say('🏆 Glückwunsch! Du hast alle acht Orden von Glimmwelt gesammelt. Jetzt wartet die Glimm-Liga im Süden. Aber zuerst muss jemand den Schattenzirkel stoppen …');await checkAch()}
@@ -2368,6 +2381,76 @@ const SAFY=MH,SAFIN=[124,177];
       const h=hash(x,y),pool=E.day.map(e=>e[0]).filter(s=>SP[s]&&!['zundel','plaetscha','knospel'].includes(s)),lvl=lv[1];
       const main={x,y,dir:d[0],shirt:['#c2417a','#3a6fc0'][wi%2],hair:'#5a3a22',tr:{id:`dt${wi}_${x}_${y}`,dbl:1,name:NM[wi][0],team:[0,1,2,3].map(i=>[pool[((h>>>(i*5+1))+i)%pool.length],Math.max(2,lvl-2+(i>>1))]),money:lvl*45,intro:'Wir kämpfen nur zu zweit! Bereit für einen Doppelkampf?',lose:'Wow, du hast uns beide geschlagen!'}};
       NPCS.push(main);NPCS.push({x:x2,y:y2,dir:d[0],shirt:['#c2417a','#3a6fc0'][wi%2],hair:'#5a3a22',...(wi%2?{}:{bun:1}),twinOf:main,lines:[`${NM[wi][2]}: ${NM[wi][1]} und ich sind ein unschlagbares Team. Fast unschlagbar.`]});return}})})();
+/* ---------- Arenen als eigene, begehbare Räume ---------- */
+const ARZ={},AHELP={},OWH=MH;
+const AEL=gk=>TRK[GYMS[gk].leader.split(' ').pop().toLowerCase()]||'gipfel';
+const AFL={stein:['#c9b99c','#bba98a','#8a7660'],natur:['#a9cf86','#9cc277','#5f8a45'],feuer:['#9a6650','#8c5a45','#5a3426'],wasser:['#b6dcea','#a5cfe0','#5a8fa8'],blitz:['#ddd6ae','#cfc79c','#8a8256'],nebel:['#a7a9bc','#9a9cb0','#5e6078'],eis:['#e3f3fa','#d3eaf4','#7fa6bf'],gipfel:['#d4dae2','#c6cdd7','#7a8494']};
+const AHN={fels:['','Arenahelfer Kurt','Arenahelferin Jana'],flor:['','Gärtnerin Rosi','Gärtner Paul'],glut:['','Feuerläufer Rico','Feuerläuferin Zoe'],flut:['','Taucherin Lea','Taucher Nico'],funk:['','Techniker Max','Technikerin Sara'],nebel:['','','Nebelseherin Ina'],frost:['','Eisläuferin Lou','Eisläuferin Kaja'],gipfel:['','','Bergführer Anton']};
+const baseOf=sp=>{let b=sp;for(let i=0;i<3;i++){const p=Object.keys(SP).find(k=>SP[k].evo&&SP[k].evo[1]===b);if(!p)break;b=p}return b};
+const nextOf=(sp,lv)=>{let s=sp;while(SP[s].evo&&SP[s].evo[0]<=lv&&SP[SP[s].evo[1]])s=SP[s].evo[1];return s};
+/* Aufbau: Start unten (E), drei Sperr-Reihen mit Lücke abwechselnd links/rechts, je ein Helfer in der Sperr-Reihe, Leitung oben */
+function buildArena(gk){const A=ARZ[gk],el=A.el,ice=el==='eis'||el==='gipfel',gate=el==='blitz'||el==='gipfel';
+  const ob=el==='natur'?'Z':el==='feuer'?'L':el==='wasser'?'A':'S',gp=el==='wasser'?'=':'O';
+  const L=[];for(let y=0;y<18;y++){L.push(Array(17).fill(y<2||y===17?'W':'O'));L[y][0]=L[y][16]='W'}
+  L[17][8]='E';
+  for(const[r,left]of[[12,true],[8,false],[4,true]]){for(let x=1;x<16;x++)L[r][x]=ob;for(const x of left?[1,2,3]:[13,14,15])L[r][x]=gate?'K':gp;L[r][8]='O'}
+  if(ice)for(const[a,b]of[[13,15],[9,11],[5,7]])for(let y=a;y<=b;y++)for(let x=1;x<16;x++)L[y][x]='I';
+  if(gate){L[16][15]='Q';L[9][1]='Q';L[5][15]='Q'}
+  // etwas Abwechslung in den Abschnitten, ohne Wege zu versperren
+  if(el==='feuer'){for(const[x,y]of[[5,14],[11,15],[6,10],[12,6],[4,6]])L[y][x]='L'}
+  if(el==='wasser'){for(const[x,y]of[[5,14],[11,14],[6,10],[10,6]])L[y][x]='A'}
+  if(el==='natur'){for(const[x,y]of[[4,15],[12,14],[5,10],[11,6],[3,2],[13,2]])L[y][x]='Z'}
+  if(el==='stein'||el==='nebel'||el==='gipfel'){L[2][1]=L[2][15]='S';L[3][3]=L[3][13]='S'}
+  for(let y=0;y<18;y++)for(let x=0;x<17;x++)map[A.y+y][A.x+x]=L[y][x]}
+(function arenaRooms(){const keys=GYM_ORDER,cols=4,GX=27,GY=28,H2=MH+2*GY+4;for(let y=MH;y<H2;y++)map.push(Array(MW).fill('#'));
+  keys.forEach((gk,i)=>{const g=GYMS[gk],x=6+(i%cols)*GX,y=OWH+5+Math.floor(i/cols)*GY;ARZ[gk]={gk,x,y,w:17,h:18,el:AEL(gk)};buildArena(gk);
+    const el=ARZ[gk].el,col=AFL[el][2],ld=g.tr[g.tr.length-1],lvs=ld.team.map(t=>t[1]),lo=Math.min(...lvs);
+    const pool=[...new Set(ld.team.map(t=>baseOf(t[0])))];
+    const hs=g.tr.slice(0,-1).map(t=>({...t,gym:1,field:g.field,ark:el}));
+    for(let k=hs.length;k<3;k++){const lv=Math.max(5,lo-4+k);hs.push({id:`ah_${gk}_${k}`,name:AHN[gk][k]||'Arenahelfer',gym:1,field:g.field,ark:el,team:[0,1].map(j=>{const s=pool[(k+j)%pool.length];return[nextOf(s,lv),lv-1+j]}),money:lv*40,intro:['Hier kommt niemand einfach so durch!','Zeig mir, ob du bereit für die Arenaleitung bist!','Ich bin die letzte Hürde vor der Leitung!'][k],lose:['Gut gekämpft! Weiter nach oben.','Respekt! Die Leitung wartet schon.','Du bist bereit. Viel Glück!'][k]})}
+    // Reihenfolge von unten nach oben: der erste Helfer steht unten
+    AHELP[gk]=hs.slice(0,3);const X=ARZ[gk].x,Y=ARZ[gk].y;
+    AHELP[gk].forEach((t,k)=>NPCS.push({x:X+8,y:Y+[12,8,4][k],dir:'d',ar:gk,shirt:col,hair:['#5a3a22','#2b2216','#c98a3a'][k],cap:k===1?col:'',...(k===1?{bun:1}:{}),tr:t}));
+    NPCS.push({x:X+8,y:Y+2,dir:'d',ar:gk,gymL:gk,shirt:col,hair:'#2b2216',cap:'',lines:[ld.name]})});
+  MH=H2})();
+function arenaAt(x,y){if(y<OWH)return null;for(const k in ARZ){const A=ARZ[k];if(x>=A.x&&x<A.x+A.w&&y>=A.y&&y<A.y+A.h)return A}return null}
+function arenaTile(c,ch,gx,gy,x,y){const A=arenaAt(gx,gy),F=AFL[A?A.el:'stein'],hs=hash(gx,gy);
+  if(ch==='#'){c.fillStyle='#17110d';c.fillRect(x-.5,y-.5,33,33);return}
+  if(ch==='W'){const front=at(gx,gy+1)!=='W'&&at(gx,gy+1)!=='#';c.fillStyle=F[2];c.fillRect(x-.5,y-.5,33,33);
+    if(front){c.fillStyle='rgba(0,0,0,.18)';for(let r=0;r<4;r++)for(let k=0;k<3;k++){const bx=x+((r%2)*6)+k*12-4;c.fillRect(bx,y+r*8+7,1.2,1.2)}c.fillStyle='rgba(255,255,255,.12)';c.fillRect(x,y,32,3);c.strokeStyle='rgba(0,0,0,.25)';c.lineWidth=1;c.beginPath();for(let r=1;r<4;r++){c.moveTo(x,y+r*8);c.lineTo(x+32,y+r*8)}for(let r=0;r<4;r++)for(let k=0;k<3;k++){const bx=x+((r%2)*6)+k*12;c.moveTo(bx,y+r*8);c.lineTo(bx,y+r*8+8)}c.stroke();c.fillStyle='rgba(0,0,0,.25)';c.fillRect(x,y+29,32,3)}
+    else{c.fillStyle='rgba(255,255,255,.08)';c.fillRect(x+2,y+2,28,28)}return}
+  const fl=(gx+gy)%2?F[0]:F[1];c.fillStyle=fl;c.fillRect(x-.5,y-.5,33,33);c.strokeStyle='rgba(0,0,0,.08)';c.lineWidth=1;c.strokeRect(x+.5,y+.5,31,31);
+  if(hs%7===0){c.fillStyle='rgba(0,0,0,.06)';ell(c,x+8+hs%16,y+10+(hs>>4)%14,3,1.6);c.fill()}
+  const same=(dx,dy)=>at(gx+dx,gy+dy)===ch;
+  if(ch==='L'||ch==='A'){const lv=ch==='L';c.fillStyle=lv?'#4a2418':'#3d6f8f';c.fillRect(x-.5,y-.5,33,33);const i0=same(-1,0)?0:4,i1=same(1,0)?32:28,j0=same(0,-1)?0:4,j1=same(0,1)?32:28;
+    c.fillStyle=lv?'#e8501f':'#4a9fe0';c.fillRect(x+i0,y+j0,i1-i0,j1-j0);c.fillStyle=lv?'#ffb03a':'rgba(255,255,255,.55)';
+    if(lv){ell(c,x+8+hs%14,y+10+(hs>>3)%10,3,2);c.fill();ell(c,x+20-(hs>>5)%8,y+22-(hs>>7)%6,2,1.4);c.fill()}else{c.fillRect(x+6+hs%10,y+10+(hs>>3)%8,8,1.5);c.fillRect(x+14-(hs>>5)%8,y+21,9,1.5)}
+    if(!same(0,-1)){c.fillStyle='rgba(0,0,0,.28)';c.fillRect(x+i0,y+j0,i1-i0,3)}return}
+  if(ch==='S'){c.fillStyle='rgba(0,0,0,.22)';ell(c,x+16,y+28,14,4);c.fill();c.fillStyle=F[2];rr(c,x+3,y+4,26,25,4);c.fill();c.fillStyle=F[1];rr(c,x+5,y+3,22,14,3);c.fill();c.fillStyle='rgba(255,255,255,.22)';c.fillRect(x+7,y+5,14,2);c.fillStyle='rgba(0,0,0,.18)';c.fillRect(x+8,y+20,16,1.5);if(A&&A.el==='nebel'){c.fillStyle='rgba(190,170,255,.7)';c.font='bold 9px sans-serif';c.textAlign='center';c.fillText('✦',x+16,y+14);c.textAlign='start'}return}
+  if(ch==='Z'){c.fillStyle='rgba(0,0,0,.2)';ell(c,x+16,y+29,15,4);c.fill();c.fillStyle='#3e7a35';rr(c,x+1,y+3,30,26,9);c.fill();c.fillStyle='#57a046';for(let k=0;k<5;k++){ell(c,x+6+((hs>>k)%5)*5,y+7+((hs>>(k+3))%4)*4,5,4);c.fill()}c.fillStyle='#7cc35e';ell(c,x+11,y+8,3,2);c.fill();if(hs%3===0){c.fillStyle='#f5a7c4';ell(c,x+20,y+15,2,2);c.fill();c.fillStyle='#fff1a8';ell(c,x+9,y+20,1.6,1.6);c.fill()}return}
+  if(ch==='I'){c.fillStyle='rgba(210,240,255,.75)';c.fillRect(x-.5,y-.5,33,33);c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=1.4;c.beginPath();c.moveTo(x+5+hs%8,y+22);c.lineTo(x+13+hs%8,y+14);c.moveTo(x+16+hs%6,y+27);c.lineTo(x+22+hs%6,y+21);c.stroke()}
+  if(ch==='E'){c.fillStyle='#8a5a3a';rr(c,x+3,y+6,26,20,4);c.fill();c.fillStyle='#b5835a';rr(c,x+6,y+9,20,14,3);c.fill();c.fillStyle='#fff3d6';c.font='bold 12px Fredoka,sans-serif';c.textAlign='center';c.fillText('▼',x+16,y+21);c.textAlign='start'}
+  if(ch==='Q'||ch==='J'){const on=ch==='J';c.fillStyle='rgba(0,0,0,.25)';ell(c,x+16,y+19,11,6);c.fill();c.fillStyle=on?'#7fd46a':'#e9c542';ell(c,x+16,y+16,10,6);c.fill();c.fillStyle=on?'#4f9e3f':'#b8902a';ell(c,x+16,y+16,5,3);c.fill();if(!on){c.fillStyle='#fff';c.font='bold 10px sans-serif';c.textAlign='center';c.fillText('⚡',x+16,y+13);c.textAlign='start'}}
+  if(ch==='K'){c.fillStyle='rgba(0,0,0,.25)';c.fillRect(x+2,y+24,28,5);c.fillStyle='#5f6672';for(let k=0;k<4;k++)c.fillRect(x+3+k*8,y+2,4,26);c.fillStyle='#f2d14a';c.fillRect(x+1,y+8,30,3);c.fillRect(x+1,y+19,30,3);c.fillStyle='rgba(255,240,140,.7)';c.fillRect(x+1,y+8,30,1)}}
+async function enterGym(b){const gk=b.gym,A=ARZ[gk],g=GYMS[gk];mode='dialog';held.length=0;veil={on:true,t0:performance.now(),img:''};await wait(380);
+  buildArena(gk);P.x=A.x+8;P.y=A.y+16;P.dir='u';P.mv=null;if(P.bike){P.bike=false;G.bike=false}FOL.x=null;FOL.y=null;updHud();
+  veil={on:false,t0:performance.now(),img:''};await wait(250);
+  if(!G.badges.includes(gk)){const left=AHELP[gk].filter(t=>!G.beaten.includes(t.id)).length,hint={eis:'Vorsicht, auf dem Eis rutschst du bis zum nächsten Hindernis!',gipfel:'Auf dem Eis rutschst du. Die gelben Schalter öffnen die Gitter.',blitz:'Tritt auf die gelben Schalter, dann öffnen sich die Gitter.',feuer:'Bleib auf den Wegen, die Lava ist heiß!',wasser:'Über die Holzstege kommst du ans andere Ufer.',nebel:'Im Nebel siehst du nur wenige Felder weit.',natur:'Such dir den Weg zwischen den Bäumen hindurch.',stein:'Such dir den Weg zwischen den Säulen hindurch.'}[A.el];
+    await say(`🏟️ Arena von ${g.town}. ${left?`Besiege ${left===1?'den letzten Helfer':`die ${left} Helfer`}, dann kämpft ${g.leader} gegen dich.`:`${g.leader} erwartet dich ganz oben.`} ${hint}`);hideDlg()}
+  mode='world';save()}
+async function exitGym(A){const b=BLD.find(q=>q.gym===A.gk);mode='dialog';held.length=0;veil={on:true,t0:performance.now(),img:''};await wait(380);
+  P.x=b.door;P.y=b.y+b.h;P.dir='d';P.mv=null;FOL.x=null;FOL.y=null;veil={on:false,t0:performance.now(),img:''};await wait(200);mode='world';save()}
+async function gymLeader(n){const gk=n.gymL,g=GYMS[gk];mode='dialog';held.length=0;
+  if(G.badges.includes(gk)){const r=await arena(gk);hideDlg();mode='world';if(r!=='lose')save();return}
+  const left=AHELP[gk].filter(t=>!G.beaten.includes(t.id));
+  if(left.length){await say(`${g.leader}: Willkommen! Erst wenn du alle ${AHELP[gk].length} Helfer dieser Arena besiegt hast, kämpfe ich gegen dich. Noch ${left.length} übrig.`);hideDlg();mode='world';return}
+  const ld=g.tr[g.tr.length-1];await say(`${ld.name}: ${ld.intro}`);hideDlg();
+  const tr={...ld,gym:1,field:g.field,ark:ARZ[gk].el,team:ld.team.map(([sp,lv])=>mk(sp,lv)),i:0};mode='trans';transT=performance.now();await wait(650);
+  const r=await battle(tr.team[0],tr);if(r!=='win')return;mode='dialog';held.length=0;await gymWin(gk);hideDlg();mode='world';save()}
+function pressSwitch(x,y){const A=arenaAt(x,y);if(!A)return;map[y][x]='J';let r=y-1;for(;r>=A.y;r--){let any=false;for(let i=A.x;i<A.x+A.w;i++)if(map[r][i]==='K'){map[r][i]='O';any=true}if(any)break}SND.fx('level');
+  (async()=>{mode='dialog';held.length=0;await say('⚡ Klick! Irgendwo öffnet sich ein Gitter.');hideDlg();mode='world'})()}
+function arenaFog(c,sx,sy,vw,vh){const g=c.createRadialGradient(sx,sy,TS*2,sx,sy,TS*4.4);g.addColorStop(0,'rgba(200,204,222,0)');g.addColorStop(1,'rgba(200,204,222,.96)');c.fillStyle=g;c.fillRect(0,0,vw,vh)}
+
 const FLY=['gipfeladler','polarfalke','rabenfuerst','blattgreif','aurorafalter','schuhu','moewix','feuerfink','frostfink','kraehling','lichtfalter','nebelfalter','surrling','nachtschwirr','flatterblatt','strahlquall'];
 const AFFE={russling:'aschwolf',surrling:'gipfeladler',tropfi:'tiefleucht'};
 const affH=m=>{const a=m.aff||0,n=a>=220?5:a>=160?4:a>=100?3:a>=50?2:a>=15?1:0;return '❤️'.repeat(n)+'🤍'.repeat(5-n)};
@@ -2388,7 +2471,7 @@ async function door(){
   if(HEALN[b.id]){const[tw,nn]=HEALN[b.id];G.home=tw;await say(`${nn}: Willkommen in der Heilstation von ${TOWNS[tw].n}!`);healAll();updHud();SND.fx('heil');await say('Deine Glimmlinge sind wieder topfit!');if(canCook())await kitchen('Küche')}
   else if(SHOPN[b.id]){await shopVisit(SHOPN[b.id],b.id)}
   else if(b.id==='liga'||b.id==='zirkel'){const r=await(b.id==='liga'?liga():zirkelBau());if(r==='lose'){hideDlg();veil={on:false,t0:performance.now(),img:veil&&veil.img};P.inside=false;mode='world';save();return}}
-  else if(b.gym){const r=await arena(b.gym);if(r==='lose'){hideDlg();veil={on:false,t0:performance.now(),img:veil&&veil.img};P.inside=false;mode='world';save();return}}
+  else if(b.gym){P.inside=false;await enterGym(b);return}
   else{for(;;){const i=await choose('Zuhause. Was möchtest du tun?',[{l:'Bis zum Abend ruhen',sub:'20:30 Uhr'},{l:'Bis zum Morgen schlafen',sub:'07:00 Uhr'},{l:'Kochen',sub:canCook()?'🍳 Zutaten da':'Keine Zutaten'},{l:'🛋️ Einrichten',sub:'Möbel bauen und stellen'},{l:'Nichts'}]);
     if(i===3){hideDlg();await new Promise(res=>{hausRes=res;mode='menu';tab='haus';sel=-1;panel.hidden=false;renderPanel()});mode='dialog';continue}
     if(i<2){G.min=i?420:1230;healAll();updHud();G.home='moosbach';await say(i?'Gut geschlafen! Ein neuer Morgen beginnt.':'Du döst bis zum Abend. Draußen wird es dunkel …');break}
@@ -2411,7 +2494,7 @@ function bikeDraw(x,y,dir,ph,mv,t){const c=ctx,cx=x+16,fy=y+30;c.fillStyle='rgba
       c.fillStyle='#fff3b0';c.strokeStyle='#2b2216';c.lineWidth=.8;ell(c,cx,fy-17.6,1.7,1.5);c.fill();c.stroke()}
     else{c.fillStyle='#d0453a';rr(c,cx-1.6,fy-12.6,3.2,2.2,1);c.fill();c.fillStyle='#ff6a5a';ell(c,cx,fy-11.5,1,.8);c.fill()}
     c.restore()}}
-function toggleBike(){if(mode!=='world'||!G.bag.velo)return;P.bike=!P.bike;G.bike=P.bike;updHud();save()}
+function toggleBike(){if(mode!=='world'||!G.bag.velo)return;if(P.y>=OWH&&arenaAt(P.x,P.y)){talk(['In der Arena wird nicht Velo gefahren!']);return}P.bike=!P.bike;G.bike=P.bike;updHud();save()}
 function heldDir(){return held[held.length-1]}
 function updateWorld(dt){
   const now=performance.now();
@@ -2806,7 +2889,7 @@ function renderPanel(){
       farm:`Säe auf deinem Feld in Moosbach oder in Blütenau. Samen gibt es im Laden. ${pl.length?`Beete: ${pl.length} bepflanzt, ${ripe} reif.`:'Gerade wächst nichts.'}`,
       kochen:'Koche zuhause in Moosbach oder in einer Heilstation. Essen heilt wie ein Trank.'};
     h+=`<div class="rows">${Object.keys(SK).map(k=>{const sk=G.skills[k],nd=skillNeed(sk.lv);return `<div class="item"><b>${SK[k].ic} ${SK[k].n}</b><span class="cnt">Stufe ${sk.lv}</span><div class="bars"><span>EP</span><span class="hp"><i style="width:${sk.xp/nd*100}%;background:#3a8fd6"></i></span><b>${sk.xp}/${nd}</b></div><small>${how[k]}</small><ul class="perks">${SK[k].perks.map(([l,t])=>`<li class="${sk.lv>=l?'ok':''}">${sk.lv>=l?'✓':'○'} <b>Stufe ${l}:</b> ${t}</li>`).join('')}</ul></div>`}).join('')}</div>`}
-  if(tab==='map'){const here=areaAt(P.x,P.y),vt=G.visited||[];h+=`<div class="mapw"><canvas id="mapc" width="${MW*6}" height="${MH*6}" style="aspect-ratio:${MW}/${MH}"></canvas></div>${pmsg?`<p class="pmsg">${esc(pmsg)}</p>`:''}<p class="hint">📍 Du bist hier: <b>${here?esc(here.n):'unterwegs'}</b>. 🐎 Tippe auf ein besuchtes Dorf, um mit der Kutsche hinzufahren.${canFly()?' 🕊️ Mit deinem fliegenden Glimmling erreichst du auch alle ⛺ Rastplätze.':''}</p>
+  if(tab==='map'){const here=areaAt(P.x,P.y),vt=G.visited||[];h+=`<div class="mapw"><canvas id="mapc" width="${MW*6}" height="${OWH*6}" style="aspect-ratio:${MW}/${OWH}"></canvas></div>${pmsg?`<p class="pmsg">${esc(pmsg)}</p>`:''}<p class="hint">📍 Du bist hier: <b>${here?esc(here.n):'unterwegs'}</b>. 🐎 Tippe auf ein besuchtes Dorf, um mit der Kutsche hinzufahren.${canFly()?' 🕊️ Mit deinem fliegenden Glimmling erreichst du auch alle ⛺ Rastplätze.':''}</p>
     <h4>🐎 Kutsche</h4><p class="hint">Fahr kostenlos in jedes Dorf, das du schon besucht hast.</p><div class="trv">${Object.keys(TOWNS).filter(t=>vt.includes(t)).map(t=>`<button class="pbtn" data-a="travel" data-t="${t}"${here&&here.town===t?' disabled':''}>${TOWNS[t].n}</button>`).join('')}</div>`}
   if(tab==='help')h+='<button class="pbtn wkbtn" data-a="wiki">📚 Glimmpedia öffnen: alle Glimmlinge im Überblick</button>'+guideHtml();
   if(tab==='konto')h+=kontoHtml();
@@ -2827,20 +2910,20 @@ panel.addEventListener('click',e=>{const cn=e.target.closest&&e.target.closest('
   if(!h){const tx=x/cn._k,ty=y/cn._k,a=AREAS.find(a=>a.town&&tx>=a.x&&tx<a.x+a.w&&ty>=a.y&&ty<a.y+a.h);if(a)h=cn._hits.find(q=>q.t===a.town)||{t:a.town,no:1}}
   if(!h)return;if(h.t.startsWith('rast:')){if(!canFly()){pmsg='Zu Rastplätzen kannst du ab 6 Orden mit einem fliegenden Glimmling fliegen.';renderPanel();return}travelTo(h.t);return}const here=areaAt(P.x,P.y);if(h.no||!(G.visited||[]).includes(h.t)){pmsg='Dort warst du noch nicht. Die Kutsche fährt nur in Dörfer, die du schon besucht hast.';renderPanel();return}
   if(here&&here.town===h.t){pmsg=`Du bist schon in ${TOWNS[h.t].n}.`;renderPanel();return}travelTo(h.t)});
-function drawMap(cn){if(!cn)return;const dpr=Math.min(3,window.devicePixelRatio||1),cw=cn.getBoundingClientRect().width||MW*6;cn.width=Math.round(cw*dpr);cn.height=Math.round(cn.width*MH/MW);
+function drawMap(cn){if(!cn)return;const dpr=Math.min(3,window.devicePixelRatio||1),cw=cn.getBoundingClientRect().width||MW*6;cn.width=Math.round(cw*dpr);cn.height=Math.round(cn.width*OWH/MW);
   const c=cn.getContext('2d'),k=cn.width/MW,u=dpr;
-  const lo=document.createElement('canvas');lo.width=MW;lo.height=MH;const l=lo.getContext('2d');
-  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const ch=map[y][x];const rg=RG(x,y);l.fillStyle=rg==='w'?(ch==='T'?'#3f6a5a':ch==='~'?'#8cc4e8':ch===';'?'#bcd4dc':ch===','||ch==='D'?'#c8d2da':'#e8f0f4'):rg==='u'?(ch==='T'?'#4b7a45':ch==='P'?'#e6dfc8':ch==='~'?'#4a9fe0':ch===';'?'#7a9a5a':ch===','?'#d9c9a0':'#c9c0a2'):rg==='m'?(ch==='T'?'#4a4a38':ch==='~'?'#3f6f62':ch===';'?'#4f6a3a':ch===','||ch==='D'?'#b39c74':'#73845a'):ch==='T'?'#4b8f45':ch==='~'?'#4a9fe0':MC[ch]||'#5d9e4c';l.fillRect(x,y,1,1)}
+  const lo=document.createElement('canvas');lo.width=MW;lo.height=OWH;const l=lo.getContext('2d');
+  for(let y=0;y<OWH;y++)for(let x=0;x<MW;x++){const ch=map[y][x];const rg=RG(x,y);l.fillStyle=rg==='w'?(ch==='T'?'#3f6a5a':ch==='~'?'#8cc4e8':ch===';'?'#bcd4dc':ch===','||ch==='D'?'#c8d2da':'#e8f0f4'):rg==='u'?(ch==='T'?'#4b7a45':ch==='P'?'#e6dfc8':ch==='~'?'#4a9fe0':ch===';'?'#7a9a5a':ch===','?'#d9c9a0':'#c9c0a2'):rg==='m'?(ch==='T'?'#4a4a38':ch==='~'?'#3f6f62':ch===';'?'#4f6a3a':ch===','||ch==='D'?'#b39c74':'#73845a'):ch==='T'?'#4b8f45':ch==='~'?'#4a9fe0':MC[ch]||'#5d9e4c';l.fillRect(x,y,1,1)}
   c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(lo,0,0,cn.width,cn.height);
-  const blob=(test,col,r)=>{const T=(x,y)=>map[y]&&map[y][x]!==undefined&&test(map[y][x]);c.fillStyle=col;c.beginPath();for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(T(x,y)){const X=(x+.5)*k,Y=(y+.5)*k,R=r*k;c.moveTo(X+R,Y);c.arc(X,Y,R,0,Math.PI*2);if(T(x+1,y))c.rect(X,Y-R,k,2*R);if(T(x,y+1))c.rect(X-R,Y,2*R,k);if(T(x+1,y)&&T(x,y+1)&&T(x+1,y+1))c.rect(X,Y,k,k)}c.fill('nonzero')};
+  const blob=(test,col,r)=>{const T=(x,y)=>map[y]&&map[y][x]!==undefined&&test(map[y][x]);c.fillStyle=col;c.beginPath();for(let y=0;y<OWH;y++)for(let x=0;x<MW;x++)if(T(x,y)){const X=(x+.5)*k,Y=(y+.5)*k,R=r*k;c.moveTo(X+R,Y);c.arc(X,Y,R,0,Math.PI*2);if(T(x+1,y))c.rect(X,Y-R,k,2*R);if(T(x,y+1))c.rect(X-R,Y,2*R,k);if(T(x+1,y)&&T(x,y+1)&&T(x+1,y+1))c.rect(X,Y,k,k)}c.fill('nonzero')};
   const isW=ch=>ch==='~',isP=ch=>ch===','||ch==='D',isT=ch=>ch==='T';
   blob(isW,'#3d8fd6',.78);blob(isW,'#4fa3e6',.6);
-  c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=1*u;for(let y=0;y<MH;y+=3)for(let x=(y*7)%5;x<MW;x+=5)if(isW(map[y][x])&&isW(map[y][x+1]||'')){c.beginPath();c.moveTo(x*k,(y+.5)*k);c.quadraticCurveTo((x+.6)*k,(y+.2)*k,(x+1.2)*k,(y+.5)*k);c.stroke()}
+  c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=1*u;for(let y=0;y<OWH;y+=3)for(let x=(y*7)%5;x<MW;x+=5)if(isW(map[y][x])&&isW(map[y][x+1]||'')){c.beginPath();c.moveTo(x*k,(y+.5)*k);c.quadraticCurveTo((x+.6)*k,(y+.2)*k,(x+1.2)*k,(y+.5)*k);c.stroke()}
   blob(ch=>ch==='g'||ch==='v','#e8722f',.6);
   blob(isP,'#d9bf86',.62);blob(isP,'#efdcab',.44);
   blob(isT,'#2c6331',.82);
-  c.fillStyle='#3f8040';for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(isT(map[y][x])){c.beginPath();c.arc((x+.42)*k,(y+.4)*k,.5*k,0,Math.PI*2);c.fill()}
-  c.fillStyle='rgba(150,210,120,.55)';for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(isT(map[y][x])&&(x+y)%2===0){c.beginPath();c.arc((x+.3)*k,(y+.28)*k,.2*k,0,Math.PI*2);c.fill()}
+  c.fillStyle='#3f8040';for(let y=0;y<OWH;y++)for(let x=0;x<MW;x++)if(isT(map[y][x])){c.beginPath();c.arc((x+.42)*k,(y+.4)*k,.5*k,0,Math.PI*2);c.fill()}
+  c.fillStyle='rgba(150,210,120,.55)';for(let y=0;y<OWH;y++)for(let x=0;x<MW;x++)if(isT(map[y][x])&&(x+y)%2===0){c.beginPath();c.arc((x+.3)*k,(y+.28)*k,.2*k,0,Math.PI*2);c.fill()}
   for(const b of BLD){c.fillStyle='rgba(0,0,0,.25)';rr(c,b.x*k+1.5*u,b.y*k+2*u,b.w*k,b.h*k,2*u);c.fill();c.fillStyle=b.roof;rr(c,b.x*k,b.y*k,b.w*k,b.h*k,2*u);c.fill();c.fillStyle='rgba(255,255,255,.22)';rr(c,b.x*k,b.y*k,b.w*k,b.h*k*.4,2*u);c.fill();c.strokeStyle='rgba(40,25,15,.7)';c.lineWidth=1*u;rr(c,b.x*k,b.y*k,b.w*k,b.h*k,2*u);c.stroke()}
   const seen=G.areas||[];c.fillStyle='rgba(16,24,20,.8)';for(const a of AREAS)if(!seen.includes(a.n)){c.fillRect(a.x*k-.5,a.y*k-.5,a.w*k+1,a.h*k+1)}
   const lab={};for(const a of AREAS){if(lab[a.n])continue;lab[a.n]=a.lx?[a.lx*k,a.ly*k]:[(a.x+a.w/2)*k,(a.y+(a.town?a.h*.2:a.h/2))*k]}
@@ -3090,7 +3173,7 @@ const scr=$('.screen');function frame(t){musicTick();
     if(mode==='trans'){const k=Math.min(1,(t-transT)/600);ctx.fillStyle='#0b0f1a';for(let i=0;i<8;i++){const w=W*k;ctx.fillRect(i%2?W-w:0,i*VH/8,w,VH/8+1)}}}
   requestAnimationFrame(frame);
 }
-if(location.hash==='#dev')window.GW={HX,paint,paintV,SP,ENC,ZN,MOVES,AFFE,TRADE,battle,mk,PX,PL,map,p:()=>P,g:()=>G,b:()=>B,night:v=>{window.__nt=v},LIGA,ZB,AREAS,NPCS,BLD,TOWNS,SIGNS,LEGS,RIV,at,walk,fx,fy,ITW,RAST,need};
+if(location.hash==='#dev')window.GW={HX,paint,paintV,SP,ENC,ZN,MOVES,AFFE,TRADE,battle,mk,PX,PL,map,ARZ,AHELP,NPCS,gym:gk=>enterGym(BLD.find(q=>q.gym===gk)),lead:gk=>gymLeader(NPCS.find(n=>n.gymL===gk)),walk:(x,y)=>walk(x,y),p:()=>P,g:()=>G,b:()=>B,night:v=>{window.__nt=v},LIGA,ZB,AREAS,NPCS,BLD,TOWNS,SIGNS,LEGS,RIV,at,walk,fx,fy,ITW,RAST,need};
 fresh();mode='boot';requestAnimationFrame(frame);(async()=>{await new Promise(r=>setTimeout(r,0));await cloudBoot();begin()})();
 /* ---------- Glimmpedia ---------- */
 const WK={q:'',ty:'',sort:'nr',zone:'',cmp:[],prev:null,lv:5};
