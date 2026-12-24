@@ -1153,6 +1153,7 @@ function tile(ch,gx,gy,x,y,t){
   if(hs%3===0&&ch==='.'&&!gb){c.strokeStyle='#63ae4b';c.lineWidth=1.6;c.lineCap='round';const bx=x+6+hs%18,by=y+12+(hs>>5)%16,w=wind(gx,gy,t)*.5;blade(c,bx,by,6,-2+w);blade(c,bx+3,by,7,1.5+w);blade(c,bx+6,by,5,3+w)}
   if(!gb&&!DYN.has(ch))zoneGround(c,ch,gx,gy,x,y,hs);
   if(ch===','&&!gb&&zoneOf(gx,gy)==='sieg')siegRoad(c,gx,gy,x,y,hs);
+  else if(ch===','&&!gb&&zoneOf(gx,gy)==='stein')cobbleRoad(c,gx,gy,x,y,hs);
   else if(ch===','||ch==='D'){
     const PW=gb==='w'?['#d5dde3','#c2ccd4','#b0bcc6']:gb==='m'?['#b39c74','#9d8660','#8a744f']:['#e6cf9b','#d3b77f','#c9a96d'];if(!texB(gb==='w'?'schnee':'weg',gb==='w'?'rgba(213,221,227,.55)':gb==='m'?'rgba(140,120,80,.35)':'rgba(236,214,160,.6)',x,y,gx,gy)){c.fillStyle=PW[0];c.fillRect(x-.5,y-.5,33,33)}
     c.fillStyle=PW[1];for(let i=0;i<3;i++){ell(c,x+3+(hs>>(i*5))%26,y+3+(hs>>(i*5+3))%26,1.6+(i%2),1.2);c.fill()}
@@ -2949,7 +2950,7 @@ function desertFx(c,cx,cy,vw,vh,t){const A=AREAS.find(a=>a.n==='Glutsteppe');if(
   const dx=(A.x+A.w/2)*TS+Math.sin(t/9000)*A.w*TS*.35,dy=(A.y+A.h/2)*TS+Math.cos(t/7000)*A.h*TS*.3,gx=Math.floor(dx/TS),gy=Math.floor(dy/TS);
   if(gbOf(gx,gy)==='a'&&'.a;,'.includes(at(gx,gy))){const sx=dx-cx,sy=dy-cy;if(sx>-40&&sx<vw+40&&sy>-60&&sy<vh+20){for(let j=0;j<7;j++){const k=j/6,w=5+k*13,a=t/170+j*.9;c.strokeStyle=`rgba(225,190,140,${.35-.03*j})`;c.lineWidth=2;c.beginPath();c.ellipse(sx+Math.sin(a)*3*k,sy-j*6,w,w*.32,0,a,a+4.2);c.stroke()}}}}
 /* Gebiete mit eigenem Aussehen: Felshang (Felsplatten, Brocken, Bergblumen) und Flüsterwald (Waldboden, Lichtflecken, Farne, Pilze) */
-function zoneOf(gx,gy){if(!ZRC){ZRC=[];const f=AREAS.find(a=>a.n==='Felshang'),w=AREAS.find(a=>a.n==='Flüsterwald');if(f)ZRC.push([f.x,0,f.x+f.w,f.y+f.h,'fels']);if(w)ZRC.push([w.x,w.y,w.x+w.w,w.y+w.h,'wald']);const sg=AREAS.find(a=>a.n==='Siegesstraße'),sd=AREAS.find(a=>a.n==='Siegesdorf');if(sg)ZRC.push([sg.x,sd?sd.y+sd.h:sg.y,sg.x+sg.w,sg.y+sg.h,'sieg']);const sf=AREAS.find(a=>a.n==='Safari-Zone');if(sf)ZRC.push([sf.x-8,SAFY-2,sf.x+sf.w+8,MH,'safa'])}for(const r of ZRC)if(gx>=r[0]&&gy>=r[1]&&gx<r[2]&&gy<r[3])return r[4];return null}
+function zoneOf(gx,gy){if(!ZRC){ZRC=[];const f=AREAS.find(a=>a.n==='Felshang'),w=AREAS.find(a=>a.n==='Flüsterwald');if(f)ZRC.push([f.x,0,f.x+f.w,f.y+f.h,'fels']);if(w)ZRC.push([w.x,w.y,w.x+w.w,w.y+w.h,'wald']);const sg=AREAS.find(a=>a.n==='Siegesstraße'),sd=AREAS.find(a=>a.n==='Siegesdorf');if(sg)ZRC.push([sg.x,sd?sd.y+sd.h:sg.y,sg.x+sg.w,sg.y+sg.h,'sieg']);const sp=AREAS.find(a=>a.n==='Steinpfad');if(sp)ZRC.push([sp.x,sp.y,sp.x+sp.w,sp.y+sp.h,'stein']);const sf=AREAS.find(a=>a.n==='Safari-Zone');if(sf)ZRC.push([sf.x-8,SAFY-2,sf.x+sf.w+8,MH,'safa'])}for(const r of ZRC)if(gx>=r[0]&&gy>=r[1]&&gx<r[2]&&gy<r[3])return r[4];return null}
 /* Grundfarbe des Grases je Gebiet (nur der Grasboden, nicht Bäume oder Figuren), mit weichem Rand */
 function zoneTint(c,cx,cy,vw,vh){if(!ZRC)zoneOf(0,0);const F=96;for(const r of ZRC){const wd=r[4]==='wald',sg=r[4]==='sieg',sv=r[4]==='safa',col=wd?'16,58,32':sg?'255,206,96':sv?'200,160,60':'150,136,70',A=wd?.24:sg?.1:sv?.6:.12;
   const X0=(r[0]<=2?-4:r[0])*TS-cx,Y0=(r[1]<=2?-4:r[1])*TS-cy,X1=r[2]*TS-cx,Y1=r[3]*TS-cy;if(X1<0||Y1<0||X0>vw||Y0>vh)continue;if(sv)c.globalCompositeOperation='color';
@@ -2961,7 +2962,7 @@ const FGC=new Map(),WGC=new Map();
 function capPut(M,k,v,n){M.set(k,v);if(M.size>n)M.delete(M.keys().next().value)}
 function zoneBlock(gx,gy,z,ok){const L=[];for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++){const i=gx+a,j=gy+b;if(zoneOf(i,j)!==z||ok.indexOf(at(i,j))<0||gbOf(i,j))L.push(i*32,j*32,i*32+32,j*32+32)}return L}
 function zoneNeutral(L,wx,wy,v,to,R){let m=R;for(let q=0;q<L.length;q+=4){const dx=Math.max(L[q]-wx,0,wx-L[q+2]),dy=Math.max(L[q+1]-wy,0,wy-L[q+3]),d=dx*dx+dy*dy;if(d<m*m)m=Math.sqrt(d)}if(m>=R)return v;const w=1-m/R;return v+(to-v)*w*w*(3-2*w)}
-function zoneGround(c,ch,gx,gy,x,y,hs){const z=zoneOf(gx,gy);if(z==='fels'&&'.frT'.includes(ch))felsGround(c,gx,gy,x,y,hs,ch);else if(z==='wald'&&'.frTYq'.includes(ch))waldGround(c,gx,gy,x,y,hs,ch);else if(z==='sieg'&&ch==='.')siegGround(c,gx,gy,x,y,hs);else if(z==='safa'&&'.frTq'.includes(ch))savGround(c,gx,gy,x,y,hs,ch)}
+function zoneGround(c,ch,gx,gy,x,y,hs){const z=zoneOf(gx,gy);if(z==='fels'&&'.frT'.includes(ch))felsGround(c,gx,gy,x,y,hs,ch);else if(z==='wald'&&'.frTYq'.includes(ch))waldGround(c,gx,gy,x,y,hs,ch);else if(z==='sieg'&&ch==='.')siegGround(c,gx,gy,x,y,hs);else if(z==='safa'&&'.frTq'.includes(ch))savGround(c,gx,gy,x,y,hs,ch);else if(z==='stein'&&ch==='.')steinGround(c,gx,gy,x,y,hs)}
 function felsAt(wx,wy){return .5+.26*Math.sin(wx/61+wy/83)*Math.cos(wy/53-wx/97)+.15*Math.sin(wx/27-wy/35)+.07*Math.sin(wx/12+wy/15)}
 /* Felsplatten: flache, leicht erhöhte Steinflächen mit Licht oben, Kante unten, Rissen, Moos und Kieseln.
    Die Steinoberfläche ist ein einmal gerechnetes, sich nach 256 Einheiten wiederholendes Muster; je Feld wird nur die Form ausgeschnitten und schattiert */
@@ -3127,6 +3128,17 @@ function hidFx(c,cx,cy,vw,vh,t){if(!G||P.inside||P.y>=OWH)return;const g=G.got||
 async function findHidden(h){mode='dialog';held.length=0;G.got=G.got||[];G.got.push(h.id);giveRw(h.it);updHud();save();try{SND.fx('level')}catch(e){}
   const nm=h.it[0]==='money'?'Glimmtaler':h.it[0]==='kugel'?'Glimmkugel':ITEMS[h.it[0]].n,n=hidList().filter(q=>G.got.includes(q.id)).length;
   await say(`✨ Hier hat etwas geglitzert! Du findest ${h.it[1]} × ${nm}.`);await say(`🔍 Versteckte Schätze: ${n} von ${hidList().length} gefunden.`);hideDlg();mode='world';await checkAch()}
+/* Steinpfad: Kopfsteinpflaster statt Sandweg, flache Steine und Kiesel im Gras */
+function cobbleRoad(c,gx,gy,x,y,hs){const R=(a,b)=>{const q=at(a,b);return q===','||q==='D'||q==='H'||q==='='};
+  c.fillStyle='#8d887a';c.fillRect(x-.5,y-.5,33,33);
+  for(let j=0;j<4;j++){const wy=gy*4+j,off=(wy%2)*4;for(let i=-1;i<4;i++){const wc=gx*4+i,h=hash(wc*5+off*3+1,wy*11+3),sx=x+i*8+off+((h%3)-1)*.5,sy=y+j*8+(((h>>>2)%3)-1)*.4,w=6.8,hh=6.6;if(sx+w<x-1||sx>x+33)continue;
+    c.fillStyle=['#cbc4b2','#bfb7a4','#d5cebd','#b5ad99','#c6bea9','#aca490'][h%6];rr(c,sx+.6,sy+.7,w,hh,2.6);c.fill();
+    c.fillStyle='rgba(255,255,255,.32)';rr(c,sx+1.4,sy+1.1,w-2.4,1.5,.7);c.fill();c.fillStyle='rgba(60,50,40,.2)';rr(c,sx+1.1,sy+hh-.9,w-1.2,1.3,.6);c.fill();
+    if(h%9===0){c.fillStyle='rgba(95,140,70,.55)';ell(c,sx+w*.6,sy+hh*.6,1.6,1);c.fill()}}}
+  c.fillStyle='#77715f';if(!R(gx-1,gy))c.fillRect(x,y,2,32);if(!R(gx+1,gy))c.fillRect(x+30,y,2,32);if(!R(gx,gy-1))c.fillRect(x,y,32,2);if(!R(gx,gy+1))c.fillRect(x,y+30,32,2);
+  c.strokeStyle='#6bb653';c.lineWidth=1.6;c.lineCap='round';if(!R(gx,gy-1)){blade(c,x+6+hs%8,y+3,5,-1.5);blade(c,x+20+hs%6,y+3,6,1.5)}if(!R(gx-1,gy))blade(c,x+2,y+12+hs%10,5,-2);if(!R(gx+1,gy))blade(c,x+30,y+10+hs%12,5,2)}
+function steinGround(c,gx,gy,x,y,hs){if(hs%9===0){for(let k=0;k<3;k++){const h=hash(gx*7+k,gy*3+k*5),px=x+6+h%20,py=y+8+(h>>>5)%18,w=3+(h>>>9)%3;c.fillStyle='rgba(40,50,30,.22)';ell(c,px+.6,py+1.2,w+.6,w*.55);c.fill();c.fillStyle=['#b9b3a3','#a59f90','#cbc5b6'][h%3];ell(c,px,py,w,w*.6);c.fill();c.fillStyle='rgba(255,255,255,.3)';ell(c,px-w*.3,py-w*.2,w*.4,w*.18);c.fill()}}
+  else if(hs%17===5){const fx=x+16,fy=y+21;c.fillStyle='rgba(40,50,30,.25)';ell(c,fx+1,fy+3,10,3.2);c.fill();c.fillStyle='#9e988a';ell(c,fx,fy,9.5,5);c.fill();c.fillStyle='#b8b2a3';ell(c,fx-1.5,fy-1.5,6,2.6);c.fill();c.fillStyle='#6aa04e';ell(c,fx+3,fy-2.6,3.6,1.5);c.fill()}}
 /* Strand und Wiese: geschwungene, weiche Grenze statt Kachelkanten (Feld aus den 5x5 Nachbarn, wie am Ufer) */
 const BEC=new Map();let BEM=null;
 function beachCls(a,b){const ch=at(a,b);if(ch==='~'||ch==='=')return 1;const g=gbOf(a,b);return g==='n'?1:g?-1:0}
