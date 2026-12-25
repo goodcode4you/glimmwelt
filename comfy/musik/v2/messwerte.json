@@ -129,5 +129,120 @@
   "ende_db": -15.0,
   "kb": 832,
   "kbit_s": 88
+ },
+ "moor": {
+  "quelle": "moor_g.flac",
+  "alle_versuche": {
+   "moor_g.flac": 1.81,
+   "moor_a.flac": 14.11,
+   "moor_b.flac": 9.62,
+   "moor_d.flac": 5.36,
+   "moor_f.flac": 5.98,
+   "moor_c.flac": 12.92
+  },
+  "bpm": 84,
+  "takte": 25,
+  "laenge_s": 71.4,
+  "loopStart": 0.0,
+  "loopEnd": 71.4286,
+  "loecher_prozent": 1.81,
+  "schleifen_aehnlichkeit": 0.418,
+  "lufs": -16.0,
+  "spitze_dbfs": -1.0,
+  "anfang_db": 4.3,
+  "ende_db": 0.5,
+  "kb": 837,
+  "kbit_s": 96
+ },
+ "ruine": {
+  "quelle": "ruine_d.flac",
+  "alle_versuche": {
+   "ruine_d.flac": 0.44,
+   "ruine_a.flac": 2.09,
+   "ruine_c.flac": 5.48,
+   "ruine_b.flac": 4.12
+  },
+  "bpm": 88,
+  "takte": 28,
+  "laenge_s": 76.4,
+  "loopStart": 0.0,
+  "loopEnd": 76.3636,
+  "loecher_prozent": 0.44,
+  "schleifen_aehnlichkeit": 0.711,
+  "lufs": -16.0,
+  "spitze_dbfs": -1.0,
+  "anfang_db": 3.8,
+  "ende_db": -10.9,
+  "kb": 895,
+  "kbit_s": 96
+ },
+ "tiefsee": {
+  "quelle": "tiefsee_a.flac",
+  "alle_versuche": {
+   "tiefsee_a.flac": 0.76,
+   "tiefsee_d.flac": 0.89,
+   "tiefsee_b.flac": 8.4,
+   "tiefsee_c.flac": 9.53
+  },
+  "bpm": 76,
+  "takte": 24,
+  "laenge_s": 75.8,
+  "loopStart": 0.0,
+  "loopEnd": 75.7895,
+  "loecher_prozent": 0.76,
+  "schleifen_aehnlichkeit": 0.889,
+  "lufs": -16.1,
+  "spitze_dbfs": -1.0,
+  "anfang_db": 7.1,
+  "ende_db": -12.5,
+  "kb": 889,
+  "kbit_s": 96
+ },
+ "munkler": {
+  "quelle": "munkler_f.flac",
+  "alle_versuche": {
+   "munkler_f.flac": 2.68,
+   "munkler_e.flac": 7.23,
+   "munkler_g.flac": 15.01,
+   "munkler_b.flac": 16.53,
+   "munkler_d.flac": 5.72,
+   "munkler_c.flac": 14.52,
+   "munkler_a.flac": 9.02
+  },
+  "bpm": 146,
+  "takte": 48,
+  "laenge_s": 79.0,
+  "loopStart": 0.0,
+  "loopEnd": 79.0041,
+  "loecher_prozent": 2.68,
+  "schleifen_aehnlichkeit": 0.419,
+  "lufs": -16.0,
+  "spitze_dbfs": -3.6,
+  "anfang_db": -1.7,
+  "ende_db": 0.1,
+  "kb": 926,
+  "kbit_s": 96
+ },
+ "rennen": {
+  "quelle": "rennen_b.flac",
+  "alle_versuche": {
+   "rennen_b.flac": 1.84,
+   "rennen_c.flac": 0.0,
+   "rennen_d.flac": 0.81,
+   "rennen_a.flac": 2.56
+  },
+  "bpm": 168,
+  "takte": 53,
+  "laenge_s": 75.6,
+  "loopStart": 0.0,
+  "loopEnd": 75.6343,
+  "loecher_prozent": 1.84,
+  "schleifen_aehnlichkeit": 0.863,
+  "lufs": -16.0,
+  "spitze_dbfs": -2.8,
+  "anfang_db": 3.2,
+  "ende_db": -3.5,
+  "kb": 887,
+  "kbit_s": 96
  }
 }
