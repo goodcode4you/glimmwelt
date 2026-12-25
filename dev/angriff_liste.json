@@ -1,0 +1,1718 @@
+[
+ {
+  "id": "zundel",
+  "name": "Zundel",
+  "typ": "glut",
+  "bild": "art/moss/zundel_a.webp",
+  "text": "Die Flamme auf seinem Kopf lodert heller, wenn es sich freut."
+ },
+ {
+  "id": "flammrok",
+  "name": "Flammrok",
+  "typ": "glut/fels",
+  "bild": "art/moss/flammrok_b.webp",
+  "text": "Sein Brüllen lässt Funken über die Wiesen tanzen."
+ },
+ {
+  "id": "plaetscha",
+  "name": "Plätscha",
+  "typ": "flut",
+  "bild": "art/moss/plaetscha_b.webp",
+  "text": "Hüpft am liebsten durch Pfützen und spritzt alle nass."
+ },
+ {
+  "id": "wogrin",
+  "name": "Wogrin",
+  "typ": "flut/frost",
+  "bild": "art/moss/wogrin_b.webp",
+  "text": "Kann mit seiner Rückenflosse kleine Wellen lenken."
+ },
+ {
+  "id": "knospel",
+  "name": "Knospel",
+  "typ": "flor",
+  "bild": "art/moss/knospel_a.webp",
+  "text": "Schläft gern in der Sonne und wächst dabei ein bisschen."
+ },
+ {
+  "id": "dornvalt",
+  "name": "Dornvalt",
+  "typ": "flor/fels",
+  "bild": "art/moss/dornvalt_a.webp",
+  "text": "Hütet alte Wälder. Auf seinem Kopf blüht eine Blume."
+ },
+ {
+  "id": "moosel",
+  "name": "Moosel",
+  "typ": "flor",
+  "bild": "art/moss/moosel_a.webp",
+  "text": "Ein weiches Mooskissen mit Augen. Sehr verschmust."
+ },
+ {
+  "id": "quabbel",
+  "name": "Quabbel",
+  "typ": "flut",
+  "bild": "art/moss/quabbel_a.webp",
+  "text": "Wabbelt am Ufer herum und gluckst dabei fröhlich."
+ },
+ {
+  "id": "kieselkopf",
+  "name": "Kieselkopf",
+  "typ": "fels",
+  "bild": "art/moss/kieselkopf_a.webp",
+  "text": "Stur wie ein Stein. Sammelt glänzende Kiesel."
+ },
+ {
+  "id": "zappix",
+  "name": "Zappix",
+  "typ": "funk",
+  "bild": "art/moss/zappix_b.webp",
+  "text": "Flitzt so schnell, dass es kleine Funken hinterlässt."
+ },
+ {
+  "id": "russling",
+  "name": "Rußling",
+  "typ": "glut",
+  "bild": "art/moss/russling_a.webp",
+  "text": "Wohnt in alten Kaminen. Riecht leicht nach Lagerfeuer."
+ },
+ {
+  "id": "nachtschwirr",
+  "name": "Nachtschwirr",
+  "typ": "schatten/kaefer",
+  "bild": "art/moss/nachtschwirr_b.webp",
+  "text": "Leuchtet nur in der Nacht. Tagsüber sieht man es nie."
+ },
+ {
+  "id": "sprossi",
+  "name": "Sprossi",
+  "typ": "flor",
+  "bild": "art/moss/sprossi_b.webp",
+  "text": "Ein frecher Keimling, der gern auf Felsen in der Sonne sitzt."
+ },
+ {
+  "id": "tropfi",
+  "name": "Tropfi",
+  "typ": "flut",
+  "bild": "art/moss/tropfi_b.webp",
+  "text": "Sieht aus wie ein Wassertropfen und platscht bei jedem Schritt."
+ },
+ {
+  "id": "surrling",
+  "name": "Surrling",
+  "typ": "funk/kaefer",
+  "bild": "art/moss/surrling_b.webp",
+  "text": "Surrt tagsüber über das hohe Gras. Seine Flügel knistern."
+ },
+ {
+  "id": "aschwolf",
+  "name": "Aschwolf",
+  "typ": "glut/schatten",
+  "bild": "art/moss/aschwolf_a.webp",
+  "text": "Streift nachts durch die Hügel. Seine Augen glimmen wie Kohle."
+ },
+ {
+  "id": "kristallo",
+  "name": "Kristallo",
+  "typ": "fels",
+  "bild": "art/moss/kristallo_b.webp",
+  "text": "Auf seinem Rücken wachsen leuchtende Kristalle. Sehr selten."
+ },
+ {
+  "id": "felsgrom",
+  "name": "Felsgrom",
+  "typ": "fels",
+  "bild": "art/moss/felsgrom_c.webp",
+  "text": "Wenn Felsgrom stampft, wackelt der ganze Berg."
+ },
+ {
+  "id": "flossi",
+  "name": "Flossi",
+  "typ": "flut",
+  "bild": "art/moss/flossi_b.webp",
+  "text": "Ein munterer Fisch, der gern nach Angelhaken schnappt."
+ },
+ {
+  "id": "wogenhai",
+  "name": "Wogenhai",
+  "typ": "flut/schatten",
+  "bild": "art/moss/wogenhai_b.webp",
+  "text": "Pflügt durch die Wellen. Fischer sprechen nur leise über ihn."
+ },
+ {
+  "id": "perlmuschel",
+  "name": "Perlmuschel",
+  "typ": "flut",
+  "bild": "art/moss/perlmuschel_b.webp",
+  "text": "Trägt eine leuchtende Perle in ihrer Schale. Beißt nur selten an."
+ },
+ {
+  "id": "funkaal",
+  "name": "Funkaal",
+  "typ": "funk",
+  "bild": "art/moss/funkaal_a.webp",
+  "text": "Ein Aal, der unter Wasser knistert. Beißt nur bei geübten Anglern an."
+ },
+ {
+  "id": "funzel",
+  "name": "Funzel",
+  "typ": "funk",
+  "bild": "art/moss/funzel_a.webp",
+  "text": "Ein kleiner Fuchs, dessen Schwanzspitze wie eine Laterne leuchtet."
+ },
+ {
+  "id": "funkenfuchs",
+  "name": "Funkenfuchs",
+  "typ": "funk/glut",
+  "bild": "art/moss/funkenfuchs_a.webp",
+  "text": "Jagt in Gewitternächten über die Felder. Sein Fell sprüht Funken."
+ },
+ {
+  "id": "glimmkaefer",
+  "name": "Glimmkäfer",
+  "typ": "glut/kaefer",
+  "bild": "art/moss/glimmkaefer_b.webp",
+  "text": "Sein Panzer glüht abends wie ein Stück Kohle."
+ },
+ {
+  "id": "pilzel",
+  "name": "Pilzel",
+  "typ": "flor",
+  "bild": "art/moss/pilzel_d.webp",
+  "text": "Versteckt sich unter Laub. Sein Hut leuchtet nach Regen."
+ },
+ {
+  "id": "pilzbaron",
+  "name": "Pilzbaron",
+  "typ": "flor/schatten",
+  "bild": "art/moss/pilzbaron_d.webp",
+  "text": "Der König des Flüsterwalds. Wo er steht, sprießen Pilze."
+ },
+ {
+  "id": "schuhu",
+  "name": "Schuhu",
+  "typ": "funk/wind",
+  "bild": "art/moss/schuhu_a.webp",
+  "text": "Eine Eule mit Augen wie Laternen. Fliegt nur nachts."
+ },
+ {
+  "id": "borkel",
+  "name": "Borkel",
+  "typ": "flor/kaefer",
+  "bild": "art/moss/borkel_b.webp",
+  "text": "Ein Käfer mit einem Panzer aus steinharter Rinde."
+ },
+ {
+  "id": "rankling",
+  "name": "Rankling",
+  "typ": "flor",
+  "bild": "art/moss/rankling_b.webp",
+  "text": "Schwingt sich mit seinem Rankenschwanz von Ast zu Ast."
+ },
+ {
+  "id": "brutzel",
+  "name": "Brutzel",
+  "typ": "glut",
+  "bild": "art/moss/brutzel_a.webp",
+  "text": "Es brutzelt fröhlich vor sich hin und wärmt sich an heißen Steinen."
+ },
+ {
+  "id": "magmaros",
+  "name": "Magmaros",
+  "typ": "glut/fels",
+  "bild": "art/moss/magmaros_a.webp",
+  "text": "Galoppiert über die Glutsteppe. Seine Mähne ist aus Feuer."
+ },
+ {
+  "id": "glutschneck",
+  "name": "Glutschneck",
+  "typ": "glut",
+  "bild": "art/moss/glutschneck_a.webp",
+  "text": "Hinterlässt eine Spur aus glühendem Schleim."
+ },
+ {
+  "id": "staubi",
+  "name": "Staubi",
+  "typ": "fels",
+  "bild": "art/moss/staubi_a.webp",
+  "text": "Gräbt sich blitzschnell in den Sand und wirbelt Staub auf."
+ },
+ {
+  "id": "feuerfink",
+  "name": "Feuerfink",
+  "typ": "glut/wind",
+  "bild": "art/moss/feuerfink_a.webp",
+  "text": "Ein kleiner Vogel, der Funken aus den Flügeln schüttelt."
+ },
+ {
+  "id": "glutwyrm",
+  "name": "Glutwyrm",
+  "typ": "glut/schatten",
+  "bild": "art/moss/glutwyrm_c.webp",
+  "text": "Ein junger Drache mit goldenen Flügeln. In heißen Nächten übt er das Fliegen."
+ },
+ {
+  "id": "krabbel",
+  "name": "Krabbel",
+  "typ": "flut",
+  "bild": "art/moss/krabbel_a.webp",
+  "text": "Läuft immer seitwärts und kneift alles, was glänzt."
+ },
+ {
+  "id": "panzerkrebs",
+  "name": "Panzerkrebs",
+  "typ": "flut/fels",
+  "bild": "art/moss/panzerkrebs_a.webp",
+  "text": "Seine Scheren können Felsen knacken."
+ },
+ {
+  "id": "moewix",
+  "name": "Möwix",
+  "typ": "flut/wind",
+  "bild": "art/moss/moewix_b.webp",
+  "text": "Kreischt über dem Strand und klaut gern Pausenbrote."
+ },
+ {
+  "id": "sandling",
+  "name": "Sandling",
+  "typ": "fels",
+  "bild": "art/moss/sandling_b.webp",
+  "text": "Baut Sandburgen und wohnt dann darin."
+ },
+ {
+  "id": "quallo",
+  "name": "Quallo",
+  "typ": "funk",
+  "bild": "art/moss/quallo_a.webp",
+  "text": "Schwebt im Meer und leuchtet bei Gewitter."
+ },
+ {
+  "id": "tiefleucht",
+  "name": "Tiefleucht",
+  "typ": "flut/licht",
+  "bild": "art/moss/tiefleucht_b.webp",
+  "text": "Lebt tief im Meer. Nur die besten Angler haben es je gesehen."
+ },
+ {
+  "id": "raspel",
+  "name": "Raspel",
+  "typ": "kaefer",
+  "bild": "art/moss/raspel_a.webp",
+  "text": "Eine kleine Raupe mit Blattmuster. Knabbert den ganzen Tag an Blättern."
+ },
+ {
+  "id": "samtfalter",
+  "name": "Samtfalter",
+  "typ": "kaefer/wind",
+  "bild": "art/moss/samtfalter_a.webp",
+  "text": "Seine samtigen Flügel schimmern kupfern in der Abendsonne."
+ },
+ {
+  "id": "tauspinne",
+  "name": "Tauspinne",
+  "typ": "kaefer/flut",
+  "bild": "art/moss/tauspinne_b.webp",
+  "text": "Spannt Netze zwischen Gräsern. Morgens glitzern darin viele Tautropfen."
+ },
+ {
+  "id": "irrlicht",
+  "name": "Irrlicht",
+  "typ": "funk/schatten",
+  "bild": "art/moss/irrlicht_b.webp",
+  "text": "Ein schwebendes Licht im Nebel. Wer ihm folgt, verirrt sich."
+ },
+ {
+  "id": "quaksel",
+  "name": "Quaksel",
+  "typ": "flut",
+  "bild": "art/moss/quaksel_a.webp",
+  "text": "Sitzt im Schlamm und quakt den ganzen Tag. Riecht nach Moor."
+ },
+ {
+  "id": "moorquak",
+  "name": "Moorquak",
+  "typ": "flut/flor",
+  "bild": "art/moss/moorquak_d.webp",
+  "text": "Der König des Nebelmoors. Sein Quaken hört man kilometerweit."
+ },
+ {
+  "id": "nebelfalter",
+  "name": "Nebelfalter",
+  "typ": "funk/kaefer",
+  "bild": "art/moss/nebelfalter_c.webp",
+  "text": "Seine Flügel streuen glitzernden Staub, der müde macht."
+ },
+ {
+  "id": "moderhut",
+  "name": "Moderhut",
+  "typ": "flor/schatten",
+  "bild": "art/moss/moderhut_b.webp",
+  "text": "Ein Pilz mit lila Hut. Seine Sporen sind giftig."
+ },
+ {
+  "id": "moorgeist",
+  "name": "Moorgeist",
+  "typ": "schatten/flut",
+  "bild": "art/moss/moorgeist_d.webp",
+  "text": "Schwebt nachts lautlos durch den dichten Nebel. Er ist schüchtern, aber sehr treu."
+ },
+ {
+  "id": "frostling",
+  "name": "Frostling",
+  "typ": "frost",
+  "bild": "art/moss/frostling_a.webp",
+  "text": "Ein kleiner Fuchs mit Fell aus Raureif. Liebt Schneeballschlachten."
+ },
+ {
+  "id": "eiswolf",
+  "name": "Eiswolf",
+  "typ": "frost/schatten",
+  "bild": "art/moss/eiswolf_a.webp",
+  "text": "Heult in klaren Winternächten. Sein Atem gefriert alles."
+ },
+ {
+  "id": "floeckchen",
+  "name": "Flöckchen",
+  "typ": "frost",
+  "bild": "art/moss/floeckchen_a.webp",
+  "text": "Eine flauschige Schneeflocke. Schmilzt nie, nicht mal im Sommer."
+ },
+ {
+  "id": "frostbrocken",
+  "name": "Frostbrocken",
+  "typ": "fels/frost",
+  "bild": "art/moss/frostbrocken_b.webp",
+  "text": "Ein Felsbrocken, über den ein ewiger Gletscher gewachsen ist."
+ },
+ {
+  "id": "gipfeladler",
+  "name": "Gipfeladler",
+  "typ": "funk/wind",
+  "bild": "art/moss/gipfeladler_a.webp",
+  "text": "Kreist über den höchsten Gipfeln. Bei Gewitter leuchten seine Federn."
+ },
+ {
+  "id": "kristallhirsch",
+  "name": "Kristallhirsch",
+  "typ": "fels/licht",
+  "bild": "art/moss/kristallhirsch_b.webp",
+  "text": "Sein Geweih ist aus reinem Kristall. Zeigt sich nur ganz oben am Gipfel."
+ },
+ {
+  "id": "eisbaerchen",
+  "name": "Eisbärchen",
+  "typ": "frost",
+  "bild": "art/moss/eisbaerchen_b.webp",
+  "text": "Kuschelig, aber eiskalt. Rollt sich am liebsten im Neuschnee."
+ },
+ {
+  "id": "gletscherbaer",
+  "name": "Gletscherbär",
+  "typ": "frost/fels",
+  "bild": "art/moss/gletscherbaer_a.webp",
+  "text": "Stark wie ein Gletscher. Ein Brüllen von ihm lässt Eiszapfen von den Felsen fallen."
+ },
+ {
+  "id": "frostfink",
+  "name": "Frostfink",
+  "typ": "frost/wind",
+  "bild": "art/moss/frostfink_b.webp",
+  "text": "Pfeift so hoch, dass die Luft um ihn herum gefriert."
+ },
+ {
+  "id": "polarfalke",
+  "name": "Polarfalke",
+  "typ": "frost/wind",
+  "bild": "art/moss/polarfalke_a.webp",
+  "text": "Jagt im Schneesturm. Seine Federn glitzern wie Raureif."
+ },
+ {
+  "id": "eiskrabbe",
+  "name": "Eiskrabbe",
+  "typ": "frost/flut",
+  "bild": "art/moss/eiskrabbe_a.webp",
+  "text": "Lebt unter dem Eis des Eissees. Ihre Scheren sind kälter als Schnee."
+ },
+ {
+  "id": "schattling",
+  "name": "Schattling",
+  "typ": "schatten",
+  "bild": "art/moss/schattling_a.webp",
+  "text": "Versteckt sich in jedem Schatten. Nachts wird er mutig."
+ },
+ {
+  "id": "nachtmahr",
+  "name": "Nachtmahr",
+  "typ": "schatten/funk",
+  "bild": "art/moss/nachtmahr_b.webp",
+  "text": "Galoppiert lautlos durch die Nacht. Wer ihn sieht, träumt seltsame Dinge."
+ },
+ {
+  "id": "kraehling",
+  "name": "Krähling",
+  "typ": "schatten/wind",
+  "bild": "art/moss/kraehling_b.webp",
+  "text": "Sammelt glänzende Dinge. Am liebsten Glimmkugeln."
+ },
+ {
+  "id": "rabenfuerst",
+  "name": "Rabenfürst",
+  "typ": "schatten/wind",
+  "bild": "art/moss/rabenfuerst_a.webp",
+  "text": "Herrscht über alle Krähen. Sein Ruf hallt durch die Schlucht."
+ },
+ {
+  "id": "grabpilz",
+  "name": "Grabpilz",
+  "typ": "schatten/flor",
+  "bild": "art/moss/grabpilz_a.webp",
+  "text": "Wächst an dunklen Orten. Seine Sporen leuchten violett."
+ },
+ {
+  "id": "dunkelkatz",
+  "name": "Dunkelkatz",
+  "typ": "schatten",
+  "bild": "art/moss/dunkelkatz_a.webp",
+  "text": "Nachts sieht man nur ihre gelben Augen."
+ },
+ {
+  "id": "phantomkatz",
+  "name": "Phantomkatz",
+  "typ": "schatten/licht",
+  "bild": "art/moss/phantomkatz_a.webp",
+  "text": "Schleicht durch Wände, sagen die Leute. Beweisen konnte es noch niemand."
+ },
+ {
+  "id": "glimmi",
+  "name": "Glimmi",
+  "typ": "licht",
+  "bild": "art/moss/glimmi_b.webp",
+  "text": "Leuchtet sanft, wenn es sich freut. Also fast immer."
+ },
+ {
+  "id": "strahlquall",
+  "name": "Strahlquall",
+  "typ": "licht/funk",
+  "bild": "art/moss/strahlquall_a.webp",
+  "text": "Schwebt über dem Boden und strahlt wie eine kleine Sonne."
+ },
+ {
+  "id": "lichtfalter",
+  "name": "Lichtfalter",
+  "typ": "licht/kaefer",
+  "bild": "art/moss/lichtfalter_a.webp",
+  "text": "Seine Flügel streuen funkelnden Lichtstaub."
+ },
+ {
+  "id": "aurorafalter",
+  "name": "Aurorafalter",
+  "typ": "licht/kaefer",
+  "bild": "art/moss/aurorafalter_a.webp",
+  "text": "Wenn er fliegt, leuchtet der Himmel in allen Farben."
+ },
+ {
+  "id": "leuchtkaefer",
+  "name": "Leuchtkäfer",
+  "typ": "licht/kaefer",
+  "bild": "art/moss/leuchtkaefer_a.webp",
+  "text": "Leuchtet in heißen Nächten über der Steppe."
+ },
+ {
+  "id": "lumoreh",
+  "name": "Lumoreh",
+  "typ": "licht",
+  "bild": "art/moss/lumoreh_a.webp",
+  "text": "Hüpft lautlos durch das Gras. Sein Fell schimmert wie Morgenlicht."
+ },
+ {
+  "id": "lumhirsch",
+  "name": "Lumhirsch",
+  "typ": "licht/flor",
+  "bild": "art/moss/lumhirsch_b.webp",
+  "text": "Sein Geweih leuchtet in der Dämmerung. Ein gutes Zeichen, sagen die Alten."
+ },
+ {
+  "id": "flatterblatt",
+  "name": "Flatterblatt",
+  "typ": "flor/wind",
+  "bild": "art/moss/flatterblatt_a.webp",
+  "text": "Sieht aus wie ein Blatt im Wind. Bis es plötzlich zurückfliegt."
+ },
+ {
+  "id": "blattgreif",
+  "name": "Blattgreif",
+  "typ": "flor/wind",
+  "bild": "art/moss/blattgreif_b.webp",
+  "text": "Kreist über dem Flüsterwald und behält alles im Blick."
+ },
+ {
+  "id": "rostkaefer",
+  "name": "Rostkäfer",
+  "typ": "fels/kaefer",
+  "bild": "art/moss/rostkaefer_a.webp",
+  "text": "Frisst Erz und glänzt danach wie poliert."
+ },
+ {
+  "id": "eisenpanzer",
+  "name": "Eisenpanzer",
+  "typ": "fels/kaefer",
+  "bild": "art/moss/eisenpanzer_a.webp",
+  "text": "Sein Panzer ist härter als jeder Stahl."
+ },
+ {
+  "id": "sonnhorn",
+  "name": "Sonnhorn",
+  "typ": "glut/licht",
+  "bild": "art/moss/sonnhorn_a.webp",
+  "text": "Legendär. Man sagt, sein Horn habe einst das erste Feuer der Welt entzündet."
+ },
+ {
+  "id": "tiefkron",
+  "name": "Tiefkron",
+  "typ": "flut/frost",
+  "bild": "art/moss/tiefkron_a.webp",
+  "text": "Legendär. Schläft tief unter den Ruinen und hütet die Quellen von Glimmwelt."
+ },
+ {
+  "id": "urgrund",
+  "name": "Urgrund",
+  "typ": "fels/schatten",
+  "bild": "art/moss/urgrund_b.webp",
+  "text": "Legendär. So alt wie die Berge selbst. Auf seinem Rücken wächst uraltes Moos."
+ },
+ {
+  "id": "mooswall",
+  "name": "Mooswall",
+  "typ": "flor/fels",
+  "bild": "art/moss/mooswall_a.webp",
+  "text": "Ein grosser, gemütlicher Moosberg. Auf seinem Rücken wachsen kleine Blumen."
+ },
+ {
+  "id": "quabbelon",
+  "name": "Quabbelon",
+  "typ": "flut",
+  "bild": "art/moss/quabbelon_b.webp",
+  "text": "Ein riesiger Wasserwackelpudding. Wer hineinspringt, wird sanft zurückgefedert."
+ },
+ {
+  "id": "zapprax",
+  "name": "Zapprax",
+  "typ": "funk/wind",
+  "bild": "art/moss/zapprax_b.webp",
+  "text": "Rast als gelber Blitz über die Wiesen. Sein Schweif hinterlässt einen Donnerknall."
+ },
+ {
+  "id": "sprosskrone",
+  "name": "Sprosskrone",
+  "typ": "flor/licht",
+  "bild": "art/moss/sprosskrone_a.webp",
+  "text": "Trägt eine Krone aus Blättern, die in der Sonne golden leuchtet."
+ },
+ {
+  "id": "perlmajest",
+  "name": "Perlmajest",
+  "typ": "flut/licht",
+  "bild": "art/moss/perlmajest_c.webp",
+  "text": "Eine prächtige Muschel. Ihre Perle leuchtet so hell wie der Vollmond."
+ },
+ {
+  "id": "donneraal",
+  "name": "Donneraal",
+  "typ": "funk/flut",
+  "bild": "art/moss/donneraal_a.webp",
+  "text": "Ein langer Aal, der bei Gewitter aus dem See springt und Blitze einfängt."
+ },
+ {
+  "id": "glutpanzer",
+  "name": "Glutpanzer",
+  "typ": "glut/kaefer",
+  "bild": "art/moss/glutpanzer_a.webp",
+  "text": "Sein Panzer glüht wie ein Ofen. Im Winter wärmen sich andere an ihm."
+ },
+ {
+  "id": "nachtuhu",
+  "name": "Nachtuhu",
+  "typ": "schatten/wind",
+  "bild": "art/moss/nachtuhu_a.webp",
+  "text": "Gleitet lautlos durch die Nacht. Seine Augen sehen selbst im Nebel."
+ },
+ {
+  "id": "rindenkoloss",
+  "name": "Rindenkoloss",
+  "typ": "flor/kaefer",
+  "bild": "art/moss/rindenkoloss_a.webp",
+  "text": "Ein riesiger Käfer mit einem Panzer aus dicker Baumrinde. Moos wächst auf seinem Rücken."
+ },
+ {
+  "id": "lianor",
+  "name": "Lianor",
+  "typ": "flor",
+  "bild": "art/moss/lianor_d.webp",
+  "text": "Schwingt sich mit seinem langen Rankenschwanz von Baum zu Baum."
+ },
+ {
+  "id": "lavahaus",
+  "name": "Lavahaus",
+  "typ": "glut/fels",
+  "bild": "art/moss/lavahaus_a.webp",
+  "text": "Trägt einen kleinen Vulkan als Haus. Manchmal pufft Rauch heraus."
+ },
+ {
+  "id": "flammfalke",
+  "name": "Flammfalke",
+  "typ": "glut/wind",
+  "bild": "art/moss/flammfalke_b.webp",
+  "text": "Ein schneller Falke mit flammenden Schwingen. Er jagt den Sonnenuntergang."
+ },
+ {
+  "id": "sturmmoewe",
+  "name": "Sturmmöwe",
+  "typ": "flut/wind",
+  "bild": "art/moss/sturmmoewe_a.webp",
+  "text": "Fliegt mitten durch Stürme und kehrt immer zum Hafen zurück."
+ },
+ {
+  "id": "duenenwall",
+  "name": "Dünenwall",
+  "typ": "fels",
+  "bild": "art/moss/duenenwall_b.webp",
+  "text": "Baut ganze Sandburgen um sich herum. Je grösser die Burg, desto stolzer ist es."
+ },
+ {
+  "id": "gewitterqualle",
+  "name": "Gewitterqualle",
+  "typ": "funk/flut",
+  "bild": "art/moss/gewitterqualle_a.webp",
+  "text": "Schwebt bei Gewitter an die Oberfläche und leuchtet in allen Farben."
+ },
+ {
+  "id": "perlnetz",
+  "name": "Perlnetz",
+  "typ": "kaefer/flut",
+  "bild": "art/moss/perlnetz_b.webp",
+  "text": "Webt Netze aus Wasserfäden. Darin glänzen Tautropfen wie Perlen."
+ },
+ {
+  "id": "sporenriese",
+  "name": "Sporenriese",
+  "typ": "flor/schatten",
+  "bild": "art/moss/sporenriese_d.webp",
+  "text": "Ein alter, riesiger Pilz. Wenn er niest, schweben leuchtende Sporen durch den Wald."
+ },
+ {
+  "id": "gestoeber",
+  "name": "Gestöber",
+  "typ": "frost/wind",
+  "bild": "art/moss/gestoeber_b.webp",
+  "text": "Ein tanzender Schneesturm mit freundlichem Gesicht."
+ },
+ {
+  "id": "frostschere",
+  "name": "Frostschere",
+  "typ": "frost/flut",
+  "bild": "art/moss/frostschere_b.webp",
+  "text": "Seine Scheren sind aus klarem Eis. Damit schneidet es Löcher in gefrorene Seen."
+ },
+ {
+  "id": "nachtschirm",
+  "name": "Nachtschirm",
+  "typ": "schatten/flor",
+  "bild": "art/moss/nachtschirm_a.webp",
+  "text": "Ein grosser Pilz, unter dessen Schirm sich kleine Glimmlinge vor Regen verstecken."
+ },
+ {
+  "id": "sternkaefer",
+  "name": "Sternkäfer",
+  "typ": "licht/kaefer",
+  "bild": "art/moss/sternkaefer_b.webp",
+  "text": "Sein Panzer funkelt wie ein Sternenhimmel."
+ },
+ {
+  "id": "irrfeuer",
+  "name": "Irrfeuer",
+  "typ": "funk/schatten",
+  "bild": "art/moss/irrfeuer_a.webp",
+  "text": "Ein grosses, flackerndes Licht im Moor. Es führt Verirrte sicher nach Hause."
+ },
+ {
+  "id": "nebelschwinge",
+  "name": "Nebelschwinge",
+  "typ": "funk/kaefer",
+  "bild": "art/moss/nebelschwinge_a.webp",
+  "text": "Seine Flügel sind so gross, dass sie ganze Nebelbänke vertreiben."
+ },
+ {
+  "id": "wyrmchen",
+  "name": "Wyrmchen",
+  "typ": "glut",
+  "bild": "art/moss/wyrmchen_a.webp",
+  "text": "Ein kleiner Drache, der noch übt, Feuer zu spucken. Meist kommt nur Rauch."
+ },
+ {
+  "id": "kohlini",
+  "name": "Kohlini",
+  "typ": "glut",
+  "bild": "art/moss/kohlini_b.webp",
+  "text": "Ein kleines Wesen aus glühender Kohle. Es mag warme Steine."
+ },
+ {
+  "id": "essenbaer",
+  "name": "Essenbär",
+  "typ": "glut/fels",
+  "bild": "art/moss/essenbaer_f.webp",
+  "text": "Ein kräftiger Bär mit einer Schmiede-Esse auf dem Rücken."
+ },
+ {
+  "id": "kiemli",
+  "name": "Kiemli",
+  "typ": "flut",
+  "bild": "art/moss/kiemli_b.webp",
+  "text": "Ein winziger Fisch, der in Schwärmen durch den Fluss flitzt."
+ },
+ {
+  "id": "stroemling",
+  "name": "Strömling",
+  "typ": "flut",
+  "bild": "art/moss/stroemling_a.webp",
+  "text": "Schwimmt gegen jede Strömung, egal wie stark sie ist."
+ },
+ {
+  "id": "walgrom",
+  "name": "Walgrom",
+  "typ": "flut/frost",
+  "bild": "art/moss/walgrom_a.webp",
+  "text": "Ein gewaltiger Wal. Wenn er singt, hört man es im ganzen Meer."
+ },
+ {
+  "id": "koernli",
+  "name": "Körnli",
+  "typ": "flor",
+  "bild": "art/moss/koernli_a.webp",
+  "text": "Ein kleines Körnchen mit Hasenohren. Es versteckt sich im Weizenfeld."
+ },
+ {
+  "id": "halmhase",
+  "name": "Halmhase",
+  "typ": "flor",
+  "bild": "art/moss/halmhase_a.webp",
+  "text": "Ein flinker Hase mit Ohren aus Weizenähren."
+ },
+ {
+  "id": "kaktuli",
+  "name": "Kaktuli",
+  "typ": "flor/glut",
+  "bild": "art/moss/kaktuli_a.webp",
+  "text": "Ein kleiner Kaktus, der in der Sonne kleine Blüten bekommt."
+ },
+ {
+  "id": "dornfels",
+  "name": "Dornfels",
+  "typ": "flor/fels",
+  "bild": "art/moss/dornfels_b.webp",
+  "text": "Ein grosser Kaktus mit Felsenpanzer. Er steht stolz in der Steppe."
+ },
+ {
+  "id": "geodi",
+  "name": "Geodi",
+  "typ": "fels/licht",
+  "bild": "art/moss/geodi_a.webp",
+  "text": "Ein runder Stein. Wenn er sich öffnet, glitzern Kristalle darin."
+ },
+ {
+  "id": "druskron",
+  "name": "Druskron",
+  "typ": "fels/licht",
+  "bild": "art/moss/druskron_a.webp",
+  "text": "Eine ganze Kristallhöhle auf vier Beinen."
+ },
+ {
+  "id": "zirpi",
+  "name": "Zirpi",
+  "typ": "funk/kaefer",
+  "bild": "art/moss/zirpi_a.webp",
+  "text": "Eine kleine Grille. Ihr Zirpen knistert wie Strom."
+ },
+ {
+  "id": "donnergrille",
+  "name": "Donnergrille",
+  "typ": "funk/kaefer",
+  "bild": "art/moss/donnergrille_b.webp",
+  "text": "Wenn sie zirpt, donnert es in der Ferne."
+ },
+ {
+  "id": "zapfi",
+  "name": "Zapfi",
+  "typ": "frost",
+  "bild": "art/moss/zapfi_b.webp",
+  "text": "Ein kleiner Eiszapfen mit Gesicht. Er hängt gern an Dachrinnen."
+ },
+ {
+  "id": "zapfenwache",
+  "name": "Zapfenwache",
+  "typ": "frost/fels",
+  "bild": "art/moss/zapfenwache_b.webp",
+  "text": "Bewacht die Eishöhlen. Ihr Panzer ist aus uraltem Gletschereis."
+ },
+ {
+  "id": "flattermaus",
+  "name": "Flattermaus",
+  "typ": "schatten/wind",
+  "bild": "art/moss/flattermaus_a.webp",
+  "text": "Hängt tagsüber kopfüber in Höhlen und schläft."
+ },
+ {
+  "id": "nachtsegler",
+  "name": "Nachtsegler",
+  "typ": "schatten/wind",
+  "bild": "art/moss/nachtsegler_a.webp",
+  "text": "Segelt mit riesigen Flügeln durch die Mondnacht."
+ },
+ {
+  "id": "sonnling",
+  "name": "Sonnling",
+  "typ": "licht",
+  "bild": "art/moss/sonnling_b.webp",
+  "text": "Ein kleiner Vogel, der jeden Morgen die Sonne begrüsst."
+ },
+ {
+  "id": "strahlkranich",
+  "name": "Strahlkranich",
+  "typ": "licht/wind",
+  "bild": "art/moss/strahlkranich_a.webp",
+  "text": "Ein eleganter Kranich. Seine Federn leuchten im Morgenlicht."
+ },
+ {
+  "id": "ameli",
+  "name": "Ameli",
+  "typ": "kaefer",
+  "bild": "art/moss/ameli_a.webp",
+  "text": "Eine fleissige kleine Ameise. Sie trägt Blätter, die viel grösser sind als sie."
+ },
+ {
+  "id": "huegelkoenig",
+  "name": "Hügelkönig",
+  "typ": "kaefer/fels",
+  "bild": "art/moss/huegelkoenig_d.webp",
+  "text": "Der König eines riesigen Ameisenhügels. Er trägt eine Krone aus Erde."
+ },
+ {
+  "id": "hummeli",
+  "name": "Hummeli",
+  "typ": "kaefer/wind",
+  "bild": "art/moss/hummeli_a.webp",
+  "text": "Eine flauschige kleine Hummel. Sie brummt fröhlich von Blüte zu Blüte."
+ },
+ {
+  "id": "pollenhummel",
+  "name": "Pollenhummel",
+  "typ": "kaefer/flor",
+  "bild": "art/moss/pollenhummel_b.webp",
+  "text": "Eine grosse Hummel. Überall, wo sie war, blühen Blumen."
+ },
+ {
+  "id": "pustel",
+  "name": "Pustel",
+  "typ": "wind/flor",
+  "bild": "art/moss/pustel_a.webp",
+  "text": "Ein Löwenzahnsamen, der mit dem Wind reist."
+ },
+ {
+  "id": "pusteblum",
+  "name": "Pusteblum",
+  "typ": "wind/flor",
+  "bild": "art/moss/pusteblum_a.webp",
+  "text": "Eine grosse Pusteblume. Wenn sie niest, fliegen hundert Samen davon."
+ },
+ {
+  "id": "wolki",
+  "name": "Wolki",
+  "typ": "wind",
+  "bild": "art/moss/wolki_a.webp",
+  "text": "Eine kleine, weiche Wolke. Sie weint, wenn sie traurig ist, und dann regnet es."
+ },
+ {
+  "id": "gewitterwolk",
+  "name": "Gewitterwolk",
+  "typ": "wind/funk",
+  "bild": "art/moss/gewitterwolk_a.webp",
+  "text": "Eine dunkle Gewitterwolke mit grummelnder Stimme. Eigentlich ist sie lieb."
+ },
+ {
+  "id": "seepferdli",
+  "name": "Seepferdli",
+  "typ": "flut",
+  "bild": "art/moss/seepferdli_a.webp",
+  "text": "Ein kleines Seepferdchen, das sich mit dem Schwanz an Algen festhält."
+ },
+ {
+  "id": "riffross",
+  "name": "Riffross",
+  "typ": "flut/fels",
+  "bild": "art/moss/riffross_a.webp",
+  "text": "Ein grosses Seepferd mit Korallen-Rüstung."
+ },
+ {
+  "id": "grabbel",
+  "name": "Grabbel",
+  "typ": "fels",
+  "bild": "art/moss/grabbel_a.webp",
+  "text": "Ein kleiner Maulwurf, der lange Tunnel gräbt."
+ },
+ {
+  "id": "wuehlgrom",
+  "name": "Wühlgrom",
+  "typ": "fels/schatten",
+  "bild": "art/moss/wuehlgrom_a.webp",
+  "text": "Gräbt in der Dunkelheit riesige Höhlen. Es sieht mit seinen Schnurrhaaren."
+ },
+ {
+  "id": "robbel",
+  "name": "Robbel",
+  "typ": "frost/flut",
+  "bild": "art/moss/robbel_a.webp",
+  "text": "Eine kleine Robbe, die gern auf Eisschollen rutscht."
+ },
+ {
+  "id": "robbonar",
+  "name": "Robbonar",
+  "typ": "frost/flut",
+  "bild": "art/moss/robbonar_b.webp",
+  "text": "Eine grosse Robbe mit Eiszähnen. Sie beschützt die Jungen der Kolonie."
+ },
+ {
+  "id": "gloeckli",
+  "name": "Glöckli",
+  "typ": "licht/flor",
+  "bild": "art/moss/gloeckli_b.webp",
+  "text": "Eine kleine Glockenblume. Sie klingelt, wenn der Wind weht."
+ },
+ {
+  "id": "laeutblume",
+  "name": "Läutblume",
+  "typ": "licht/flor",
+  "bild": "art/moss/laeutblume_b.webp",
+  "text": "Ihr Läuten weckt den ganzen Wald am Morgen."
+ },
+ {
+  "id": "thronameis",
+  "name": "Thronameis",
+  "typ": "kaefer/fels",
+  "bild": "art/moss/thronameis_c.webp",
+  "text": "Herrscht über riesige Ameisenhügel. Ihr Panzer glänzt wie poliertes Gestein."
+ },
+ {
+  "id": "waldtitan",
+  "name": "Waldtitan",
+  "typ": "flor/fels",
+  "bild": "art/moss/waldtitan_b.webp",
+  "text": "Ein uralter Baumriese. In seiner Rinde nisten kleine Vögel."
+ },
+ {
+  "id": "vulkanross",
+  "name": "Vulkanross",
+  "typ": "glut/fels",
+  "bild": "art/moss/vulkanross_a.webp",
+  "text": "Seine Mähne ist flüssige Glut. Wo es galoppiert, bleiben warme Hufspuren."
+ },
+ {
+  "id": "schattenkaetzchen",
+  "name": "Schattenkätzchen",
+  "typ": "schatten",
+  "bild": "art/moss/schattenkaetzchen_b.webp",
+  "text": "Ein winziges Kätzchen, das sich gern in dunklen Ecken versteckt."
+ },
+ {
+  "id": "schneeknaeuel",
+  "name": "Schneeknäuel",
+  "typ": "frost",
+  "bild": "art/moss/schneeknaeuel_b.webp",
+  "text": "Rollt sich bei Kälte zu einer flauschigen Schneekugel zusammen."
+ },
+ {
+  "id": "eiskrebsli",
+  "name": "Eiskrebsli",
+  "typ": "frost",
+  "bild": "art/moss/eiskrebsli_b.webp",
+  "text": "Ein kleiner Krebs mit Scheren aus klarem Eis."
+ },
+ {
+  "id": "feuerkondor",
+  "name": "Feuerkondor",
+  "typ": "glut/wind",
+  "bild": "art/moss/feuerkondor_c.webp",
+  "text": "Kreist hoch über der Glutsteppe. Seine Schwingen hinterlassen Funkenspuren."
+ },
+ {
+  "id": "kronengreif",
+  "name": "Kronengreif",
+  "typ": "flor/wind",
+  "bild": "art/moss/kronengreif_b.webp",
+  "text": "Wacht über alte Wälder. Seine Federn sind breite, grüne Blätter."
+ },
+ {
+  "id": "mondsegler",
+  "name": "Mondsegler",
+  "typ": "schatten/wind",
+  "bild": "art/moss/mondsegler_c.webp",
+  "text": "Gleitet lautlos durch mondhelle Nächte und folgt dem Sternenlicht."
+ },
+ {
+  "id": "reifchen",
+  "name": "Reifchen",
+  "typ": "frost",
+  "bild": "art/moss/reifchen_b.webp",
+  "text": "Ein winziger Eiskristall, der im Wind tanzt."
+ },
+ {
+  "id": "abgrundhai",
+  "name": "Abgrundhai",
+  "typ": "flut/schatten",
+  "bild": "art/moss/abgrundhai_a.webp",
+  "text": "Jagt in den dunkelsten Tiefen des Meeres. Seine Flossen leuchten schwach."
+ },
+ {
+  "id": "eiskueken",
+  "name": "Eisküken",
+  "typ": "frost",
+  "bild": "art/moss/eiskueken_a.webp",
+  "text": "Ein flauschiges Küken, das schon im Schnee schlafen kann."
+ },
+ {
+  "id": "frostwelpe",
+  "name": "Frostwelpe",
+  "typ": "frost",
+  "bild": "art/moss/frostwelpe_b.webp",
+  "text": "Ein verspielter Welpe mit eisblauem Fell. Er jault leise bei Vollmond."
+ },
+ {
+  "id": "funkwurm",
+  "name": "Funkwurm",
+  "typ": "funk",
+  "bild": "art/moss/funkwurm_c.webp",
+  "text": "Ein kleiner Wurm, der im Wasser leise knistert."
+ },
+ {
+  "id": "donnerfuchs",
+  "name": "Donnerfuchs",
+  "typ": "funk",
+  "bild": "art/moss/donnerfuchs_c.webp",
+  "text": "Sein Schweif lädt sich bei Gewittern auf. Dann zucken Blitze über sein Fell."
+ },
+ {
+  "id": "kristallfuerst",
+  "name": "Kristallfürst",
+  "typ": "fels/licht",
+  "bild": "art/moss/kristallfuerst_c.webp",
+  "text": "Ein Wesen aus funkelnden Kristallen. Es bricht das Sonnenlicht in Regenbogen."
+ },
+ {
+  "id": "sternquall",
+  "name": "Sternquall",
+  "typ": "licht/flut",
+  "bild": "art/moss/sternquall_a.webp",
+  "text": "Schwebt nachts über dem Meer und leuchtet wie ein Stern."
+ },
+ {
+  "id": "magmapanzer",
+  "name": "Magmapanzer",
+  "typ": "glut/fels",
+  "bild": "art/moss/magmapanzer_c.webp",
+  "text": "Ein gewaltiger Käfer mit einem Panzer aus erstarrter Lava."
+ },
+ {
+  "id": "glockenbaum",
+  "name": "Glockenbaum",
+  "typ": "licht/flor",
+  "bild": "art/moss/glockenbaum_g.webp",
+  "text": "Wenn der Wind weht, läuten seine Blüten eine sanfte Melodie."
+ },
+ {
+  "id": "lavaburg",
+  "name": "Lavaburg",
+  "typ": "glut/fels",
+  "bild": "art/moss/lavaburg_a.webp",
+  "text": "Eine riesige Schnecke, deren Haus wie eine kleine Vulkanburg aussieht."
+ },
+ {
+  "id": "tiefgrom",
+  "name": "Tiefgrom",
+  "typ": "fels",
+  "bild": "art/moss/tiefgrom_c.webp",
+  "text": "Gräbt Tunnel tief unter die Berge und findet dabei Edelsteine."
+ },
+ {
+  "id": "sporling",
+  "name": "Sporling",
+  "typ": "schatten",
+  "bild": "art/moss/sporling_a.webp",
+  "text": "Ein kleiner Pilz, der nachts sanft schimmert."
+ },
+ {
+  "id": "honigkoenigin",
+  "name": "Honigkönigin",
+  "typ": "kaefer/licht",
+  "bild": "art/moss/honigkoenigin_b.webp",
+  "text": "Die Königin der Hummeln. Ihr Honig soll Glimmlinge heilen."
+ },
+ {
+  "id": "funkelchen",
+  "name": "Funkelchen",
+  "typ": "funk",
+  "bild": "art/moss/funkelchen_c.webp",
+  "text": "Ein winziges Licht, das neugierig um Laternen schwirrt."
+ },
+ {
+  "id": "kaktuskoloss",
+  "name": "Kaktuskoloss",
+  "typ": "flor/fels",
+  "bild": "art/moss/kaktuskoloss_a.webp",
+  "text": "Ein mächtiger Kaktus mit Felsenschultern. Einmal im Jahr blüht er prachtvoll."
+ },
+ {
+  "id": "berggrom",
+  "name": "Berggrom",
+  "typ": "fels",
+  "bild": "art/moss/berggrom_b.webp",
+  "text": "Sieht aus wie ein kleiner Berg. Auf seinem Rücken wachsen Tannen."
+ },
+ {
+  "id": "dornwald",
+  "name": "Dornwald",
+  "typ": "flor/fels",
+  "bild": "art/moss/dornwald_a.webp",
+  "text": "Der Beschützer der Wälder. Seine Dornen schützen alle kleinen Glimmlinge."
+ },
+ {
+  "id": "kornhueter",
+  "name": "Kornhüter",
+  "typ": "flor/wind",
+  "bild": "art/moss/kornhueter_g.webp",
+  "text": "Wacht über reife Felder. Seine Ohren wiegen sich wie Ähren im Wind."
+ },
+ {
+  "id": "schmiedebaer",
+  "name": "Schmiedebär",
+  "typ": "glut/fels",
+  "bild": "art/moss/schmiedebaer_e.webp",
+  "text": "Ein starker Bär mit glühenden Pranken. Er formt Erz wie Teig."
+ },
+ {
+  "id": "festungskrebs",
+  "name": "Festungskrebs",
+  "typ": "flut/fels",
+  "bild": "art/moss/festungskrebs_b.webp",
+  "text": "Sein Panzer ist hart wie eine Burgmauer. Er verteidigt die Küste."
+ },
+ {
+  "id": "rabenkaiser",
+  "name": "Rabenkaiser",
+  "typ": "schatten/wind",
+  "bild": "art/moss/rabenkaiser_a.webp",
+  "text": "Der Herrscher aller Raben. Sein Ruf hallt über das Nebelmoor."
+ },
+ {
+  "id": "splitterli",
+  "name": "Splitterli",
+  "typ": "fels",
+  "bild": "art/moss/splitterli_b.webp",
+  "text": "Ein kleiner Kristallsplitter mit grosser Neugier."
+ },
+ {
+  "id": "kometkaefer",
+  "name": "Kometkäfer",
+  "typ": "licht/kaefer",
+  "bild": "art/moss/kometkaefer_b.webp",
+  "text": "Fliegt so schnell, dass es einen leuchtenden Schweif hinter sich herzieht."
+ },
+ {
+  "id": "himmelsfalter",
+  "name": "Himmelsfalter",
+  "typ": "licht/wind",
+  "bild": "art/moss/himmelsfalter_a.webp",
+  "text": "Seine Flügel schimmern in allen Farben des Polarlichts."
+ },
+ {
+  "id": "lumkitz",
+  "name": "Lumkitz",
+  "typ": "licht",
+  "bild": "art/moss/lumkitz_a.webp",
+  "text": "Ein kleines Rehkitz mit leuchtenden Punkten auf dem Rücken."
+ },
+ {
+  "id": "moderknirps",
+  "name": "Moderknirps",
+  "typ": "flor",
+  "bild": "art/moss/moderknirps_e.webp",
+  "text": "Ein winziger Pilz, der sich gern unter Blättern versteckt."
+ },
+ {
+  "id": "orkanmoewe",
+  "name": "Orkanmöwe",
+  "typ": "flut/wind",
+  "bild": "art/moss/orkanmoewe_c.webp",
+  "text": "Fliegt mitten durch Stürme und lacht dabei laut."
+ },
+ {
+  "id": "moosberg",
+  "name": "Moosberg",
+  "typ": "flor/fels",
+  "bild": "art/moss/moosberg_c.webp",
+  "text": "Ein wandelnder grüner Hügel. Auf seinem Rücken wächst eine kleine Wiese."
+ },
+ {
+  "id": "schwirrli",
+  "name": "Schwirrli",
+  "typ": "schatten",
+  "bild": "art/moss/schwirrli_c.webp",
+  "text": "Ein kleines Nachtwesen, das um Mitternacht erwacht."
+ },
+ {
+  "id": "nebelraupe",
+  "name": "Nebelraupe",
+  "typ": "funk",
+  "bild": "art/moss/nebelraupe_a.webp",
+  "text": "Eine Raupe, die in feuchtem Nebel leise knistert."
+ },
+ {
+  "id": "perlkaiserin",
+  "name": "Perlkaiserin",
+  "typ": "flut/licht",
+  "bild": "art/moss/perlkaiserin_c.webp",
+  "text": "Sie trägt eine Krone aus Perlen und beruhigt das wilde Meer."
+ },
+ {
+  "id": "pilzfuerst",
+  "name": "Pilzfürst",
+  "typ": "flor/schatten",
+  "bild": "art/moss/pilzfuerst_c.webp",
+  "text": "Ein grosser Pilz mit einem Umhang aus Moos. Er herrscht über den Flüsterwald."
+ },
+ {
+  "id": "wogoran",
+  "name": "Wogoran",
+  "typ": "flut",
+  "bild": "art/moss/wogoran_a.webp",
+  "text": "Seine Wellen schützen alle Wesen am Meer. Er schwimmt schneller als jedes Boot."
+ },
+ {
+  "id": "sturmblume",
+  "name": "Sturmblume",
+  "typ": "wind/flor",
+  "bild": "art/moss/sturmblume_c.webp",
+  "text": "Wenn sie sich dreht, entsteht ein kleiner Wirbelwind voller Samen."
+ },
+ {
+  "id": "quabbelkoloss",
+  "name": "Quabbelkoloss",
+  "typ": "flut",
+  "bild": "art/moss/quabbelkoloss_b.webp",
+  "text": "Ein riesiger Wackelpudding. Kinder springen gern darauf herum."
+ },
+ {
+  "id": "quakli",
+  "name": "Quakli",
+  "typ": "flut",
+  "bild": "art/moss/quakli_e.webp",
+  "text": "Eine kleine Kaulquappe, die schon laut quaken möchte."
+ },
+ {
+  "id": "sturmqualle",
+  "name": "Sturmqualle",
+  "typ": "funk/flut",
+  "bild": "art/moss/sturmqualle_a.webp",
+  "text": "Ruft Gewitter über das Meer und tanzt in den Blitzen."
+ },
+ {
+  "id": "rankenthron",
+  "name": "Rankenthron",
+  "typ": "flor",
+  "bild": "art/moss/rankenthron_f.webp",
+  "text": "Ein mächtiges Rankenwesen, das wie ein lebender Thron aus Lianen aussieht."
+ },
+ {
+  "id": "seidenfalter",
+  "name": "Seidenfalter",
+  "typ": "kaefer/wind",
+  "bild": "art/moss/seidenfalter_b.webp",
+  "text": "Seine Flügel sind fein wie Seide und glitzern im Mondlicht."
+ },
+ {
+  "id": "polarrobb",
+  "name": "Polarrobb",
+  "typ": "frost/flut",
+  "bild": "art/moss/polarrobb_c.webp",
+  "text": "Ein grosser Robbenkönig mit Stoßzähnen aus Eis."
+ },
+ {
+  "id": "stahlkoloss",
+  "name": "Stahlkoloss",
+  "typ": "fels/kaefer",
+  "bild": "art/moss/stahlkoloss_b.webp",
+  "text": "Ein Käfer mit einem Panzer, härter als jedes Metall."
+ },
+ {
+  "id": "vulkanwolf",
+  "name": "Vulkanwolf",
+  "typ": "glut/schatten",
+  "bild": "art/moss/vulkanwolf_c.webp",
+  "text": "Ein Wolf aus Rauch und Glut. Sein Heulen lässt Funken aufsteigen."
+ },
+ {
+  "id": "sandkorn",
+  "name": "Sandkorn",
+  "typ": "fels",
+  "bild": "art/moss/sandkorn_a.webp",
+  "text": "Ein winziges Sandwesen, das im Wind herumrollt."
+ },
+ {
+  "id": "schattenfuerst",
+  "name": "Schattenfürst",
+  "typ": "schatten",
+  "bild": "art/moss/schattenfuerst_c.webp",
+  "text": "Ein Wesen aus tiefster Nacht. Es beschützt die Träume der Kinder."
+ },
+ {
+  "id": "sternenuhu",
+  "name": "Sternenuhu",
+  "typ": "schatten/licht",
+  "bild": "art/moss/sternenuhu_c.webp",
+  "text": "Seine Augen leuchten wie zwei Sterne. Er sieht selbst in tiefster Nacht."
+ },
+ {
+  "id": "korallenross",
+  "name": "Korallenross",
+  "typ": "flut/licht",
+  "bild": "art/moss/korallenross_c.webp",
+  "text": "Ein stolzes Seepferd mit einer Mähne aus bunten Korallen."
+ },
+ {
+  "id": "sonnenkranich",
+  "name": "Sonnenkranich",
+  "typ": "licht/wind",
+  "bild": "art/moss/sonnenkranich_f.webp",
+  "text": "Fliegt bei Sonnenaufgang und bringt das erste Licht über die Hügel."
+ },
+ {
+  "id": "kronenbaum",
+  "name": "Kronenbaum",
+  "typ": "flor",
+  "bild": "art/moss/kronenbaum_g.webp",
+  "text": "Ein stattlicher Baum mit einer prächtigen Blätterkrone."
+ },
+ {
+  "id": "staeubchen",
+  "name": "Stäubchen",
+  "typ": "fels",
+  "bild": "art/moss/staeubchen_g.webp",
+  "text": "Ein kleines Staubwölkchen mit einem Kiesel im Inneren."
+ },
+ {
+  "id": "surri",
+  "name": "Surri",
+  "typ": "funk",
+  "bild": "art/moss/surri_b.webp",
+  "text": "Ein winziges Insekt, das leise surrt und Funken sprüht."
+ },
+ {
+  "id": "silberweber",
+  "name": "Silberweber",
+  "typ": "kaefer/licht",
+  "bild": "art/moss/silberweber_b.webp",
+  "text": "Webt Netze aus glänzenden Silberfäden, die im Mondlicht leuchten."
+ },
+ {
+  "id": "tiefseekron",
+  "name": "Tiefseekron",
+  "typ": "flut/licht",
+  "bild": "art/moss/tiefseekron_c.webp",
+  "text": "Leuchtet mit einer Krone aus Licht in den tiefsten Meeren."
+ },
+ {
+  "id": "orkanwolk",
+  "name": "Orkanwolk",
+  "typ": "wind/funk",
+  "bild": "art/moss/orkanwolk_a.webp",
+  "text": "Eine riesige Sturmwolke, die Blitze und Regen bringt."
+ },
+ {
+  "id": "flammendrache",
+  "name": "Flammendrache",
+  "typ": "glut/wind",
+  "bild": "art/moss/flammendrache_c.webp",
+  "text": "Ein mächtiger Drache mit Flügeln aus Feuer."
+ },
+ {
+  "id": "tannenfuerst",
+  "name": "Tannenfürst",
+  "typ": "frost/flor",
+  "bild": "art/moss/tannenfuerst_f.webp",
+  "text": "Ein Wächter aus verschneiten Tannen. Er hält den Frosthain sicher."
+ },
+ {
+  "id": "voltarax",
+  "name": "Voltarax",
+  "typ": "funk",
+  "bild": "art/moss/voltarax_c.webp",
+  "text": "Speichert so viel Strom, dass sein ganzer Körper leuchtet."
+ },
+ {
+  "id": "sturmgrille",
+  "name": "Sturmgrille",
+  "typ": "funk/kaefer",
+  "bild": "art/moss/sturmgrille_b.webp",
+  "text": "Ihr Zirpen klingt wie Donnergrollen."
+ },
+ {
+  "id": "flammkaiser",
+  "name": "Flammkaiser",
+  "typ": "glut/fels",
+  "bild": "art/moss/flammkaiser_b.webp",
+  "text": "Der stolze Herrscher des Feuers. Seine Flammen wärmen alle Freunde."
+ },
+ {
+  "id": "windflaum",
+  "name": "Windflaum",
+  "typ": "wind",
+  "bild": "art/moss/neu30.webp Ausschnitt 0,0,285,320",
+  "text": "Ein flauschiges Vögelchen, so leicht, dass es beim kleinsten Windhauch davonschwebt."
+ },
+ {
+  "id": "boeenfink",
+  "name": "Böenfink",
+  "typ": "wind",
+  "bild": "art/moss/neu30.webp Ausschnitt 320,0,320,312",
+  "text": "Seine Schwanzfedern wirbeln Luftspiralen. Es fliegt am liebsten mit dem Sturm um die Wette."
+ },
+ {
+  "id": "sturmschwinge",
+  "name": "Sturmschwinge",
+  "typ": "wind",
+  "bild": "art/moss/neu30.webp Ausschnitt 640,0,320,319",
+  "text": "Ein mächtiger Vogel. Wenn er die Flügel ausbreitet, kommt ein frischer Wind auf."
+ },
+ {
+  "id": "wolkel",
+  "name": "Wolkel",
+  "typ": "wind",
+  "bild": "art/moss/neu30.webp Ausschnitt 960,0,320,301",
+  "text": "Ein Schäfchen aus weicher Wolkenwolle. Es schläft am liebsten auf Berggipfeln."
+ },
+ {
+  "id": "wolkenbock",
+  "name": "Wolkenbock",
+  "typ": "wind/fels",
+  "bild": "art/moss/neu30.webp Ausschnitt 1280,0,283,320",
+  "text": "Er hüpft von Wolke zu Wolke und landet sicher auf jedem Felsen."
+ },
+ {
+  "id": "himmelswidder",
+  "name": "Himmelswidder",
+  "typ": "wind/fels",
+  "bild": "art/moss/neu30.webp Ausschnitt 1600,0,308,320",
+  "text": "Seine Wolle ist so dicht wie ein Gewitterhimmel. Er wacht über die hohen Pässe."
+ },
+ {
+  "id": "libelli",
+  "name": "Libelli",
+  "typ": "kaefer",
+  "bild": "art/moss/neu30.webp Ausschnitt 0,320,320,261",
+  "text": "Eine kleine Libellenlarve mit riesigen Augen. Sie lebt zwischen Schilf und Seerosen."
+ },
+ {
+  "id": "schwirrlibell",
+  "name": "Schwirrlibell",
+  "typ": "kaefer/wind",
+  "bild": "art/moss/neu30.webp Ausschnitt 320,320,309,320",
+  "text": "Es schwirrt so schnell, dass man nur ein grünes Flimmern sieht."
+ },
+ {
+  "id": "moorlibelle",
+  "name": "Moorlibelle",
+  "typ": "kaefer/wind",
+  "bild": "art/moss/neu30.webp Ausschnitt 640,320,320,300",
+  "text": "Ihre Flügel glänzen wie Blätter im Morgentau. Sie ist die Königin des Moors."
+ },
+ {
+  "id": "kugelkaefer",
+  "name": "Kugelkäfer",
+  "typ": "kaefer",
+  "bild": "art/moss/neu30.webp Ausschnitt 960,320,320,271",
+  "text": "Er rollt den ganzen Tag kleine Kugeln durch den Sand und ist sehr stolz darauf."
+ },
+ {
+  "id": "skarabold",
+  "name": "Skarabold",
+  "typ": "kaefer/fels",
+  "bild": "art/moss/neu30.webp Ausschnitt 1280,320,320,263",
+  "text": "Sein goldener Panzer ist hart wie Stein. Er gräbt Gänge unter den Dünen."
+ },
+ {
+  "id": "sonnenskarab",
+  "name": "Sonnenskarab",
+  "typ": "kaefer/licht",
+  "bild": "art/moss/neu30.webp Ausschnitt 1600,320,297,320",
+  "text": "Er trägt eine leuchtende Sonnenscheibe. In der Oase gilt er als Glücksbringer."
+ },
+ {
+  "id": "raupi",
+  "name": "Raupi",
+  "typ": "kaefer",
+  "bild": "art/moss/neu30.webp Ausschnitt 0,640,320,271",
+  "text": "Eine fröhliche Raupe mit gelben Punkten. Sie knabbert am liebsten frische Blätter."
+ },
+ {
+  "id": "kokonix",
+  "name": "Kokonix",
+  "typ": "kaefer",
+  "bild": "art/moss/neu30.webp Ausschnitt 320,640,320,307",
+  "text": "Es hat sich in einen weichen Kokon gewickelt und wartet geduldig auf seine Verwandlung."
+ },
+ {
+  "id": "seidenmotte",
+  "name": "Seidenmotte",
+  "typ": "kaefer/wind",
+  "bild": "art/moss/neu30.webp Ausschnitt 640,640,312,320",
+  "text": "Ihre Flügel sind zart wie Seide. Nachts tanzt sie um die Leuchtpilze."
+ },
+ {
+  "id": "sternchen",
+  "name": "Sternchen",
+  "typ": "flut",
+  "bild": "art/moss/neu30.webp Ausschnitt 960,640,320,309",
+  "text": "Ein kleiner Seestern, der immer lächelt. Bei Flut hüpft er aufgeregt am Strand herum."
+ },
+ {
+  "id": "korallin",
+  "name": "Korallin",
+  "typ": "flut",
+  "bild": "art/moss/neu30.webp Ausschnitt 1280,640,320,297",
+  "text": "Auf seinem Rücken wachsen bunte Korallen, in denen kleine Fische wohnen."
+ },
+ {
+  "id": "riffwaechter",
+  "name": "Riffwächter",
+  "typ": "flut/fels",
+  "bild": "art/moss/neu30.webp Ausschnitt 1600,640,320,274",
+  "text": "Eine ruhige Riffschildkröte. Sie beschützt das Korallenriff und alle, die dort leben."
+ },
+ {
+  "id": "sandkiesel",
+  "name": "Sandkiesel",
+  "typ": "fels",
+  "bild": "art/moss/neu30.webp Ausschnitt 0,960,320,275",
+  "text": "Es rollt sich zu einer Kugel zusammen und sieht dann aus wie ein Stein im Sand."
+ },
+ {
+  "id": "duenenschild",
+  "name": "Dünenschild",
+  "typ": "fels",
+  "bild": "art/moss/neu30.webp Ausschnitt 320,960,320,205",
+  "text": "Sein Panzer schützt es vor Sandstürmen. Es wandert von Düne zu Düne."
+ },
+ {
+  "id": "wuestenpanzer",
+  "name": "Wüstenpanzer",
+  "typ": "fels",
+  "bild": "art/moss/neu30.webp Ausschnitt 640,960,320,288",
+  "text": "Ein mächtiger Panzer mit Stacheln. Nichts bringt ihn aus der Ruhe."
+ },
+ {
+  "id": "hoppelfrost",
+  "name": "Hoppelfrost",
+  "typ": "frost",
+  "bild": "art/moss/neu30.webp Ausschnitt 960,960,316,320",
+  "text": "Ein kugelrunder Schneehase. Wo er hüpft, bleiben kleine Schneeflocken liegen."
+ },
+ {
+  "id": "firnhase",
+  "name": "Firnhase",
+  "typ": "frost",
+  "bild": "art/moss/neu30.webp Ausschnitt 1280,960,286,320",
+  "text": "Er trägt einen Kragen aus Eiskristallen und rennt schneller als jede Lawine."
+ },
+ {
+  "id": "polarhase",
+  "name": "Polarhase",
+  "typ": "frost",
+  "bild": "art/moss/neu30.webp Ausschnitt 1600,960,275,320",
+  "text": "Ein eleganter Hase mit langen Ohren. Er findet in jedem Schneesturm den Weg nach Hause."
+ },
+ {
+  "id": "moorunk",
+  "name": "Moorunk",
+  "typ": "schatten",
+  "bild": "art/moss/neu30.webp Ausschnitt 0,1280,320,285",
+  "text": "Eine kleine Kröte mit leuchtenden Flecken. Sie quakt am liebsten bei Vollmond."
+ },
+ {
+  "id": "nebelunke",
+  "name": "Nebelunke",
+  "typ": "schatten",
+  "bild": "art/moss/neu30.webp Ausschnitt 320,1280,320,297",
+  "text": "Auf ihrer Haut glitzern Mondsicheln. Im Nebel ist sie kaum zu sehen."
+ },
+ {
+  "id": "mondkroete",
+  "name": "Mondkröte",
+  "typ": "schatten/flut",
+  "bild": "art/moss/neu30.webp Ausschnitt 640,1280,320,290",
+  "text": "Auf ihrem Rücken leuchtet ein Sternenhimmel. Sie singt dem Mond ein Lied."
+ },
+ {
+  "id": "glimmgecko",
+  "name": "Glimmgecko",
+  "typ": "licht",
+  "bild": "art/moss/neu30.webp Ausschnitt 960,1280,320,243",
+  "text": "Ein kleiner Gecko, der im Dunkeln sanft leuchtet. Er sonnt sich gern auf warmen Steinen."
+ },
+ {
+  "id": "sonnengecko",
+  "name": "Sonnengecko",
+  "typ": "licht/glut",
+  "bild": "art/moss/neu30.webp Ausschnitt 1280,1280,313,320",
+  "text": "Um seinen Kopf wachsen Sonnenstrahlen. Er ist immer gut gelaunt."
+ },
+ {
+  "id": "solarwaran",
+  "name": "Solarwaran",
+  "typ": "licht/glut",
+  "bild": "art/moss/neu30.webp Ausschnitt 1600,1280,320,312",
+  "text": "Seine goldenen Schuppen speichern Sonnenlicht. Nachts strahlt er wie eine Laterne."
+ },
+ {
+  "id": "blubbli",
+  "bild": "art-test comfy/moss/kapitel2/glimmlinge/blubbli.webp"
+ },
+ {
+  "id": "korallino",
+  "bild": "art-test comfy/moss/kapitel2/glimmlinge/korallino.webp"
+ },
+ {
+  "id": "seeglitz",
+  "bild": "art-test comfy/moss/kapitel2/glimmlinge/seeglitz.webp"
+ },
+ {
+  "id": "munkeli",
+  "bild": "art-test comfy/moss/kapitel2/glimmlinge/munkeli.webp"
+ },
+ {
+  "id": "perlune",
+  "bild": "art-test comfy/moss/kapitel2/glimmlinge/perlune.webp"
+ },
+ {
+  "id": "riffgrom",
+  "bild": "art-test comfy/moss/kapitel2/glimmlinge/riffgrom.webp"
+ },
+ {
+  "id": "wogenross",
+  "bild": "art-test comfy/moss/kapitel2/glimmlinge/wogenross.webp"
+ },
+ {
+  "id": "munkelgrund",
+  "bild": "art-test comfy/moss/kapitel2/glimmlinge/munkelgrund.webp"
+ },
+ {
+  "id": "walora",
+  "bild": "art-test comfy/moss/kapitel2/glimmlinge/walora.webp"
+ }
+]
