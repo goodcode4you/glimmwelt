@@ -980,7 +980,7 @@ const NPCS=[
   {x:66,y:88,dir:'u',shirt:'#e8e2d0',hair:'#c76a2b',bun:1,cap:'#d0453a',lines:['Willkommen in Frosthain! In Fridas Arena hagelt es immer. Nur Wasser-, Eis- und Stein-Glimmlinge halten das ohne Schaden aus.']},
   {x:79,y:88,dir:'l',shirt:'#3a5a7a',hair:'#2a221e',lines:['Am Eissee kann man angeln. Flöckchen und Wogenhai beißen dort an.']},
   {x:70,y:93,dir:'u',shirt:'#c9962a',hair:'#2b1d14',cap:'#7a4fb0',gate:{badge:'gipfel',ax:71,ay:93},lines:['Ligabotin Selma: Nach Siegesdorf und zur Glimm-Liga dürfen nur Trainer mit allen acht Orden.'],open:['Ligabotin Selma: Acht Orden! Im Süden liegt Siegesdorf. Aber Vorsicht: In der Schattenschlucht treibt sich der Schattenzirkel herum.']},
-  {x:88,y:102,dir:'u',shirt:'#c9962a',hair:'#e8e2d0',cap:'#c9962a',gate:{ok:()=>zDone(3),ax:87,ay:102},lines:['Ligawächter Bertram: Solange der Schattenzirkel die Ruinen bedroht, bleibt die Siegesstraße gesperrt. Ihr Bau liegt im Westen, in der Schattenschlucht.'],open:['Ligawächter Bertram: Du hast den Schattenzirkel vertrieben! Die Siegesstraße ist offen. Am Ende wartet die Glimm-Liga.']},
+  {x:88,y:102,dir:'u',shirt:'#c9962a',hair:'#e8e2d0',cap:'#c9962a',gate:{ok:()=>zDone(3),ax:87,ay:102},lines:['Ligawächter Bertram: Solange der Schattenzirkel die Ruinen bedroht, bleibt die Glimm-Liga geschlossen. Ihr Bau liegt im Westen, in der Schattenschlucht.'],open:['Ligawächter Bertram: Du hast den Schattenzirkel vertrieben! Die Glimm-Liga ist offen. Viel Glück da drinnen!']},
   {x:30,y:112,dir:'u',shirt:'#8a6a43',hair:'#c76a2b',bun:1,cap:'#c9a978',gate:{ok:()=>!!G.champ,ax:32,ay:112},lines:['Archäologin Talia: Die Ruinen der Urzeit sind gesperrt. Nur der Champion der Glimm-Liga darf hinein.'],open:['Archäologin Talia: Champion! In den Ruinen schlafen drei legendäre Glimmlinge. Sei vorsichtig, sie sind Level 60.']},
   {x:24,y:55,dir:'d',pens:1,shirt:'#e07a5a',hair:'#8a5a2b',bun:1,pants:'#6b4428',lines:['Pensionswirtin Hanna']},
   {x:91,y:21,dir:'d',turm:1,shirt:'#7b4fb0',hair:'#2b1d14',bun:1,cap:'#c9962a',lines:['Turmleiterin Kira']},
@@ -1034,7 +1034,9 @@ function applyRival(){const i=G&&G.rival!=null?G.rival:99,s=RIV.spots[i];
   if(!s||!G.team.length||G.badges.length<s[3]||G.beaten.includes('rival'+i)){RIVN.x=RIVN.y=-9;RIVN.tr=null;return}
   RIVN.x=s[0];RIVN.y=s[1];RIVN.dir=s[2];RIVN.tr={id:'rival'+i,rival:1,name:'Rivale Jaro',team:rivalTeam(i),money:300+i*350,intro:RIVT[i][0],lose:RIVT[i][1]}}
 const npcAt=(x,y)=>NPCS.find(n=>n.x===x&&n.y===y);
-const walk=(x,y)=>'.;,fD=naguOIEQJ'.includes(at(x,y))&&!npcAt(x,y)&&!legAt(x,y)&&!itAt(x,y);
+/* Schranken neben den Wächtern auf breiten Wegen: zu, solange das Tor zu ist. Von der anderen Seite kommt man immer zurück */
+const TORZ=[];const torZu=(x,y)=>{for(const q of TORZ)if(q.x===x&&q.y===y&&!gateOk(q.n.gate))return q.quer?P.x<q.x:P.y<q.y;return false};
+const walk=(x,y)=>'.;,fD=naguOIEQJ'.includes(at(x,y))&&!(TORZ.length&&torZu(x,y))&&!npcAt(x,y)&&!legAt(x,y)&&!itAt(x,y);
 const isGrass=ch=>ch===';'||ch==='g';
 
 /* ---------- Zeichnen: Welt (glatt, in voller Auflösung) ---------- */
@@ -2153,7 +2155,7 @@ function prebuild(x0,y0,nx,ny,sc){const now=performance.now();if(now<PBT)return;
     const sc2=(dx&&Math.sign(ci-mx)===dx?-2:0)+(dy&&Math.sign(cj-my)===dy?-2:0)+Math.abs(ci-mx)*.01;if(!best||sc2<best.s)best={ci,cj,s:sc2}}
   if(!best)return;chunk(best.ci,best.cj,sc);if(!CHC.has(best.ci+','+best.cj))PBT=now+600}
 let WVF=0;
-function kronen(c,i,j,cx,cy,t){c.save();c.beginPath();c.rect(i*TS-cx-3,j*TS-cy-6,38,38);c.clip();NOSH=1;try{for(let b=1;b<=2;b++)for(let a=-2;a<=2;a++){const gx=i+a,gy=j+b,ch=at(gx,gy);if(!TALL.has(ch))continue;const x=gx*TS-cx,y=gy*TS-cy;if(ch==='T'||ch==='Y'){const gb=gbOf(gx,gy),hs=hash(gx,gy);if(RDK&&RDK.get(gy*4096+gx)){ruinObj(c,gx,gy,x,y,hs,RDK.get(gy*4096+gx));continue}ch==='T'?dekoT(gx,gy,x,y,hs,gb):ydraw(gx,gy,x,y,hs,gb)}else if(b===1)tile(ch,gx,gy,x,y,t)}}finally{NOSH=0;c.restore()}}
+function kronen(c,i,j,cx,cy,t){c.save();c.beginPath();c.rect(i*TS-cx-3,j*TS-cy-6,38,38);c.clip();NOSH=1;const b0=gbOf(i,j)?0:1;try{for(let b=b0;b<=2;b++)for(let a=-2;a<=2;a++){const gx=i+a,gy=j+b,ch=at(gx,gy);if(!TALL.has(ch)||!b&&(a*a!==1||ch!=='T'&&ch!=='Y'))continue;const x=gx*TS-cx,y=gy*TS-cy;if(ch==='T'||ch==='Y'){const gb=gbOf(gx,gy),hs=hash(gx,gy);if(RDK&&RDK.get(gy*4096+gx)){ruinObj(c,gx,gy,x,y,hs,RDK.get(gy*4096+gx));continue}ch==='T'?dekoT(gx,gy,x,y,hs,gb):ydraw(gx,gy,x,y,hs,gb)}else if(b===1)tile(ch,gx,gy,x,y,t)}}finally{NOSH=0;c.restore()}}
 function ground(t,cx,cy,x0,y0,nx,ny){TGN=0;
   // flaches Wasser und Lava unter die Stücke, alles andere Bewegte darüber (Reihe für Reihe wie vorher)
   {const c=ctx,X1=x0+nx;let lg=null;for(let j=y0-1;j<=y0+ny;j++){let i=x0;while(i<=X1){const q=at(i,j);if(q!=='~'&&(q!=='='||pierLand(i,j))){i++;continue}
@@ -2167,7 +2169,7 @@ function ground(t,cx,cy,x0,y0,nx,ny){TGN=0;
   if(!CHB)prebuild(x0,y0,nx,ny,sc);moonGlints(main,cx,cy,x0,y0,nx,ny,t);
   for(let j=y0-1;j<=y0+ny;j++){let any=false;for(let i=x0-1;i<=x0+nx+1;i++){const ch=at(i,j);if(ch==='~'){const n=DKW.get(j*4096+i);if(n)floatDeko(ctx,i,j,i*TS-cx,j*TS-cy,t,n)}else if(ch==='v')lavaShore(ctx,i,j,i*TS-cx,j*TS-cy,t);else if(isDyn(ch,i,j)){tile(ch,i,j,i*TS-cx,j*TS-cy,t);any=true}}
     // hohe Dinge der nächsten Reihe (Bäume, Büsche) ragen über bewegte Kacheln: nochmals darüber zeichnen
-    if(any)for(let i=x0-1;i<=x0+nx+1;i++){const q=at(i,j);if(q==='~'||q==='v'||!isDyn(q,i,j))continue;let k=false;for(let b=1;b<=2&&!k;b++)for(let a=-1;a<=1;a++)if(TALL.has(at(i+a,j+b))){k=true;break}if(k)kronen(ctx,i,j,cx,cy,t)}}
+    if(any)for(let i=x0-1;i<=x0+nx+1;i++){const q=at(i,j);if(q==='~'||q==='v'||!isDyn(q,i,j))continue;let k=gbOf(i,j)&&(q=>q(i-1)||q(i+1))(a=>'TY'.includes(at(a,j)));for(let b=1;b<=2&&!k;b++)for(let a=-1;a<=1;a++)if(TALL.has(at(i+a,j+b))){k=true;break}if(k)kronen(ctx,i,j,cx,cy,t)}}
   for(const[a,b]of WFL)if(a>x0-3&&a<=x0+nx+1&&b>y0-3&&b<=y0+ny+2)wasserfall(ctx,a*TS-cx,b*TS-cy,t)}
 function drawWorld(t){const dtw=Math.min(50,t-(lastW||t));lastW=t;
   const c=ctx,vw=W/Z,vh=VH/Z;c.setTransform(K*Z,0,0,K*Z,0,0);
@@ -2940,6 +2942,7 @@ function interact(){
   if(ch==='s'){talk([SIGNS[`${x},${y}`]||'Das Schild ist verwittert.']);return}
   if(ch==='v'){talk(['Brodelnde Lava! Viel zu heiß, um hindurchzulaufen.']);return}
   if(ch==='k'){talk(['Ein vertrockneter Strauch.']);return}
+  {const T=TORZ.find(q=>q.x===x&&q.y===y);if(T&&!gateOk(T.n.gate)){talk(T.n.lines);return}}
   if(ch==='M'){const dn=DKM[x+','+y]||'';if(dn.startsWith('dorf_')){wunsch(dn.slice(5),x,y);return}if(dn==='sg_bank'||dn==='sg_bankw'){bankSitz(x,y);return}talk([DKT[DKM[x+','+y]]||'Hübsch!']);return}
   if(ch==='q'){talk(['Leuchtpilze! Sie glimmen sanft blau. Essen sollte man sie lieber nicht.']);return}
   if(ch==='C'){talk(['Ein gemütliches Zelt. Hier übernachten Reisende.']);return}
@@ -3353,7 +3356,7 @@ async function zirkelBau(){
 async function zirkelWin(){
   G.bag.hyperkugel=(G.bag.hyperkugel||0)+10;applyGates();updHud();save();SND.fx('orden');
   await say('🕶️ Der Schattenzirkel ist besiegt! Du findest 10 × Hyperkugel in Morvans Lager.');
-  await say('Ligawächter Bertram öffnet jetzt die Siegesstraße. Am Ende wartet die Glimm-Liga!');await checkAch()}
+  await say('Ligawächter Bertram öffnet jetzt das Tor der Glimm-Liga am Ende der Siegesstraße!');await checkAch()}
 const LIGA=[{id:'liga1',name:'Top-Trainerin Sylva',ty:'Natur und Stein',team:[['dornvalt',52],['felsgrom',52],['pilzbaron',53],['kristallhirsch',53],['moderhut',54]],money:5000,intro:'Willkommen in der Glimm-Liga! Ich bin Sylva. Meine Glimmlinge sind tief verwurzelt wie uralte Bäume.',lose:'Du hast meinen Wald entwurzelt. Geh weiter!'},
   {id:'liga2',name:'Top-Trainer Ignaz',ty:'Feuer',team:[['magmaros',53],['flammrok',53],['glutschneck',54],['funkenfuchs',54],['magmaros',55]],money:5500,intro:'Ich bin Ignaz. In meinem Raum brennt die Luft. Hältst du die Hitze aus?',lose:'Mein Feuer ist erloschen. Respekt!'},
   {id:'liga3',name:'Top-Trainerin Undine',ty:'Wasser und Eis',team:[['wogrin',54],['panzerkrebs',54],['moorquak',55],['wogenhai',55],['eiswolf',56]],money:6000,intro:'Ich bin Undine. Das Meer ist geduldig. Und gnadenlos.',lose:'Die Welle ist gebrochen. Nur noch einer vor dem Champion.'},
@@ -4053,7 +4056,12 @@ function dorfMal(c,o,ex,ey,t){const W=DORFW[o.k],mx=ex+32,by=ey+30,h=hash(o.x,o.
   else if(W[5]==='n'){c.beginPath();c.arc(X(124),Y(97),88*s,0,6.283);c.clip();for(let k=0;k<4;k++){const a=t/2600+k*1.57;c.globalAlpha=.24;c.fillStyle=k%2?'#f0d8ff':'#6a2fc0';ell(c,X(124+Math.cos(a)*42),Y(97+Math.sin(a*1.3)*34),12,6);c.fill()}for(let k=0;k<5;k++){const f=Math.sin(t/500+k*2.3);if(f<.2)continue;c.globalAlpha=f;star4(c,X(124+Math.cos(k*2.1+t/4000)*56),Y(97+Math.sin(k*1.7+t/4000)*52),2.4,'#fff')}}
   if('kg'.includes(W[5])){const G=o.k==='fels'?[[158,24],[72,64],[36,84],[196,86],[92,122],[184,146]]:o.k==='frost'?[[164,28],[54,74],[206,90],[86,116],[178,142],[126,60]]:[[60,40],[196,46],[128,62],[104,20]];G.forEach(([a,b],i)=>{const f=Math.sin(t/380+i*1.9+h%7);if(f<.35)return;c.globalAlpha=(f-.35)*1.5;star4(c,X(a),Y(b),4.2*f,o.k==='sieg'?'#fffbe0':'#ffffff')})}
   c.restore()}
-function dorfEnts(ents,c,cx,cy,vw,vh,t){for(const o of DORFO){const ex=o.x*TS-cx,ey=o.y*TS-cy;if(ex<-90||ex>vw+30||ey<-50||ey>vh+90)continue;ents.push({y:o.y*TS-.4,f:()=>dorfMal(c,o,ex,ey,t)})}}
+function torMal(c,q,x,y){const zu=!gateOk(q.n.gate),OL='#3a2411',pf=(X,Y)=>{c.fillStyle='rgba(0,0,0,.2)';ell(c,X+1.5,Y+.5,6,2.4);c.fill();c.fillStyle=OL;rr(c,X-3.6,Y-19.6,7.2,20.4,1.8);c.fill();c.fillStyle='#a06c3a';rr(c,X-2.6,Y-18.6,5.2,18.6,1.2);c.fill();c.fillStyle='#d6a467';c.fillRect(X-2,Y-17.6,1.5,16.4);c.fillStyle=OL;ell(c,X,Y-19.4,4.2,1.9);c.fill();c.fillStyle='#e9bd7c';ell(c,X,Y-19.7,3.1,1.2);c.fill()},
+    st=(X,Y,L,sen)=>{const w=4.6;c.save();c.translate(X,Y);if(sen)c.rotate(Math.PI/2);c.fillStyle=OL;rr(c,-1.1,-w/2-1.1,L+2.2,w+2.2,2.4);c.fill();rr(c,0,-w/2,L,w,1.5);c.save();c.clip();c.fillStyle='#fff6e2';c.fillRect(0,-w/2,L,w);c.fillStyle='#e0872e';for(let i=0;i<L;i+=9){c.beginPath();c.moveTo(i,-w/2);c.lineTo(i+4.6,-w/2);c.lineTo(i+2.8,w/2);c.lineTo(i-1.8,w/2);c.fill()}c.fillStyle='rgba(255,255,255,.45)';c.fillRect(0,-w/2,L,1.1);c.restore();c.restore()};
+  if(q.quer){if(zu){pf(x+16,y+3);st(x+16,y-6,34,1);pf(x+16,y+33)}else{pf(x+16,y+36);st(x+16,y-16,38,1)}}
+  else if(zu){pf(x+3,y+25);pf(x+31,y+25);st(x+1,y+11,32)}else{pf(x+35,y+25);st(x+35,y-24,38,1)}}
+function dorfEnts(ents,c,cx,cy,vw,vh,t){for(const q of TORZ){const ex=q.x*TS-cx,ey=q.y*TS-cy;if(ex<-60||ex>vw+30||ey<-50||ey>vh+60)continue;ents.push({y:q.y*TS+(q.quer?6:-.5),f:()=>torMal(c,q,ex,ey)})}
+  for(const o of DORFO){const ex=o.x*TS-cx,ey=o.y*TS-cy;if(ex<-90||ex>vw+30||ey<-50||ey>vh+90)continue;ents.push({y:o.y*TS-.4,f:()=>dorfMal(c,o,ex,ey,t)})}}
 /* nachts leuchten Kristalle, Kugel und Vulkan */
 function dorfGlow(c,cx,cy,vw,vh,t,d){const k=Math.min(1,(d-.2)*2);if(k<=0)return;for(const o of DORFO){const L={fels:'90,170,255',frost:'150,220,255',moor:'190,120,255',glut:'255,140,50',lumen:'140,240,230',sieg:'255,214,110'}[o.k];if(!L)continue;const x=o.x*TS-cx+32,y=o.y*TS-cy-8;if(x<-90||y<-90||x>vw+90||y>vh+90)continue;const g=c.createRadialGradient(x,y,4,x,y,72);g.addColorStop(0,`rgba(${L},${(.42+.07*Math.sin(t/700+o.x))*k})`);g.addColorStop(1,`rgba(${L},0)`);c.fillStyle=g;c.fillRect(x-72,y-72,144,144)}}
 /* der Wunsch: Münze fliegt hinein, dann steigen Funken auf */
@@ -4842,7 +4850,10 @@ function hidList(){if(HID)return HID;const at=(x,y)=>{const o=OWM.get(y*4096+x);
     while(Q.length){Q.sort((a,b)=>a[0]-b[0]);const q=Q.shift(),[d,x,y,r]=q,k=x+','+y+','+r;if(D[k])continue;D[k]=1;if(at(x,y)===','){z=q;break}if(d>26)break;[[0,-1],[0,1],[-1,0],[1,0]].forEach(([i,j],n)=>{const u=x+i,v=y+j;if(at(u,v)===','||frei(u,v))Q.push([d+1+(n===r?0:1.5),u,v,n,q])})}
     for(let q=z;q;q=q[4])if(at(q[1],q[2])!==',')set(q[1],q[2],',')}
   for(const[x,y]of[[150,46],[151,46],[155,46],[150,47],[134,110],[135,110],[134,111],[144,110]])if(at(x,y)==='~')set(x,y,'.');for(const[x,y]of[[149,51],[149,56],[149,57],[149,64]])if('.n'.includes(at(x,y))&&at(x+1,y)==='~'&&!busy(x,y))set(x,y,'~');
-  if(at(136,22)==='s'&&at(139,21)==='.'&&!NPCS.some(n=>n.x===139&&n.y===21)){set(136,22,'.');set(139,21,'s');SIGNS['139,21']=SIGNS['136,22'];delete SIGNS['136,22']}dorfBau(set,hs0);BCH=null;LCN=null})();
+  if(at(136,22)==='s'&&at(139,21)==='.'&&!NPCS.some(n=>n.x===139&&n.y===21)){set(136,22,'.');set(139,21,'s');SIGNS['139,21']=SIGNS['136,22'];delete SIGNS['136,22']}dorfBau(set,hs0);
+  {const W=a=>NPCS.find(n=>n.gate&&String(n.lines[0]).startsWith(a)),b=W('Waldhüter Bruno'),a=W('Steppenwächterin Asha'),l=W('Ligawächter Bertram');if(b&&at(b.x+1,b.y)===',')TORZ.push({n:b,x:b.x+1,y:b.y});if(a&&at(a.x,a.y+1)===',')TORZ.push({n:a,x:a.x,y:a.y+1,quer:1});
+   if(l&&at(143,166)===','){l.x=143;l.y=166;l.dir='d';l.gate.ax=145;l.gate.ay=166}}
+  BCH=null;LCN=null})();
 function hidAt(x,y){if(!G||P.y>=OWH)return null;const g=G.got||[];return hidList().find(h=>h.x===x&&h.y===y&&!g.includes(h.id))||null}
 function hidFx(c,cx,cy,vw,vh,t){if(!G||P.inside||P.y>=OWH)return;const g=G.got||[];for(const h of hidList()){const x=h.x*TS-cx+16,y=h.y*TS-cy+19;if(x<-20||y<-20||x>vw+20||y>vh+20||g.includes(h.id))continue;
   const ph=(t+h.ph)%2600,k=ph<560?Math.sin(ph/560*Math.PI):0;if(k<=0)continue;const s=3+7*k;
