@@ -4875,6 +4875,10 @@ function hidList(){if(HID)return HID;const at=(x,y)=>{const o=OWM.get(y*4096+x);
   if(at(136,22)==='s'&&at(139,21)==='.'&&!NPCS.some(n=>n.x===139&&n.y===21)){set(136,22,'.');set(139,21,'s');SIGNS['139,21']=SIGNS['136,22'];delete SIGNS['136,22']}dorfBau(set,hs0);
   {const W=a=>NPCS.find(n=>n.gate&&String(n.lines[0]).startsWith(a)),b=W('Waldhüter Bruno'),a=W('Steppenwächterin Asha'),l=W('Ligawächter Bertram');if(b&&at(b.x+1,b.y)===',')TORZ.push({n:b,x:b.x+1,y:b.y});if(a&&at(a.x,a.y+1)===',')TORZ.push({n:a,x:a.x,y:a.y+1,quer:1});
    if(l&&at(143,166)===','){l.x=143;l.y=166;l.dir='d';l.gate.ax=145;l.gate.ay=166}}
+  /* Waldgürtel am Meer: Buchten; mindestens ein Baum bleibt überall stehen, die Brücke bei y 71 bleibt frei */
+  {let l=0;for(let y=46;y<79;y++){if(Math.abs(y-71)<=2){l=0;continue}const v=Math.max(l-1,Math.min(l+1,Math.max(0,Math.round(.8+1.5*Math.sin(y*.62+.4)+.8*Math.sin(y*1.27+2.1)))));l=0;for(let k=0;k<v;k++){const x=156+k;if(at(x,y)==='T'&&at(x+1,y)==='T'&&!busy(x,y)&&at(x-1,y)==='~'){set(x,y,'~');l=k+1}else break}}
+    for(const[x,y]of[[158,61],[158,62],[158,75],[158,76],[158,77]])if(at(x,y)==='~'&&at(x+1,y)==='~'&&at(x+2,y)==='~'&&!busy(x,y))set(x,y,y%2?'T':'.')}
+  for(const x of[156,157])if(at(x,72)==='T')set(x,72,'Y');/* Büsche statt Bäume, sonst verdecken Kronen die Brücke */
   for(const[x,y]of[[139,34],[144,41],[125,52],[147,51],[122,48]]){const k=x+','+y;if(DKM[k]==='palme'){delete DKM[k];delete DKB[k];set(x,y,'T')}}
   BCH=null;LCN=null})();
 function hidAt(x,y){if(!G||P.y>=OWH)return null;const g=G.got||[];return hidList().find(h=>h.x===x&&h.y===y&&!g.includes(h.id))||null}
@@ -4968,7 +4972,7 @@ function seaCrest(c,x,y,gx,gy,hs,t,wt){for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i
 /* Strand: Möwen am Himmel, Krebse am Ufer */
 let BCRAB=null;
 function beachFx(c,cx,cy,vw,vh,t){const A=AREAS.find(a=>a.n==='Wellenstrand');if(!A)return;const[ppx,ppy]=ppos();
-  if(!BCRAB){BCRAB=[];for(let y=A.y;y<A.y+A.h+16;y++)for(let x=A.x;x<A.x+A.w;x++){if(!'.n'.includes(at(x,y))||gbOf(x,y)!=='n')continue;let w=0;for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++)if(at(x+i,y+j)==='~')w=1;if(w&&hash(x*3,y*5)%12===0)BCRAB.push([x,y,hash(x,y)])}}
+  if(!BCRAB){BCRAB=[];for(let y=A.y;y<A.y+A.h+16;y++)for(let x=A.x;x<A.x+A.w;x++){if(!'.n'.includes(at(x,y))||gbOf(x,y)!=='n')continue;let w=0;for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++)if(at(x+i,y+j)==='~')w=1;for(let j=0;j<=2;j++)for(let i=-1;i<=1;i++)if(TALL.has(at(x+i,y+j))&&(at(x+i,y+j)!=='M'||j))w=0;/* nicht über Palmenkronen */if(w&&hash(x*3,y*5)%12===0)BCRAB.push([x,y,hash(x,y)])}}
   for(const[gx,gy,h]of BCRAB){const per=9000+h%5000,ph=((t+h*13)%per)/per,vis=ph<.8;const bx=gx*TS+16,by=gy*TS+18,sx=bx-cx,sy=by-cy;if(sx<-20||sx>vw+20||sy<-20||sy>vh+20)continue;
     if(!vis||Math.hypot(bx-ppx-16,by-ppy-22)<26){c.fillStyle='rgba(110,80,50,.45)';ell(c,sx,sy+2,2.4,1.2);c.fill();continue}
     const al=Math.min(1,ph/.06,(.8-ph)/.06),dx=Math.sin(ph*Math.PI*4)*9,mv=Math.abs(Math.cos(ph*Math.PI*4)),X=sx+dx,Y=sy,lg=Math.sin(t/60+h)*1.3*mv;c.globalAlpha=al;
