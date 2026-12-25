@@ -1,0 +1,133 @@
+{
+ "kampf_wild_a": {
+  "quelle": "kampfwild_d.flac",
+  "alle_versuche": {
+   "kampfwild_d.flac": 1.21,
+   "kampfwild_b.flac": 1.16,
+   "kampfwild_a.flac": 5.29,
+   "kampfwild_c.flac": 4.08
+  },
+  "bpm": 140,
+  "takte": 44,
+  "laenge_s": 75.4,
+  "loopStart": 0.0,
+  "loopEnd": 75.4086,
+  "loecher_prozent": 1.21,
+  "schleifen_aehnlichkeit": 0.352,
+  "lufs": -16.0,
+  "spitze_dbfs": -2.9,
+  "anfang_db": 3.2,
+  "ende_db": -3.8,
+  "kb": 884,
+  "kbit_s": 96
+ },
+ "kampf_wild_b": {
+  "quelle": "kampfwild2_b.flac",
+  "alle_versuche": {
+   "kampfwild2_b.flac": 2.32,
+   "kampfwild2_c.flac": 0.92,
+   "kampfwild2_a.flac": 10.92,
+   "kampfwild2_d.flac": 4.22
+  },
+  "bpm": 144,
+  "takte": 46,
+  "laenge_s": 76.6,
+  "loopStart": 0.0,
+  "loopEnd": 76.6467,
+  "loecher_prozent": 2.32,
+  "schleifen_aehnlichkeit": 0.722,
+  "lufs": -16.0,
+  "spitze_dbfs": -3.4,
+  "anfang_db": 3.5,
+  "ende_db": -9.3,
+  "kb": 899,
+  "kbit_s": 96
+ },
+ "kampf_trainer": {
+  "quelle": "kampftrainer_d.flac",
+  "alle_versuche": {
+   "kampftrainer_d.flac": 0.0,
+   "kampftrainer_a.flac": 1.91,
+   "kampftrainer_c.flac": 5.18,
+   "kampftrainer_b.flac": 3.07
+  },
+  "bpm": 150,
+  "takte": 48,
+  "laenge_s": 76.8,
+  "loopStart": 0.0,
+  "loopEnd": 76.8,
+  "loecher_prozent": 0.0,
+  "schleifen_aehnlichkeit": 0.925,
+  "lufs": -16.0,
+  "spitze_dbfs": -1.5,
+  "anfang_db": 3.5,
+  "ende_db": -4.5,
+  "kb": 900,
+  "kbit_s": 96
+ },
+ "kampf_arena": {
+  "quelle": "kampfarena_a.flac",
+  "alle_versuche": {
+   "kampfarena_a.flac": 1.25,
+   "kampfarena_d.flac": 0.0,
+   "kampfarena_c.flac": 1.67,
+   "kampfarena_b.flac": 7.49
+  },
+  "bpm": 150,
+  "takte": 48,
+  "laenge_s": 76.8,
+  "loopStart": 0.0,
+  "loopEnd": 76.8,
+  "loecher_prozent": 1.25,
+  "schleifen_aehnlichkeit": 0.993,
+  "lufs": -16.0,
+  "spitze_dbfs": -1.0,
+  "anfang_db": -1.1,
+  "ende_db": 1.1,
+  "kb": 900,
+  "kbit_s": 96
+ },
+ "kampf_leiter": {
+  "quelle": "kampfleiter_d.flac",
+  "alle_versuche": {
+   "kampfleiter_d.flac": 1.61,
+   "kampfleiter_b.flac": 11.93,
+   "kampfleiter_a.flac": 21.9
+  },
+  "bpm": 154,
+  "takte": 48,
+  "laenge_s": 74.8,
+  "loopStart": 0.0,
+  "loopEnd": 74.8052,
+  "loecher_prozent": 1.61,
+  "schleifen_aehnlichkeit": 0.849,
+  "lufs": -16.0,
+  "spitze_dbfs": -3.3,
+  "anfang_db": 1.3,
+  "ende_db": -0.5,
+  "kb": 877,
+  "kbit_s": 96
+ },
+ "kampf_selten": {
+  "quelle": "kampfselten_d.flac",
+  "alle_versuche": {
+   "kampfselten_d.flac": 1.7,
+   "kampfselten_c.flac": 1.34,
+   "kampfselten_b.flac": 0.31,
+   "kampfselten_a.flac": 4.86
+  },
+  "bpm": 138,
+  "takte": 49,
+  "laenge_s": 85.1,
+  "loopStart": 0.0,
+  "loopEnd": 85.1374,
+  "loecher_prozent": 1.7,
+  "schleifen_aehnlichkeit": 0.812,
+  "lufs": -16.0,
+  "spitze_dbfs": -6.3,
+  "anfang_db": -10.5,
+  "ende_db": -15.0,
+  "kb": 832,
+  "kbit_s": 88
+ }
+}
