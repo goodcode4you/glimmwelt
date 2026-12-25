@@ -6467,14 +6467,25 @@ function seq(){if(!ac||!trk)return;const e8=60/trk.bpm/2;while(nextT<ac.currentT
   // Flächenklang: pro Takt Grundton, Quinte und Oktave des Basstons
   if(pos%8===0){let b=null;for(let q=pos%trk.Bs.tot;q>=0&&!b;q--)b=trk.Bs.ev[q];if(b){const f=hz(b[0])*2;for(const m of[1,1.5,2])voice(f*m,nextT,e8*7.6,'pad',.05)}}
   if(trk.dr)drum(trk.dr[pos%trk.dr.length],nextT);pos++;nextT+=e8}}
-const MF=new Set(['arena','dorf','heilen','hoehle','kampf','laden','leiter','nacht','schnee','sieg','strand','titel','wald','wiese']),SYN={arena:'arena',leiter:'arena',kampf:'kampf',titel:'titel',nacht:'nacht'},AU={},bad=new Set();let fcur='',lock=0,fade=null;
+const MF=new Set(['arena','dorf','heilen','hoehle','kampf_wild_a','kampf_wild_b','kampf_trainer','kampf_arena','kampf_leiter','kampf_selten','laden','nacht','schnee','sieg','strand','titel','wald','wiese']),SYN={arena:'arena',kampf_wild_a:'kampf',kampf_wild_b:'kampf',kampf_trainer:'kampf',kampf_selten:'kampf',kampf_arena:'arena',kampf_leiter:'arena',titel:'titel',nacht:'nacht'},AU={},bad=new Set();let fcur='',lock=0,fade=null;
 function au(n){if(!AU[n]){const a=new Audio('art/musik/'+n+'.mp3');a.loop=n!=='sieg';a.preload='auto';a.volume=0;a.onerror=()=>{bad.add(n);if(fcur===n){fcur='';cur='';play(want)}};AU[n]=a}return AU[n]}
 const VOL=.42;function ramp(){clearInterval(fade);fade=setInterval(()=>{let busy=0;for(const k in AU){const a=AU[k],tv=k===fcur&&st.mus?VOL:0;if(Math.abs(a.volume-tv)>.01){a.volume=Math.max(0,Math.min(1,a.volume+(tv>a.volume?.03:-.03)));busy=1}else{a.volume=tv;if(!tv&&!a.paused)a.pause()}}if(!busy)clearInterval(fade)},60)}
-function fplay(n){if(fcur===n)return true;fcur=n;trk=null;const a=au(n);if(n==='sieg')a.currentTime=0;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{if(fcur===n)fcur=''});ramp();return true}
+/* Kampfmusik als nahtlose Schleife (Web Audio): Name -> [Länge in Sekunden, Takte]. Geht das Laden nicht, übernimmt das <audio> */
+const WB={kampf_wild_a:[75.4086,44],kampf_wild_b:[76.6467,46],kampf_trainer:[76.8,48],kampf_arena:[76.8,48],kampf_leiter:[74.8052,48],kampf_selten:[85.1374,49]},WBUF=new Map(),WLD={},wbad=new Set(),WZ={};let wn='',wsrc=null;
+function wload(n){if(WBUF.has(n)){const b=WBUF.get(n);WBUF.delete(n);WBUF.set(n,b);return Promise.resolve(b)}if(WLD[n])return WLD[n];if(location.protocol==='file:'){wbad.add(n);return Promise.reject(0)}const O=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  return WLD[n]=fetch('art/musik/'+n+'.mp3').then(q=>{if(!q.ok)throw 0;return q.arrayBuffer()}).then(a=>new Promise((j,e)=>{const q=new O(2,1,32000).decodeAudioData(a,j,e);if(q&&q.catch)q.catch(e)})).then(b=>{delete WLD[n];WBUF.set(n,b);for(const k of[...WBUF.keys()]){if(WBUF.size<3)break;if(k!==wn&&k!==n)WBUF.delete(k)}return b}).catch(e=>{delete WLD[n];wbad.add(n);throw e})}
+function wstop(){wn='';if(!wsrc)return;const{q,g}=wsrc;wsrc=null;g.gain.cancelScheduledValues(ac.currentTime);g.gain.setTargetAtTime(0,ac.currentTime,.16);q.stop(ac.currentTime+.9)}
+function wplay(n){if(wn===n)return;wstop();wn=n;wload(n).then(b=>{if(wn!==n||wsrc||!st.mus)return;const[D,tk]=WB[n],pd=b.duration-D,a=pd>.004?Math.min(pd,.0256):0,z=WZ[n]=(WZ[n]||0)+1,q=ac.createBufferSource(),g=ac.createGain();g.gain.value=0;q.buffer=b;q.loop=true;q.loopStart=a;q.loopEnd=Math.min(b.duration,a+D);
+  /* jeder Kampf beginnt an einer anderen Stelle, immer auf einem Taktanfang */
+  const off=[0,16,8,24][(z-1)%4]*D/tk;g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(VOL,ac.currentTime+(off?.35:.06));q.connect(g);g.connect(ac.destination);q.start(ac.currentTime,a+off);wsrc={q,g,n,b,a,off}}).catch(()=>{if(wn===n){wn='';if(cur===n){cur='';play(want)}}})}
+/* Handy gesperrt oder andere App offen: Musik anhalten */
+document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden){ac.suspend();for(const k in AU)AU[k].pause()}else{ac.resume();if(fcur&&st.mus&&AU[fcur]){const q=AU[fcur].play();if(q&&q.catch)q.catch(()=>{})}}});
+function fplay(n){wstop();if(fcur===n)return true;fcur=n;trk=null;const a=au(n);if(n==='sieg')a.currentTime=0;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{if(fcur===n)fcur=''});ramp();return true}
 function jingle(n){if(!st.mus||bad.has(n))return false;cur=n;lock=performance.now()+(n==='sieg'?7000:9000);fplay(n);return true}
 function play(name){want=name;if(!ac||!st.mus){return}if(performance.now()<lock)return;if(cur===name)return;
-  if(MF.has(name)&&!bad.has(name)){cur=name;fplay(name);return}if(fcur){fcur='';ramp()}name=SYN[name]||'welt';if(cur===name)return;cur=name;trk=TR[name]?{...TR[name],L:prep(TR[name].lead),Bs:prep(TR[name].bass)}:null;pos=0;nextT=ac.currentTime+.08;if(!tm)tm=setInterval(seq,90)}
-function stop(){cur='';trk=null;fcur='';ramp()}
+  if(WB[name]&&!wbad.has(name)){cur=name;trk=null;if(fcur){fcur='';ramp()}wplay(name);return}
+  if(MF.has(name)&&!bad.has(name)){cur=name;fplay(name);return}wstop();if(fcur){fcur='';ramp()}name=SYN[name]||'welt';if(cur===name)return;cur=name;trk=TR[name]?{...TR[name],L:prep(TR[name].lead),Bs:prep(TR[name].bass)}:null;pos=0;nextT=ac.currentTime+.08;if(!tm)tm=setInterval(seq,90)}
+function stop(){cur='';trk=null;fcur='';wstop();ramp()}
 const FX={
  klick:t=>tone(880,t,.05,'square',.15,sg),
  weiter:t=>tone(660,t,.04,'triangle',.18,sg),
@@ -6523,12 +6534,14 @@ function fx(n){if(!ac||!st.sfx||!FX[n])return;if(ac.state==='suspended')ac.resum
 function unlock(){if(!init())return;if(ac.state==='suspended')ac.resume();if(want&&cur!==want)play(want)}
 function set(k,v){st[k]=v?1:0;try{localStorage.setItem('glimmwelt-snd',JSON.stringify(st))}catch(e){}if(!ac)return;if(k==='mus'){mg.gain.value=v?.16:0;if(v){const w=want;cur='';play(w)}else stop()}if(k==='sfx')sg.gain.value=v?.4:0}
 for(const ev of ['pointerdown','keydown','touchstart'])addEventListener(ev,unlock,{passive:true});
-return{play,fx,set,get:()=>st,unlock,jingle}})();
+return{play,fx,set,get:()=>st,unlock,jingle,vor:n=>{if(ac&&st.mus&&WB[n]&&!wbad.has(n)&&!WBUF.has(n)&&!WLD[n])wload(n).catch(()=>{})},info:()=>({cur,fcur,wn,src:wsrc,bufs:[...WBUF.keys()],wbad:[...wbad],bad:[...bad],st:ac&&ac.state,ac})}})();
 
 const LEADN=new Set(['morvan','rm_','liga1','liga2','liga3','liga4','liga5']);
-function musicTick(){const ti=$('#title');SND.play(ti&&!ti.hidden?'titel':B&&!B.evo&&(B.foe||B.foes)?battleTrack(B.tr):worldTrack())}
-function battleTrack(tr){if(!tr)return 'kampf';const id=String(tr.id||'');if(LEADN.has(id)||id.startsWith('rm_')||Object.values(GYMS).some(g=>g.tr[g.tr.length-1].id===id))return 'leiter';return tr.gym?'arena':'kampf'}
-function worldTrack(){if(VRN)return 'sieg';if(P.y>=TIEFY&&!P.inside)return 'nacht';if(P.inside){const im=veil&&veil.img;return im==='laden'?'laden':im==='heilstation'?'heilen':'dorf'}
+/* welche Musik im Kampf: wilde Glimmlinge abwechselnd zwei Stücke, seltene, Trainer, Arena und Leiter je ein eigenes */
+let KMN=0,KMV=0;
+function musicTick(){const ti=$('#title'),k=B&&!B.evo&&(B.foe||B.foes);SND.play(ti&&!ti.hidden?'titel':k?battleTrack(B.tr):worldTrack());if(!k&&ti&&ti.hidden&&mode==='world'&&performance.now()>KMV){KMV=performance.now()+4000;const c=navigator.connection;if(!(c&&c.saveData))SND.vor(KMN%2?'kampf_wild_b':'kampf_wild_a')}}
+function battleTrack(tr){if(B&&B.mu)return B.mu;let m;if(!tr){const f=B&&(B.foe||B.foes&&B.foes[0]),q=f&&SP[f.sp];m=q&&(q.legend||q.rare||f.shiny)?'kampf_selten':KMN++%2?'kampf_wild_b':'kampf_wild_a'}else{const id=String(tr.id||'');m=LEADN.has(id)||id.startsWith('rm_')||Object.values(GYMS).some(g=>g.tr[g.tr.length-1].id===id)?'kampf_leiter':tr.gym?'kampf_arena':'kampf_trainer'}if(B)B.mu=m;return m}
+function worldTrack(){if(VRN)return 'kampf_trainer';if(P.y>=TIEFY&&!P.inside)return 'nacht';if(P.inside){const im=veil&&veil.img;return im==='laden'?'laden':im==='heilstation'?'heilen':'dorf'}
   if(P.y>=OWH){const A=arenaAt(P.x,P.y);if(A)return A.el==='schatten'?'hoehle':'arena';if(G&&G.saf)return 'wiese'}
   const a=areaAt(P.x,P.y),an=a?a.n:'';if(/Schattenschlucht|Ruinen/.test(an))return 'hoehle';if(isNight())return 'nacht';if(a&&a.town)return 'dorf';
   const rg=gbOf(P.x,P.y);if(rg==='w')return 'schnee';if(rg==='n'||/Strand|Perl|Küste/.test(an))return 'strand';if(rg==='l'||/Wald|Forst/.test(an))return 'wald';return 'wiese'}
@@ -6593,7 +6606,7 @@ const scr=$('.screen');function frame(t){musicTick();
     if(mode==='trans')drawTrans(ctx,t)}
   requestAnimationFrame(frame);
 }
-if(location.hash==='#dev')window.GW={vr:{r:()=>VRN,fahr:(a,b,c)=>vrFahren(a,b,c),rang:()=>vrRang(),woche:()=>vrWoche(),vroni:()=>vroni(),strecke:(a,b)=>vrStrecke(a,b)},fe:{k:()=>feK(),such:()=>feSuch(),st:()=>feSt(),wechsel:k=>feWechsel(k),schau:k=>feSchau(k),D:FED,lot:()=>feLot,karte:(k,st)=>FEKA={t0:performance.now(),st,k}},gates:()=>applyGates(),tf:()=>({D:TFD,F:TFFP,w:TFNEU}),k2:{ruf:k2Ruf,nach:k2Nach,kaj:k2Kajuete},dorf:()=>DORFO,DEX,chain,schild:schildMal,bld:()=>BLD,areas:()=>AREAS,towns:()=>TOWNS,dkm:()=>DKM,HX,paint,paintV,SP,ENC,ZN,MOVES,AFFE,TRADE,battle,mk,PX,PL,map,ARZ,AHELP,NPCS,gym:gk=>enterGym(BLD.find(q=>q.gym===gk||q.id===gk)),lead:gk=>gymLeader(NPCS.find(n=>n.gymL===gk)),walk:(x,y)=>walk(x,y),p:()=>P,g:()=>G,b:()=>B,night:v=>{window.__nt=v},trans:(ms=900)=>{mode='trans';transT=performance.now();setTimeout(()=>{mode='world'},ms)},LIGA,ZB,AREAS,NPCS,BLD,TOWNS,SIGNS,LEGS,RIV,at,walk,fx,fy,ITW,RAST,need,hid:()=>hidList(),arrive:()=>arrive(),camps:()=>({C:CAMPC,O:CAMPO}),rbig:()=>RBIG,gb:(x,y)=>gbOf(x,y),lamps:()=>LAMPS,veil:(im,on=1)=>{veil={on:!!on,t0:performance.now()-400,img:im}}};
+if(location.hash==='#dev')window.GW={snd:SND,vr:{r:()=>VRN,fahr:(a,b,c)=>vrFahren(a,b,c),rang:()=>vrRang(),woche:()=>vrWoche(),vroni:()=>vroni(),strecke:(a,b)=>vrStrecke(a,b)},fe:{k:()=>feK(),such:()=>feSuch(),st:()=>feSt(),wechsel:k=>feWechsel(k),schau:k=>feSchau(k),D:FED,lot:()=>feLot,karte:(k,st)=>FEKA={t0:performance.now(),st,k}},gates:()=>applyGates(),tf:()=>({D:TFD,F:TFFP,w:TFNEU}),k2:{ruf:k2Ruf,nach:k2Nach,kaj:k2Kajuete},dorf:()=>DORFO,DEX,chain,schild:schildMal,bld:()=>BLD,areas:()=>AREAS,towns:()=>TOWNS,dkm:()=>DKM,HX,paint,paintV,SP,ENC,ZN,MOVES,AFFE,TRADE,battle,mk,PX,PL,map,ARZ,AHELP,NPCS,gym:gk=>enterGym(BLD.find(q=>q.gym===gk||q.id===gk)),lead:gk=>gymLeader(NPCS.find(n=>n.gymL===gk)),walk:(x,y)=>walk(x,y),p:()=>P,g:()=>G,b:()=>B,night:v=>{window.__nt=v},trans:(ms=900)=>{mode='trans';transT=performance.now();setTimeout(()=>{mode='world'},ms)},LIGA,ZB,AREAS,NPCS,BLD,TOWNS,SIGNS,LEGS,RIV,at,walk,fx,fy,ITW,RAST,need,hid:()=>hidList(),arrive:()=>arrive(),camps:()=>({C:CAMPC,O:CAMPO}),rbig:()=>RBIG,gb:(x,y)=>gbOf(x,y),lamps:()=>LAMPS,veil:(im,on=1)=>{veil={on:!!on,t0:performance.now()-400,img:im}}};
 fresh();mode='boot';requestAnimationFrame(frame);(async()=>{await new Promise(r=>setTimeout(r,0));await cloudBoot();begin()})();
 /* ---------- Glimmpedia ---------- */
 const WK={q:'',ty:'',sort:'nr',zone:'',cmp:[],prev:null,lv:5};
