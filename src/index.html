@@ -1045,6 +1045,56 @@ function pathTile(c,gx,gy,x,y,gb,PW,hs){const P=(a,b)=>{const q=at(a,b);return q
     mg.putImageData(mi,0,0);rg2.putImageData(ri,0,0);g.globalCompositeOperation='source-atop';g.drawImage(rc,0,0);g.globalCompositeOperation='destination-in';g.drawImage(mc,0,0);g.globalCompositeOperation='source-over';capPut(PTC,key,cv,900)}
   // in Sand, Schnee und Moor liegt der Boden der Nachbarfelder einen halben Punkt über diesem Feld: Weg ebenso weit hinausziehen, sonst bleiben helle Fugen
   if(gb)c.drawImage(cv,x-.5,y-.5,33,33);else c.drawImage(cv,x,y,32,32);return true}
+/* Moor: Holzstege statt Erdweg. Schmale Stege mit Brettern quer zur Laufrichtung, breite Flächen als Deck mit Längsbrettern; Randbalken mit Pfosten, am Rand bleibt Moorboden sichtbar. Je Feld einmal als Bild gemerkt (BWC). */
+const BWC=new Map();
+function bwIs(a,b){return at(a,b)===','&&gbOf(a,b)==='m'}
+function bwOri(gx,gy){let h=1,v=1;for(let i=1;i<10&&bwIs(gx-i,gy);i++)h++;for(let i=1;i<10&&bwIs(gx+i,gy);i++)h++;for(let i=1;i<10&&bwIs(gx,gy-i);i++)v++;for(let i=1;i<10&&bwIs(gx,gy+i);i++)v++;return h>=v?0:1}
+// Nachbar: 1 Steg gleiche Richtung, 2 Steg quer, 3 anderer Weg/Tür, 4 Haus, 0 Boden
+function bwN(a,b,o){if(bwIs(a,b))return bwOri(a,b)===o?1:2;const q=at(a,b);return q===','||q==='D'||q==='='||q==='K'?3:q==='H'?4:0}
+function bwWide(a,b,o){const s=(i,j)=>bwIs(i,j)&&bwOri(i,j)===o;return o?s(a-1,b)||s(a+1,b):s(a,b-1)||s(a,b+1)}
+function moorWalk(c,gx,gy,x,y,hs){const key=gy*4096+gx;let cv=BWC.get(key);
+  if(!cv){const o=bwOri(gx,gy);cv=document.createElement('canvas');cv.width=cv.height=66;const g=cv.getContext('2d');
+    // a = Laufrichtung, b = quer dazu; bei senkrechten Stegen (o=1) werden die Achsen getauscht
+    if(o)g.setTransform(0,2,2,0,1,1);else g.setTransform(2,0,0,2,1,1);
+    const gA=o?gy:gx,gB=o?gx:gy,N=(da,db)=>o?bwN(gx+db,gy+da,o):bwN(gx+da,gy+db,o),eW=d=>o?bwWide(gx,gy+d,o):bwWide(gx+d,gy,o);
+    const sP=N(0,-1),sN=N(0,1),eP=N(-1,0),eN=N(1,0),M=3,ins=v=>v===0||v===4,wide=sP===1||sN===1,deck=wide||o===0;
+    const a0=ins(eP)?M:0,a1=ins(eN)?32-M:32,b0=ins(sP)?M:0,b1=ins(sN)?32-M:32,A0=a0||-.5,A1=a1<32?a1:32.5,B0=b0||-.5,B1=b1<32?b1:32.5;
+    // Schatten auf dem Boden (unten/rechts), dunkle Fugen unter den Brettern
+    g.fillStyle='rgba(28,24,12,.36)';if(b1<32&&deck)g.fillRect(A0+1,b1,A1-A0,2.2);if(a1<32)g.fillRect(a1,B0+1,2.2,B1-B0);
+    g.fillStyle='rgba(28,24,12,.16)';if(b1<32&&deck)g.fillRect(A0+1.5,b1+2.2,A1-A0,.8);if(a1<32)g.fillRect(a1+2.2,B0+1.5,.8,B1-B0);
+    g.fillStyle='#2c291c';g.fillRect(A0,B0,A1-A0,B1-B0);
+    const PC=['#a97d4e','#9e7446','#b38657','#94693f','#a67a4a','#ad8253'],W=6.4,nail=(px,py)=>g.fillRect(px-.4,py-.4,.8,.8);
+    if(!deck){const W2=8,iS=Math.floor((gA*32+A0)/W2),iE=Math.floor((gA*32+A1-.01)/W2);
+      for(let i=iS;i<=iE;i++){const pa=i*W2-gA*32,l=Math.max(A0,pa+.5),r=Math.min(A1,pa+W2-.5);if(r<=l)continue;
+        const hh=hash(i*13+5,gB),j0=b0>0?b0-1.2+((hh>>2)%3)*.6:B0,j1=b1<32?b1+1.2-((hh>>5)%3)*.6:B1;
+        g.fillStyle='rgba(28,24,12,.34)';if(b1<32)g.fillRect(l+.9,j1,r-l,1.9);
+        g.fillStyle=PC[hh%PC.length];g.fillRect(l,j0,r-l,j1-j0);
+        g.fillStyle='rgba(255,236,200,.17)';g.fillRect(l,j0,.7,j1-j0);g.fillStyle='rgba(50,30,12,.24)';g.fillRect(r-.7,j0,.7,j1-j0);if(b1<32)g.fillRect(l,j1-.6,r-l,.6);
+        g.strokeStyle='rgba(78,50,24,.3)';g.lineWidth=.45;for(const q of[.3,.62]){const px=l+(r-l)*q;g.beginPath();g.moveTo(px,j0+.4);g.quadraticCurveTo(px+Math.sin(i*1.7+gB)*.7,16,px,j1-.4);g.stroke()}
+        if(hh%5===0){g.fillStyle='rgba(70,44,20,.5)';ell(g,(l+r)/2,7+(hh>>4)%18,1.2,.85);g.fill()}
+        if(b1<32&&(hh>>3)%4===0){g.fillStyle='rgba(98,122,60,.34)';ell(g,(l+r)/2,j1-1.3,2.4,1.3);g.fill()}
+        g.fillStyle='rgba(32,22,12,.7)';nail(l+1.8,(b0||0)+3.6);nail(r-1.8,(b0||0)+3.6);nail(l+1.8,(b1<32?b1:32)-3.6);nail(r-1.8,(b1<32?b1:32)-3.6)}}
+    else{const jS=Math.floor((gB*32+B0)/W),jE=Math.floor((gB*32+B1-.01)/W),AW=gA*32,L=80;
+      for(let j=jS;j<=jE;j++){const pb=j*W-gB*32,t0=Math.max(B0,pb+.45),t1=Math.min(B1,pb+W-.45);if(t1<=t0)continue;const off=hash(j*11+7,3)%L;
+        for(let k=Math.floor((AW+A0-off)/L);k<=Math.floor((AW+A1-off)/L);k++){const s0=k*L+off-AW,s1=s0+L,l=Math.max(A0,s0+.35),r=Math.min(A1,s1-.35);if(r<=l)continue;
+          const hh=hash(j*13+5,k);g.fillStyle=PC[hh%PC.length];g.fillRect(l,t0,r-l,t1-t0);
+          g.fillStyle='rgba(255,236,200,.17)';g.fillRect(l,t0,r-l,.7);g.fillStyle='rgba(50,30,12,.24)';g.fillRect(l,t1-.7,r-l,.7);
+          g.strokeStyle='rgba(78,50,24,.28)';g.lineWidth=.45;for(const q of[.34,.68]){const py=t0+(t1-t0)*q;g.beginPath();g.moveTo(l,py);g.quadraticCurveTo((l+r)/2,py+Math.sin(j*1.3+gA*2.1)*.6,r,py);g.stroke()}
+          if(hh%4===0){const kx=s0+12+(hh>>4)%56;if(kx>l+1.5&&kx<r-1.5){g.fillStyle='rgba(70,44,20,.5)';ell(g,kx,(t0+t1)/2,1.1,.8);g.fill()}}
+          if(b1<32&&t1>=b1-.01&&(hh>>3)%3===0){g.fillStyle='rgba(98,122,60,.3)';ell(g,s0+20+(hh>>6)%40,t1-1,2.4,1.2);g.fill()}
+          g.fillStyle='rgba(32,22,12,.7)';if(s0>=A0-.4){nail(s0+1.7,t0+1.4);nail(s0+1.7,t1-1.4)}if(s1<=A1+.4){nail(s1-1.7,t0+1.4);nail(s1-1.7,t1-1.4)}}}}
+    const beam=(x0,y0,w,h,hor)=>{g.fillStyle='#6d4f31';g.fillRect(x0,y0,w,h);g.fillStyle='rgba(255,226,180,.24)';if(hor)g.fillRect(x0,y0,w,.7);else g.fillRect(x0,y0,.7,h);g.fillStyle='rgba(30,18,8,.38)';if(hor)g.fillRect(x0,y0+h-.7,w,.7);else g.fillRect(x0+w-.7,y0,.7,h)};
+    if(deck){if(b0>0)beam(A0,b0,A1-A0,3,1);if(b1<32)beam(A0,b1-3,A1-A0,3,1)}
+    if(eP!==1||(o===0||eW(-1))!==deck)beam(a0,B0,3,B1-B0,0);if(eN!==1||(o===0||eW(1))!==deck)beam(a1-3,B0,3,B1-B0,0);
+    const post=(px,py)=>{g.fillStyle='rgba(20,14,6,.35)';ell(g,px+.8,py+.9,2.5,2.5);g.fill();g.fillStyle='#4e3823';ell(g,px,py,2.4,2.4);g.fill();g.fillStyle='rgba(255,230,190,.35)';ell(g,px-.7,py-.7,.9,.9);g.fill()};
+    const pd=deck?1.5:-.6;if(sP===0&&gA%3===0)post(16,b0+pd);if(sN===0&&gA%3===0)post(16,b1-pd);
+    if(eP===0){if(sP===0)post(a0+1.5,b0+1.5);if(sN===0)post(a0+1.5,b1-1.5)}if(eN===0){if(sP===0)post(a1-1.5,b0+1.5);if(sN===0)post(a1-1.5,b1-1.5)}
+    // Seiten mit Boden (oben, unten, links, rechts) für Halme
+    cv._m=o?[eP===0,eN===0,sP===0,sN===0]:[sP===0,sN===0,eP===0,eN===0];capPut(BWC,key,cv,900)}
+  c.drawImage(cv,x-.5,y-.5,33,33);
+  const m=cv._m;c.strokeStyle='#5d6e3a';c.lineWidth=1.4;c.lineCap='round';
+  if(m[0]){blade(c,x+5+hs%9,y+3,5,-1.5);blade(c,x+21+(hs>>4)%7,y+3,6,1.5)}if(m[1]&&hs%2){blade(c,x+9+(hs>>3)%14,y+32,5,1.2)}
+  if(m[2])blade(c,x+2,y+13+(hs>>2)%10,5,-2);if(m[3])blade(c,x+30,y+11+(hs>>6)%12,5,2)}
 /* Halme folgen der weichen, welligen Form der Grasfläche (gleiche Rechnung wie tgPatch): am Rand kürzer und lückiger, Ecken rund statt eckiger Treppen */
 const TMK=new Map();
 function tallMask(gx,gy){const key=gy*4096+gx;let m=TMK.get(key);if(m)return m;const isT=(a,b)=>{const q=at(a,b);return q===';'||q==='g'};m=new Float32Array(12);
@@ -1265,6 +1315,7 @@ function tile(ch,gx,gy,x,y,t){
   if(!gb&&!DYN.has(ch))zoneGround(c,ch,gx,gy,x,y,hs);
   if(ch===','&&!gb&&zoneOf(gx,gy)==='sieg')siegRoad(c,gx,gy,x,y,hs);
   else if(ch===','&&!gb&&zoneOf(gx,gy)==='stein')cobbleRoad(c,gx,gy,x,y,hs);
+  else if(ch===','&&gb==='m')moorWalk(c,gx,gy,x,y,hs);
   else if(ch===','||ch==='D'){
     const PW=gb==='w'?['#d5dde3','#c2ccd4','#b0bcc6']:gb==='m'?['#b39c74','#9d8660','#8a744f']:['#e6cf9b','#d3b77f','#c9a96d'];
     const p=(a,b)=>','.includes(at(a,b))||at(a,b)==='D'||at(a,b)==='H';
