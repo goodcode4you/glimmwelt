@@ -1017,6 +1017,7 @@ function tgCol(gb,zn){const k=(gb||'')+'|'+(zn||'');let v=TGK[k];if(v)return v;c
   if(gb==='l'){g.fillStyle='rgba(46,150,165,.2)';g.fillRect(0,0,1,1)}const zv=!gb&&zn&&ZTV[zn];if(zv){if(zn==='safa')g.globalCompositeOperation='color';g.fillStyle=`rgba(${zv[0]},${zv[1]})`;g.fillRect(0,0,1,1);g.globalCompositeOperation='source-over'}
   const col=gb==='w'?'150,185,200':gb==='m'?'70,85,45':gb==='n'?'175,170,90':gb==='u'?'112,116,66':gb==='a'?'180,140,80':zn==='safa'?'128,116,48':zn==='wald'?'38,96,40':zn==='ruin'?'98,104,50':gb==='l'?'30,112,108':'52,128,48',A=gb==='w'?.55:gb==='n'?.5:.62;
   g.fillStyle=`rgba(${col},${A})`;g.fillRect(0,0,1,1);const d=g.getImageData(0,0,1,1).data;return TGK[k]=[d[0],d[1],d[2]]}
+// Schwelle so hoch, dass die Fläche an geraden Rändern innerhalb des Felds endet (an der Feldgrenze ist cc=.5), sonst schneidet die Feldgrenze sie gerade ab
 function tgPatch(c,gx,gy,x,y,gb){const isT=(a,b)=>at(a,b)===';',g0=gb==='l'||gb==='u'?null:gb,zn=g0?null:zoneOf(gx,gy),col=tgCol(g0,zn);
   let all=true;for(let j=-1;j<=1&&all;j++)for(let i=-1;i<=1;i++)if(!isT(gx+i,gy+j)){all=false;break}
   if(all){c.fillStyle=`rgb(${col})`;c.fillRect(x-.5,y-.5,33,33);return true}
@@ -1025,7 +1026,7 @@ function tgPatch(c,gx,gy,x,y,gb){const isT=(a,b)=>at(a,b)===';',g0=gb==='l'||gb=
     const L=[];for(let j=-2;j<=2;j++){const r=[];for(let i=-2;i<=2;i++)r.push(isT(gx+i,gy+j)?1:0);L.push(r)}
     const R=[],RS=new Float64Array(32);for(let j=0;j<5;j++){const r=new Float64Array(32),l=L[j];for(let q=0;q<32;q++){const w=TGW[q];r[q]=w[0]*l[0]+w[1]*l[1]+w[2]*l[2]+w[3]*l[3]+w[4]*l[4]}R.push(r)}for(let q=0;q<32;q++){const w=TGW[q];RS[q]=w[0]+w[1]+w[2]+w[3]+w[4]}
     cv=document.createElement('canvas');cv.width=cv.height=32;const g=cv.getContext('2d'),im=g.createImageData(32,32),d=im.data;
-    for(let py=0;py<32;py++){const wy=TGW[py],ws=wy[0]+wy[1]+wy[2]+wy[3]+wy[4],Y=gy*32+py;for(let px=0;px<32;px++){const cc=(wy[0]*R[0][px]+wy[1]*R[1][px]+wy[2]*R[2][px]+wy[3]*R[3][px]+wy[4]*R[4][px])/(ws*RS[px]),X=gx*32+px,thr=.56+.05*Math.sin(X/6.7+Y/9.3)+.03*Math.sin(X/2.9-Y/3.7),a=Math.min(1,Math.max(0,(cc-thr+.09)/.18)),o=(py*32+px)*4;d[o]=col[0];d[o+1]=col[1];d[o+2]=col[2];d[o+3]=a*a*(3-2*a)*255}}
+    for(let py=0;py<32;py++){const wy=TGW[py],ws=wy[0]+wy[1]+wy[2]+wy[3]+wy[4],Y=gy*32+py;for(let px=0;px<32;px++){const cc=(wy[0]*R[0][px]+wy[1]*R[1][px]+wy[2]*R[2][px]+wy[3]*R[3][px]+wy[4]*R[4][px])/(ws*RS[px]),X=gx*32+px,thr=.655+.045*Math.sin(X/6.7+Y/9.3)+.02*Math.sin(X/2.9-Y/3.7),a=Math.min(1,Math.max(0,(cc-thr+.09)/.18)),o=(py*32+px)*4;d[o]=col[0];d[o+1]=col[1];d[o+2]=col[2];d[o+3]=a*a*(3-2*a)*255}}
     g.putImageData(im,0,0);capPut(TGC,key,cv,1400)}
   c.drawImage(cv,x-.5,y-.5,33,33);return true}
 /* Sandwege: Rand weich und leicht wellig wie ein ausgetretener Pfad statt gerader Kanten; innen wie bisher */
@@ -1095,6 +1096,39 @@ function moorWalk(c,gx,gy,x,y,hs){const key=gy*4096+gx;let cv=BWC.get(key);
   const m=cv._m;c.strokeStyle='#5d6e3a';c.lineWidth=1.4;c.lineCap='round';
   if(m[0]){blade(c,x+5+hs%9,y+3,5,-1.5);blade(c,x+21+(hs>>4)%7,y+3,6,1.5)}if(m[1]&&hs%2){blade(c,x+9+(hs>>3)%14,y+32,5,1.2)}
   if(m[2])blade(c,x+2,y+13+(hs>>2)%10,5,-2);if(m[3])blade(c,x+30,y+11+(hs>>6)%12,5,2)}
+/* Glutsteppe: alte Sandstein-Strasse statt unsichtbarem Sandweg. In Glutheim sauber gepflastert mit Terrakotta-Rand, draussen verwittert mit Sandverwehungen und fehlenden Platten. Je Feld einmal als Bild gemerkt (SRC). */
+const SRC=new Map();let GHR=null;
+function inGlut(gx,gy){if(!GHR){const a=AREAS.find(a=>a.n==='Glutheim');GHR=a?[a.x,a.y,a.x+a.w,a.y+a.h]:[0,0,0,0]}return gx>=GHR[0]&&gx<GHR[2]&&gy>=GHR[1]&&gy<GHR[3]}
+function srIs(a,b){const q=at(a,b);return(q===','&&gbOf(a,b)==='a')||q==='D'}
+// Sandverwehungen je Strassenfeld in Weltlage: [x,y,rx,ry]
+function srDrift(gx,gy){if(at(gx,gy)!==','||gbOf(gx,gy)!=='a')return[];const town=inGlut(gx,gy),L=[],X=gx*32,Y=gy*32;
+  [[0,-1],[0,1],[-1,0],[1,0]].forEach(([dx,dy],k)=>{if(srIs(gx+dx,gy+dy))return;const n=town?1:2+hash(gx*3+k,gy*7)%2;for(let i=0;i<n;i++){const h=hash(gx*31+k*7+i,gy*17+i*3);if(town&&h%2)continue;const t=4+(h>>3)%24,d=1+(h>>8)%4,r=(town?4:6)+(h>>12)%(town?4:7);
+    if(dy)L.push([X+t,Y+(dy<0?d:32-d),r*1.7,r*.9]);else L.push([X+(dx<0?d:32-d),Y+t,r*.9,r*1.7])}});
+  if(!town){const h=hash(gx*13+5,gy*29+1);if(h%3===0)L.push([X+6+(h>>4)%20,Y+6+(h>>9)%20,8+(h>>13)%6,3.5+(h>>17)%3])}
+  return L}
+// Verlegemuster aus 21 verschieden grossen Platten (8x8 Zellen zu 8 Einheiten), läuft an allen Seiten nahtlos weiter
+const SRP=[[7,6,3,2],[3,7,3,2],[7,4,3,2],[0,0,1,2],[1,0,2,2],[6,0,2,1],[3,1,2,2],[5,1,2,2],[7,1,1,2],[0,2,1,2],[1,2,2,2],[3,3,3,2],[6,3,2,1],[2,4,1,1],[6,4,1,1],[2,5,2,2],[4,5,1,1],[5,5,2,2],[4,6,1,1],[2,7,1,1],[6,7,1,1]];
+function sandRoad(c,gx,gy,x,y,hs){const key=gy*4096+gx;let cv=SRC.get(key);
+  if(!cv){const town=inGlut(gx,gy),eg=(a,b)=>!srIs(a,b),U=eg(gx,gy-1),D=eg(gx,gy+1),Lf=eg(gx-1,gy),Rt=eg(gx+1,gy),M=town?1.5:2,A0=Lf?M:-.5,A1=Rt?32-M:32.5,B0=U?M:-.5,B1=D?32-M:32.5,X=gx*32,Y=gy*32;
+    cv=document.createElement('canvas');cv.width=cv.height=66;const g=cv.getContext('2d');g.setTransform(2,0,0,2,1,1);
+    g.save();g.beginPath();g.rect(A0,B0,A1-A0,B1-B0);g.clip();
+    const P=town?['#e2c595','#d9b886','#e8cfa2','#d3ae7a','#dcbd8c','#cfa973']:['#dcbd8c','#d1af7c','#e0c597','#c8a170','#d6b585','#c49d6b'],mx=Math.floor(gx/2),my=Math.floor(gy/2);
+    for(let v=-1;v<=1;v++)for(let u=-1;u<=1;u++)for(const[px,py,pw,ph]of SRP){const wx=(mx+u)*64+px*8,wy=(my+v)*64+py*8,l=wx-X,t=wy-Y,w=pw*8,h=ph*8;if(l+w<-1||l>33||t+h<-1||t>33)continue;const q=hash(wx*3+1,wy*5+2);
+      if(!town){const cx=Math.floor((wx+w/2)/32),cy=Math.floor((wy+h/2)/32),rim=at(cx,cy)!==','||eg(cx,cy-1)&&wy-cy*32<8||eg(cx,cy+1)&&wy+h-cy*32>24;if(q%(rim?4:15)===0)continue}
+      g.fillStyle='#a5835a';g.fillRect(l-.2,t-.2,w+.4,h+.4);
+      const i0=.55+(q>>3)%3*.12,i1=.55+(q>>6)%3*.12,L=l+i0,T=t+i1,Wd=w-i0-.65,Hd=h-i1-.65;g.fillStyle=P[q%P.length];rr(g,L,T,Wd,Hd,2);g.fill();
+      g.fillStyle='rgba(255,250,232,.38)';rr(g,L+.9,T+.5,Wd-1.8,.9,.45);g.fill();rr(g,L+.5,T+.9,.8,Hd-1.8,.4);g.fill();
+      g.fillStyle='rgba(116,80,42,.26)';rr(g,L+.9,T+Hd-1.2,Wd-1.6,1.1,.5);g.fill();rr(g,L+Wd-1.1,T+.9,1,Hd-1.6,.5);g.fill();
+      if(pw*ph>=4&&q%(town?6:3)===0){g.strokeStyle='rgba(110,78,40,.5)';g.lineWidth=.5;g.lineJoin='round';const ax=L+Wd*(.25+((q>>4)%5)*.1);g.beginPath();g.moveTo(ax,T+.4);g.lineTo(ax+2.2,T+Hd*.35);g.lineTo(ax+.6,T+Hd*.62);g.lineTo(ax+3,T+Hd-.4);g.stroke()}
+      if(q%4===1){g.fillStyle='rgba(140,104,60,.4)';for(let k=0;k<4;k++){ell(g,L+2+(q>>(k*3))%Math.max(1,Math.floor(Wd-4)),T+2+(q>>(k*3+7))%Math.max(1,Math.floor(Hd-4)),.55,.45);g.fill()}}}
+    if(town){const BT=4.4,BL=7,brick=(x0,y0,w,h,hor)=>{g.fillStyle='#8a5a3a';g.fillRect(x0,y0,w,h);const n=Math.ceil((hor?w:h)/BL)+1,s0=Math.floor((hor?X+x0:Y+y0)/BL);for(let i=0;i<n;i++){const b=s0+i,h2=hash(b*5+(hor?1:2),hor?gy*3+(y0>16?1:0):gx*3+(x0>16?1:0)),bx=hor?b*BL-X+.35:x0+.5,by=hor?y0+.5:b*BL-Y+.35,bw=hor?BL-.7:w-1,bh=hor?h-1:BL-.7;g.fillStyle=['#c27a54','#b86f49','#cb8660','#b3694a'][h2%4];rr(g,bx,by,bw,bh,1);g.fill();g.fillStyle='rgba(255,228,200,.3)';rr(g,bx+.6,by+.35,bw-1.2,.7,.35);g.fill()}};
+      if(U)brick(A0,B0,A1-A0,BT,1);if(D)brick(A0,B1-BT,A1-A0,BT,1);if(Lf)brick(A0,B0,BT,B1-B0,0);if(Rt)brick(A1-BT,B0,BT,B1-B0,0)}
+    g.restore();
+    // Verwehungen (auch die der Nachbarfelder, damit sie über Feldgrenzen weiterlaufen) in Sandfarbe
+    const bl=[];for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)bl.push(...srDrift(gx+i,gy+j));
+    for(const[bx,by,rx,ry]of bl){const lx=bx-X,ly=by-Y;if(lx+rx<-1||lx-rx>33||ly+ry<-1||ly-ry>33)continue;g.save();g.translate(lx,ly);g.scale(rx,ry);const gr=g.createRadialGradient(0,0,0,0,0,1);gr.addColorStop(0,'rgba(217,178,124,.96)');gr.addColorStop(.55,'rgba(217,178,124,.8)');gr.addColorStop(1,'rgba(217,178,124,0)');g.fillStyle=gr;g.beginPath();g.arc(0,0,1,0,7);g.fill();g.restore()}
+    capPut(SRC,key,cv,600)}
+  c.drawImage(cv,x-.5,y-.5,33,33)}
 /* Halme folgen der weichen, welligen Form der Grasfläche (gleiche Rechnung wie tgPatch): am Rand kürzer und lückiger, Ecken rund statt eckiger Treppen */
 const TMK=new Map();
 function tallMask(gx,gy){const key=gy*4096+gx;let m=TMK.get(key);if(m)return m;const isT=(a,b)=>{const q=at(a,b);return q===';'||q==='g'};m=new Float32Array(12);
@@ -1116,11 +1150,14 @@ function tallRows(c,gx,gy,x,y,t,from,to){const dry=at(gx,gy)==='g',rg=RG(gx,gy),
 function drawLeaves(c,cx,cy,t){for(let i=leaves.length-1;i>=0;i--){const L=leaves[i],d=t-L.t0;if(d>900){leaves.splice(i,1);continue}
   const lx=L.x+L.vx*d-cx+Math.sin(d/120+L.r)*3,ly=L.y+L.vy*d+d*d*.00012-cy;c.globalAlpha=1-d/900;c.fillStyle=L.col||(i%2?'#8bd86a':'#4fa83f');c.save();c.translate(lx,ly);c.rotate(d/150+L.r);ell(c,0,0,2.6,1.3);c.fill();c.restore()}c.globalAlpha=1}
 const GR='#7cc55f';let GPAT=null;
-let GPC=null;function grassPat(){if(GPAT)return GPAT;const cv=GPC=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');g.fillStyle=GR;g.fillRect(0,0,256,256);
-  for(let i=0;i<40;i++){const h=hash(i,91);g.fillStyle=i%2?'rgba(255,255,220,.06)':'rgba(30,80,20,.07)';g.beginPath();g.ellipse(h%256,(h>>>8)%256,14+(h>>>4)%26,8+(h>>>6)%14,(h%7)/3,0,Math.PI*2);g.fill()}
-  for(let i=0;i<900;i++){const h=hash(i,57),x=h%256,y=(h>>>8)%256;g.fillStyle=['#6db352','#86cc68','#74bd57','#93d374','#68ad4d'][h%5];g.fillRect(x,y,1.5,2.5+(h>>>12)%3)}
-  for(let i=0;i<70;i++){const h=hash(i,33),x=h%256,y=(h>>>8)%256;g.strokeStyle=h%3?'#5ea648':'#8fd56f';g.lineWidth=1.3;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.lineTo(x-2,y-5);g.moveTo(x+2,y);g.lineTo(x+3,y-6);g.stroke()}
-  GPAT=ctx.createPattern(cv,'repeat');return GPAT}
+/* Wiesenmuster: 256 Einheiten, doppelt so fein gezeichnet (scharf auf dem Handy) und an allen Rändern umlaufend, damit keine geraden Schnittkanten entstehen */
+let GPC=null;const GPM=new DOMMatrix([.5,0,0,.5,0,0]);function grassPat(){if(GPAT)return GPAT;const cv=GPC=document.createElement('canvas');cv.width=cv.height=512;const g=cv.getContext('2d');g.scale(2,2);g.fillStyle=GR;g.fillRect(0,0,256,256);
+  const wrap=(x,y,rx,ry,f)=>{for(const oy of[-256,0,256])for(const ox of[-256,0,256]){const X=x+ox,Y=y+oy;if(X+rx>0&&X-rx<256&&Y+ry>0&&Y-ry<256)f(X,Y)}};
+  for(let i=0;i<40;i++){const h=hash(i,91),rx=14+(h>>>4)%26,ry=8+(h>>>6)%14;g.fillStyle=i%2?'rgba(255,255,220,.06)':'rgba(30,80,20,.07)';wrap(h%256,(h>>>8)%256,40,40,(X,Y)=>{g.beginPath();g.ellipse(X,Y,rx,ry,(h%7)/3,0,Math.PI*2);g.fill()})}
+  for(let i=0;i<900;i++){const h=hash(i,57);g.fillStyle=['#6db352','#86cc68','#74bd57','#93d374','#68ad4d'][h%5];wrap(h%256,(h>>>8)%256,5,5,(X,Y)=>g.fillRect(X,Y,1.5,2.5+(h>>>12)%3))}
+  g.lineWidth=1.3;g.lineCap='round';for(let i=0;i<70;i++){const h=hash(i,33);g.strokeStyle=h%3?'#5ea648':'#8fd56f';wrap(h%256,(h>>>8)%256,7,7,(X,Y)=>{g.beginPath();g.moveTo(X,Y);g.lineTo(X-2,Y-5);g.moveTo(X+2,Y);g.lineTo(X+3,Y-6);g.stroke()})}
+  GPAT=ctx.createPattern(cv,'repeat');GPAT.setTransform(GPM);return GPAT}
+function grassPatG(g){grassPat();const p=g.createPattern(GPC,'repeat');p.setTransform(GPM);return p}
 let WPC=null,WPAT=null;
 function waterPat(t){if(!WPC){WPC=document.createElement('canvas');WPC.width=WPC.height=256;const g=WPC.getContext('2d');
     for(let i=0;i<26;i++){const h=hash(i,71);g.fillStyle=i%3?'rgba(30,90,170,.10)':'rgba(140,215,255,.12)';g.beginPath();g.ellipse(h%256,(h>>>8)%256,30+(h>>>4)%40,14+(h>>>6)%18,0,0,Math.PI*2);g.fill();
@@ -1143,7 +1180,7 @@ function shore(c,x,y,gx,gy,wt,gb,t){
     const lt=shoreLand(gx,gy,gb),rg=lt==='w'||lt==='m'?lt:null,sand=lt==='n'||lt==='a';
     if(rg||sand){g.fillStyle=rg==='w'?'#eef4f8':rg==='m'?'#7a8a5a':lt==='a'?'#d9b27c':'#f1dfae';g.fillRect(0,0,N,N)}
     else if(lt==='u'){g.setTransform(S,0,0,S,(M-gx*32)*S,(M-gy*32)*S);for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)ruinFloor(g,gx+i,gy+j,(gx+i)*32,(gy+j)*32);g.setTransform(1,0,0,1,0,0)}
-    else{grassPat();const p=g.createPattern(GPC,'repeat');g.setTransform(S,0,0,S,(M-gx*32)*S,(M-gy*32)*S);g.fillStyle=p;g.fillRect(gx*32-M,gy*32-M,36,36);g.setTransform(S,0,0,S,0,0);zoneTint(g,gx*32-M,gy*32-M,36,36);if(gx>=GWX-3)glimTint(g,gx*32-M,gy*32-M,36,36);g.setTransform(1,0,0,1,0,0)}
+    else{const p=grassPatG(g);g.setTransform(S,0,0,S,(M-gx*32)*S,(M-gy*32)*S);g.fillStyle=p;g.fillRect(gx*32-M,gy*32-M,36,36);g.setTransform(S,0,0,S,0,0);zoneTint(g,gx*32-M,gy*32-M,36,36);if(gx>=GWX-3)glimTint(g,gx*32-M,gy*32-M,36,36);g.setTransform(1,0,0,1,0,0)}
     const im=g.getImageData(0,0,N,N),d=im.data,Lg=[],FD=lt==='n'&&gb==='n'?[new Uint8ClampedArray(N*N*4),new Uint8ClampedArray(N*N*4)]:null;for(let j=-2;j<=2;j++){const r=[];for(let i=-2;i<=2;i++)r.push(wt(gx+i,gy+j)?0:1);Lg.push(r)}
     const E1=rg==='w'?[170,198,216]:rg==='m'?[84,74,48]:lt==='a'?[176,134,84]:sand?[201,172,112]:lt==='u'?[132,122,98]:[115,87,58],E2=rg==='w'?[205,224,236]:rg==='m'?[104,92,60]:lt==='a'?[196,156,102]:sand?[217,191,134]:lt==='u'?[170,160,132]:[141,108,69];
     const{R,RS}=fieldRows(Lg),bx=gx*32-M,by=gy*32-M,A1=trigTab(bx,1/9.5),B1=trigTab(by,1/13),A2=trigTab(bx,1/3.3),B2=trigTab(by,1/4.1);
@@ -1182,13 +1219,23 @@ const TXI={},TXP={};function tex(n,x,y,gx,gy){let im=TXI[n];if(!im){im=TXI[n]=ne
 const UEB=new Image();UEB.onload=()=>{try{CHC.clear()}catch(e){}};UEB.src='art/welt/ueberg.webp';
 function edgeBlend(c,gx,gy,x,y,gb){const g=(a,b)=>{const q=gbOf(a,b),ch=at(a,b);return q!==gb&&!q&&ch!=='~'&&ch!==','&&ch!=='D'};
   const L=g(gx-1,gy),R=g(gx+1,gy),U=g(gx,gy-1),D=g(gx,gy+1);if(!(L||R||U||D))return;if(UEB.complete&&UEB.naturalWidth){const S=.45,sw=32/S,H=UEB.naturalHeight,dh=H*S;
-    const side=(rot,along)=>{const sx=((along*sw)%1024+1024)%1024;c.save();c.translate(x+16,y+16);c.rotate(rot);if(sx+sw<=1024)c.drawImage(UEB,sx,0,sw,H,-16,-16,32.6,dh);else{const w1=1024-sx;c.drawImage(UEB,sx,0,w1,H,-16,-16,w1*S,dh);c.drawImage(UEB,0,0,sw-w1,H,-16+w1*S,-16,(sw-w1)*S+.6,dh)}c.restore()};
-    if(U)side(0,gx);if(D)side(Math.PI,-gx);if(L)side(-Math.PI/2,-gy);if(R)side(Math.PI/2,gy);return}
+    // e0/e1: am Wegrand läuft die Graskante rund aus statt gerade abgeschnitten; .7 nach aussen, sonst bleibt an der Gebietsgrenze eine helle Linie
+    const pw=(a,b)=>{const q=at(a,b);return q===','||q==='D'},side=(rot,along,e0,e1)=>{const sx=((along*sw)%1024+1024)%1024;c.save();c.translate(x+16,y+16);c.rotate(rot);
+      if(e0||e1){const rx=e0&&e1?15:21,ry=dh+1;c.beginPath();if(e0){c.moveTo(-16.4,-17);c.bezierCurveTo(-16+rx*.12,-16+ry*.42,-16+rx*.3,-16+ry*.8,-16+rx,-16+ry)}else{c.moveTo(-17,-17);c.lineTo(-17,-16+ry)}if(e1){c.lineTo(16-rx,-16+ry);c.bezierCurveTo(16-rx*.3,-16+ry*.8,16-rx*.12,-16+ry*.42,16.4,-17)}else{c.lineTo(17,-16+ry);c.lineTo(17,-17)}c.closePath();c.clip()}
+      if(sx+sw<=1024)c.drawImage(UEB,sx,0,sw,H,-16,-16.7,32.6,dh+.7);else{const w1=1024-sx;c.drawImage(UEB,sx,0,w1,H,-16,-16.7,w1*S,dh+.7);c.drawImage(UEB,0,0,sw-w1,H,-16+w1*S,-16.7,(sw-w1)*S+.6,dh+.7)}c.restore()};
+    if(U)side(0,gx,pw(gx-1,gy)||pw(gx-1,gy-1),pw(gx+1,gy)||pw(gx+1,gy-1));if(D)side(Math.PI,-gx,pw(gx+1,gy)||pw(gx+1,gy+1),pw(gx-1,gy)||pw(gx-1,gy+1));if(L)side(-Math.PI/2,-gy,pw(gx,gy+1)||pw(gx-1,gy+1),pw(gx,gy-1)||pw(gx-1,gy-1));if(R)side(Math.PI/2,gy,pw(gx,gy-1)||pw(gx+1,gy-1),pw(gx,gy+1)||pw(gx+1,gy+1));return}
   if(UEB.src===''){UEB.src='art/welt/ueberg.webp';UEB.onload=()=>{CHC&&CHC.clear&&CHC.clear()}}TMISS=1;const hs=hash(gx,gy),col='86,172,70';
   const side=(x0,y0,x1,y1)=>{const gr=c.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,`rgba(${col},.85)`);gr.addColorStop(.45,`rgba(${col},.35)`);gr.addColorStop(1,`rgba(${col},0)`);return gr};
   if(L){c.fillStyle=side(x,0,x+18,0);c.fillRect(x-.5,y-.5,19,33)}if(R){c.fillStyle=side(x+32,0,x+14,0);c.fillRect(x+14,y-.5,18.5,33)}
   if(U){c.fillStyle=side(0,y,0,y+18);c.fillRect(x-.5,y-.5,33,19)}if(D){c.fillStyle=side(0,y+32,0,y+14);c.fillRect(x-.5,y+14,33,18.5)}
   c.fillStyle=`rgba(${col},.75)`;for(let i=0;i<4;i++){const k=(hs>>(i*4))&15;if(L)ell(c,x+2+k%6,y+3+i*8,3+k%3,2.2);if(R)ell(c,x+30-k%6,y+3+i*8,3+k%3,2.2);if(U)ell(c,x+3+i*8,y+2+k%6,2.2,3+k%3);if(D)ell(c,x+3+i*8,y+30-k%6,2.2,3+k%3)}c.fill()}
+/* Grasseite derselben Grenze: gemalter Grasstreifen gespiegelt weiterführen und auslaufen lassen, sonst stossen zwei Grüntöne in einer geraden Linie aneinander */
+let UEF=null;
+function edgeFade(c,gx,gy,x,y){const q=(a,b)=>{const r=gbOf(a,b),ch=at(a,b);return(r==='a'||r==='w'||r==='m')&&ch!=='~'&&ch!==','&&ch!=='D'},L=q(gx-1,gy),R=q(gx+1,gy),U=q(gx,gy-1),D=q(gx,gy+1);if(!(L||R||U||D)||!(UEB.complete&&UEB.naturalWidth))return;
+  const h=36,S=.45,sw=32/S;if(!UEF){UEF=document.createElement('canvas');UEF.width=1024;UEF.height=h;const g=UEF.getContext('2d');g.save();g.translate(0,h);g.scale(1,-1);g.drawImage(UEB,0,0,1024,h,0,0,1024,h);g.restore();const gr=g.createLinearGradient(0,h,0,0);gr.addColorStop(0,'#000');gr.addColorStop(.25,'rgba(0,0,0,.8)');gr.addColorStop(1,'rgba(0,0,0,0)');g.globalCompositeOperation='destination-in';g.fillStyle=gr;g.fillRect(0,0,1024,h)}
+  // im Rahmen des Nachbarfelds zeichnen, damit das Muster über die Grenze gleich weiterläuft
+  const side=(dx,dy,rot,along)=>{const sx=((along*sw)%1024+1024)%1024;c.save();c.translate(x+16+dx*32,y+16+dy*32);c.rotate(rot);if(sx+sw<=1024)c.drawImage(UEF,sx,0,sw,h,-16,-16-h*S,32.4,h*S+.3);else{const w1=1024-sx;c.drawImage(UEF,sx,0,w1,h,-16,-16-h*S,w1*S,h*S+.3);c.drawImage(UEF,0,0,sw-w1,h,-16+w1*S,-16-h*S,(sw-w1)*S+.4,h*S+.3)}c.restore()};
+  if(D)side(0,1,0,gx);if(U)side(0,-1,Math.PI,-gx);if(R)side(1,0,-Math.PI/2,-gy);if(L)side(-1,0,Math.PI/2,gy)}
 /* Wellenstrand: Sandstrand entlang des Wassers und im ganzen Süden, mit natürlich geschwungener Kante */
 let BCH=null,ZRC=null,RUZ=null,HUEN=null,RPV=null,RDK=null,RSKIP=0,CAMPC=null,CAMPK=null,CAMPO=null,RBIG=[];function beachAt(gx,gy){if(!BCH)BCH=beachBuild();return BCH.has(gy*4096+gx)}
 function beachBuild(){const S=new Set(),A=AREAS.find(a=>a.n==='Wellenstrand');if(!A)return S;const X0=A.x+2,Y0=A.y,w=A.x+A.w-X0,h=A.h,W=[],idx=(x,y)=>(y-Y0)*w+(x-X0),inb=(x,y)=>x>=X0&&y>=Y0&&x<X0+w&&y<Y0+h;
@@ -1288,7 +1335,7 @@ function tile(ch,gx,gy,x,y,t){
     if(hs%13===0){c.fillStyle='#ffd0dc';c.beginPath();c.arc(x+10+hs%12,y+18,3,Math.PI,0);c.fill()}}
   if(gb==='n'&&ch!=='~'){const ov=beachEdge(c,gx,gy,x,y,1);if(!ov&&(ch==='.'||ch==='n'))beachDeko(c,gx,gy,x,y)}
   else if((gb==='a'||gb==='w'||gb==='m')&&ch!=='~')edgeBlend(c,gx,gy,x,y,gb);
-  else if(!gb&&'.TfrYkCFs'.includes(ch))beachEdge(c,gx,gy,x,y,0);
+  else if(!gb&&'.TfrYkCFs'.includes(ch)){beachEdge(c,gx,gy,x,y,0);edgeFade(c,gx,gy,x,y)}
   if(ch==='v'){const pul=.5+.5*Math.sin(t/700),N=(a,b)=>at(gx+a,gy+b)==='v',sU=N(0,-1),q=2.5,rad=20,bw=3;
     c.fillStyle='#4a2216';poolPath(c,x,y,N,q,1,rad);c.fill('evenodd');c.save();poolPath(c,x,y,N,q+bw,2,rad-bw);c.clip('evenodd');
     c.fillStyle=`rgb(${226+pul*26|0},${76+pul*44|0},26)`;c.fillRect(x-2,y-2,36,36);c.fillStyle=`rgba(255,${168+pul*50|0},70,.85)`;for(let i=0;i<2;i++){const h=hash(gx*3+i,gy*5+i),p2=.5+.5*Math.sin(t/450+h%40);ell(c,x+9+h%14,y+9+(h>>>5)%14,5+p2*1.5,3+p2*.8);c.fill()}
@@ -1316,6 +1363,7 @@ function tile(ch,gx,gy,x,y,t){
   if(ch===','&&!gb&&zoneOf(gx,gy)==='sieg')siegRoad(c,gx,gy,x,y,hs);
   else if(ch===','&&!gb&&zoneOf(gx,gy)==='stein')cobbleRoad(c,gx,gy,x,y,hs);
   else if(ch===','&&gb==='m')moorWalk(c,gx,gy,x,y,hs);
+  else if(ch===','&&gb==='a')sandRoad(c,gx,gy,x,y,hs);
   else if(ch===','||ch==='D'){
     const PW=gb==='w'?['#d5dde3','#c2ccd4','#b0bcc6']:gb==='m'?['#b39c74','#9d8660','#8a744f']:['#e6cf9b','#d3b77f','#c9a96d'];
     const p=(a,b)=>','.includes(at(a,b))||at(a,b)==='D'||at(a,b)==='H';
@@ -2859,7 +2907,7 @@ let AGP=null;
 function aFloor(c,A,gx,gy,x,y){const T=A.fl;if(!T)return false;const lx=gx-A.x,ly=gy-A.y,th=ATH[A.el];let f=T[ly]&&T[ly][lx];if(f==='p'&&at(gx,gy)==='I')f=th.base||'';if(!f)return false;
   const base=()=>{if(th.base==='m'){const hs=hash(gx,gy);c.fillStyle='#262131';c.fillRect(x-.5,y-.5,33,33);c.fillStyle='#2e2840';c.fillRect(x+1,y+1,30,30);c.fillStyle='rgba(255,255,255,.05)';c.fillRect(x+1,y+1,30,1.5);c.fillRect(x+1,y+1,1.5,30);c.fillStyle='rgba(0,0,0,.28)';c.fillRect(x+1,y+29.5,30,1.5);c.fillRect(x+29.5,y+1,1.5,30);c.fillStyle='#4a4260';for(const[px,py]of[[4,4],[28,4],[4,28],[28,28]]){ell(c,x+px,y+py,1.2,1.2);c.fill()}
       if(hs%5===0){c.fillStyle='#17131f';for(let k=0;k<3;k++)rr(c,x+9,y+10+k*5,14,2.4,1.2),c.fill()}else if(hs%7===1){c.fillStyle='rgba(163,92,240,.5)';c.fillRect(x+1,y+15.5,30,1.2)}return}
-    if(th.base==='g'){if(!AGP){if(!GPC){TMISS=1;return}AGP=ctx.createPattern(GPC,'repeat')}AGP.setTransform(new DOMMatrix([1,0,0,1,x-gx*TS,y-gy*TS]));c.fillStyle=AGP;c.fillRect(x-.5,y-.5,33,33);return}
+    if(th.base==='g'){if(!AGP){if(!GPC){TMISS=1;return}AGP=ctx.createPattern(GPC,'repeat')}AGP.setTransform(new DOMMatrix([.5,0,0,.5,x-gx*TS,y-gy*TS]));c.fillStyle=AGP;c.fillRect(x-.5,y-.5,33,33);return}
     const pt=ARI.pat[AEI[A.el]];if(!pt){TMISS=1;c.fillStyle=AFL[A.el][0];c.fillRect(x-.5,y-.5,33,33);return}pt.setTransform(new DOMMatrix([.5,0,0,.5,x-gx*TS,y-gy*TS]));c.fillStyle=pt;c.fillRect(x-.5,y-.5,33,33)};
   const nb=(dx,dy,set)=>set.includes((T[ly+dy]&&T[ly+dy][lx+dx])||'#');
   if(f==='m'){base();return true}
@@ -3133,7 +3181,7 @@ const GWX=MW,GWW=62;
   SQ.push({id:'kaefer3',who:'Försterin Wanda:',nm:'Wandas Käfer-Forschung',t:'tyc',ty:'kaefer',n:4,ask:'Wanda: Im Glimmerwald krabbelt und schwirrt es überall. Fängst du vier verschiedene Käfer-Glimmlinge für meine Forschung?',done:'Wanda: Vier Käfer-Arten! Jetzt weiss ich endlich, wer nachts so leuchtet und summt. Danke!',rw:[['hyperkugel',4],['money',1500]]},
     {id:'gecko',who:'Pilzsammler Ben:',nm:'Der leuchtende Gecko',t:'show',sp:'glimmgecko',ask:'Ben: Ich habe einen kleinen Gecko gesehen, der im Dunkeln leuchtet! Fängst du einen Glimmgecko und zeigst ihn mir?',done:'Ben: Ein Glimmgecko! Er leuchtet ja wirklich. Hier, diese Pilzmütze habe ich selbst genäht.',rw:[['look','cap:#5fc8ff']]});
   for(const q of SQ.slice(-2)){const n=NPCS.find(n=>!n.tr&&n.lines&&String(n.lines[0]).startsWith(q.who));if(n)n.sq=q.id;for(const r of q.rw)if(r[0]==='look'){const[k,v]=r[1].split(':');(LOOKX[k]=LOOKX[k]||[]).push([v,`Nebenquest „${q.nm}“`])}}
-  const RGg=RG;RG=(x,y)=>x>=GWX&&y<SAFY?'l':RGg(x,y)})();BCH=null;ZRC=null;RUZ=null;ruinLayout();campSetup();
+  const RGg=RG;RG=(x,y)=>x>=GWX&&y<SAFY?'l':RGg(x,y)})();BCH=null;ZRC=null;RUZ=null;GHR=null;ruinLayout();campSetup();
 /* Bonuskampf: die Hüterin der Mondlichtung am Teich im Glimmerwald, ab acht Orden */
 (function hueterinSetup(){const x=GWX+47,y=78;if(at(x,y)!=='.'||at(x+1,y)!=='~')return;NPCS.push(HUEN={x,y,dir:'r',shirt:'#2c2f6e',hair:'#e8eeff',bun:1,hueter:1,
   htr:{id:'hueterin',name:'Hüterin Selene',team:[['lumhirsch',50],['himmelsfalter',51],['sternquall',51],['phantomkatz',52],['mondkroete',53],['schattenfuerst',54]],money:6000,intro:'Dann zeig mir, wie hell dein Team leuchtet!',lose:'Wunderbar! Dein Team strahlt heller als der Vollmond.',prize:['hyperkugel',5],post:'Hüterin Selene: Nimm diese Hyperkugeln. Und komm mich ruhig wieder besuchen, der Teich freut sich über Gäste.'},
@@ -3264,17 +3312,18 @@ function desertFx(c,cx,cy,vw,vh,t){const A=AREAS.find(a=>a.n==='Glutsteppe');if(
 function zoneOf(gx,gy){if(!ZRC){ZRC=[];const f=AREAS.find(a=>a.n==='Felshang'),w=AREAS.find(a=>a.n==='Flüsterwald');if(f)ZRC.push([f.x,0,f.x+f.w,f.y+f.h,'fels']);const fb=AREAS.find(a=>a.n==='Felsbruck');if(fb)ZRC.push([fb.x,fb.y,fb.x+fb.w,fb.y+fb.h,'fels']);if(w)ZRC.push([w.x,w.y,w.x+w.w,w.y+w.h,'wald']);const sg=AREAS.find(a=>a.n==='Siegesstraße'),sd=AREAS.find(a=>a.n==='Siegesdorf');if(sg)ZRC.push([sg.x,sd?sd.y+sd.h:sg.y,sg.x+sg.w,sg.y+sg.h,'sieg']);const sp=AREAS.find(a=>a.n==='Steinpfad');if(sp)ZRC.push([sp.x,sp.y,sp.x+sp.w,sp.y+sp.h,'stein']);const sf=AREAS.find(a=>a.n==='Safari-Zone');if(sf)ZRC.push([sf.x-8,SAFY-2,sf.x+sf.w+8,MH,'safa']);const ru=AREAS.find(a=>a.n==='Ruinen der Urzeit');if(ru)ZRC.push([ru.x-2,ru.y,ru.x+ru.w+2,ru.y+ru.h+2,'ruin']);for(const a of AREAS)if(a.n==='Glimmpfad'||a.n==='Glimmsee')ZRC.push([a.x,a.y,a.x+a.w,a.y+a.h,'wiese']);const bl=AREAS.find(a=>a.n==='Blütenau');if(bl)ZRC.push([bl.x,bl.y,bl.x+bl.w,bl.y+bl.h,'bluete']);const ss=AREAS.find(a=>a.n==='Schattenschlucht');if(ss)ZRC.push([ss.x,ss.y,ss.x+ss.w,ss.y+ss.h,'schlucht'])}for(const r of ZRC)if(gx>=r[0]&&gy>=r[1]&&gx<r[2]&&gy<r[3])return r[4];return null}
 /* Grundfarbe des Grases je Gebiet (nur der Grasboden, nicht Bäume oder Figuren), mit weichem Rand */
 const ZTV={schlucht:['34,30,66',.8],ruin:['168,152,88',.44],wald:['16,58,32',.24],sieg:['255,206,96',.1],safa:['200,160,60',.6],fels:['150,136,70',.12],stein:['150,136,70',.12]};
-function zoneTint(c,cx,cy,vw,vh){if(!ZRC)zoneOf(0,0);const F=96;for(const r of ZRC){const zv=ZTV[r[4]];if(!zv)continue;const sv=r[4]==='safa',col=zv[0],A=zv[1];
-  const X0=(r[0]<=2?-4:r[0])*TS-cx,Y0=(r[1]<=2?-4:r[1])*TS-cy,X1=r[2]*TS-cx,Y1=r[3]*TS-cy;if(X1<0||Y1<0||X0>vw||Y0>vh)continue;if(sv)c.globalCompositeOperation='color';
-  c.fillStyle=`rgba(${col},${A})`;c.fillRect(X0+F,Y0+F,X1-X0-2*F,Y1-Y0-2*F);
+// Kanten der Teilflächen auf ganze Bildpunkte legen, sonst scheint dazwischen eine feine Graslinie durch
+function zoneTint(c,cx,cy,vw,vh){if(!ZRC)zoneOf(0,0);const F=96,m=c.getTransform(),qx=v=>(Math.round(v*m.a+m.e)-m.e)/m.a,qy=v=>(Math.round(v*m.d+m.f)-m.f)/m.d;for(const r of ZRC){const zv=ZTV[r[4]];if(!zv)continue;const sv=r[4]==='safa',col=zv[0],A=zv[1];
+  const X0=(r[0]<=2?-4:r[0])*TS-cx,Y0=(r[1]<=2?-4:r[1])*TS-cy,X1=r[2]*TS-cx,Y1=r[3]*TS-cy;if(X1<0||Y1<0||X0>vw||Y0>vh)continue;const xa=qx(X0),xb=qx(X0+F),xc=qx(X1-F),xd=qx(X1),ya=qy(Y0),yb=qy(Y0+F),yc=qy(Y1-F),yd=qy(Y1);if(sv)c.globalCompositeOperation='color';
+  c.fillStyle=`rgba(${col},${A})`;c.fillRect(xb,yb,xc-xb,yc-yb);
   const side=(x0,y0,x1,y1,rx,ry,rw,rh)=>{const g=c.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,`rgba(${col},0)`);g.addColorStop(1,`rgba(${col},${A})`);c.fillStyle=g;c.fillRect(rx,ry,rw,rh)};
-  side(X0,0,X0+F,0,X0,Y0+F,F,Y1-Y0-2*F);side(X1,0,X1-F,0,X1-F,Y0+F,F,Y1-Y0-2*F);side(0,Y0,0,Y0+F,X0+F,Y0,X1-X0-2*F,F);side(0,Y1,0,Y1-F,X0+F,Y1-F,X1-X0-2*F,F);
-  for(const[ax,ay,sx,sy]of[[X0,Y0,1,1],[X1,Y0,-1,1],[X0,Y1,1,-1],[X1,Y1,-1,-1]]){const qx=ax+sx*F,qy=ay+sy*F,g=c.createRadialGradient(qx,qy,0,qx,qy,F);g.addColorStop(0,`rgba(${col},${A})`);g.addColorStop(1,`rgba(${col},0)`);c.fillStyle=g;c.fillRect(Math.min(ax,qx),Math.min(ay,qy),F,F)}c.globalCompositeOperation='source-over'}}
+  side(X0,0,X0+F,0,xa,yb,xb-xa,yc-yb);side(X1,0,X1-F,0,xc,yb,xd-xc,yc-yb);side(0,Y0,0,Y0+F,xb,ya,xc-xb,yb-ya);side(0,Y1,0,Y1-F,xb,yc,xc-xb,yd-yc);
+  for(const[ax,ay,sx,sy,l,t,w,h]of[[X0,Y0,1,1,xa,ya,xb-xa,yb-ya],[X1,Y0,-1,1,xc,ya,xd-xc,yb-ya],[X0,Y1,1,-1,xa,yc,xb-xa,yd-yc],[X1,Y1,-1,-1,xc,yc,xd-xc,yd-yc]]){const px=ax+sx*F,py=ay+sy*F,g=c.createRadialGradient(px,py,0,px,py,F);g.addColorStop(0,`rgba(${col},${A})`);g.addColorStop(1,`rgba(${col},0)`);c.fillStyle=g;c.fillRect(l,t,w,h)}c.globalCompositeOperation='source-over'}}
 const FGC=new Map(),WGC=new Map();
 function capPut(M,k,v,n){M.set(k,v);if(M.size>n)M.delete(M.keys().next().value)}
 function zoneBlock(gx,gy,z,ok){const L=[];for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++){const i=gx+a,j=gy+b;if(zoneOf(i,j)!==z||ok.indexOf(at(i,j))<0||(q=>q&&q!=='u'&&q!=='l')(gbOf(i,j)))L.push(i*32,j*32,i*32+32,j*32+32)}return L}
 function zoneNeutral(L,wx,wy,v,to,R){let m=R;for(let q=0;q<L.length;q+=4){const dx=Math.max(L[q]-wx,0,wx-L[q+2]),dy=Math.max(L[q+1]-wy,0,wy-L[q+3]),d=dx*dx+dy*dy;if(d<m*m)m=Math.sqrt(d)}if(m>=R)return v;const w=1-m/R;return v+(to-v)*w*w*(3-2*w)}
-function zoneGround(c,ch,gx,gy,x,y,hs){const z=zoneOf(gx,gy);if(z==='fels'&&'.frT'.includes(ch))felsGround(c,gx,gy,x,y,hs,ch);else if(z==='wald'&&'.frTYq'.includes(ch))waldGround(c,gx,gy,x,y,hs,ch);else if(z==='sieg'&&ch==='.')siegGround(c,gx,gy,x,y,hs);else if(z==='safa'&&'.frTq'.includes(ch))savGround(c,gx,gy,x,y,hs,ch);else if(z==='stein'&&ch==='.')steinGround(c,gx,gy,x,y,hs);else if(z==='wiese'&&ch==='.')wieseGround(c,gx,gy,x,y,hs);else if(z==='bluete'&&ch==='.')blueteGround(c,gx,gy,x,y,hs);else if(z==='schlucht'&&ch==='.')schluchtGround(c,gx,gy,x,y,hs)}
+function zoneGround(c,ch,gx,gy,x,y,hs){const z=zoneOf(gx,gy);if(z==='fels'&&'.frT'.includes(ch))felsGround(c,gx,gy,x,y,hs,ch);else if(z==='wald'&&'.frTYq;,'.includes(ch))waldGround(c,gx,gy,x,y,hs,ch);else if(z==='sieg'&&ch==='.')siegGround(c,gx,gy,x,y,hs);else if(z==='safa'&&'.frTq;,'.includes(ch))savGround(c,gx,gy,x,y,hs,ch);else if(z==='stein'&&ch==='.')steinGround(c,gx,gy,x,y,hs);else if(z==='wiese'&&ch==='.')wieseGround(c,gx,gy,x,y,hs);else if(z==='bluete'&&ch==='.')blueteGround(c,gx,gy,x,y,hs);else if(z==='schlucht'&&ch==='.')schluchtGround(c,gx,gy,x,y,hs)}
 /* Schattenschlucht: dunkler Felsboden mit Rissen und violettem Moos; Kristalle und Leuchtpilze scheinen durch die Dunkelheit */
 function schluchtLight(gx,gy){if(at(gx,gy)!=='.'||zoneOf(gx,gy)!=='schlucht')return 0;const k=hash(gx*3+7,gy*5+1)%23;if(k!==4&&k!==13&&k!==19)return 0;for(const[i,j]of[[1,0],[-1,0],[0,1],[0,-1]])if(',D'.includes(at(gx+i,gy+j)))return 0;return k===13?2:1}
 function crystal(c,x,y,s,cy){const C=cy?['#9ff6ff','#45bfe0','#e8fdff']:['#d9bfff','#8f68e6','#f6eeff'];
@@ -3696,7 +3745,7 @@ function beachEdge(c,gx,gy,x,y,me){if(gx<112||gx>162||gy<26||gy>86)return false;
         if(u>=0&&u<.035){rd[o]=120;rd[o+1]=90;rd[o+2]=40;rd[o+3]=46*(1-u/.035)}else if(u<0&&u>-.05){rd[o]=25;rd[o+1]=60;rd[o+2]=15;rd[o+3]=60*(1+u/.05)}}}
     mg.putImageData(mi,0,0);rg.putImageData(ri,0,0);
     cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d');g.setTransform(S,0,0,S,(M-gx*32)*S,(M-gy*32)*S);
-    if(me===1){grassPat();g.fillStyle=g.createPattern(GPC,'repeat')}else{const p=g.createPattern(TXI.sand,'repeat');p.setTransform(new DOMMatrix([.5,0,0,.5,0,0]));g.fillStyle=p}
+    if(me===1)g.fillStyle=grassPatG(g);else{const p=g.createPattern(TXI.sand,'repeat');p.setTransform(new DOMMatrix([.5,0,0,.5,0,0]));g.fillStyle=p}
     g.fillRect(gx*32-M,gy*32-M,36,36);g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='destination-in';g.drawImage(mk,0,0);g.globalCompositeOperation='source-over';g.drawImage(rm,0,0);BEC.set(key,cv)}
   if(!cv)return false;c.drawImage(cv,x-2,y-2,36,36);return true}
 /* Strand: flache Deko auf Sand (Muscheln, Seesterne, Treibholz, Sandburg ...) */
