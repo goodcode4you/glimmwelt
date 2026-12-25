@@ -772,7 +772,8 @@ addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='vis
   try{const snap=await within(cdoc.get(),6000);const C=snap&&snap.exists?snap.data():null;
     if(C&&C.rev&&C.rev!==G.rev&&meta().rev===G.rev&&mode==='world'){try{localStorage.setItem(KEY,C.s);localStorage.setItem(SYNC,JSON.stringify({rev:C.rev}))}catch(e){}
       begin();mode='dialog';await say('Dein Spielstand vom anderen Gerät wurde geladen.');hideDlg();mode='world'}}catch(e){}cChecking=false});
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.G&&s.G.team.length){fresh();Object.assign(G,s.G);Object.assign(P,s.P);if(s.G.mapv!==2){P.x=fx(P.x);P.y=fy(P.y);for(const f of['plots','mined'])if(G[f]){const o={};for(const k in G[f]){const[x,y]=k.split(',').map(Number);o[fx(x)+','+fy(y)]=G[f][k]}G[f]=o}G.mapv=2}if(G.money==null)G.money=300;if(!G.beaten)G.beaten=[];if(!G.badges)G.badges=[];if(!G.skills)G.skills={angeln:{lv:1,xp:0}};for(const k of['bergbau','farm','kochen'])if(!G.skills[k])G.skills[k]={lv:1,xp:0};G.plots=G.plots||{};G.mined=G.mined||{};G.home=G.home||'moosbach';G.visited=G.visited||['moosbach'];G.areas=G.areas||[];if(!G.bag)G.bag={trank:3,supertrank:0};G.bag.superkugel=G.bag.superkugel||0;G.bag.hyperkugel=G.bag.hyperkugel||0;delete G.share;for(const m of[...G.team,...G.box])if(m.nat==null)m.nat=Math.floor(Math.random()*NAT.length);if(s.G.rival==null){const b=G.badges.length;G.rival=RIV.spots.filter(s=>s[3]<b).length;if(!b&&G.team.some(m=>m.lv>=10))G.rival=1}return true}}catch(e){}return false}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.G&&s.G.team.length){fresh();Object.assign(G,s.G);Object.assign(P,s.P);if(s.G.mapv!==2){P.x=fx(P.x);P.y=fy(P.y);for(const f of['plots','mined'])if(G[f]){const o={};for(const k in G[f]){const[x,y]=k.split(',').map(Number);o[fx(x)+','+fy(y)]=G[f][k]}G[f]=o}G.mapv=2}if(G.money==null)G.money=300;if(!G.beaten)G.beaten=[];if(!G.badges)G.badges=[];if(!G.skills)G.skills={angeln:{lv:1,xp:0}};for(const k of['bergbau','farm','kochen'])if(!G.skills[k])G.skills[k]={lv:1,xp:0};G.plots=G.plots||{};G.mined=G.mined||{};G.home=G.home||'moosbach';G.visited=G.visited||['moosbach'];G.areas=G.areas||[];if(!G.bag)G.bag={trank:3,supertrank:0};G.bag.superkugel=G.bag.superkugel||0;G.bag.hyperkugel=G.bag.hyperkugel||0;delete G.share;for(const m of[...G.team,...G.box])if(m.nat==null)m.nat=Math.floor(Math.random()*NAT.length);if(s.G.rival==null){const b=G.badges.length;G.rival=RIV.spots.filter(s=>s[3]<b).length;if(!b&&G.team.some(m=>m.lv>=10))G.rival=1}dryFeet();return true}}catch(e){}return false}
+function dryFeet(){if(P.y>=OWH)return;const q=at(P.x,P.y),fr=(x,y)=>'.,;nag'.includes(at(x,y))&&!NPCS.some(n=>n.x===x&&n.y===y);if(P.surf&&q!=='~'&&fr(P.x,P.y)){P.surf=false;return}if(P.surf||q!=='~'&&q!=='v')return;for(let r=1;r<7;r++)for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(Math.max(Math.abs(i),Math.abs(j))===r&&fr(P.x+i,P.y+j)){P.x+=i;P.y+=j;return}}
 const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
 const QK={catch:{need:2,rw:['kugel',5],s:q=>`${TYPES[q.t].n}-Glimmlinge fangen`,l:q=>`Fange ${q.need} Glimmlinge vom Typ ${TYPES[q.t].n}`},
   win:{need:5,rw:['superkugel',3],s:()=>'wilde Glimmlinge besiegen',l:q=>`Besiege ${q.need} wilde Glimmlinge`},
@@ -2025,7 +2026,8 @@ function ground(t,cx,cy,x0,y0,nx,ny){TGN=0;
   if(!CHB)prebuild(x0,y0,nx,ny,sc);moonGlints(main,cx,cy,x0,y0,nx,ny,t);
   for(let j=y0-1;j<=y0+ny;j++){let any=false;for(let i=x0-1;i<=x0+nx+1;i++){const ch=at(i,j);if(ch==='~'){const n=DKW.get(j*4096+i);if(n)floatDeko(ctx,i,j,i*TS-cx,j*TS-cy,t,n)}else if(ch==='v')lavaShore(ctx,i,j,i*TS-cx,j*TS-cy,t);else if(isDyn(ch,i,j)){tile(ch,i,j,i*TS-cx,j*TS-cy,t);any=true}}
     // hohe Dinge der nächsten Reihe (Bäume, Büsche) ragen über bewegte Kacheln: nochmals darüber zeichnen
-    if(any)for(let i=x0-1;i<=x0+nx+1;i++){const ch=at(i,j+1);if(TALL.has(ch)){const u=at(i,j),l=at(i-1,j),r=at(i+1,j),d=q=>q!=='~'&&q!=='v'&&isDyn(q);if(d(u)||d(l)||d(r))tile(ch,i,j+1,i*TS-cx,(j+1)*TS-cy,t)}}}}
+    if(any)for(let i=x0-1;i<=x0+nx+1;i++){const ch=at(i,j+1);if(TALL.has(ch)){const u=at(i,j),l=at(i-1,j),r=at(i+1,j),d=q=>q!=='~'&&q!=='v'&&isDyn(q);if(d(u)||d(l)||d(r))tile(ch,i,j+1,i*TS-cx,(j+1)*TS-cy,t)}}}
+  for(const[a,b]of WFL)if(a>x0-3&&a<=x0+nx+1&&b>y0-3&&b<=y0+ny+2)wasserfall(ctx,a*TS-cx,b*TS-cy,t)}
 function drawWorld(t){const dtw=Math.min(50,t-(lastW||t));lastW=t;
   const c=ctx,vw=W/Z,vh=VH/Z;c.setTransform(K*Z,0,0,K*Z,0,0);
   const[px,py]=ppos();
@@ -3976,7 +3978,20 @@ function ruinT(gx,gy,x,y,hs){const k=ruinK(gx,gy);if(k){if(RSKIP)return true;ret
   let n=0;for(const[a,b]of[[-1,0],[1,0],[0,-1],[0,1]])if(at(gx+a,gy+b)==='T')n++;return ruinObj(ctx,gx,gy,x,y,hs,n>2?'wald':['baum','haufen','liegend','baum','efeu'][hs%5])}
 /* Versteckte Schätze: je Gebiet ein bis zwei unsichtbare Fundstücke in Nischen; alle paar Sekunden glitzert es dort kurz. Drauftreten = finden */
 let HID=null;
-function hidList(){if(HID)return HID;HID=[];try{const W='.;,fD=nagur',H=MH,Wd=MW,seen=new Uint8Array(Wd*H),q=[],st=TOWNS.moosbach&&TOWNS.moosbach.heal||[28,23];
+const OWM=new Map(),WFL=[];
+/* Quelle am Felshang: Wasserfall über die Felskante, mit Gischt und Ringen im Becken */
+function wasserfall(c,x,y,t){const X=x+8,W=48,T=y-34,B=y+9,H=B-T,edge=(k,s)=>s*(1.6*Math.sin(k*.31+s)+1.1*Math.sin(k*.13+2));
+  c.fillStyle='#3a3632';rr(c,X-3,T-4,W+6,H,7);c.fill();
+  const body=()=>{c.beginPath();c.moveTo(X+3,T);c.quadraticCurveTo(X+W/2,T-5,X+W-3,T);for(let k=0;k<=H;k+=4)c.lineTo(X+W+edge(k+T,1)+k*.06,T+k);for(let k=H;k>=0;k-=4)c.lineTo(X+edge(k+T,-1)-k*.06,T+k);c.closePath()};
+  const g=c.createLinearGradient(0,T,0,B);g.addColorStop(0,'#d6f0fd');g.addColorStop(.22,'#8cc9f2');g.addColorStop(.75,'#5aa8e4');g.addColorStop(1,'#a9daf6');c.fillStyle=g;body();c.fill();c.save();body();c.clip();
+  c.lineCap='round';for(let i=0;i<22;i++){const h=hash(i*7+3,11)>>>0,l=8+h%13,sp=.05+(h>>>5)%4*.012,q=((t*sp+(h>>>8)%97)%(H+l+6))-l,px=X+2+i*2.15+((h>>>3)%3-1);c.strokeStyle=i%3?`rgba(255,255,255,${.35+(h>>>10)%4*.12})`:'rgba(40,118,196,.35)';c.lineWidth=1+(h>>>12)%3*.5;c.beginPath();c.moveTo(px,T+q);c.lineTo(px+Math.sin(i)*1.2,T+q+l);c.stroke()}
+  c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=2.2;c.beginPath();c.moveTo(X+2,T+1);c.quadraticCurveTo(X+W/2,T-4,X+W-2,T+1);c.stroke();c.restore();c.lineCap='butt';
+  dDraw('d_fels1',X-21,B-28,22,0);dDraw('d_fels2',X+W-11,B-27,24,0);
+  for(let i=0;i<3;i++){const k=(t/1500+i/3)%1;c.strokeStyle=`rgba(255,255,255,${(.6*(1-k)).toFixed(2)})`;c.lineWidth=1.6;c.beginPath();c.ellipse(X+W/2,B+3+k*9,W*.5+k*7,4+k*8,0,.15,Math.PI-.15);c.stroke()}
+  for(let i=0;i<9;i++){const h=hash(i,5)>>>0,b=Math.sin(t/170+i*1.9);c.fillStyle='rgba(255,255,255,.86)';ell(c,X+2+i*(W-4)/8,B+1+b*1.2+(i%2)*2,5+(h%3)+b*.7,3.2+b*.4);c.fill()}
+  for(let i=0;i<6;i++){const k=(t/900+i*.17)%1,h=hash(i,Math.floor(t/900+i*.17))>>>0;c.fillStyle=`rgba(255,255,255,${(.75*(1-k)).toFixed(2)})`;ell(c,X+4+h%(W-8),B-2-Math.sin(k*Math.PI)*(7+h%6),1.3-k*.5,1.3-k*.5);c.fill()}
+  aGlow(c,X+W/2,B-2,30,'225,245,255',.2+.05*Math.sin(t/800))}
+function hidList(){if(HID)return HID;const at=(x,y)=>{const o=OWM.get(y*4096+x);return o===undefined?(map[y]&&map[y][x])||'T':o};HID=[];try{const W='.;,fD=nagur',H=MH,Wd=MW,seen=new Uint8Array(Wd*H),q=[],st=TOWNS.moosbach&&TOWNS.moosbach.heal||[28,23];
   for(const[a,b]of[[0,1],[0,-1],[1,0],[-1,0],[0,0]]){const x=st[0]+a,y=st[1]+b;if(W.includes(at(x,y))&&!seen[y*Wd+x]){seen[y*Wd+x]=1;q.push(x,y)}}
   for(let i=0;i<q.length;i+=2){const x=q[i],y=q[i+1];for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+a,ny=y+b;if(nx<0||ny<0||nx>=Wd||ny>=OWH||seen[ny*Wd+nx])continue;if(!W.includes(at(nx,ny)))continue;seen[ny*Wd+nx]=1;q.push(nx,ny)}}
   const ob=ch=>'TYPXrM~vHkC'.includes(ch),used=[];
@@ -3986,6 +4001,34 @@ function hidList(){if(HID)return HID;HID=[];try{const W='.;,fD=nagur',H=MH,Wd=MW
       cand.push([x,y,sc*1000+hash(x*7+ai,y*13)%1000])}
     cand.sort((p,r)=>r[2]-p[2]);const n=A.w*A.h>=1100?2:1,lv=ENC[A.enc].lv[0],tb=lv<15?[['superkugel',3],['supertrank',2],['goldbeere',1],['money',800]]:lv<30?[['hyperkugel',2],['goldbeere',2],['kristall',3],['money',1500]]:[['hyperkugel',4],['goldbeere',3],['kristall',5],['money',3000]];
     let k=0;for(const[x,y]of cand){if(k>=n)break;if(used.some(([a,b])=>Math.abs(a-x)+Math.abs(b-y)<14))continue;used.push([x,y]);const h=hash(x*31,y*17);HID.push({id:'hd_'+x+'_'+y,x,y,it:tb[h%tb.length],ph:h%2600});k++}})}catch(e){console.warn('hid',e)}return HID}
+/* Gewässer und Lavaseen mit natürlichen Ufern: Rechtecke werden zu Seen mit Buchten, der gerade Bach bekommt Bögen.
+   Getauscht werden nur Wasser/Lava und freier Boden; neben Wegen, Stegen, Häusern, Personen, Schätzen und Schildern bleibt alles, wie es war.
+   OWM merkt sich die alten Felder, damit die versteckten Schätze an ihrem Platz bleiben */
+(function organicWater(){const H=Math.min(OWH,map.length)-1,W=map[0].length-1;let hs0=[];try{hs0=hidList().map(h=>[h.x,h.y])}catch(e){}HID=null;
+  const wnz=(x,y)=>{const f=(a,b)=>((hash(a*7+23,b*13+5)>>>0)%1000)/500-1,g=(u,v)=>{const a=Math.floor(u),b=Math.floor(v),s=u-a,t=v-b,q=k=>k*k*(3-2*k),S=q(s),T=q(t);return(f(a,b)*(1-S)+f(a+1,b)*S)*(1-T)+(f(a,b+1)*(1-S)+f(a+1,b+1)*S)*T};return g(x/2.7,y/2.7)*.72+g(x/6.1+9,y/6.1+4)*.55},
+    KEEP=',=DHMsKCbpqXP',busy=(x,y)=>{for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)if(KEEP.includes(at(x+i,y+j))||DKW.has((y+j)*4096+x+i))return true;return NPCS.some(n=>Math.abs(n.x-x)<=1&&Math.abs(n.y-y)<=1)||ITW.some(o=>Math.abs(o.x-x)<=1&&Math.abs(o.y-y)<=1)||OBS.some(o=>Math.abs(o.x-x)<=1&&Math.abs(o.y-y)<=1)||LEGS.some(L=>Math.abs(L.x-x)<=2&&Math.abs(L.y-y)<=2)||hs0.some(h=>Math.abs(h[0]-x)<=1&&Math.abs(h[1]-y)<=1)||BLD.some(b=>x>=b.x-1&&x<b.x+b.w+1&&y>=b.y-1&&y<b.y+b.h+2)},
+    set=(x,y,c)=>{const k=y*4096+x;if(!OWM.has(k))OWM.set(k,map[y][x]);map[y][x]=c},
+    land=(x,y)=>{const C={};let b='.',n=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const q=at(x+i,y+j);if('.na'.includes(q)&&q){const v=C[q]=(C[q]||0)+(i&&j?1:2);if(v>n){n=v;b=q}}}return b};
+  // Bäche, genau zwei Felder breit: in Bögen verschieben
+  const RV=new Set();
+  for(let x=2;x<W-3;x++)for(let y=2;y<H-8;y++){const st=(a,b)=>at(a,b)==='~'&&at(a+1,b)==='~'&&at(a-1,b)!=='~'&&at(a+2,b)!=='~',br=(a,b)=>at(a,b)==='='&&at(a+1,b)==='=';if(!st(x,y)||st(x,y-1)||br(x,y-1))continue;let e=y;while(e<H&&(st(x,e)||br(x,e)))e++;if(e-y<10)continue;
+    const ok=(o,b)=>{for(let i=0;i<2;i++){const a=x+o+i,q=at(a,b);if(q!=='~'&&('.f'.indexOf(q)<0||busy(a,b)))return false}return true},off=[];
+    for(let b=y;b<e;b++){let o=Math.round(1.75*Math.sin((b-y)*.43+x)+.5*Math.sin((b-y)*.97+2));for(let d=-3;d<=3;d++)if(at(x,b+d)==='=')o=Math.abs(d)<=2?0:Math.sign(o);const l=off.length?off[off.length-1]:o;o=Math.max(l-1,Math.min(l+1,o));while(o&&!(ok(o,b)&&(!off.length||ok(l,b))))o-=Math.sign(o);if(off.length&&Math.abs(o-l)>1)o=l+Math.sign(o-l);off.push(at(x,b)==='='?0:o)}
+    if(at(x,y-1)==='T'&&zoneOf(x+off[0],y)==='fels')WFL.push([x+off[0],y]);
+    const fill=[],clr=[];for(let b=y;b<e;b++){if(at(x,b)==='=')continue;const o=off[b-y],p=b>y?off[b-y-1]:o,lo=Math.min(o,p),hi=Math.max(o,p)+1,L=land(x,b);for(let a=x;a<x+2;a++)if(a<x+lo||a>x+hi)clr.push([a,b,L]);for(let a=x+lo;a<=x+hi;a++){RV.add(b*4096+a);if(at(a,b)!=='~')fill.push([a,b])}}
+    for(const[a,b,L]of clr)set(a,b,L);for(const[a,b]of fill)set(a,b,'~')}
+  // Seen und Lava: weiche Dichte aus den Nachbarn, dazu eine ruhige Störung
+  for(const[w,soil,am,ps]of[['~','.n;',.55,0],['~','.n;',.3,1],['v','a',.3,0],['v','a',.24,1]]){const G5=[];for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++)G5.push([i,j,Math.exp(-(i*i+j*j)/2.6)]);const is=(x,y)=>{const q=at(x,y);return q===w||(w==='~'&&q==='=')},add=[],rem=[];
+    // Inseln bleiben Inseln: Land nur dort anbauen, wo rundum dasselbe Festland liegt
+    const LB=new Int32Array(MW*(H+2)),same=(x,y)=>{let k=0;for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const l=LB[(y+j)*MW+x+i];if(l&&!k)k=l;else if(l&&l!==k)return false}return true};if(w==='~'){let nl=0;for(let y=0;y<=H;y++)for(let x=0;x<MW;x++){if(LB[y*MW+x]||at(x,y)==='~')continue;nl++;const q=[x,y];LB[y*MW+x]=nl;while(q.length){const b=q.pop(),a=q.pop();for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const u=a+i,v=b+j;if(u<0||v<0||u>=MW||v>H||LB[v*MW+u]||at(u,v)==='~')continue;LB[v*MW+u]=nl;q.push(u,v)}}}}
+    for(let y=2;y<H-1;y++)for(let x=2;x<W-1;x++){const c=at(x,y),wa=c===w;if(!wa&&(!c||!soil.includes(c)))continue;if(!wa&&!is(x+1,y)&&!is(x-1,y)&&!is(x,y+1)&&!is(x,y-1))continue;let near=false,all=true;for(const[i,j]of G5){if(is(x+i,y+j))near=true;else all=false}if(wa?all:!near)continue;
+      let s=0,n=0;for(const[i,j,g]of G5){const q=at(x+i,y+j);if(q==='T')continue;n+=g;if(is(x+i,y+j))s+=g}let br=1;if(w==='~'&&!ps)for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])if(!is(x-a,y-b)){let k=0;while(k<6&&is(x+a*(k+(wa?0:1)),y+b*(k+(wa?0:1))))k++;if(k>5)br=1.7}const v=s/n-.5-am*br*(wnz(x+(w==='v'?40:0)+ps*.6,y+ps*.4)+(br>1?.4*Math.sin(x*.52+y*.74+3.9):0));
+      if(wa&&v<0){const l=!is(x-1,y),r=!is(x+1,y),o=!is(x,y-1),u=!is(x,y+1),eck=l!==r&&o!==u;let thin=!(l||r||o||u);for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])if(!is(x+a,y+b)){let k=0;while(k<4&&is(x-a*k,y-b*k))k++;if(k<(eck?3:4))thin=true}if(!thin&&!busy(x,y)&&!RV.has(y*4096+x)&&(w!=='~'||same(x,y)))rem.push([x,y])}
+      else if(!wa&&v>0&&!busy(x,y)&&(is(x+1,y)||is(x-1,y)||is(x,y+1)||is(x,y-1)))add.push([x,y])}
+    const lnd=(x,y)=>w==='v'?'a':land(x,y);for(const[x,y]of rem)set(x,y,lnd(x,y));for(const[x,y]of add)set(x,y,w);
+    // einzelne Zacken glätten
+    for(let k=0;k<3;k++){const ch=[],KS=new Set();for(const q of OWM.keys())for(const d of[0,1,-1,4096,-4096])KS.add(q+d);for(const key of KS){const x=key%4096,y=Math.floor(key/4096);if(busy(x,y))continue;const n=is(x+1,y)+is(x-1,y)+is(x,y+1)+is(x,y-1),c=at(x,y);if(c===w&&n<2)ch.push([x,y,lnd(x,y)]);else if(soil.includes(c)&&n>2)ch.push([x,y,w])}for(const[x,y,c]of ch)set(x,y,c)}}
+  BCH=null;LCN=null})();
 function hidAt(x,y){if(!G||P.y>=OWH)return null;const g=G.got||[];return hidList().find(h=>h.x===x&&h.y===y&&!g.includes(h.id))||null}
 function hidFx(c,cx,cy,vw,vh,t){if(!G||P.inside||P.y>=OWH)return;const g=G.got||[];for(const h of hidList()){const x=h.x*TS-cx+16,y=h.y*TS-cy+19;if(x<-20||y<-20||x>vw+20||y>vh+20||g.includes(h.id))continue;
   const ph=(t+h.ph)%2600,k=ph<560?Math.sin(ph/560*Math.PI):0;if(k<=0)continue;const s=3+7*k;
