@@ -249,140 +249,320 @@
   "quelle": "akwild_c.flac",
   "alle_versuche": {
    "akwild_c.flac": {
-    "loecher": 0.49,
-    "anschlaege_s": 7.38
+    "loecher": 0.51,
+    "anschlaege_s": 6.97,
+    "leisester_takt_db_roh": -3.6
    },
    "akwild_d.flac": {
-    "loecher": 2.91,
-    "anschlaege_s": 6.29
+    "loecher": 3.54,
+    "anschlaege_s": 6.53,
+    "leisester_takt_db_roh": -3.0
    },
    "akwild_a.flac": {
     "loecher": 11.91,
-    "anschlaege_s": 7.24
+    "anschlaege_s": 7.24,
+    "leisester_takt_db_roh": -5.1
    },
    "akwild_b.flac": {
-    "loecher": 6.99,
-    "anschlaege_s": 6.25
+    "loecher": 6.64,
+    "anschlaege_s": 6.46,
+    "leisester_takt_db_roh": -53.6
    }
   },
-  "anschlaege_pro_s": 7.38,
+  "anschlaege_pro_s": 6.97,
   "bpm": 156,
-  "takte": 58,
-  "laenge_s": 89.2,
+  "takte": 56,
+  "laenge_s": 86.1,
   "loopStart": 0.0,
-  "loopEnd": 89.2308,
-  "loecher_prozent": 0.49,
-  "schleifen_aehnlichkeit": 0.458,
+  "loopEnd": 86.0539,
+  "loecher_prozent": 0.51,
+  "schleifen_aehnlichkeit": 0.226,
   "lufs": -16.0,
-  "spitze_dbfs": -2.9,
-  "anfang_db": -5.5,
-  "ende_db": -3.7,
-  "kb": 872,
+  "spitze_dbfs": -3.1,
+  "anfang_db": -1.9,
+  "ende_db": -5.2,
+  "kb": 841,
+  "leisester_takt_db": -2.8,
   "kbit_s": 88
  },
  "kampf_wild_b_v3": {
   "quelle": "akwild2_b.flac",
   "alle_versuche": {
    "akwild2_b.flac": {
-    "loecher": 0.48,
-    "anschlaege_s": 7.55
+    "loecher": 0.46,
+    "anschlaege_s": 7.6,
+    "leisester_takt_db_roh": -3.3
    },
    "akwild2_a.flac": {
-    "loecher": 2.74,
-    "anschlaege_s": 6.75
+    "loecher": 2.7,
+    "anschlaege_s": 6.74,
+    "leisester_takt_db_roh": -14.3
    },
    "akwild2_d.flac": {
     "loecher": 1.55,
-    "anschlaege_s": 6.56
+    "anschlaege_s": 6.56,
+    "leisester_takt_db_roh": -4.1
    },
    "akwild2_c.flac": {
-    "loecher": 1.34,
-    "anschlaege_s": 6.18
+    "loecher": 1.27,
+    "anschlaege_s": 6.28,
+    "leisester_takt_db_roh": -13.9
    }
   },
-  "anschlaege_pro_s": 7.55,
+  "anschlaege_pro_s": 7.6,
   "bpm": 160,
-  "takte": 53,
-  "laenge_s": 79.6,
+  "takte": 56,
+  "laenge_s": 84.0,
   "loopStart": 0.0,
-  "loopEnd": 79.58,
-  "loecher_prozent": 0.48,
-  "schleifen_aehnlichkeit": 0.267,
+  "loopEnd": 84.0,
+  "loecher_prozent": 0.46,
+  "schleifen_aehnlichkeit": 0.159,
   "lufs": -16.0,
-  "spitze_dbfs": -2.6,
-  "anfang_db": 3.1,
-  "ende_db": -3.6,
-  "kb": 933,
-  "kbit_s": 96
+  "spitze_dbfs": -2.7,
+  "anfang_db": 2.8,
+  "ende_db": -3.0,
+  "kb": 821,
+  "leisester_takt_db": -2.6,
+  "kbit_s": 88
  },
  "kampf_selten_v3": {
-  "quelle": "akselten_b.flac",
+  "quelle": "akselten_d.flac",
   "alle_versuche": {
+   "akselten_d.flac": {
+    "loecher": 0.0,
+    "anschlaege_s": 6.5,
+    "leisester_takt_db_roh": -2.8
+   },
    "akselten_b.flac": {
     "loecher": 0.06,
-    "anschlaege_s": 6.8
-   },
-   "akselten_d.flac": {
-    "loecher": 1.67,
-    "anschlaege_s": 6.67
+    "anschlaege_s": 6.8,
+    "leisester_takt_db_roh": -7.0
    },
    "akselten_c.flac": {
-    "loecher": 0.38,
-    "anschlaege_s": 5.4
+    "loecher": 0.0,
+    "anschlaege_s": 5.72,
+    "leisester_takt_db_roh": -14.5
    },
    "akselten_a.flac": {
-    "loecher": 4.09,
-    "anschlaege_s": 6.67
+    "loecher": 3.77,
+    "anschlaege_s": 6.67,
+    "leisester_takt_db_roh": -2.4
    }
   },
-  "anschlaege_pro_s": 6.8,
+  "anschlaege_pro_s": 6.5,
   "bpm": 152,
-  "takte": 47,
-  "laenge_s": 74.3,
+  "takte": 48,
+  "laenge_s": 75.9,
   "loopStart": 0.0,
-  "loopEnd": 74.2905,
-  "loecher_prozent": 0.06,
-  "schleifen_aehnlichkeit": -0.034,
+  "loopEnd": 75.8895,
+  "loecher_prozent": 0.0,
+  "schleifen_aehnlichkeit": -0.01,
   "lufs": -16.0,
-  "spitze_dbfs": -3.4,
-  "anfang_db": 3.0,
-  "ende_db": 1.1,
-  "kb": 871,
+  "spitze_dbfs": -4.9,
+  "anfang_db": -3.2,
+  "ende_db": 1.3,
+  "kb": 890,
+  "leisester_takt_db": -2.6,
   "kbit_s": 96
  },
  "kampf_trainer_v3": {
-  "quelle": "aktrainer_c.flac",
+  "quelle": "aktrainer_d.flac",
   "alle_versuche": {
-   "aktrainer_c.flac": {
-    "loecher": 0.24,
-    "anschlaege_s": 6.55
-   },
    "aktrainer_d.flac": {
-    "loecher": 1.06,
-    "anschlaege_s": 5.83
+    "loecher": 1.15,
+    "anschlaege_s": 5.75,
+    "leisester_takt_db_roh": -3.1
+   },
+   "aktrainer_c.flac": {
+    "loecher": 0.29,
+    "anschlaege_s": 6.59,
+    "leisester_takt_db_roh": -10.7
    },
    "aktrainer_b.flac": {
     "loecher": 24.61,
-    "anschlaege_s": 6.55
+    "anschlaege_s": 6.55,
+    "leisester_takt_db_roh": -45.0
    },
    "aktrainer_a.flac": {
     "loecher": 15.38,
-    "anschlaege_s": 5.93
+    "anschlaege_s": 5.93,
+    "leisester_takt_db_roh": -19.6
    }
   },
-  "anschlaege_pro_s": 6.55,
+  "anschlaege_pro_s": 5.75,
   "bpm": 162,
-  "takte": 55,
-  "laenge_s": 81.4,
+  "takte": 48,
+  "laenge_s": 71.1,
   "loopStart": 0.0,
-  "loopEnd": 81.4015,
-  "loecher_prozent": 0.24,
-  "schleifen_aehnlichkeit": -0.075,
+  "loopEnd": 71.0911,
+  "loecher_prozent": 1.15,
+  "schleifen_aehnlichkeit": 0.32,
   "lufs": -16.0,
-  "spitze_dbfs": -3.1,
-  "anfang_db": -1.0,
-  "ende_db": 1.8,
-  "kb": 954,
+  "spitze_dbfs": -4.0,
+  "anfang_db": 1.8,
+  "ende_db": -2.4,
+  "kb": 833,
+  "leisester_takt_db": -2.6,
+  "kbit_s": 96
+ },
+ "kampf_wild_c_v3": {
+  "quelle": "akwild3_b.flac",
+  "alle_versuche": {
+   "akwild3_b.flac": {
+    "loecher": 1.2,
+    "anschlaege_s": 7.07,
+    "leisester_takt_db_roh": -4.1
+   },
+   "akwild3_a.flac": {
+    "loecher": 2.88,
+    "anschlaege_s": 6.73,
+    "leisester_takt_db_roh": -8.8
+   },
+   "akwild3_d.flac": {
+    "loecher": 5.86,
+    "anschlaege_s": 8.81,
+    "leisester_takt_db_roh": -0.5
+   },
+   "akwild3_c.flac": {
+    "loecher": 11.1,
+    "anschlaege_s": 8.22,
+    "leisester_takt_db_roh": -2.0
+   }
+  },
+  "anschlaege_pro_s": 7.07,
+  "bpm": 160,
+  "takte": 48,
+  "laenge_s": 72.0,
+  "loopStart": 0.0,
+  "loopEnd": 72.0,
+  "loecher_prozent": 1.2,
+  "schleifen_aehnlichkeit": 0.465,
+  "lufs": -16.0,
+  "spitze_dbfs": -2.8,
+  "anfang_db": -10.7,
+  "ende_db": 0.5,
+  "kb": 844,
+  "leisester_takt_db": -2.7,
+  "kbit_s": 96
+ },
+ "kampf_arena_v3": {
+  "quelle": "akarena_a.flac",
+  "alle_versuche": {
+   "akarena_a.flac": {
+    "loecher": 1.57,
+    "anschlaege_s": 7.82,
+    "leisester_takt_db_roh": -1.8
+   },
+   "akarena_b.flac": {
+    "loecher": 0.53,
+    "anschlaege_s": 6.58,
+    "leisester_takt_db_roh": -6.2
+   },
+   "akarena_d.flac": {
+    "loecher": 32.7,
+    "anschlaege_s": 8.31,
+    "leisester_takt_db_roh": -53.6
+   },
+   "akarena_c.flac": {
+    "loecher": 8.41,
+    "anschlaege_s": 8.24,
+    "leisester_takt_db_roh": -7.8
+   }
+  },
+  "anschlaege_pro_s": 7.82,
+  "bpm": 164,
+  "takte": 48,
+  "laenge_s": 70.3,
+  "loopStart": 0.0,
+  "loopEnd": 70.3239,
+  "loecher_prozent": 1.57,
+  "schleifen_aehnlichkeit": 0.355,
+  "lufs": -16.0,
+  "spitze_dbfs": -2.6,
+  "anfang_db": -4.0,
+  "ende_db": 2.2,
+  "kb": 825,
+  "leisester_takt_db": -1.8,
+  "kbit_s": 96
+ },
+ "kampf_leiter_v3": {
+  "quelle": "akleiter_d.flac",
+  "alle_versuche": {
+   "akleiter_d.flac": {
+    "loecher": 1.6,
+    "anschlaege_s": 6.1,
+    "leisester_takt_db_roh": -3.8
+   },
+   "akleiter_c.flac": {
+    "loecher": 1.78,
+    "anschlaege_s": 7.93,
+    "leisester_takt_db_roh": -7.2
+   },
+   "akleiter_a.flac": {
+    "loecher": 2.6,
+    "anschlaege_s": 7.22,
+    "leisester_takt_db_roh": -7.1
+   },
+   "akleiter_b.flac": {
+    "loecher": 1.3,
+    "anschlaege_s": 6.75,
+    "leisester_takt_db_roh": -13.1
+   }
+  },
+  "anschlaege_pro_s": 6.1,
+  "bpm": 165,
+  "takte": 56,
+  "laenge_s": 81.6,
+  "loopStart": 0.0,
+  "loopEnd": 81.5546,
+  "loecher_prozent": 1.6,
+  "schleifen_aehnlichkeit": 0.32,
+  "lufs": -16.0,
+  "spitze_dbfs": -1.1,
+  "anfang_db": -0.2,
+  "ende_db": 0.5,
+  "kb": 956,
+  "leisester_takt_db": -2.8,
+  "kbit_s": 96
+ },
+ "kampf_munkler_v3": {
+  "quelle": "akmunkler_b.flac",
+  "alle_versuche": {
+   "akmunkler_b.flac": {
+    "loecher": 2.7,
+    "anschlaege_s": 7.77,
+    "leisester_takt_db_roh": -1.6
+   },
+   "akmunkler_d.flac": {
+    "loecher": 5.27,
+    "anschlaege_s": 6.54,
+    "leisester_takt_db_roh": -0.9
+   },
+   "akmunkler_c.flac": {
+    "loecher": 10.36,
+    "anschlaege_s": 8.41,
+    "leisester_takt_db_roh": -53.1
+   },
+   "akmunkler_a.flac": {
+    "loecher": 8.22,
+    "anschlaege_s": 6.34,
+    "leisester_takt_db_roh": -10.8
+   }
+  },
+  "anschlaege_pro_s": 7.77,
+  "bpm": 154,
+  "takte": 48,
+  "laenge_s": 74.8,
+  "loopStart": 0.0,
+  "loopEnd": 74.8052,
+  "loecher_prozent": 2.7,
+  "schleifen_aehnlichkeit": 0.656,
+  "lufs": -16.0,
+  "spitze_dbfs": -2.7,
+  "anfang_db": 3.1,
+  "ende_db": -6.2,
+  "kb": 877,
+  "leisester_takt_db": -1.6,
   "kbit_s": 96
  }
 }
