@@ -6573,9 +6573,13 @@ const FOTO=[
   ['frosthain','Frosthain',106,121,'In allen Fenstern brennt warmes Licht.','Im verschneiten Dorf'],
   ['eissee','Eissee',133,114,'Das Eis funkelt wie tausend Kristalle.','Am See, östlich von Frosthain'],
   ['lumenhain','Lumenhain',174,72,'Die riesigen Pilze leuchten blau und violett.','Beim Dorf im Glimmerwald'],
+  ['mondlichtung','Mondlichtung',201,80,'Der Mond spiegelt sich im stillen Teich.','Beim Teich im Glimmerwald'],
   ['ruinen','Ruinen der Urzeit',56,158,'Die alten Säulen leuchten in der Abendsonne.','Zwischen uralten Säulen'],
   ['schattenschlucht','Schattenschlucht',39,140,'Violette Kristalle funkeln in der Schlucht.','Auf dem Weg zu den Ruinen'],
+  ['siegesstrasse','Siegesstraße',129,151,'Bunte Wimpel wehen vor dem großen Tor.','Kurz vor der Glimm-Liga'],
   ['safari','Safari-Zone',123,186,'Unter den Schirmbäumen ist es angenehm schattig.','In der Safari-Zone'],
+  ['glimmgrund','Korallengarten',27,304,'Die Sonnenstrahlen reichen bis zum Meeresgrund.','Im Glimmgrund, tief unter dem Meer'],
+  ['schiffswrack','Schiffswrack',24,331,'Im alten Schiff brennen noch Laternen.','Im Wracktal am Meeresgrund'],
   ['lichtgrotte','Lichtgrotte',60,302,'Bunte Lichter ziehen durch das Wasser.','Ganz im Osten des Glimmgrunds']];
 FOTK=new Map(FOTO.map((f,i)=>[f[3]*4096+f[2],i]));
 const FOTI={},FOTF={f:'🌸',s:'🏮',h:'🍂',w:'❄️'},FOTA=['Halbkreis','In einer Reihe','Zwei Reihen','Luftsprung'];
@@ -6723,11 +6727,11 @@ function seq(){if(!ac||!trk)return;const e8=60/trk.bpm/2;while(nextT<ac.currentT
   // Flächenklang: pro Takt Grundton, Quinte und Oktave des Basstons
   if(pos%8===0){let b=null;for(let q=pos%trk.Bs.tot;q>=0&&!b;q--)b=trk.Bs.ev[q];if(b){const f=hz(b[0])*2;for(const m of[1,1.5,2])voice(f*m,nextT,e8*7.6,'pad',.05)}}
   if(trk.dr)drum(trk.dr[pos%trk.dr.length],nextT);pos++;nextT+=e8}}
-const MF=new Set(['arena','dorf','heilen','hoehle','kampf_wild_a3','kampf_wild_b3','kampf_trainer3','kampf_arena','kampf_leiter','kampf_selten3','munkler','rennen','moor','ruine','tiefsee','laden','nacht','schnee','sieg','strand','titel','wald','wiese']),SYN={arena:'arena',kampf_wild_a3:'kampf',kampf_wild_b3:'kampf',kampf_trainer3:'kampf',kampf_selten3:'kampf',kampf_arena:'arena',kampf_leiter:'arena',munkler:'arena',rennen:'kampf',moor:'nacht',ruine:'nacht',tiefsee:'nacht',titel:'titel',nacht:'nacht'},AU={},bad=new Set();let fcur='',lock=0,fade=null;
+const MF=new Set(['arena','dorf','heilen','hoehle','kampf_wild_a3','kampf_wild_b3','kampf_trainer3','kampf_wild_c3','kampf_trainer4','kampf_arena3','kampf_leiter3','kampf_munkler3','kampf_selten3','rennen','moor','ruine','tiefsee','laden','nacht','schnee','sieg','strand','titel','wald','wiese']),SYN={arena:'arena',kampf_wild_a3:'kampf',kampf_wild_b3:'kampf',kampf_trainer3:'kampf',kampf_selten3:'kampf',kampf_wild_c3:'kampf',kampf_trainer4:'kampf',kampf_arena3:'arena',kampf_leiter3:'arena',kampf_munkler3:'arena',rennen:'kampf',moor:'nacht',ruine:'nacht',tiefsee:'nacht',titel:'titel',nacht:'nacht'},AU={},bad=new Set();let fcur='',lock=0,fade=null;
 function au(n){if(!AU[n]){const a=new Audio('art/musik/'+n+'.mp3');a.loop=n!=='sieg';a.preload='auto';a.volume=0;a.onerror=()=>{bad.add(n);if(fcur===n){fcur='';cur='';play(want)}};AU[n]=a}return AU[n]}
 const VOL=.42;function ramp(){clearInterval(fade);fade=setInterval(()=>{let busy=0;for(const k in AU){const a=AU[k],tv=k===fcur&&st.mus?VOL:0;if(Math.abs(a.volume-tv)>.01){a.volume=Math.max(0,Math.min(1,a.volume+(tv>a.volume?.03:-.03)));busy=1}else{a.volume=tv;if(!tv&&!a.paused)a.pause()}}if(!busy)clearInterval(fade)},60)}
 /* Kampfmusik als nahtlose Schleife (Web Audio): Name -> [Länge in Sekunden, Takte]. Geht das Laden nicht, übernimmt das <audio> */
-const WB={kampf_wild_a3:[76.9231,50],kampf_wild_b3:[78.0785,52],kampf_trainer3:[47.3609,32],kampf_arena:[76.8,48],kampf_leiter:[74.8052,48],kampf_selten3:[56.9034,36],munkler:[79.0041,48],rennen:[75.6343,53]},WBUF=new Map(),WLD={},wbad=new Set(),WZ={};let wn='',wsrc=null;
+const WB={kampf_wild_a3:[76.9231,50],kampf_wild_b3:[78.0785,52],kampf_trainer3:[47.3609,32],kampf_wild_c3:[72,48],kampf_trainer4:[71.0911,48],kampf_arena3:[70.3239,48],kampf_leiter3:[81.5546,56],kampf_selten3:[56.9034,36],kampf_munkler3:[74.8052,48],rennen:[75.6343,53]},WBUF=new Map(),WLD={},wbad=new Set(),WZ={};let wn='',wsrc=null;
 function wload(n){if(WBUF.has(n)){const b=WBUF.get(n);WBUF.delete(n);WBUF.set(n,b);return Promise.resolve(b)}if(WLD[n])return WLD[n];if(location.protocol==='file:'){wbad.add(n);return Promise.reject(0)}const O=window.OfflineAudioContext||window.webkitOfflineAudioContext;
   return WLD[n]=fetch('art/musik/'+n+'.mp3').then(q=>{if(!q.ok)throw 0;return q.arrayBuffer()}).then(a=>new Promise((j,e)=>{const q=new O(2,1,32000).decodeAudioData(a,j,e);if(q&&q.catch)q.catch(e)})).then(b=>{delete WLD[n];WBUF.set(n,b);for(const k of[...WBUF.keys()]){if(WBUF.size<3)break;if(k!==wn&&k!==n)WBUF.delete(k)}return b}).catch(e=>{delete WLD[n];wbad.add(n);throw e})}
 function wstop(){wn='';if(!wsrc)return;const{q,g}=wsrc;wsrc=null;g.gain.cancelScheduledValues(ac.currentTime);g.gain.setTargetAtTime(0,ac.currentTime,.16);q.stop(ac.currentTime+.9)}
@@ -6795,9 +6799,9 @@ return{play,fx,set,get:()=>st,unlock,jingle,vor:n=>{if(ac&&st.mus&&WB[n]&&!wbad.
 
 const LEADN=new Set(['morvan','rm_','liga1','liga2','liga3','liga4','liga5']);
 /* welche Musik im Kampf: wilde Glimmlinge abwechselnd zwei Stücke, seltene, Trainer, Arena und Leiter je ein eigenes */
-let KMN=0,KMV=0;
-function musicTick(){const ti=$('#title'),k=B&&!B.evo&&(B.foe||B.foes);SND.play(ti&&!ti.hidden?'titel':k?battleTrack(B.tr):worldTrack());if(!k&&ti&&ti.hidden&&mode==='world'&&performance.now()>KMV){KMV=performance.now()+4000;const c=navigator.connection;if(!(c&&c.saveData))SND.vor(KMN%2?'kampf_wild_b3':'kampf_wild_a3')}}
-function battleTrack(tr){if(B&&B.mu)return B.mu;let m;if(!tr){const f=B&&(B.foe||B.foes&&B.foes[0]),q=f&&SP[f.sp];m=q&&(q.legend||q.rare||f.shiny)?'kampf_selten3':KMN++%2?'kampf_wild_b3':'kampf_wild_a3'}else{const id=String(tr.id||'');m=tr.tu?tr.tu>2?'kampf_leiter':'kampf_arena':id.startsWith('k2')?'munkler':LEADN.has(id)||id.startsWith('rm_')||Object.values(GYMS).some(g=>g.tr[g.tr.length-1].id===id)?'kampf_leiter':tr.gym?'kampf_arena':'kampf_trainer3'}if(B)B.mu=m;return m}
+let KMN=0,KMV=0,KMT=0;const WILDM=['kampf_wild_a3','kampf_wild_b3','kampf_wild_c3'];
+function musicTick(){const ti=$('#title'),k=B&&!B.evo&&(B.foe||B.foes);SND.play(ti&&!ti.hidden?'titel':k?battleTrack(B.tr):worldTrack());if(!k&&ti&&ti.hidden&&mode==='world'&&performance.now()>KMV){KMV=performance.now()+4000;const c=navigator.connection;if(!(c&&c.saveData))SND.vor(WILDM[KMN%3])}}
+function battleTrack(tr){if(B&&B.mu)return B.mu;let m;if(!tr){const f=B&&(B.foe||B.foes&&B.foes[0]),q=f&&SP[f.sp];m=q&&(q.legend||q.rare||f.shiny)?'kampf_selten3':WILDM[KMN++%3]}else{const id=String(tr.id||'');m=tr.tu?tr.tu>2?'kampf_leiter3':'kampf_arena3':id.startsWith('k2')?'kampf_munkler3':LEADN.has(id)||id.startsWith('rm_')||Object.values(GYMS).some(g=>g.tr[g.tr.length-1].id===id)?'kampf_leiter3':tr.gym?'kampf_arena3':(KMT++%2?'kampf_trainer4':'kampf_trainer3')}if(B)B.mu=m;return m}
 function worldTrack(){if(VRN)return 'rennen';if(P.y>=TIEFY&&!P.inside)return 'tiefsee';if(P.inside){const im=veil&&veil.img;return im==='laden'?'laden':im==='heilstation'?'heilen':'dorf'}
   if(P.y>=OWH){const A=arenaAt(P.x,P.y);if(A)return A.el==='schatten'?'hoehle':'arena';if(G&&G.saf)return 'wiese'}
   const a=areaAt(P.x,P.y),an=a?a.n:'';if(/Ruinen/.test(an))return 'ruine';if(/Schattenschlucht/.test(an))return 'hoehle';if(/[Mm]oor/.test(an)&&!(a&&a.town))return 'moor';if(isNight())return 'nacht';if(a&&a.town)return 'dorf';
