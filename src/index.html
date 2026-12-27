@@ -2052,7 +2052,7 @@ let SITZ=0;const HX=(()=>{
     if(e){k.save();k.globalCompositeOperation='destination-out';k.beginPath();k.moveTo(0,0);const z=e[e.length-1];k.lineTo(0,LY+(e[0][1]+9)*LK);k.lineTo(LX+(e[0][0]-6)*LK,LY+(e[0][1]+5)*LK);for(const[x,y]of e)k.lineTo(LX+x*LK,LY+y*LK);k.lineTo(LX+(z[0]+6)*LK,LY+(z[1]+5)*LK);k.lineTo(LW,LY+(z[1]+9)*LK);k.lineTo(LW,0);k.closePath();k.fill();k.restore()}
     g.drawImage(kcv,0,0);
     if(hut==='beret')beret(g,d,CC);else if(hut){teil(g,d+'='+hut+'_7',CC);teil(g,d+'='+hut+'_0');const L=o.logo||'stern';
-      if(d!=='u'&&L!=='ohne'&&['cap','ohren','trucker'].includes(hut)){const[x,y,rx,ry,a]=LL[d];g.save();g.translate(LX,LY);g.scale(LK,LK);g.translate(x,y);if(d==='s'){g.transform(1,.34,-.42,1,0,0);g.scale(.72,1)}g.fillStyle='#fffaf0';g.strokeStyle=OL;g.lineWidth=.34;g.beginPath();g.ellipse(0,0,2.75,2.45,0,0,7);if(hut!=='trucker'){g.fill();g.stroke()}g.scale(.92,.92);capLogo(g,0,0,1,L);g.restore()}}
+      if(d!=='u'&&L!=='ohne'&&['cap','ohren','trucker'].includes(hut)){const[x,y,rx,ry,a]=LL[d];g.save();g.translate(LX,LY);g.scale(LK,LK);g.translate(x,y);if(d==='s'){/* flach auf der Rundung: Hochachse folgt der Kappenkante, Breite perspektivisch verkürzt */const q=rx/2.45,w=ry*1.12/2.75;g.transform(Math.sin(a)*w,-Math.cos(a)*w,Math.cos(a)*q,Math.sin(a)*q,0,0)}g.fillStyle='#fffaf0';g.strokeStyle=OL;g.lineWidth=.34;g.beginPath();g.ellipse(0,0,2.75,2.45,0,0,7);if(hut!=='trucker'){g.fill();g.stroke()}g.scale(.92,.92);capLogo(g,0,0,1,L);g.restore()}}
     return cv}
   const LS={d:[0,1,0,2],s:[4,1,2,3],u:[0,1,0,2]};
   const draw=(c,o,dir,K)=>{if(dir==='u')front(c,o,K,true);else if(dir==='d')front(c,o,K,false);else side(c,o,K)};
