@@ -68,6 +68,7 @@ canvas#cv{width:100%;height:100%;display:block}
 #bm button:disabled{opacity:.4;cursor:default}
 #bm button:focus-visible,#bm button:focus{outline:3px solid var(--gold);outline-offset:1px}#bm button:not([class]):focus{background:#ffeeb8}
 #title{position:absolute;inset:0;z-index:30;background:#9fd3f0 url(art/welt/titel.webp) 42% 100%/cover;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:min(5vh,28px);padding:6% 16px;text-align:center}#title h2{margin:0;font-size:clamp(40px,11vw,72px);color:#ffd84a;-webkit-text-stroke:2px #5a3410;text-shadow:0 4px 0 #5a3410,0 8px 18px rgba(0,0,0,.35);letter-spacing:1px}#title p{margin:6px 0 0;color:#fff;font-weight:700;text-shadow:0 2px 4px rgba(0,0,0,.6)}
+#title .tsync{font-size:14px;max-width:320px;margin:-6px 0 0;padding:6px 14px;border-radius:14px;background:rgba(60,34,10,.78);text-shadow:none}#title .tsync:empty{display:none}
 #title.fest::before,#title.fest::after{content:'';position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2.2px 2.2px at 18px 26px,#fff 60%,transparent 70%),radial-gradient(1.6px 1.6px at 70px 90px,#fff 60%,transparent 70%),radial-gradient(2.6px 2.6px at 120px 40px,#fff 60%,transparent 70%),radial-gradient(1.8px 1.8px at 150px 130px,#fff 60%,transparent 70%),radial-gradient(2px 2px at 40px 150px,#fff 60%,transparent 70%);background-size:170px 170px;animation:tsnow 11s linear infinite;opacity:.85}
 #title.fest::after{background-size:110px 110px;animation-duration:7s;opacity:.6}
 @keyframes tsnow{to{background-position:34px 170px}}
@@ -276,7 +277,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       </div>
       <div id="bm" hidden></div>
       </div>
-      <div id="panel" hidden></div><div id="acht" class="acht"></div><div id="title" hidden><div><h2>Glimmwelt</h2><p>Ein Abenteuer voller Glimmlinge</p></div><button id="tgo">Abenteuer starten</button><button id="tacc" class="tsec" hidden>🔑 Ich habe schon einen Spielstand</button></div>
+      <div id="panel" hidden></div><div id="acht" class="acht"></div><div id="title" hidden><div><h2>Glimmwelt</h2><p>Ein Abenteuer voller Glimmlinge</p></div><button id="tgo">Abenteuer starten</button><button id="tacc" class="tsec" hidden>🔑 Ich habe schon einen Spielstand</button><p id="tsync" class="tsync"></p></div>
     </div>
     <div class="under">
       <p id="quest" hidden>Tagesaufgabe wird geladen …</p>
@@ -784,61 +785,105 @@ function achHtml(){const n=(G.ach||[]).length,p=dexPct(),hat=a=>(G.ach||[]).incl
   ${hofHtml()}
   <h4>🏅 Deine Medaillen <span class="lvl">${n}/${ACH.length}</span></h4>${n?`<div class="meds">${ACH.filter(hat).map(a=>`<span class="med" title="${esc(a[3])}"><i>${a[1]}</i><b>${esc(a[2])}</b></span>`).join('')}</div>`:'<p class="hint">Noch keine Medaille. Fang einfach an, die erste kommt schnell!</p>'}
   ${rest.length?`<h4>🔓 Noch offen</h4><div class="achl">${rest.map(Z).join('')}</div>`:''}<p class="hint">Neue Farben 🧢👕👖👟 findest du nach dem Erfolg unter „Figur“.</p>`}
-function save(){if(!G.team.length)return;checkAch();G.rev=Date.now().toString(36)+Math.random().toString(36).slice(2,7);G.savedAt=Date.now();try{localStorage.setItem(KEY,snapStr())}catch(e){}cloudPush()}
+// Fingerabdruck ohne Uhrzeit und Zähler: Menü auf und zu gilt nicht als neuer Spielstand
+let fpG='';const finger=()=>{const {rev,savedAt,dv,min,...g}=G;return JSON.stringify([g,P.x,P.y])};
+function save(){if(!G.team.length)return;checkAch();const fp=finger();if(fp===fpG&&G.rev&&G.dv){LS(KEY,snapStr());return}fpG=fp;G.dv=dvMax(G.dv,dvTrag);G.dv[GID]=(G.dv[GID]||0)+1;stG=G.steps;G.rev=Date.now().toString(36)+Math.random().toString(36).slice(2,7);G.savedAt=Date.now();try{localStorage.setItem(KEY,snapStr())}catch(e){}cloudPush()}
 /* Spielstand im Konto: wird auf jedem Gerät geladen, auf dem du angemeldet bist */
-const SYNC='glimmwelt-sync';let cdoc=null,cBusy=false,cDirty=false,cLast=0,cTimer=0;
-const meta=()=>{try{return JSON.parse(localStorage.getItem(SYNC))||{}}catch(e){return {}}};
+const SYNC='glimmwelt-sync',ALT='glimmwelt-alt';let cdoc=null,cBusy=false,cDirty=false,cLast=0,cTimer=0,cNeed=false,cAus=false,cLauf=false,stG=0,cWeg=0,cErr=0;
+const LS=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}},LG=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+// Jedes Gerät zählt seine eigenen Speicherungen in G.dv. So ist sicher erkennbar, ob ein Stand den anderen schon enthält.
+const GID=(()=>{let i=LG('glimmwelt-geraet');if(!i){i=Math.random().toString(36).slice(2,8);LS('glimmwelt-geraet',i)}return i})();let dvTrag={};
+const dvMax=(a,b)=>{const o={...a};for(const k in b||{})o[k]=Math.max(o[k]||0,b[k]);return o},dvGe=(a,b)=>Object.keys(b).every(k=>(a[k]||0)>=b[k]);
+const meta=()=>{try{return JSON.parse(LG(SYNC))||{}}catch(e){return {}}};
+const gOf=str=>{try{const g=JSON.parse(str).G;return g&&g.team&&g.team.length?g:null}catch(e){return null}};
 function cloudState(t){const el=$('#cloud');if(el)el.textContent=t}
-function cloudPush(){if(!cdoc)return;cDirty=true;if(cBusy||cTimer)return;const d=Math.max(0,5000-(Date.now()-cLast));cTimer=setTimeout(cloudFlush,d)}
-async function cloudFlush(){cTimer=0;if(!cdoc||cBusy||!cDirty||!G||!G.team||!G.team.length)return;cBusy=true;cDirty=false;const str=snapStr(),rev=G.rev;
-  try{await cdoc.set({s:str,rev,at:Date.now()});try{localStorage.setItem(SYNC,JSON.stringify({rev}))}catch(e){}cloudState('☁ Im Konto gespeichert')}
-  catch(e){if(e&&e.message)console.warn(e.message);if(e&&['invalid_argument','revoked','not_granted','capability_disabled','capability_removed'].includes(e.code)){cdoc=null;cBusy=false;cloudState('Spielstand nur auf diesem Gerät');return}cDirty=true;cloudState(e&&e.code==='quota_exceeded'?'Konto-Speicher voll':'☁ Speichern im Konto fehlgeschlagen, neuer Versuch folgt'+(e&&e.message?` (Fehler: ${e.message})`:''))}
-  cBusy=false;cLast=Date.now();if(cDirty)cloudPush()}
-addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&cDirty){clearTimeout(cTimer);cTimer=0;cloudFlush()}});
+/* Wie steht der Stand L (Gerät) zu C (Konto)? gleich, vor (Gerät neuer), zurueck (Konto neuer), streit (beides gespielt) */
+function standRel(L,C,Crev,m){
+  if(L.rev===Crev)return 'gleich';
+  const basis=m.rev===Crev||(m.vers||[]).includes(Crev);
+  if(L.dv&&C.dv){const v=dvGe(L.dv,C.dv),z=dvGe(C.dv,L.dv);if(z&&!v)return 'zurueck';if(v&&!z)return basis?'vor':'streit';if(!v)return 'streit'}
+  if(basis)return 'vor';
+  // alte Stände ohne Zähler: nur still übernehmen, wenn der Stand im Konto sicher nicht weniger weit ist
+  return L.rev===m.rev&&(C.steps||0)>=(L.steps||0)&&(C.savedAt||0)>=(L.savedAt||0)&&C.caught.length>=L.caught.length?'zurueck':'streit'}
+function altSichern(str){if(gOf(str))LS(ALT,str)}
+function cloudPush(){cDirty=true;if(!cdoc||cBusy||cTimer||cNeed)return;const d=document.visibilityState==='hidden'?0:Math.max(0,5000-(Date.now()-cLast));cTimer=setTimeout(cloudFlush,d)}
+async function cloudFlush(){clearTimeout(cTimer);cTimer=0;if(!cdoc||cBusy||cNeed||!cDirty||!G||!G.team||!G.team.length)return;cBusy=true;cDirty=false;const doc=cdoc;
+  if(!G.rev||!G.dv){G.dv=dvMax(G.dv,{[GID]:1});G.rev=G.rev||Date.now().toString(36);G.savedAt=G.savedAt||Date.now();LS(KEY,snapStr())}
+  const str=snapStr(),rev=G.rev,m=meta();
+  // vor dem Senden merken: kommt die Antwort nie an, erkennen wir den eigenen Stand später wieder
+  LS(SYNC,JSON.stringify({rev:m.rev,vers:[...(m.vers||[]),rev].slice(-20)}));
+  try{const r=await within(doc.set({s:str,rev,at:Date.now()},m.rev),12000);if(!r)throw {code:'unavailable',message:'Zeitüberschreitung'};
+    if(r.streit){cNeed=true;cDirty=true;cloudState('☁ Im Konto liegt ein anderer Spielstand, wird geprüft')}
+    else{LS(SYNC,JSON.stringify({rev}));cloudState('☁ Im Konto gespeichert')}}
+  catch(e){if(e&&e.message)console.warn(e.message);if(e&&['invalid_argument','revoked','not_granted','capability_disabled','capability_removed'].includes(e.code)){cdoc=null;cAus=true;cBusy=false;cloudState('Spielstand nur auf diesem Gerät');return}cDirty=true;cloudState(e&&e.code==='quota_exceeded'?'Konto-Speicher voll':'☁ Speichern im Konto fehlgeschlagen, neuer Versuch folgt'+(e&&e.message?` (Fehler: ${e.message})`:''))}
+  cBusy=false;cLast=Date.now();if(cNeed)cloudTick();else if(cDirty)cloudPush()}
 const within=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
 function summ(str){try{const g=JSON.parse(str).G,t=g.team.slice().sort((a,b)=>b.lv-a.lv)[0],d=g.savedAt?new Date(g.savedAt):null;
   return {l:`${g.caught.length} im Glimmdex · ${g.badges?g.badges.length:0} Orden`,s:`Stärkster: ${t?SP[t.sp].n+' Lv '+t.lv:'–'}${d?` · ${d.toLocaleDateString('de-CH')} ${d.toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'})}`:''}`}}catch(e){return {l:'Spielstand',s:''}}}
-async function reconcile(ref,quiet){
-  const snap=await within(ref.get(),8000);
-  if(!snap){cloudState('Konto nicht erreichbar, Spielstand nur auf diesem Gerät (Zeitüberschreitung)');cdoc=ref;return}
-  cdoc=ref;let C=snap.exists?snap.data():null;const Lstr=localStorage.getItem(KEY);
-  try{if(C&&!(JSON.parse(C.s).G.team||[]).length)C=null}catch(e){C=null}let L=null;try{L=JSON.parse(Lstr)}catch(e){}
-  const hasL=L&&L.G&&L.G.team&&L.G.team.length,m=meta();
-  if(!C||typeof C.s!=='string'){cloudState('☁ Im Konto gespeichert');if(hasL){cDirty=true;cloudFlush()}return}
-  const take=()=>{try{localStorage.setItem(KEY,C.s);localStorage.setItem(SYNC,JSON.stringify({rev:C.rev}))}catch(e){}return 'took'};
-  let r='';
-  if(!hasL)r=take();
-  else if(L.G.rev===C.rev){}
-  else if(m.rev&&m.rev===C.rev){cDirty=true;cloudFlush()}
-  else if(m.rev&&L.G.rev===m.rev)r=take();
-  else{const a=summ(C.s),b=summ(Lstr);const pm=mode;mode='dialog';
-    const i=await choose('Es gibt zwei verschiedene Spielstände. Welchen möchtest du weiterspielen? Der andere wird überschrieben.',[{l:'Aus deinem Konto',sub:a.l,sub2:a.s},{l:'Von diesem Gerät',sub:b.l,sub2:b.s}]);hideDlg();mode=pm;
-    if(i===0)r=take();else{cDirty=true;cloudFlush()}}
-  cloudState('☁ Im Konto gespeichert');return r}
+/* Gerät und Konto vergleichen. spielt=true: das Spiel läuft schon. Gibt 'took' zurück, wenn der Stand auf dem Gerät ersetzt wurde. */
+async function reconcile(ref,spielt){
+  const snap=await within(ref.get(),8000);if(!snap)throw {message:'Zeitüberschreitung'};
+  if(spielt&&!ruhig())return 'warten';
+  cdoc=ref;const roh=snap.exists?snap.data():null,C=roh&&typeof roh.s==='string'?gOf(roh.s):null;
+  const Lstr=spielt&&G.team.length?snapStr():LG(KEY),L=gOf(Lstr);
+  const ok=()=>{cNeed=false;cloudState('☁ Im Konto gespeichert')};
+  if(!C){ok();LS(SYNC,JSON.stringify({rev:roh?roh.rev:undefined}));if(L){cDirty=true;cloudFlush()}return ''}
+  const nimm=()=>{LS(KEY,roh.s);LS(SYNC,JSON.stringify({rev:roh.rev}));cDirty=false;ok();return 'took'};
+  if(!L)return nimm();
+  const rel=standRel(L,C,roh.rev,meta());
+  if(rel==='gleich'){LS(SYNC,JSON.stringify({rev:roh.rev}));cDirty=false;ok();return ''}
+  if(rel==='vor'){LS(SYNC,JSON.stringify({rev:roh.rev}));ok();cDirty=true;cloudFlush();return ''}
+  if(rel==='zurueck'){if(!L.dv)altSichern(Lstr);return nimm()}
+  // auf beiden Geräten gespielt: fragen, und den anderen Stand aufheben
+  const pm=mode,weit=(C.steps||0)-(L.steps||0);if(window.titleWeg)titleWeg();mode='dialog';held.length=0;
+  const i=await choose('Es gibt zwei verschiedene Spielstände. Welchen möchtest du weiterspielen? Der andere bleibt unter „Konto“ aufgehoben.',[[C,roh.s,'Aus deinem Konto',weit>0],[L,Lstr,'Von diesem Gerät',weit<0]].map(([,str,l,neu])=>{const a=summ(str);return {l:l+(neu?' (weiter gespielt)':''),sub:a.l,sub2:a.s}}));hideDlg();mode=pm;
+  const sieger=JSON.parse(i===0?roh.s:Lstr);altSichern(i===0?Lstr:roh.s);
+  sieger.G.dv=dvMax(dvMax(C.dv,L.dv),{});sieger.G.dv[GID]=(sieger.G.dv[GID]||0)+1;sieger.G.rev=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  LS(SYNC,JSON.stringify({rev:roh.rev}));ok();LS(KEY,JSON.stringify(sieger));cDirty=true;
+  if(spielt&&i===1){G.dv=sieger.G.dv;G.rev=sieger.G.rev;cloudFlush();return pm==='world'?'':'lokal'}
+  return 'took'}
 /* Eigener Login (Webseite): Supabase */
 let SB=null,sbUser=null;
-async function sbInit(){if(!window.GW_SB||!window.supabase||!GW_SB.url)return null;if(!SB)SB=supabase.createClient(GW_SB.url,GW_SB.key);const {data}=await SB.auth.getSession();sbUser=data&&data.session?data.session.user:null;return sbUser}
-function sbDoc(uid){return {
-  get:async()=>{const {data,error}=await SB.from('saves').select('data').eq('user_id',uid).maybeSingle();if(error)throw {code:'unavailable',message:error.message};return data?{exists:true,data:()=>data.data}:{exists:false,data:()=>undefined}},
-  set:async v=>{const {error}=await SB.from('saves').upsert({user_id:uid,data:v,updated_at:new Date().toISOString()});if(error)throw {code:'unavailable',message:error.message}}}}
-async function cloudBoot(){
-  if(window.GW_SB){showDlg('Spielstand wird geladen …');
-    try{const u=await within(sbInit(),8000);if(!u){cloudState('Nicht angemeldet: Spielstand nur auf diesem Gerät');return}await reconcile(sbDoc(u.id))}
-    catch(e){cloudState('Konto nicht erreichbar, Spielstand nur auf diesem Gerät'+(e&&e.message?` (Fehler: ${e.message})`:''))}finally{hideDlg()}return}
-  if(!window.claude||!claude.use){cloudState('Spielstand nur auf diesem Gerät');return}
-  showDlg('Spielstand wird geladen …');
-  try{const[db,user]=await within(Promise.all([claude.use('db'),claude.use('user')]),8000)||[];const uid=user&&await within(user.id(),5000);
-    if(!db||!uid){cloudState('Spielstand nur auf diesem Gerät (nicht angemeldet)');return}
-    await reconcile(db.doc('data/users/'+uid+'/spielstand'))}
-  catch(e){cloudState('Spielstand nur auf diesem Gerät')}
-  finally{hideDlg()}}
-/* Beim Zurückkehren zum Spiel: neueren Spielstand vom anderen Gerät holen */
-let cChecking=false;
-addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='visible'||!cdoc||cChecking||cDirty||mode!=='world')return;cChecking=true;
-  try{const snap=await within(cdoc.get(),6000);const C=snap&&snap.exists?snap.data():null;
-    if(C&&C.rev&&C.rev!==G.rev&&meta().rev===G.rev&&mode==='world'){try{localStorage.setItem(KEY,C.s);localStorage.setItem(SYNC,JSON.stringify({rev:C.rev}))}catch(e){}
-      begin();mode='dialog';await say('Dein Spielstand vom anderen Gerät wurde geladen.');hideDlg();mode='world'}}catch(e){}cChecking=false});
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.G&&s.G.team.length){fresh();Object.assign(G,s.G);Object.assign(P,s.P);if(s.G.mapv!==2){P.x=fx(P.x);P.y=fy(P.y);for(const f of['plots','mined'])if(G[f]){const o={};for(const k in G[f]){const[x,y]=k.split(',').map(Number);o[fx(x)+','+fy(y)]=G[f][k]}G[f]=o}G.mapv=2}if(G.money==null)G.money=300;if(!G.beaten)G.beaten=[];if(!G.badges)G.badges=[];if(!G.skills)G.skills={angeln:{lv:1,xp:0}};for(const k of['bergbau','farm','kochen'])if(!G.skills[k])G.skills[k]={lv:1,xp:0};G.plots=G.plots||{};G.mined=G.mined||{};G.home=G.home||'moosbach';G.visited=G.visited||['moosbach'];G.areas=G.areas||[];if(!G.bag)G.bag={trank:3,supertrank:0};G.bag.superkugel=G.bag.superkugel||0;G.bag.hyperkugel=G.bag.hyperkugel||0;delete G.share;for(const m of[...G.team,...G.box])if(m.nat==null)m.nat=Math.floor(Math.random()*NAT.length);if(s.G.rival==null){const b=G.badges.length;G.rival=RIV.spots.filter(s=>s[3]<b).length;if(!b&&G.team.some(m=>m.lv>=10))G.rival=1}dryFeet();return true}}catch(e){}return false}
+const sbFetch=(u,o)=>fetch(u,document.visibilityState==='hidden'&&o&&typeof o.body==='string'&&new Blob([o.body]).size<6e4?{...o,keepalive:true}:o);
+async function sbInit(){if(!window.GW_SB||!GW_SB.url)return null;
+  if(!window.supabase){await new Promise((r,x)=>{const t=document.createElement('script');t.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';t.onload=r;t.onerror=x;document.head.append(t)}).catch(()=>{});if(!window.supabase)throw {message:'Anmeldung nicht erreichbar'}}
+  if(!SB)SB=supabase.createClient(GW_SB.url,GW_SB.key,{global:{fetch:sbFetch}});const {data,error}=await SB.auth.getSession();if(error&&!(data&&data.session))throw {message:error.message};sbUser=data&&data.session?data.session.user:null;return sbUser}
+/* set schreibt nur, wenn im Konto noch der Stand liegt, den dieses Gerät zuletzt gesehen hat (basis). Sonst {streit:1}. */
+function sbDoc(uid){let da=false;const T=()=>SB.from('saves'),err=error=>{throw {code:'unavailable',message:error.message}};return {
+  get:async()=>{const {data,error}=await T().select('data').eq('user_id',uid).maybeSingle();if(error)err(error);da=!!data;return data?{exists:true,data:()=>data.data}:{exists:false,data:()=>undefined}},
+  set:async(v,basis)=>{const row={data:v,updated_at:new Date().toISOString()};
+    if(basis||da){let q=T().update(row).eq('user_id',uid);if(basis)q=q.eq('data->>rev',basis);const {data,error}=await q.select('user_id');if(error)err(error);return data&&data.length?{ok:1}:{streit:1}}
+    const {error}=await T().insert({user_id:uid,...row});if(error){if(error.code==='23505')return {streit:1};err(error)}return {ok:1}}}}
+function dbDoc(ref){return {get:()=>ref.get(),set:async(v,basis)=>{const s=await ref.get(),C=s.exists?s.data():null;if(C&&C.rev&&C.rev!==basis)return {streit:1};await ref.set(v);return {ok:1}}}}
+/* Verbindung zum Konto. null = nicht angemeldet, Fehler = später nochmal versuchen */
+async function kontoRef(){
+  if(window.GW_SB){const u=await within(sbInit().then(u=>({u})),8000);if(!u)throw {message:'Zeitüberschreitung'};if(!u.u){cloudState('Nicht angemeldet: Spielstand nur auf diesem Gerät');return null}return sbDoc(u.u.id)}
+  if(!window.claude||!claude.use){cloudState('Spielstand nur auf diesem Gerät');return null}
+  const[db,user]=await within(Promise.all([claude.use('db'),claude.use('user')]),8000)||[];if(!db||!user)throw {message:'Zeitüberschreitung'};const id=await within(user.id(),5000);
+  if(!id){cloudState('Spielstand nur auf diesem Gerät (nicht angemeldet)');return null}return dbDoc(db.doc('data/users/'+id+'/spielstand'))}
+const cFehler=e=>cloudState('Konto nicht erreichbar, neuer Versuch folgt. Spielstand vorerst nur auf diesem Gerät'+(e&&e.message?` (Fehler: ${e.message})`:''));
+async function cloudBoot(){cLauf=true;showDlg('Spielstand wird geladen …');
+  try{const ref=await kontoRef();if(ref)await reconcile(ref);else cAus=true}catch(e){cNeed=true;cFehler(e)}finally{hideDlg();cLauf=false}}
+/* Während das Spiel läuft: nur auf dem Titelbild oder wenn die Figur frei steht, nie im Kampf oder Gespräch */
+const titelDa=()=>{const t=$('#title');return !!t&&!t.hidden};
+function ruhig(){return titelDa()||mode==='world'&&!B&&panel.hidden&&dlg.hidden}
+async function cloudTick(){if(cLauf||cAus||cBusy||!cNeed||Date.now()-cErr<15000||!ruhig()||document.visibilityState==='hidden')return;cLauf=true;let zu=false;
+  try{const ref=cdoc||await kontoRef();if(!ref){cAus=true;cNeed=false;return}
+    const frei=mode==='world';if(frei&&Date.now()-cWeg<9e4&&cWeg){cWeg=0;zu=true;mode='dialog';held.length=0;showDlg('Spielstand wird geprüft …')}
+    const snap=await within(ref.get(),5000);if(zu){zu=false;hideDlg();mode='world'}if(!snap)throw {message:'Zeitüberschreitung'};
+    if(!ruhig())return;
+    const r=await reconcile({...ref,get:async()=>snap},true);if(r==='took'||r==='lokal'){cdoc=ref;begin();if(r==='took')setTimeout(()=>achToast('☁ <b>Spielstand geladen</b><small>Du spielst mit dem Stand aus deinem Konto weiter.</small>'),400)}
+    else if(cdoc)cdoc=ref}
+  catch(e){cErr=Date.now();cFehler(e)}finally{if(zu){hideDlg();mode='world'}cLauf=false}}
+setInterval(cloudTick,4000);setInterval(()=>{if(cDirty&&!cNeed&&!cTimer)cloudPush()},15000);
+/* Beim Weglegen alles sichern, beim Zurückkehren nach einem neueren Stand vom anderen Gerät schauen */
+function weglegen(){if(G&&G.team&&G.team.length&&mode==='world'&&!P.mv&&G.steps!==stG)save();if(cDirty)cloudFlush()}
+function zurueck(){if(cAus)return;cNeed=true;cWeg=Date.now();cErr=0;cloudTick()}
+addEventListener('visibilitychange',()=>document.visibilityState==='hidden'?weglegen():zurueck());
+addEventListener('pagehide',weglegen);addEventListener('pageshow',e=>{if(e.persisted)zurueck()});addEventListener('online',zurueck);
+/* Einen anderen Stand bewusst einsetzen (Übertragen, Zurückholen): gilt als neuster, der bisherige wird aufgehoben */
+function einsetzen(str){dvTrag=dvMax(dvTrag,G.dv);if(G.team.length)altSichern(snapStr());LS(KEY,str);begin();fpG='';save()}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.G&&s.G.team.length){fresh();Object.assign(G,s.G);stG=G.steps;Object.assign(P,s.P);if(s.G.mapv!==2){P.x=fx(P.x);P.y=fy(P.y);for(const f of['plots','mined'])if(G[f]){const o={};for(const k in G[f]){const[x,y]=k.split(',').map(Number);o[fx(x)+','+fy(y)]=G[f][k]}G[f]=o}G.mapv=2}if(G.money==null)G.money=300;if(!G.beaten)G.beaten=[];if(!G.badges)G.badges=[];if(!G.skills)G.skills={angeln:{lv:1,xp:0}};for(const k of['bergbau','farm','kochen'])if(!G.skills[k])G.skills[k]={lv:1,xp:0};G.plots=G.plots||{};G.mined=G.mined||{};G.home=G.home||'moosbach';G.visited=G.visited||['moosbach'];G.areas=G.areas||[];if(!G.bag)G.bag={trank:3,supertrank:0};G.bag.superkugel=G.bag.superkugel||0;G.bag.hyperkugel=G.bag.hyperkugel||0;delete G.share;for(const m of[...G.team,...G.box])if(m.nat==null)m.nat=Math.floor(Math.random()*NAT.length);if(s.G.rival==null){const b=G.badges.length;G.rival=RIV.spots.filter(s=>s[3]<b).length;if(!b&&G.team.some(m=>m.lv>=10))G.rival=1}dryFeet();return true}}catch(e){}return false}
 function dryFeet(){if(P.y>=OWH)return;const q=at(P.x,P.y),fr=(x,y)=>'.,;nag'.includes(at(x,y))&&!NPCS.some(n=>n.x===x&&n.y===y);if(P.surf&&q!=='~'&&fr(P.x,P.y)){P.surf=false;return}if(P.surf||q!=='~'&&q!=='v'&&q!=='M')return;for(let r=1;r<7;r++)for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(Math.max(Math.abs(i),Math.abs(j))===r&&fr(P.x+i,P.y+j)){P.x+=i;P.y+=j;return}}
 const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
 const QK={catch:{need:2,rw:['kugel',5],s:q=>`${TYPES[q.t].n}-Glimmlinge fangen`,l:q=>`Fange ${q.need} Glimmlinge vom Typ ${TYPES[q.t].n}`},
@@ -5780,7 +5825,9 @@ function detail(i,bx){const m=bx?bsel:G.team[i],bL=bx?bxL():0,bi=bx?bL.findIndex
   <h4>Attacken</h4><p class="hint">Mit den Pfeilen legst du die Reihenfolge fest. So stehen sie auch im Kampfmenü.</p>
   <ol class="mvl">${m.moves.map((x,j)=>{const M=MOVES[x];return `<li><div class="mi"><b>${M.n}</b> ${tyB(M.t)}<span class="mp"><span>Stärke <b>${M.p||'–'}</b></span><span class="pw"><i style="width:${Math.min(100,M.p)}%"></i></span><span>Treffer <b>${M.a} %</b></span><span>${!M.p?'✦ Status':M.t?'✨ Spezial':'✊ Körper'}</span></span><small>${esc(M.d)}${fxTxt(M)?` <b class="fxt">${fxTxt(M)}</b>`:''}</small></div><div class="mbs"><button class="mb" data-a="mup"${db} data-i="${i}" data-j="${j}" aria-label="${M.n} nach oben"${j?'':' disabled'}>&#9650;</button><button class="mb" data-a="mdn"${db} data-i="${i}" data-j="${j}" aria-label="${M.n} nach unten"${j<m.moves.length-1?'':' disabled'}>&#9660;</button></div></li>`}).join('')}</ol>
   ${nx?`<p class="hint">Nächste neue Attacke: <b>${MOVES[nx[1]].n}</b> ab Level ${nx[0]}.</p>`:''}${nxS(m.sp)?`<p class="hint">Entwickelt sich ${evLang(m.sp)}.</p>`:''}`}
-function kontoHtml(){return `<div class="guide"><h4>🔧 Einstellungen</h4><div class="set"><button data-a="snd" data-k="mus" aria-pressed="${!!SND.get().mus}"><span>🎵</span>Musik<i></i></button><button data-a="snd" data-k="sfx" aria-pressed="${!!SND.get().sfx}"><span>🔔</span>Geräusche<i></i></button><button data-a="nofol" aria-pressed="${!G.nofol}"><span>🐾</span>Glimmling läuft mit<i></i></button></div>${window.GW_SB?'':`<h4>Speicherstand</h4><p>${cdoc?'Dein Spielstand wird automatisch in deinem Konto gespeichert und auf allen Geräten geladen, auf denen du angemeldet bist.':'Dein Spielstand wird auf diesem Gerät gespeichert.'} Aktuell: <b>${esc($('#cloud').textContent||'wird geprüft')}</b></p>`}${window.GW_SB?acctHtml():''}<details class="gd"${xmsg||xtext||xarm?' open':''}><summary><span>📦</span>Spielstand übertragen</summary><p>So nimmst du deinen Spielstand auf ein anderes Gerät oder in eine andere Version des Spiels mit: Hier auf „Spielstand kopieren“ tippen, den Text dorthin schicken (zum Beispiel per Nachricht an dich selbst), dort in das Feld einfügen und „Spielstand laden“ tippen.</p>
+let altArm=false;
+function altHtml(){const str=LG(ALT);if(!gOf(str))return '';const a=summ(str);return `<div class="kbox"><b>🗂️ Aufgehobener Spielstand</b><p>${esc(a.l)}<br>${esc(a.s)}</p><div class="acts"><button class="pbtn" data-a="altload">${altArm?'Ja, diesen Stand laden':'Zurückholen'}</button></div>${altArm?'<p>Dein jetziger Spielstand wird dafür hier aufgehoben.</p>':''}</div>`}
+function kontoHtml(){return `<div class="guide"><h4>🔧 Einstellungen</h4><div class="set"><button data-a="snd" data-k="mus" aria-pressed="${!!SND.get().mus}"><span>🎵</span>Musik<i></i></button><button data-a="snd" data-k="sfx" aria-pressed="${!!SND.get().sfx}"><span>🔔</span>Geräusche<i></i></button><button data-a="nofol" aria-pressed="${!G.nofol}"><span>🐾</span>Glimmling läuft mit<i></i></button></div>${window.GW_SB?'':`<h4>Speicherstand</h4><p>${cdoc?'Dein Spielstand wird automatisch in deinem Konto gespeichert und auf allen Geräten geladen, auf denen du angemeldet bist.':'Dein Spielstand wird auf diesem Gerät gespeichert.'} Aktuell: <b>${esc($('#cloud').textContent||'wird geprüft')}</b></p>`}${window.GW_SB?acctHtml():''}${altHtml()}<details class="gd"${xmsg||xtext||xarm?' open':''}><summary><span>📦</span>Spielstand übertragen</summary><p>So nimmst du deinen Spielstand auf ein anderes Gerät oder in eine andere Version des Spiels mit: Hier auf „Spielstand kopieren“ tippen, den Text dorthin schicken (zum Beispiel per Nachricht an dich selbst), dort in das Feld einfügen und „Spielstand laden“ tippen.</p>
 ${xmsg?`<p class="pmsg">${esc(xmsg)}</p>`:''}<div class="acts" style="margin:6px 0"><button class="pbtn" data-a="export">Spielstand kopieren</button></div>
 <textarea id="xfer" rows="3" style="width:calc(100% - 28px);box-sizing:border-box;font:13px monospace;border:2px solid #e2cf9c;border-radius:8px;padding:6px" placeholder="Hier einen kopierten Spielstand einfügen …">${esc(xtext)}</textarea>
 <div class="acts" style="margin:6px 0"><button class="pbtn" data-a="import">${xarm?'Ja, jetzt laden. Der aktuelle Spielstand wird ersetzt.':'Spielstand laden'}</button></div>
@@ -5878,7 +5925,7 @@ async function friendFight(d){mode='dialog';held.length=0;const n=String(d.n||'F
 let xmsg='',xtext='',xarm=false,amsg='',aMail='',aSent=false;
 /* Das Icon auf dem Home-Bildschirm (iPad, iPhone) hat einen eigenen Speicher. Der Anmelde-Link öffnet dort nur Safari, darum geht es hier auch mit Passwort oder mit dem kopierten Link. */
 var aPwOk=0;const alsApp=()=>navigator.standalone===true||!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches),istApfel=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1;
-function acctHtml(){const hat=sbUser&&(aPwOk||(sbUser.user_metadata||{}).pw);return `<h4 id="konto">Konto und Synchronisierung</h4>${amsg?`<p class="pmsg">${esc(amsg)}</p>`:''}`+(sbUser?`<p>Angemeldet als <b>${esc(sbUser.email||'')}</b>. Dein Spielstand wird automatisch gespeichert und auf allen Geräten geladen, auf denen du angemeldet bist.</p>
+function acctHtml(){const hat=sbUser&&(aPwOk||(sbUser.user_metadata||{}).pw);return `<h4 id="konto">Konto und Synchronisierung</h4>${amsg?`<p class="pmsg">${esc(amsg)}</p>`:''}`+(sbUser?`<p>Angemeldet als <b>${esc(sbUser.email||'')}</b>. Dein Spielstand wird automatisch gespeichert und auf allen Geräten geladen, auf denen du angemeldet bist.</p><p>Stand: <b>${esc($('#cloud').textContent||'wird geprüft')}</b></p>
   <div class="kbox"><b>🔑 ${hat?'Passwort ändern':'Passwort festlegen'}</b><p>${hat?'Mit E-Mail und Passwort meldest du dich auf jedem Gerät an, auch im Icon auf dem Home-Bildschirm.':'Damit meldest du dich ohne E-Mail-Link an. Das Icon auf dem Home-Bildschirm von iPad und iPhone hat einen eigenen Speicher: Dort gibst du einmal E-Mail und Passwort ein, dann ist dein Spielstand da.'}</p><input class="kin" id="apw" type="password" autocomplete="new-password" minlength="8" placeholder="Neues Passwort, mindestens 8 Zeichen"><div class="acts"><button class="pbtn" data-a="setpw">Passwort speichern</button></div></div>
   <div class="acts"><button class="pbtn" data-a="logout">Abmelden</button></div>`
   :!window.supabase?'<p>Die Anmeldung ist gerade nicht erreichbar. Prüfe deine Internetverbindung und lade die Seite neu.</p>'
@@ -6055,7 +6102,7 @@ panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
         const {data,error}=await SB.auth.verifyOtp({token_hash:m[1],type:ty?ty[1]:'email'});if(error||!data.session){amsg='Der Link ist abgelaufen oder wurde schon benutzt. Lass dir einen neuen senden.';return st0()}return drin()}
       if(a==='setpw'){const pw=$('#apw').value||'';if(pw.length<8){amsg='Das Passwort braucht mindestens 8 Zeichen.';return st0()}const {data,error}=await SB.auth.updateUser({password:pw,data:{pw:1}});
         if(error)amsg=/different/i.test(error.message)?'Das ist schon dein Passwort.':'Das hat nicht geklappt: '+error.message;else{aPwOk=1;if(data&&data.user)sbUser=data.user;amsg='Passwort gespeichert! Damit kannst du dich jetzt auch im Icon auf dem Home-Bildschirm anmelden.'}return st0()}
-      if(a==='logout'){await SB.auth.signOut();sbUser=null;cdoc=null;cloudState('Nicht angemeldet: Spielstand nur auf diesem Gerät');amsg='Du bist abgemeldet. Der Spielstand bleibt auf diesem Gerät.';return st0()}}
+      if(a==='logout'){await SB.auth.signOut();sbUser=null;cdoc=null;cAus=true;cNeed=false;cloudState('Nicht angemeldet: Spielstand nur auf diesem Gerät');amsg='Du bist abgemeldet. Der Spielstand bleibt auf diesem Gerät.';return st0()}}
     catch(e){amsg='Die Anmeldung ist gerade nicht erreichbar.';st0()}})();return}
   if(a==='tsel'){const all=[...G.team,...G.box],m=all[i];fmsg='';if(!m)return;if(tArm!==i){tArm=i;fmsg=`${nm(m)} (Lv ${m.lv}) wirklich abgeben? Tippe nochmal. Danach ist er weg, bis jemand den Code einlöst.`}
     else{tArm=-1;const id=Math.random().toString(36).slice(2,10);ftc=enc('GWT1:',{v:1,id,u:uid(),n:(G.name||'Freund').slice(0,12),m:monPack(m)});
@@ -6076,11 +6123,12 @@ panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
   if(a==='export'){xarm=false;xtext='GW1:'+btoa(unescape(encodeURIComponent(snapStr())));xmsg='Der Spielstand steht unten im Feld.';
     try{navigator.clipboard.writeText(xtext).then(()=>{xmsg='Kopiert! Füge den Text auf dem anderen Gerät hier im Feld ein.';const st0=panel.scrollTop;renderPanel();panel.scrollTop=st0}).catch(()=>{})}catch(x){}
     const st0=panel.scrollTop;renderPanel();panel.scrollTop=st0;const ta=$('#xfer');ta&&ta.select();return}
+  if(a==='altload'){const str=LG(ALT);if(!gOf(str))return;if(!altArm){altArm=true}else{altArm=false;closePanel();einsetzen(str);hideDlg();return}const v=panel.scrollTop;renderPanel();panel.scrollTop=v;return}
   if(a==='import'){const raw=($('#xfer').value||'').trim();xtext=raw;let str=null;
     try{const b=raw.replace(/^GW1:/,'').replace(/\s+/g,'');str=decodeURIComponent(escape(atob(b)));const o=JSON.parse(str);if(!o.G||!o.G.team||!o.G.team.length)throw 0}catch(x){str=null}
     if(!str){xarm=false;xmsg='Das sieht nicht nach einem gültigen Spielstand aus. Bitte den ganzen Text einfügen.'}
     else if(!xarm){xarm=true;xmsg=`Gefunden: ${summ(str).l}, ${summ(str).s}. Tippe nochmal, um ihn zu laden.`}
-    else{xarm=false;xmsg='';xtext='';if(window.titleAbort)window.titleAbort();closePanel();try{localStorage.setItem(KEY,str)}catch(x){}begin();save();hideDlg();mode='world';(async()=>{mode='dialog';await say('Spielstand geladen! Viel Spaß beim Weiterspielen.');hideDlg();mode='world'})();return}
+    else{xarm=false;xmsg='';xtext='';if(window.titleAbort)window.titleAbort();closePanel();einsetzen(str);hideDlg();return}
     const st0=panel.scrollTop;renderPanel();panel.scrollTop=st0;return}
   if(a==='wiki'){wikiOpen();return}
   if(a==='rename'){const v=($('#pname2').value||'').trim().replace(/[<>]/g,'');if(v){G.name=v.slice(0,12);save();pmsg='';}const y=panel.scrollTop;renderPanel();panel.scrollTop=y;return}
@@ -6111,7 +6159,7 @@ function pickStarter(){return new Promise(res=>{starterRes=res;panel.hidden=fals
   portraits();const f=panel.querySelector('button');f&&f.focus({preventScroll:true})})}
 
 /* ---------- Start ---------- */
-function titleScreen(lb){try{for(const m of [...(G.team||[]),...(G.box||[])])mossImg(m.sp)}catch(e){}return new Promise(res=>{const t=$('#title');if(!t)return res();mode='dialog';$('#tgo').textContent=lb||'Abenteuer starten';t.hidden=false;const go=()=>{t.hidden=true;removeEventListener('keydown',k);res()};const k=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};$('#tgo').onclick=go;const ta=$('#tacc');if(ta){ta.hidden=!!lb;ta.onclick=()=>{t.hidden=true;removeEventListener('keydown',k);mode='menu';held.length=0;tab='konto';sel=-1;panel.hidden=false;setupRes=()=>{window.titleAbort=null;t.hidden=false;mode='dialog';addEventListener('keydown',k)};window.titleAbort=()=>{window.titleAbort=null;setupRes=null};renderPanel();setTimeout(()=>{const e=document.getElementById('konto')||document.getElementById('xfer');e&&e.scrollIntoView({block:'start'})},60)}}addEventListener('keydown',k)})}
+function titleScreen(lb){try{for(const m of [...(G.team||[]),...(G.box||[])])mossImg(m.sp)}catch(e){}return new Promise(res=>{const t=$('#title');if(!t)return res();mode='dialog';$('#tgo').textContent=lb||'Abenteuer starten';t.hidden=false;if(window.titleWeg)titleWeg();const go=()=>{t.hidden=true;removeEventListener('keydown',k);res()};window.titleWeg=()=>{t.hidden=true;removeEventListener('keydown',k)};const k=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};$('#tgo').onclick=go;const ta=$('#tacc');const nichtAn=!!(window.GW_SB&&!sbUser&&cAus),ty=$('#tsync');if(ty)ty.textContent=lb&&nichtAn?'Nicht angemeldet: Dieser Spielstand ist nur auf diesem Gerät.':'';if(ta){ta.hidden=!!lb&&!nichtAn;ta.textContent=lb?'🔑 Anmelden und Spielstand holen':'🔑 Ich habe schon einen Spielstand';ta.onclick=()=>{t.hidden=true;removeEventListener('keydown',k);mode='menu';held.length=0;tab='konto';sel=-1;panel.hidden=false;setupRes=()=>{window.titleAbort=null;t.hidden=false;mode='dialog';addEventListener('keydown',k)};window.titleAbort=()=>{window.titleAbort=null;setupRes=null};renderPanel();setTimeout(()=>{const e=document.getElementById('konto')||document.getElementById('xfer');e&&e.scrollIntoView({block:'start'})},60)}}addEventListener('keydown',k)})}
 async function intro(){
   await titleScreen();
   await setup();
@@ -6707,7 +6755,7 @@ function zielPfeil(c,cx,cy,vw,vh,t){if(mode!=='world')return;const z=ziel();if(!
   const pf=(x,y,r,g)=>{c.save();c.translate(x,y);c.rotate(r);c.scale(g,g);c.lineJoin='round';c.beginPath();c.moveTo(11,0);c.lineTo(-1,-9);c.lineTo(-1,-3.6);c.lineTo(-10,-3.6);c.lineTo(-10,3.6);c.lineTo(-1,3.6);c.lineTo(-1,9);c.closePath();c.strokeStyle='rgba(60,36,8,.9)';c.lineWidth=3.4;c.stroke();const q=c.createLinearGradient(0,-9,0,9);q.addColorStop(0,'#fff0a8');q.addColorStop(1,'#f2a71e');c.fillStyle=q;c.fill();c.restore()};
   if(X>24&&X<vw-24&&Y>56&&Y<vh-70){const k=(t/900)%1;c.save();c.strokeStyle=`rgba(255,214,90,${.8*(1-k)})`;c.lineWidth=2.4;c.beginPath();c.ellipse(X,Y+8,8+16*k,(8+16*k)*.45,0,0,7);c.stroke();c.restore();pf(X,Y-26+b,Math.PI/2,1.1);return}
   const a=Math.atan2(Y-fy,X-fx),R=44+b;pf(fx+Math.cos(a)*R,fy+Math.sin(a)*R*.95,a,1)}
-function begin(){fresh();Object.assign(PL,PL0);curArea=null;if(load()){if(G.look)Object.assign(PL,G.look);if(!PL.cap){PL.cap='#2f7fd6';PL.hut='ohne'}P.bike=!!(G.bike&&G.bag.velo);applyGates();P.surf=at(P.x,P.y)==='~';if(P.surf)P.bike=false;ensureQuest();updHud();titleScreen('Weiterspielen').then(()=>{mode='world';const ar=areaAt(P.x,P.y);if(ar)setTimeout(()=>enterArea(ar,true),300);if(FESTB&&(!G.fest||G.fest.day!==festKey()))setTimeout(()=>achToast('🎄 <b>Glimmnacht!</b> Fips wartet in Moosbach mit einem Geschenk.'),2200);else{const q=feK()&&feK()!=='w'?feSt():null;if(q&&!q.ab)setTimeout(()=>achToast(`<b>${FEI[feK()].i} ${FEI[feK()].n}!</b><small>Festmeisterin Lotte wartet in Moosbach auf dich.</small>`),2200)}});if(cDirty)cloudFlush()}else{applyGates();ensureQuest();updHud();intro()}}
+function begin(){fresh();Object.assign(PL,PL0);curArea=null;if(load()){if(G.look)Object.assign(PL,G.look);if(!PL.cap){PL.cap='#2f7fd6';PL.hut='ohne'}P.bike=!!(G.bike&&G.bag.velo);applyGates();P.surf=at(P.x,P.y)==='~';if(P.surf)P.bike=false;ensureQuest();fpG=finger();updHud();titleScreen('Weiterspielen').then(()=>{mode='world';const ar=areaAt(P.x,P.y);if(ar)setTimeout(()=>enterArea(ar,true),300);if(FESTB&&(!G.fest||G.fest.day!==festKey()))setTimeout(()=>achToast('🎄 <b>Glimmnacht!</b> Fips wartet in Moosbach mit einem Geschenk.'),2200);else{const q=feK()&&feK()!=='w'?feSt():null;if(q&&!q.ab)setTimeout(()=>achToast(`<b>${FEI[feK()].i} ${FEI[feK()].n}!</b><small>Festmeisterin Lotte wartet in Moosbach auf dich.</small>`),2200)}});if(cDirty)cloudFlush()}else{applyGates();ensureQuest();updHud();intro()}}
 
 /* ---------- Ton und Musik (eigene Kompositionen, WebAudio) ---------- */
 const SND=(()=>{let st={mus:1,sfx:1};try{Object.assign(st,JSON.parse(localStorage.getItem('glimmwelt-snd')||'{}'))}catch(e){}
@@ -6888,7 +6936,7 @@ panel.addEventListener('toggle',e=>{const d=e.target;if(!d.open||!d.classList.co
 $('#bHelp').addEventListener('click',e=>{e.currentTarget.blur();openPanel('help')});
 $('#bNew').addEventListener('click',async e=>{e.currentTarget.blur();if(mode!=='world')return;mode='dialog';
   const i=await choose('Wirklich ein neues Spiel beginnen? Dein Spielstand wird gelöscht, auch der in deinem Konto, sobald du deinen neuen Partner gewählt hast.',[{l:'Ja, neu beginnen'},{l:'Nein'}]);hideDlg();
-  if(i===0){try{localStorage.removeItem(KEY)}catch(x){}begin()}else mode='world'});
+  if(i===0){dvTrag=dvMax(dvTrag,G.dv);altSichern(snapStr());try{localStorage.removeItem(KEY)}catch(x){}begin()}else mode='world'});
 
 /* ---------- Spielschleife ---------- */
 let last=performance.now(),acc=0;
