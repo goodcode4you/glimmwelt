@@ -952,8 +952,10 @@ const WQK={win:{need:40,rw:['hyperkugel',6],l:q=>`Besiege ${q.need} wilde Glimml
   fish:{need:20,rw:['hyperkugel',5],ok:()=>G.rod,l:q=>`Angle ${q.need} Mal erfolgreich`},mine:{need:25,rw:['money',3000],ok:()=>G.pick,l:q=>`Baue ${q.need} Felsen ab`},turm:{need:15,rw:['hyperkugel',8],ok:()=>G.badges.length>=1,l:q=>`Gewinne ${q.need} Kämpfe im Kampfturm`}};
 const dayIdx=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)},weekId=()=>Math.floor((dayIdx()+3)/7);
 const rwTxt=r=>r[0]==='money'?`${r[1]} Taler`:`${r[1]} × ${r[0]==='kugel'?'Glimmkugel':ITEMS[r[0]].n}`;
+/* Typen für die Fang-Aufgabe: die fünf vom Anfang immer, neuere erst, wenn man schon einen davon gefangen hat und er in einem besuchten Gebiet im Gras lebt */
+const questTy=()=>Object.keys(TYPES).filter((t,i)=>i<5||(G.caught||[]).some(id=>SP[id]&&SP[id].t===t)&&AREAS.some(a=>(G.areas||[]).includes(a.n)&&ENC[a.enc]&&[...ENC[a.enc].day,...ENC[a.enc].night].some(([id])=>SP[id]&&SP[id].t===t)));
 function ensureQuest(){const td=today(),di=dayIdx();
-  if(!G.qd||G.qd.d!==td){const ks=['glut','flut','flor','fels','funk'],av=Object.keys(QK).filter(k=>!QK[k].ok||QK[k].ok());const list=[];let h=hash(di,5);
+  if(!G.qd||G.qd.d!==td){const ks=questTy(),av=Object.keys(QK).filter(k=>!QK[k].ok||QK[k].ok());const list=[];let h=hash(di,5);
     while(list.length<3&&av.length){const k=av.splice(h%av.length,1)[0];h=hash(h,list.length+9);list.push({k,t:ks[(di+list.length)%ks.length],need:QK[k].need+(k==='catch'?di%2:0),have:0,done:false})}
     if(G.qd&&G.qd.all===false&&G.sdn!=null&&G.sdn<di-1)G.streak=0;G.qd={d:td,list,all:false}}
   const wk=weekId();if(!G.wq||G.wq.w!==wk){const av=Object.keys(WQK).filter(k=>!WQK[k].ok||WQK[k].ok()),k=av[hash(wk,3)%av.length];G.wq={w:wk,k,need:WQK[k].need,have:0,done:false}}
