@@ -3199,7 +3199,7 @@ function arrive(){
   if(G.eggs&&G.eggs.length){for(const e of G.eggs)e.steps--;const h=G.eggs.find(e=>e.steps<=0);if(h){hatch(h);return}}
   const ch=at(P.x,P.y);
   if(ch==='D'&&(P.dir==='u'||P.dir==='d'||!torQuer())){door();return}
-  for(const n of NPCS){if(!n.tr||G.beaten.includes(n.tr.id))continue;const[dx,dy]=DIRS[n.dir];for(let k=1;k<=4;k++){const tx=n.x+dx*k,ty=n.y+dy*k;if(tx===P.x&&ty===P.y){trainerFight(n);return}if(!walk(tx,ty))break}}
+  for(const n of NPCS){if(!n.tr||G.beaten.includes(n.tr.id)||n.tr.sanft&&(G.duov||fitN()<2))continue;const[dx,dy]=DIRS[n.dir];for(let k=1;k<=4;k++){const tx=n.x+dx*k,ty=n.y+dy*k;if(tx===P.x&&ty===P.y){trainerFight(n);return}if(!walk(tx,ty))break}}
   if(P.y>=OWH){const A=arenaAt(P.x,P.y);if(A){if(ch==='E'){exitGym(A);return}if(ch==='Q')pressSwitch(P.x,P.y);
     if(ch==='I'){const[dx,dy]=DIRS[P.dir];if(walk(P.x+dx,P.y+dy)){P.mv={tx:P.x+dx,ty:P.y+dy,t:0,slide:1};return}}}}
   const ar=areaAt(P.x,P.y);if(ar)enterArea(ar);
@@ -3214,7 +3214,10 @@ function arrive(){
   }
 }
 async function shopVisit(who='Händlerin Pia',sid='shop'){shopName=who;shopId=sid;await say(`${who}: Hallo! Schau dich ruhig um.`);hideDlg();await shop();await say('Bis bald und viel Erfolg!')}
+/* sanft: fordert nur heraus, wenn zwei Glimmlinge fit sind, und nach einer Niederlage (G.duov) erst wieder, wenn man sie anspricht */
+const fitN=()=>G.team.filter(m=>m.hp>0).length;
 async function trainerFight(n){
+  if(n.tr.sanft&&fitN()<2){talk([`${n.tr.name}: Wir kämpfen nur zu zweit! Komm wieder, wenn du zwei fitte Glimmlinge dabei hast.`]);return}
   mode='dialog';held.length=0;n.alert=performance.now();await wait(800);
   n.dir=P.x>n.x?'r':P.x<n.x?'l':P.y>n.y?'d':'u';
   await say(`${n.tr.name}: ${n.tr.intro}`);hideDlg();
@@ -3767,6 +3770,8 @@ const SAFY=MH,SAFIN=[124,177];
     for(const[x,y]of c){const d=Object.entries(DIRS).find(([k,[dx,dy]])=>isP(x+dx,y+dy));if(!d)continue;const[dx,dy]=d[1],x2=x+dy,y2=y+dx;if(!free(x,y)||!free(x2,y2)||isP(x2,y2))continue;
       const h=hash(x,y),pool=E.day.map(e=>e[0]).filter(s=>SP[s]&&!['zundel','plaetscha','knospel'].includes(s)),lvl=lv[1];
       const main={x,y,dir:d[0],...DTL[wi][0],tr:{id:`dt${wi}_${x}_${y}`,dbl:1,name:NM[wi][0],team:[0,1,2,3].map(i=>[pool[((h>>>(i*5+1))+i)%pool.length],Math.max(2,lvl-2+(i>>1))]),money:lvl*45,intro:'Wir kämpfen nur zu zweit! Bereit für einen Doppelkampf?',lose:'Wow, du hast uns beide geschlagen!'}};
+      // die Zwillinge stehen gleich hinter Moosbach: sanfter erster Doppelkampf für zwei Anfänger-Glimmlinge
+      if(wi===0)Object.assign(main.tr,{sanft:1,team:[['moosel',3],['quabbel',2]]});
       NPCS.push(main);NPCS.push({x:x2,y:y2,dir:d[0],...DTL[wi][1],twinOf:main,lines:[`${NM[wi][2]}: ${NM[wi][1]} und ich sind ein unschlagbares Team. Fast unschlagbar.`]});return}})})();
 /* ---------- Arenen als eigene, begehbare Räume ---------- */
 const ARZ={},AHELP={},OWH=MH;
@@ -5603,7 +5608,7 @@ async function battle(foe,tr){
   if(res==='win')for(const m of B.part)if(G.team.includes(m))addAff(m,m.hp>0?3:0);for(const m of G.team)if(m.faint)addAff(m,-3);
   for(const m of G.team){delete m.faint;delete m.stg;delete m.status;delete m.slp;delete m.fdone;delete m.enT}
   if(res==='win'&&tr){if(!SND.jingle('sieg'))SND.fx('sieg');await say(`${tr.name}: ${tr.lose}`);{const tm=Math.round(tr.money*(wday()===3&&!tr.frd?1.5:1));G.money+=tm;updHud();if(tm)await say(`Du erhältst ${tm} Glimmtaler.${tm>tr.money?' 🤝 Trainertreffen-Bonus!':''}`)}if(tr.frd){G.st=G.st||{};G.st.frdw=(G.st.frdw||0)+1}await questStep('tr');if(!G.beaten.includes(tr.id))G.beaten.push(tr.id);if(tr.rival){G.rival=(G.rival||0)+1;applyRival()}if(tr.prize){G.bag[tr.prize[0]]=(G.bag[tr.prize[0]]||0)+tr.prize[1];await say(`Du findest ${tr.prize[1]} × ${ITEMS[tr.prize[0]].n}.`)}if(tr.post)await say(tr.post);if(tr.k2n)TUTQ=()=>k2Nach(tr.k2n);applyGates()}
-  if(res==='lose'&&tr&&tr.tu){await say(`${tr.name}: Das war knapp! Du hast toll gekämpft.`)}else if(res==='lose'&&tr&&tr.turm){await say('Deine Serie im Kampfturm ist vorbei.')}else if(res==='lose'&&tr&&tr.frd){await say('Knapp verloren! Fordere das Team einfach nochmal heraus.')}else if(res==='lose'&&tr&&tr.id==='rival0'){await say('Rivale Jaro: Das war richtig knapp! Dein Partner hat toll gekämpft. Warte, ich helfe euch.');healAll();SND.fx('heil');await say('Jaro gibt deinem Team etwas zu trinken. Alle sind wieder topfit!');TUTQ=jaroNach}else if(res==='lose'){await say('Du hast keine kampfbereiten Glimmlinge mehr …');const tw=TOWNS[G.home]||TOWNS.moosbach;await say(`Du eilst zurück zur Heilstation von ${tw.n}.`);healAll();[P.x,P.y]=tw.heal;P.dir='d';P.mv=null}
+  if(res==='lose'&&tr&&tr.tu){await say(`${tr.name}: Das war knapp! Du hast toll gekämpft.`)}else if(res==='lose'&&tr&&tr.turm){await say('Deine Serie im Kampfturm ist vorbei.')}else if(res==='lose'&&tr&&tr.frd){await say('Knapp verloren! Fordere das Team einfach nochmal heraus.')}else if(res==='lose'&&tr&&tr.id==='rival0'){await say('Rivale Jaro: Das war richtig knapp! Dein Partner hat toll gekämpft. Warte, ich helfe euch.');healAll();SND.fx('heil');await say('Jaro gibt deinem Team etwas zu trinken. Alle sind wieder topfit!');TUTQ=jaroNach}else if(res==='lose'&&tr&&tr.sanft){await say(`${tr.name}: Das war toll gekämpft! Komm, wir päppeln dein Team wieder auf.`);healAll();SND.fx('heil');await say('Alle sind wieder topfit! Sprich die beiden an, wenn du es noch einmal versuchen möchtest.');G.duov=1}else if(res==='lose'){await say('Du hast keine kampfbereiten Glimmlinge mehr …');const tw=TOWNS[G.home]||TOWNS.moosbach;await say(`Du eilst zurück zur Heilstation von ${tw.n}.`);healAll();[P.x,P.y]=tw.heal;P.dir='d';P.mv=null}
   for(const m of G.team)if(m.evo){const from=m.sp,to=typeof m.evo==='string'?m.evo:SP[m.sp].evo[1];delete m.evo;B={evo:m,from,to,bio:B&&B.bio,t0:performance.now()};SND.fx('evo');
     await say(`Nanu? ${SP[from].n} entwickelt sich!`);await wait(2400);const r=m.hp/maxhp(m);m.sp=to;m.hp=Math.max(1,Math.round(maxhp(m)*r));B.evoDone=true;SND.fx('fang');G.st=G.st||{};G.st.evo=(G.st.evo||0)+1;
     if(!G.seen.includes(to))G.seen.push(to);if(!G.caught.includes(to))G.caught.push(to);await say(`Glückwunsch! ${SP[from].n} wurde zu ${SP[to].n}!`)}
