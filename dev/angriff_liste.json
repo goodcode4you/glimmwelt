@@ -71,7 +71,7 @@
  },
  {
   "id": "russling",
-  "name": "Rußling",
+  "name": "Russling",
   "typ": "glut",
   "bild": "art/moss/russling_a.webp",
   "text": "Wohnt in alten Kaminen. Riecht leicht nach Lagerfeuer."
@@ -144,14 +144,14 @@
   "name": "Perlmuschel",
   "typ": "flut",
   "bild": "art/moss/perlmuschel_b.webp",
-  "text": "Trägt eine leuchtende Perle in ihrer Schale. Beißt nur selten an."
+  "text": "Trägt eine leuchtende Perle in ihrer Schale. Beisst nur selten an."
  },
  {
   "id": "funkaal",
   "name": "Funkaal",
   "typ": "funk",
   "bild": "art/moss/funkaal_a.webp",
-  "text": "Ein Aal, der unter Wasser knistert. Beißt nur bei geübten Anglern an."
+  "text": "Ein Aal, der unter Wasser knistert. Beisst nur bei geübten Anglern an."
  },
  {
   "id": "funzel",
@@ -186,7 +186,7 @@
   "name": "Pilzbaron",
   "typ": "flor/schatten",
   "bild": "art/moss/pilzbaron_d.webp",
-  "text": "Der König des Flüsterwalds. Wo er steht, sprießen Pilze."
+  "text": "Der König des Flüsterwalds. Wo er steht, spriessen Pilze."
  },
  {
   "id": "schuhu",
@@ -214,7 +214,7 @@
   "name": "Brutzel",
   "typ": "glut",
   "bild": "art/moss/brutzel_a.webp",
-  "text": "Es brutzelt fröhlich vor sich hin und wärmt sich an heißen Steinen."
+  "text": "Es brutzelt fröhlich vor sich hin und wärmt sich an heissen Steinen."
  },
  {
   "id": "magmaros",
@@ -249,7 +249,7 @@
   "name": "Glutwyrm",
   "typ": "glut/schatten",
   "bild": "art/moss/glutwyrm_c.webp",
-  "text": "Ein junger Drache mit goldenen Flügeln. In heißen Nächten übt er das Fliegen."
+  "text": "Ein junger Drache mit goldenen Flügeln. In heissen Nächten übt er das Fliegen."
  },
  {
   "id": "krabbel",
@@ -515,7 +515,7 @@
   "name": "Leuchtkäfer",
   "typ": "licht/kaefer",
   "bild": "art/moss/leuchtkaefer_a.webp",
-  "text": "Leuchtet in heißen Nächten über der Steppe."
+  "text": "Leuchtet in heissen Nächten über der Steppe."
  },
  {
   "id": "lumoreh",
@@ -1341,7 +1341,7 @@
   "name": "Polarrobb",
   "typ": "frost/flut",
   "bild": "art/moss/polarrobb_c.webp",
-  "text": "Ein grosser Robbenkönig mit Stoßzähnen aus Eis."
+  "text": "Ein grosser Robbenkönig mit Stosszähnen aus Eis."
  },
  {
   "id": "stahlkoloss",
