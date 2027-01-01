@@ -13,9 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Glimmwelt Prototyp</title>
 <meta name="claude:search" content="Glimmwelt is a German-language browser adventure game for kids: explore a painted open world, collect and evolve 253 creatures called Glimmlinge, battle trainers and arenas, ride a bike, fish, cook, craft and take team photos. Hand-painted, colourful cartoon look, playable on phone and PC. A creature-collecting role-playing game.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="lib/schrift.css" rel="stylesheet">
 <style>
 /* VOICE: verspielt, warm, abenteuerlustig, ein Abend mit dem Handheld im Wald
    IDEA: eine Spielkonsole aus Moos und Holz, in der die kleine Welt lebt
@@ -295,7 +293,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </main>
 <div id="wiki" hidden></div>
 <script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="lib/supabase-2.121.0.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -870,11 +868,11 @@ function sbDoc(uid,slot){let da=false;const H=slot==='haupt',T=()=>SB.from(H?'sa
 function dbDoc(ref){return {get:()=>ref.get(),set:async(v,basis)=>{const s=await ref.get(),C=s.exists?s.data():null;if(C&&C.rev&&C.rev!==basis)return {streit:1};await ref.set(v);return {ok:1}},del:()=>ref.delete()}}
 /* Verbindung zum Konto. null = nicht angemeldet, Fehler = später nochmal versuchen */
 async function kontoRef(slot=SL){
-  if(window.GW_SB){const u=await within(sbInit().then(u=>({u})),8000);if(!u)throw {message:'Zeitüberschreitung'};if(!u.u){cloudState('Nicht angemeldet: Spielstand nur auf diesem Gerät');return null}return sbDoc(u.u.id,slot)}
+  if(window.GW_SB){if(ohneNetz()&&warAn())throw {message:'kein Internet'};const u=await within(sbInit().then(u=>({u})),8000);if(!u)throw {message:'Zeitüberschreitung'};if(!u.u){cloudState('Nicht angemeldet: Spielstand nur auf diesem Gerät');return null}return sbDoc(u.u.id,slot)}
   if(!window.claude||!claude.use){cloudState('Spielstand nur auf diesem Gerät');return null}
   const[db,user]=await within(Promise.all([claude.use('db'),claude.use('user')]),8000)||[];if(!db||!user)throw {message:'Zeitüberschreitung'};const id=await within(user.id(),5000);
   if(!id){cloudState('Spielstand nur auf diesem Gerät (nicht angemeldet)');return null}return dbDoc(db.doc('data/users/'+id+'/'+(slot==='haupt'?'spielstand':'stand-'+slot)))}
-const cFehler=e=>cloudState(e&&e.code==='keine_ablage'?SLFT+'. Dieser liegt vorerst nur auf diesem Gerät':'Konto nicht erreichbar, neuer Versuch folgt. Spielstand vorerst nur auf diesem Gerät'+(e&&e.message?` (Fehler: ${e.message})`:''));
+const cFehler=e=>cloudState(window.GW_SB&&ohneNetz()?'✈️ Ohne Internet: Spielstand liegt auf diesem Gerät und kommt ins Konto, sobald du wieder online bist':e&&e.code==='keine_ablage'?SLFT+'. Dieser liegt vorerst nur auf diesem Gerät':'Konto nicht erreichbar, neuer Versuch folgt. Spielstand vorerst nur auf diesem Gerät'+(e&&e.message?` (Fehler: ${e.message})`:''));
 async function cloudBoot(){cLauf=true;showDlg('Spielstand wird geladen …');
   try{const ref=await kontoRef();if(ref)await reconcile(ref);else cAus=true}catch(e){cNeed=true;cFehler(e)}finally{hideDlg();cLauf=false}}
 /* Während das Spiel läuft: nur auf dem Titelbild oder wenn die Figur frei steht, nie im Kampf oder Gespräch */
@@ -905,7 +903,7 @@ function slName(id){if(id===SL&&G.sn)return G.sn;const g=gOf(slStr(id));return g
 const slIds=()=>[...new Set(['haupt',...Object.keys(slNamen()),SL,...Object.keys(slW||{})])];
 /* Alle Stände aus dem Konto holen, nur zum Anzeigen */
 async function slHolen(){const o={};
-  if(window.GW_SB){const u=await within(sbInit().then(u=>({u})),8000);if(!u)throw {message:'Zeitüberschreitung'};if(!u.u)return null;
+  if(window.GW_SB){if(ohneNetz())throw {message:'kein Internet'};const u=await within(sbInit().then(u=>({u})),8000);if(!u)throw {message:'Zeitüberschreitung'};if(!u.u)return null;
     const [a,b]=await Promise.all([SB.from('saves').select('data').eq('user_id',u.u.id),SB.from('save_slots').select('slot,data').eq('user_id',u.u.id)]);if(a.error)throw a.error;slLeer=slFehlt(b.error);if(b.error&&!slLeer)throw b.error;
     if(a.data[0])o.haupt=a.data[0].data.s;for(const r of b.data||[])o[r.slot]=r.data.s;return o}
   if(!window.claude||!claude.use)return null;const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);const id=db&&user&&await user.id();if(!id)return null;
@@ -5895,7 +5893,7 @@ function detail(i,bx){const m=bx?bsel:G.team[i],bL=bx?bxL():0,bi=bx?bL.findIndex
   ${nx?`<p class="hint">Nächste neue Attacke: <b>${MOVES[nx[1]].n}</b> ab Level ${nx[0]}.</p>`:''}${nxS(m.sp)?`<p class="hint">Entwickelt sich ${evLang(m.sp)}.</p>`:''}`}
 let altArm=false;
 function altHtml(){const str=LG(ALT);if(!gOf(str))return '';const a=summ(str);return `<div class="kbox"><b>🗂️ Aufgehobener Spielstand</b><p>${esc(a.l)}<br>${esc(a.s)}</p><div class="acts"><button class="pbtn" data-a="altload">${altArm?'Ja, diesen Stand laden':'Zurückholen'}</button></div>${altArm?'<p>Dein jetziger Spielstand wird dafür hier aufgehoben.</p>':''}</div>`}
-function kontoHtml(){return `<div class="guide"><h4>🔧 Einstellungen</h4><div class="set"><button data-a="snd" data-k="mus" aria-pressed="${!!SND.get().mus}"><span>🎵</span>Musik<i></i></button><button data-a="snd" data-k="sfx" aria-pressed="${!!SND.get().sfx}"><span>🔔</span>Geräusche<i></i></button><button data-a="nofol" aria-pressed="${!G.nofol}"><span>🐾</span>Glimmling läuft mit<i></i></button></div>${window.GW_SB?'':`<h4>Speicherstand</h4><p>${cdoc?'Dein Spielstand wird automatisch in deinem Konto gespeichert und auf allen Geräten geladen, auf denen du angemeldet bist.':'Dein Spielstand wird auf diesem Gerät gespeichert.'} Aktuell: <b>${esc($('#cloud').textContent||'wird geprüft')}</b></p>`}${slHtml()}${window.GW_SB?acctHtml():''}${altHtml()}<details class="gd"${xmsg||xtext||xarm?' open':''}><summary><span>📦</span>Spielstand übertragen</summary><p>So nimmst du deinen Spielstand auf ein anderes Gerät oder in eine andere Version des Spiels mit: Hier auf „Spielstand kopieren“ tippen, den Text dorthin schicken (zum Beispiel per Nachricht an dich selbst), dort in das Feld einfügen und „Spielstand laden“ tippen.</p>
+function kontoHtml(){return `<div class="guide"><h4>🔧 Einstellungen</h4><div class="set"><button data-a="snd" data-k="mus" aria-pressed="${!!SND.get().mus}"><span>🎵</span>Musik<i></i></button><button data-a="snd" data-k="sfx" aria-pressed="${!!SND.get().sfx}"><span>🔔</span>Geräusche<i></i></button><button data-a="nofol" aria-pressed="${!G.nofol}"><span>🐾</span>Glimmling läuft mit<i></i></button></div>${offHtml()}${window.GW_SB?'':`<h4>Speicherstand</h4><p>${cdoc?'Dein Spielstand wird automatisch in deinem Konto gespeichert und auf allen Geräten geladen, auf denen du angemeldet bist.':'Dein Spielstand wird auf diesem Gerät gespeichert.'} Aktuell: <b>${esc($('#cloud').textContent||'wird geprüft')}</b></p>`}${slHtml()}${window.GW_SB?acctHtml():''}${altHtml()}<details class="gd"${xmsg||xtext||xarm?' open':''}><summary><span>📦</span>Spielstand übertragen</summary><p>So nimmst du deinen Spielstand auf ein anderes Gerät oder in eine andere Version des Spiels mit: Hier auf „Spielstand kopieren“ tippen, den Text dorthin schicken (zum Beispiel per Nachricht an dich selbst), dort in das Feld einfügen und „Spielstand laden“ tippen.</p>
 ${xmsg?`<p class="pmsg">${esc(xmsg)}</p>`:''}<div class="acts" style="margin:6px 0"><button class="pbtn" data-a="export">Spielstand kopieren</button></div>
 <textarea id="xfer" rows="3" style="width:calc(100% - 28px);box-sizing:border-box;font:13px monospace;border:2px solid #e2cf9c;border-radius:8px;padding:6px" placeholder="Hier einen kopierten Spielstand einfügen …">${esc(xtext)}</textarea>
 <div class="acts" style="margin:6px 0"><button class="pbtn" data-a="import">${xarm?'Ja, jetzt laden. Der aktuelle Spielstand wird ersetzt.':'Spielstand laden'}</button></div>
@@ -5993,9 +5991,45 @@ async function friendFight(d){mode='dialog';held.length=0;const n=String(d.n||'F
 let xmsg='',xtext='',xarm=false,amsg='',aMail='',aSent=false;
 /* Das Icon auf dem Home-Bildschirm (iPad, iPhone) hat einen eigenen Speicher. Der Anmelde-Link öffnet dort nur Safari, darum geht es hier auch mit Passwort oder mit dem kopierten Link. */
 var aPwOk=0;const alsApp=()=>navigator.standalone===true||!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches),istApfel=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1;
+/* Ohne Internet spielen (nur Webseite): lädt alle Bilder und die Musik aus offline.json in den Bilderspeicher von sw.js. Merkliste liegt im selben Speicher. */
+const OFF={z:'',n:0,von:0,mb:0,gb:0,f:''},OFK='glimmwelt-offline',OFM='offline-merkliste',offGeht=()=>!!window.GW_SB&&'caches'in window&&'serviceWorker'in navigator&&isSecureContext,ohneNetz=()=>navigator.onLine===false;
+const offMB=b=>Math.max(1,Math.round(b/1e6))+' MB',offUrl=p=>new URL(p,document.baseURI).href;
+async function offSpeicher(){const k=(await caches.keys()).filter(x=>x.startsWith('glimm-bilder-'));return caches.open(k.sort().pop()||'glimm-bilder-1')}
+/* Was fehlt noch? Neue und geänderte Dateien, und solche, die das Gerät weggeräumt hat */
+async function offPruefen(){const L=await fetch('offline.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}),c=await offSpeicher(),m=await c.match(offUrl(OFM)),alt=m?await m.json():{},da=new Set((await c.keys()).map(q=>q.url));
+  return {L,c,alt,da,fehlt:L.filter(([p,,h])=>!da.has(offUrl(p))||alt[p]&&alt[p]!==h)}}
+async function offLaden(still){if(OFF.z==='laden'||!offGeht())return;OFF.z='laden';OFF.f='';OFF.n=OFF.von=OFF.gb=OFF.mb=0;offZeigen();
+  try{const reg=await within(navigator.serviceWorker.ready,20000);if(!reg)throw {f:'Das Spiel ist noch nicht bereit. Lade die Seite neu und versuch es nochmal.'};
+    const o=await offPruefen(),{L,c,alt}=o,merk={};for(const[p,,h]of L)if(!o.fehlt.some(x=>x[0]===p))merk[p]=h;
+    const sum=o.fehlt.reduce((a,x)=>a+x[1],0);OFF.von=o.fehlt.length;OFF.mb=sum;
+    if(still&&sum>1e7&&navigator.connection&&navigator.connection.type==='cellular'){OFF.z='teil';return}
+    if(!still&&navigator.storage){if(navigator.storage.persist)navigator.storage.persist().catch(()=>{});const e=navigator.storage.estimate&&await navigator.storage.estimate().catch(()=>null);if(e&&e.quota&&e.quota-e.usage<sum*1.1)throw {f:`Auf dem Gerät ist zu wenig Platz. Es braucht ${offMB(sum)}.`}}
+    const S=()=>c.put(offUrl(OFM),new Response(JSON.stringify(merk),{headers:{'Content-Type':'application/json'}})),R=o.fehlt.slice();let aus=null;
+    const eins=async()=>{while(R.length&&!aus){const[p,b,h]=R.shift();let ok=0;for(let v=0;v<3&&!ok&&!aus;v++)try{if(v)await wait(800*v);const r=await fetch(p+'?o='+h);if(r.status!==200)throw {f:'Eine Datei fehlt auf dem Server. Versuch es später nochmal.'};const bl=await r.blob();await c.put(offUrl(p),new Response(bl,{headers:{'Content-Type':r.headers.get('Content-Type')||bl.type}}));ok=1}catch(x){if(x&&x.name==='QuotaExceededError')aus={f:'Auf dem Gerät ist zu wenig Platz.'};else if(v===2||ohneNetz())aus=x&&x.f?x:{f:'Die Verbindung ist abgebrochen. Was schon geladen ist, bleibt da.'}}
+      if(ok){merk[p]=h;OFF.n++;OFF.gb+=b;offBalken()}}};
+    await Promise.all(Array.from({length:6},eins));await S();if(aus)throw aus;
+    if(!await caches.match(offUrl('index.html'),{ignoreVary:true}))throw {f:'Das Spiel selbst fehlt noch. Lade die Seite neu und versuch es nochmal.'};
+    const soll=new Set(L.map(x=>offUrl(x[0])));soll.add(offUrl(OFM));for(const q of await c.keys())if(!soll.has(q.url))await c.delete(q);
+    LS(OFK,'1');OFF.z='da';if(!still)achToast('✈️ <b>Bereit ohne Internet</b><small>Alles ist auf diesem Gerät gespeichert.</small>')}
+  catch(x){OFF.z=LG(OFK)&&OFF.von>OFF.n?'teil':'';if(!still)OFF.f=x&&x.f||'Das hat gerade nicht geklappt. Prüfe deine Internetverbindung und versuch es nochmal.'}
+  finally{offZeigen()}}
+function offBalken(){const e=$('#offb');if(e){e.value=OFF.gb;e.max=OFF.mb||1}const t=$('#offt');if(t)t.textContent=offText()}
+const offText=()=>OFF.mb?`${Math.round(OFF.gb/1e6)} von ${offMB(OFF.mb)} geladen`:'Wird geprüft …';
+function offZeigen(){const e=$('#offbox');if(e)e.innerHTML=offInnen()}
+function offInnen(){if(OFF.z==='laden')return `<b>⬇️ Wird auf dieses Gerät geladen</b><p id="offt">${offText()}</p><progress id="offb" max="${OFF.mb||1}" value="${OFF.gb}" style="width:100%;height:16px;accent-color:#5aa04a"></progress><p>Du kannst weiterspielen. Lass das Spiel dabei offen.</p>`;
+  const f=OFF.f?`<p><b>⚠️ ${esc(OFF.f)}</b></p>`:'',knopf=t=>`<div class="acts"><button class="pbtn" data-a="offl">${t}</button></div>`,da=LG(OFK);
+  if(da&&OFF.z!=='teil')return `<b>✅ Bereit ohne Internet</b><p>Alle Bilder und die Musik sind auf diesem Gerät. Neuerungen werden von selbst nachgeladen, wenn du mit Internet spielst.</p>${f}`;
+  if(ohneNetz())return `<b>Gerade kein Internet</b><p>Zum Laden brauchst du einmal Internet, am besten WLAN.</p>${f}`;
+  if(da)return `<b>⬇️ Es gibt Neues zum Laden</b><p>Lade es, damit auch ohne Internet kein Bild fehlt.</p>${f}${knopf('Jetzt laden')}`;
+  if(istApfel()&&!alsApp())return `<b>Zuerst das Icon anlegen</b><p>Auf iPad und iPhone geht das im Icon auf dem Home-Bildschirm, es hat einen eigenen Speicher:</p><ol><li>Tippe in Safari auf „Teilen“ und dann auf „Zum Home-Bildschirm“.</li><li>Öffne das Spiel über das neue Icon und melde dich dort an.</li><li>Öffne dort wieder ⚙️ Konto und lade alles herunter.</li></ol>`;
+  return `<b>Alles auf dieses Gerät laden</b><p>Danach läuft das ganze Spiel auch ohne Internet, zum Beispiel im Auto oder Flugzeug. Es sind etwa 50 MB, am besten im WLAN.</p>${alsApp()?'':'<p>Tipp: Lege das Spiel über das Browsermenü auf den Startbildschirm, dann startest du es wie eine App.</p>'}${window.GW_SB&&!sbUser?'<p>Melde dich vorher an, wenn dein Spielstand schon im Konto liegt.</p>':''}${f}${knopf('Jetzt laden')}`}
+const offHtml=()=>offGeht()?`<h4 id="offline">✈️ Ohne Internet spielen</h4><div class="kbox" id="offbox">${offInnen()}</div>`:'';
+/* Wer alles geladen hat, bekommt Neuerungen von selbst */
+if(offGeht()&&LG(OFK)){const q=()=>{if(!ohneNetz())offLaden(true)};setTimeout(q,9000);addEventListener('online',()=>setTimeout(q,5000))}
 function acctHtml(){const hat=sbUser&&(aPwOk||(sbUser.user_metadata||{}).pw);return `<h4 id="konto">Konto und Synchronisierung</h4>${amsg?`<p class="pmsg">${esc(amsg)}</p>`:''}`+(sbUser?`<p>Angemeldet als <b>${esc(sbUser.email||'')}</b>. Dein Spielstand wird automatisch gespeichert und auf allen Geräten geladen, auf denen du angemeldet bist.</p><p>Stand: <b>${esc($('#cloud').textContent||'wird geprüft')}</b></p>
   <div class="kbox"><b>🔑 ${hat?'Passwort ändern':'Passwort festlegen'}</b><p>${hat?'Mit E-Mail und Passwort meldest du dich auf jedem Gerät an, auch im Icon auf dem Home-Bildschirm.':'Damit meldest du dich ohne E-Mail-Link an. Das Icon auf dem Home-Bildschirm von iPad und iPhone hat einen eigenen Speicher: Dort gibst du einmal E-Mail und Passwort ein, dann ist dein Spielstand da.'} Andere Geräte musst du danach neu anmelden.</p><input class="kin" id="apw" type="password" autocomplete="new-password" minlength="8" placeholder="Neues Passwort, mindestens 8 Zeichen"><div class="acts"><button class="pbtn" data-a="setpw">Passwort speichern</button></div></div>
   <div class="acts"><button class="pbtn" data-a="logout">Abmelden</button></div>`
+  :ohneNetz()?`<p>Gerade kein Internet. ${warAn()?'Dein Spielstand wird auf diesem Gerät gespeichert und kommt ins Konto, sobald du wieder online bist.':'Anmelden kannst du dich, sobald du wieder online bist.'}</p>`
   :!window.supabase?'<p>Die Anmeldung ist gerade nicht erreichbar. Prüfe deine Internetverbindung und lade die Seite neu.</p>'
   :`${alsApp()?'<div class="kbox"><b>📲 Spielstand in diese App holen</b><p>Diese App hat einen eigenen Speicher, darum fehlt dein Spielstand noch. So kommt er her:</p><ol><li>Öffne das Spiel im Browser, wo du angemeldet bist'+(istApfel()?' (Safari)':'')+'. Lege dort unter ⚙️ Konto ein Passwort fest.</li><li>Gib hier deine E-Mail und dieses Passwort ein.</li></ol></div>':'<p>Melde dich an, dann wird dein Spielstand automatisch zwischen Computer, Tablet und Handy synchronisiert.</p>'}
   <form onsubmit="event.preventDefault();document.querySelector('[data-a=pwlogin]').click()"><input class="kin" id="amail" type="email" autocomplete="username" placeholder="deine@email.ch" value="${esc(aMail)}"><input class="kin" id="apw" type="password" autocomplete="current-password" placeholder="Passwort">
@@ -6210,6 +6244,7 @@ panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
   if(a==='hsel'){hSel=hSel===b.dataset.k?null:b.dataset.k;const v=panel.scrollTop;renderPanel();panel.scrollTop=v;return}
   if(a==='hbuild'){const f=FURN[b.dataset.k];if(!canPay(f.c))return;for(const[k,n]of f.c){if(k==='money')G.money-=n;else G.bag[k]-=n}const H=haus();H.inv[b.dataset.k]=(H.inv[b.dataset.k]||0)+1;hSel=b.dataset.k;updHud();save();pmsg=`${f.n} gebaut! Tippe ins Zimmer, um es aufzustellen.`;const v=panel.scrollTop;renderPanel();panel.scrollTop=v;return}
   if(a==='hguest'){haus().guest=b.dataset.k||null;save();const v=panel.scrollTop;renderPanel();panel.scrollTop=v;return}
+  if(a==='offl'){offLaden();return}
   if(a==='nofol'){G.nofol=!G.nofol;save();const v=panel.scrollTop;renderPanel();panel.scrollTop=v;return}
   if(a==='teamuse'){const k=b.dataset.it;if(G.bag[k]>0&&G.team.some(m=>m.hp>0&&m.hp<maxhp(m))){const n=teamHeal(k);pmsg=`${ITEMS[k].n}: Dein Team wurde um ${n} KP geheilt.`}else pmsg='Alle Glimmlinge haben volle KP. Erschöpfte heilt nur die Heilstation.'}
   if(a==='give'){for(const x of[...G.team,...G.box])delete x.share;G.team[i].share=true;pmsg=`${nm(G.team[i])} trägt jetzt den EP-Teiler.`}
@@ -6232,7 +6267,7 @@ function pickStarter(){return new Promise(res=>{starterRes=res;panel.hidden=fals
 let tiLb='';const warAn=()=>{const k=LG('glimmwelt-konto');return k==null?!!LG('glimmwelt-sync'):k!==''};
 function titelStand(){const t=$('#title'),y=$('#tsync'),go=$('#tgo'),ta=$('#tacc');if(!t||!y||!go||!ta)return;const lb=tiLb,aus=!!(window.GW_SB&&!sbUser&&cAus),weg=!!window.GW_SB&&cNeed&&!cAus,anm=aus&&warAn();
   t.classList.toggle('anm',anm);y.className='tsync'+(sbUser&&!weg?' ok':'');
-  y.textContent=weg?'☁ Konto gerade nicht erreichbar':sbUser?'✅ Angemeldet':aus&&(lb||anm)?'🔒 Nicht angemeldet':'';
+  y.textContent=weg?ohneNetz()?'✈️ Ohne Internet':'☁ Konto gerade nicht erreichbar':sbUser?'✅ Angemeldet':aus&&(lb||anm)?'🔒 Nicht angemeldet':'';
   go.innerHTML=esc(lb||'Abenteuer starten')+(aus&&lb?'<small>ohne Konto, nur auf diesem Gerät</small>':aus&&anm?'<small>ohne Anmeldung</small>':'');
   ta.hidden=!aus;ta.innerHTML=lb||anm?'🔑 Anmelden<small>und Spielstand aus dem Konto holen</small>':'🔑 Ich habe schon einen Spielstand'}
 function titleScreen(lb){tiLb=lb||'';try{for(const m of [...(G.team||[]),...(G.box||[])])mossImg(m.sp)}catch(e){}return new Promise(res=>{const t=$('#title');if(!t)return res();mode='dialog';if(window.titleWeg)titleWeg();t.hidden=false;const go=()=>{t.hidden=true;removeEventListener('keydown',k);res()};window.titleWeg=()=>{t.hidden=true;removeEventListener('keydown',k)};const k=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};$('#tgo').onclick=go;const ta=$('#tacc');titelStand();const ts=$('#tslot'),mehr=slIds().length>1;if(ts){ts.hidden=!lb&&!mehr;ts.textContent=mehr||G.sn?`👥 ${slName(SL)} · wechseln`:'👥 Spielstände'}if(ta){ta.onclick=()=>auf('konto');if(ts)ts.onclick=()=>auf('staende');const auf=ziel=>{t.hidden=true;removeEventListener('keydown',k);mode='menu';held.length=0;tab='konto';sel=-1;panel.hidden=false;setupRes=()=>{window.titleAbort=null;titelStand();t.hidden=false;mode='dialog';addEventListener('keydown',k)};window.titleAbort=()=>{window.titleAbort=null;setupRes=null};renderPanel();setTimeout(()=>{const e=document.getElementById(ziel)||document.getElementById('konto')||document.getElementById('xfer');e&&e.scrollIntoView({block:'start'})},60)}}addEventListener('keydown',k)})}
@@ -7026,7 +7061,7 @@ const scr=$('.screen');function frame(t){musicTick();
     if(mode==='trans')drawTrans(ctx,t)}
   requestAnimationFrame(frame);
 }
-if(location.hash==='#dev')window.GW={sl:{st:()=>[SL,KEY,cLauf,cBusy,cNeed,cDirty,cAus,mode].join(),holen:()=>slHolen()},B:()=>B,atk:k=>atkBild(k),mv:k=>mossV(k),tu:{plan:(w,n)=>tuPlan(w,n),weiter:(T,r,s)=>tuWeiter(T,r,s),team:(a,s,l,d,f)=>tuTeam(a,s,l,d,f),l:()=>TUL,setL:x=>TUL=x,rang:()=>tuRang(),art:w=>tuArt(w),theo:()=>theo(),st:()=>tuSt()},snd:SND,vr:{r:()=>VRN,fahr:(a,b,c)=>vrFahren(a,b,c),rang:()=>vrRang(),woche:()=>vrWoche(),vroni:()=>vroni(),strecke:(a,b)=>vrStrecke(a,b)},fe:{k:()=>feK(),such:()=>feSuch(),st:()=>feSt(),wechsel:k=>feWechsel(k),schau:k=>feSchau(k),D:FED,lot:()=>feLot,karte:(k,st)=>FEKA={t0:performance.now(),st,k}},gates:()=>applyGates(),tf:()=>({D:TFD,F:TFFP,w:TFNEU}),k2:{ruf:k2Ruf,nach:k2Nach,kaj:k2Kajuete},dorf:()=>DORFO,DEX,chain,schild:schildMal,bld:()=>BLD,areas:()=>AREAS,towns:()=>TOWNS,dkm:()=>DKM,HX,paint,paintV,SP,ENC,ZN,MOVES,AFFE,TRADE,battle,mk,PX,PL,map,ARZ,AHELP,NPCS,gym:gk=>enterGym(BLD.find(q=>q.gym===gk||q.id===gk)),lead:gk=>gymLeader(NPCS.find(n=>n.gymL===gk)),walk:(x,y)=>walk(x,y),p:()=>P,g:()=>G,b:()=>B,night:v=>{window.__nt=v},trans:(ms=900)=>{mode='trans';transT=performance.now();setTimeout(()=>{mode='world'},ms)},foto:{FOTO,mal:fotoMal,karte:fotoKarte,punkt:fotoPunkt,s:()=>FOS},LIGA,ZB,AREAS,NPCS,BLD,TOWNS,SIGNS,LEGS,RIV,at,walk,fx,fy,ITW,RAST,need,hid:()=>hidList(),arrive:()=>arrive(),camps:()=>({C:CAMPC,O:CAMPO}),rbig:()=>RBIG,gb:(x,y)=>gbOf(x,y),lamps:()=>LAMPS,veil:(im,on=1)=>{veil={on:!!on,t0:performance.now()-400,img:im}}};
+if(location.hash==='#dev')window.GW={off:{l:s=>offLaden(s),s:()=>OFF},sl:{st:()=>[SL,KEY,cLauf,cBusy,cNeed,cDirty,cAus,mode].join(),holen:()=>slHolen()},B:()=>B,atk:k=>atkBild(k),mv:k=>mossV(k),tu:{plan:(w,n)=>tuPlan(w,n),weiter:(T,r,s)=>tuWeiter(T,r,s),team:(a,s,l,d,f)=>tuTeam(a,s,l,d,f),l:()=>TUL,setL:x=>TUL=x,rang:()=>tuRang(),art:w=>tuArt(w),theo:()=>theo(),st:()=>tuSt()},snd:SND,vr:{r:()=>VRN,fahr:(a,b,c)=>vrFahren(a,b,c),rang:()=>vrRang(),woche:()=>vrWoche(),vroni:()=>vroni(),strecke:(a,b)=>vrStrecke(a,b)},fe:{k:()=>feK(),such:()=>feSuch(),st:()=>feSt(),wechsel:k=>feWechsel(k),schau:k=>feSchau(k),D:FED,lot:()=>feLot,karte:(k,st)=>FEKA={t0:performance.now(),st,k}},gates:()=>applyGates(),tf:()=>({D:TFD,F:TFFP,w:TFNEU}),k2:{ruf:k2Ruf,nach:k2Nach,kaj:k2Kajuete},dorf:()=>DORFO,DEX,chain,schild:schildMal,bld:()=>BLD,areas:()=>AREAS,towns:()=>TOWNS,dkm:()=>DKM,HX,paint,paintV,SP,ENC,ZN,MOVES,AFFE,TRADE,battle,mk,PX,PL,map,ARZ,AHELP,NPCS,gym:gk=>enterGym(BLD.find(q=>q.gym===gk||q.id===gk)),lead:gk=>gymLeader(NPCS.find(n=>n.gymL===gk)),walk:(x,y)=>walk(x,y),p:()=>P,g:()=>G,b:()=>B,night:v=>{window.__nt=v},trans:(ms=900)=>{mode='trans';transT=performance.now();setTimeout(()=>{mode='world'},ms)},foto:{FOTO,mal:fotoMal,karte:fotoKarte,punkt:fotoPunkt,s:()=>FOS},LIGA,ZB,AREAS,NPCS,BLD,TOWNS,SIGNS,LEGS,RIV,at,walk,fx,fy,ITW,RAST,need,hid:()=>hidList(),arrive:()=>arrive(),camps:()=>({C:CAMPC,O:CAMPO}),rbig:()=>RBIG,gb:(x,y)=>gbOf(x,y),lamps:()=>LAMPS,veil:(im,on=1)=>{veil={on:!!on,t0:performance.now()-400,img:im}}};
 fresh();mode='boot';requestAnimationFrame(frame);(async()=>{await new Promise(r=>setTimeout(r,0));await cloudBoot();begin()})();
 /* ---------- Glimmpedia ---------- */
 const WK={q:'',ty:'',sort:'nr',zone:'',cmp:[],prev:null,lv:5};
