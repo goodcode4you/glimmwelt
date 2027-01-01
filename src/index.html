@@ -7302,11 +7302,17 @@ async function miaStart(){MIA.x=P.x+1;MIA.y=P.y;MIA.from=null;MIA.weg=0;G.tut=1;
 /* im Gras kommt beim Üben sicher bald jemand Passendes vorbei */
 function tutGras(){if(!(G.tut===1||G.tut===2))return false;if(++TUTN<3)return true;TUTN=0;const st=G.starter,a={zundel:'moosel',plaetscha:'russling',knospel:'quabbel'}[st]||'moosel',b=st==='zundel'?'quabbel':'zappix';
   TUTB=G.tut;if(G.tut===2&&G.balls<3)G.balls=3;const foe=mk(G.tut===1?a:b,G.tut===1?2:3);mode='trans';transT=performance.now();setTimeout(()=>battle(foe),650);return true}
-async function tutTipp(){B.tz=(B.tz||0)+1;const L=TUTB===1?{1:['Dein erster Kampf! Tippe auf „Kampf“ und wähle eine Attacke.','Steht „▲ stark“ dabei, trifft sie besonders gut.']}:{1:['Den möchten wir fangen! Mach ihn erst mit einer Attacke müde.'],2:['Jetzt ist er müde. Tippe auf „Beutel“ und wirf eine Glimmkugel!']};
-  for(const l of L[TUTB===2&&B.tz===1&&B.foe.hp<maxhp(B.foe)?2:B.tz]||[])await say('Mia: '+l)}
-async function tutNach(k,r){if(k===1){if(r==='win'||r==='caught'){G.tut=2;await miaSag(`Stark gemacht! ${nm(G.team[0])} hat dabei Erfahrung gesammelt und wird immer besser.`,'Jetzt suchen wir dir einen zweiten Freund. Lauf noch ein Stück durchs Gras!')}
+/* Tipps richten sich nach dem Zustand im Kampf, nicht nach der Zahl der Züge (Wechseln oder Zurück macht niemanden müde) */
+async function tutTipp(){const T=B.tt=B.tt||{},L=[],neu=T.me&&T.me!==B.me;T.me=B.me;
+  if(TUTB===1){if(!T.a){T.a=1;L.push('Dein erster Kampf! Tippe auf „Kampf“ und wähle eine Attacke.','Steht „▲ stark“ dabei, trifft sie besonders gut.')}}
+  else if(B.foe.hp<maxhp(B.foe)){if(!T.m){T.m=1;L.push('Jetzt ist er müde. Tippe auf „Beutel“ und wirf eine Glimmkugel!')}}
+  else if(!T.a){T.a=1;L.push('Den möchten wir fangen! Mach ihn erst mit einer Attacke müde.')}
+  else if(neu&&!T.w){T.w=1;L.push(`Jetzt ist ${nm(B.me)} dran! Der Wilde ist aber noch topfit. Tippe auf „Kampf“ und mach ihn zuerst müde.`)}
+  for(const l of L)await say('Mia: '+l)}
+async function tutNach(k,r){if(k===1){if(r==='caught'){G.tut=2;await miaSag(`Hurra, dein erster Fang! ${nm(G.team[G.team.length-1])} gehört jetzt zu deinem Team.`,'Erfahrung bekommt dein Team aber nur, wenn es einen Kampf gewinnt.','Ich zeige dir noch, wie das Fangen leichter geht. Lauf noch ein Stück durchs Gras!')}
+    else if(r==='win'){G.tut=2;await miaSag(`Stark gemacht! ${nm(G.team[0])} hat dabei Erfahrung gesammelt und wird immer besser.`,'Jetzt suchen wir dir einen zweiten Freund. Lauf noch ein Stück durchs Gras!')}
     else await miaSag(r==='run'?'Weglaufen ist auch in Ordnung. Versuch es einfach noch einmal!':'Nicht schlimm, das passiert jedem! Dein Team ist wieder fit. Komm, wir versuchen es noch einmal.');return}
-  if(r==='caught'){G.tut=3;await miaSag('Hurra, dein erster Fang! Je müder ein Glimmling ist, desto leichter fängst du ihn.','Nach so viel Aufregung braucht dein Team eine Pause. Gehen wir zur Heilstation mit dem blauen Dach im Dorf.')}
+  if(r==='caught'){G.tut=3;await miaSag((G.team.length+G.box.length>2?'Hurra, schon wieder ein Fang!':'Hurra, dein erster Fang!')+' Je müder ein Glimmling ist, desto leichter fängst du ihn.','Nach so viel Aufregung braucht dein Team eine Pause. Gehen wir zur Heilstation mit dem blauen Dach im Dorf.')}
   else await miaSag('Der ist uns entwischt. Kein Problem, im Gras wartet schon der Nächste!')}
 async function tutHeil(){if(G.tut!==3)return;G.tut=4;await miaSag('Alle wieder munter! Das Heilen kostet nie etwas, komm also ruhig oft her.','Schau dir jetzt dein Team an: Tippe unten auf „Team“.')}
 async function tutTeam(){if(G.tut!==4)return;G.balls+=5;G.bag.trank=(G.bag.trank||0)+2;MIA.weg=performance.now()+1e9;
