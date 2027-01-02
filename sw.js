@@ -1,6 +1,6 @@
 // C und PR schreibt build.py (Prüfsummen des Spiels). Nach jeder Änderung build.py laufen lassen, sonst merkt kein Gerät, dass es Neues gibt.
-const C='glimmwelt-v243-7560d4bb';
-const PR={"index.html":"f214931f7d","offline.json":"c7deb5a47c","wiki.html":"1b94b552d0","manifest.webmanifest":"380c84e1ff","icon-v2-192.png":"62fcb9f61b","icon-v2-512.png":"5430f119c5","icon-v2-maskable-192.png":"68c4198c34","icon-v2-maskable-512.png":"d9951d4945","apple-touch-icon-v2.png":"1284ba3985","favicon-v2-48.png":"fd86b82811","config.js":"3851ff3420","lib/supabase-2.121.0.js":"57ae09c690","lib/schrift.css":"6916a523de","lib/nunito.woff2":"c5510c3dc3","lib/fredoka.woff2":"3a61ba2362"};
+const C='glimmwelt-v244-5b6118f2';
+const PR={"index.html":"d0ac05a4ac","offline.json":"c7deb5a47c","wiki.html":"1b94b552d0","manifest.webmanifest":"380c84e1ff","icon-v2-192.png":"62fcb9f61b","icon-v2-512.png":"5430f119c5","icon-v2-maskable-192.png":"68c4198c34","icon-v2-maskable-512.png":"d9951d4945","apple-touch-icon-v2.png":"1284ba3985","favicon-v2-48.png":"fd86b82811","config.js":"3851ff3420","lib/supabase-2.121.0.js":"57ae09c690","lib/schrift.css":"6916a523de","lib/nunito.woff2":"c5510c3dc3","lib/fredoka.woff2":"3a61ba2362"};
 // Bilder bekommen bei jeder Änderung einen neuen Namen: einmal geladen, bleiben sie für immer da (kein Warten im Kampf).
 // „Ohne Internet spielen“ (Konto) füllt denselben Speicher mit allen Bildern und der Musik aus offline.json.
 const A='glimm-bilder-1',MERK='offline-merkliste';
